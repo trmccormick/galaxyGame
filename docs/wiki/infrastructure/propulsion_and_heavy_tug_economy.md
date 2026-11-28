@@ -91,6 +91,20 @@ The Luna strategy is a separate local propellant-production path: PSR water-ice 
 
 The currently documented Titan and Venus harvesting craft are HLT configurations with defined mission profiles. This reflects the established early mission designs; it does not make HLT the universal architecture for atmospheric or resource harvesting. Future space-only harvesting craft are a planned separate family, with their own size and design assumptions. Their detailed classes, configurations, and specifications remain OPEN.
 
+### Exploratory HLT mark progression for target-specific harvesting (PROPOSAL — 2026-11-28)
+
+The owner is exploring a target-oriented evolution of the HLT family rather than assuming the initial Mk1 configuration is suitable for every harvesting destination. The current path to investigate is:
+
+- **HLT Mk1 — Luna / initial operations:** retain the established early transport role and its current methane-dependent logistics. Early Venus harvesting is deferred from the initial Luna mission progression; this does not erase the existing Venus harvesting design material or rule out later Venus operations.
+- **HLT Mk2 — Venus harvesting:** explore adapting the HLT for the Venus environment and atmospheric-harvesting mission, including the equipment, storage, thermal management, endurance, and processing needed to recover useful atmospheric resources and produce some of the propellant required by the craft.
+- **HLT Mk3 — Titan harvesting:** explore a further target-specific adaptation for Titan, including the extended mission duration, cryogenic storage and boiloff management, atmospheric processing, and recovery of local methane to supply part of the craft's fuel demand. Titan does not provide atmospheric oxygen, so the required oxidizer remains a separate supply/production problem.
+
+The harvesting concept is that each target-adapted craft should be able to use resources available at its destination to produce or replenish **part** of its own propellant where practical. This is not a claim of complete fuel independence: the usable products, conversion equipment, energy requirements, oxidizer supply, storage losses, return reserves, and imported propellant balance must be evaluated separately for Venus and Titan. For example, Venusian CO₂ processing can provide oxygen/LOX, but a complete methane loop requires a hydrogen source; Titan provides methane but not the oxygen oxidizer.
+
+This is an **exploration and design path**, not a finalized Mk specification or a commitment that all HLTs must use the same propulsion or processing fit. The purpose is to adjust each craft to its intended target and mission rather than force one generic configuration across both destinations. The Mk2 and Mk3 equipment fits, propulsion changes, tank arrangements, processing capacity, mission profiles, and degree of local propellant production remain open for design and validation. Existing craft data and mission profiles are design inputs to reconcile during that work, not proof that the proposed mark progression is implemented or fully validated.
+
+No blueprint, mission JSON, application code, or runtime behavior is changed by this wiki note.
+
 ### Docking-capable craft: attitude and proximity control (DIRECTION)
 
 Craft designed to dock with stations, depots, cyclers, or other spacecraft are expected to carry a dedicated low-thrust control-propulsion capability. This system provides attitude control and fine translational authority for rendezvous, approach, alignment, station-keeping, and final docking. It is distinct from the main propulsion system used for major trajectory and orbital maneuvers.
