@@ -63,6 +63,19 @@ The initial Earth-to-Luna cargo system and the later export of Luna-produced mat
 
 This is a planned capability and transport requirement, not an existing blueprint or finalized specification. Vehicle architecture, payload, propulsion, lunar launch/landing interface, loading equipment, turnaround, and economics remain OPEN for mission-driven design. Do not silently assign this role to the HLT Mk1 or the Asteroid Relocation Tug.
 
+#### Propulsion and propellant option — locally produced hydrogen/LOX (PROPOSAL — 2026-11-28)
+
+A possible propulsion direction for the future Luna-built orbital transport fleet is **liquid hydrogen/liquid oxygen (LH₂/LOX)**, using hydrogen and oxygen recovered from locally mined PSR water ice. This could reduce the need to import methane for these particular lunar-orbital logistics vehicles once lunar extraction, processing, liquefaction, storage, and transfer capacity are available.
+
+- Treat hydrogen/LOX as a **candidate fuel system for suitable Luna-developed transports**, not a universal fuel requirement for every spacecraft.
+- The same lunar water resource can provide both hydrogen and oxygen; LOX may also be produced through other established lunar oxygen-production pathways where suitable.
+- Vehicle design must account for hydrogen's low density, cryogenic storage requirements, insulation, boil-off management, tank volume, and depot/refueling interfaces.
+- Later transport marks could improve or replace propulsion units and/or tank systems as lunar manufacturing and technology advance. A modular upgrade path is a design possibility, not an established Mk1/Mk2/Mk3 specification.
+- Methane/LOX and other propulsion systems remain valid for craft whose mission, storage, performance, or infrastructure requirements favor them.
+
+This is an exploratory owner proposal only. It does not select a final engine, tank architecture, vehicle mark, or fleet-wide standard, and it does not establish that lunar hydrogen production or cryogenic distribution is implemented. Evaluate the option against mission duration, payload, delta-v, storage losses, production capacity, and operating economics before committing to a blueprint.
+
+
 ### Initial crew-supported settlement and robotic lava-tube development
 
 **OWNER-CONFIRMED INITIAL DEPLOYMENT INTENT — 2026-11-26**
