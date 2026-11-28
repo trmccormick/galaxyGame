@@ -103,6 +103,14 @@ The harvesting concept is that each target-adapted craft should be able to use r
 
 This is an **exploration and design path**, not a finalized Mk specification or a commitment that all HLTs must use the same propulsion or processing fit. The purpose is to adjust each craft to its intended target and mission rather than force one generic configuration across both destinations. The Mk2 and Mk3 equipment fits, propulsion changes, tank arrangements, processing capacity, mission profiles, and degree of local propellant production remain open for design and validation. Existing craft data and mission profiles are design inputs to reconcile during that work, not proof that the proposed mark progression is implemented or fully validated.
 
+### Depot-first refueling and the initial Mk2 deployment (PROPOSAL — 2026-11-28)
+
+The later Venus and Titan harvesting missions depend on the orbital depot network being operational and stocked before their deployment. The depots are intended to refuel spacecraft launched from Earth so that craft do not need to carry their entire departure propellant load from Earth's surface. In particular, lunar-produced LOX can be transferred through the depot network and loaded into outbound craft before they begin their interplanetary departure.
+
+The initial HLT Mk2 Venus deployment may also use additional onboard tank capacity to load methane at the LEO Depot during the same refueling stop at which it takes on LOX. This allows the craft to depart LEO with both components of its methane/LOX propellant combination: LOX supplied through the depot network (with Luna as an intended source) and methane initially supplied by Earth imports. The additional tank capacity and its trade-off against payload, mission reserves, and vehicle performance remain to be engineered.
+
+This is a proposed deployment and depot-utilization strategy, not a finalized tank fit, depot inventory specification, or validated launch-cost calculation. It establishes the intended sequencing dependency: the depots must be operational, with suitable LOX and methane inventories and transfer capability, before the Mk2 mission launches. The same depot-first refueling principle can support later Mk3 Titan missions, with Luna supplying LOX; Titan's primary resource-export objective remains nitrogen, with harvested methane as a secondary supply for Luna. Luna can also manufacture methane from imported CO₂ and hydrogen derived from PSR water ice, while Earth remains a fallback source.
+
 No blueprint, mission JSON, application code, or runtime behavior is changed by this wiki note.
 
 ### Docking-capable craft: attitude and proximity control (DIRECTION)
