@@ -46,6 +46,21 @@ Rake scripts and integration tests are development/validation instruments. They 
 
 The L1 and near-LEO depots are separate required milestones with distinct roles; references that combine them, reverse their order, or place shipyards before the second depot are stale relative to this owner-confirmed progression. The exact build plans, task combinations, concurrency, costs, yields, and schedules remain matters for simulation and operational evaluation.
 
+### Lunar-built orbital materials transport — planned progression
+
+**OWNER-CONFIRMED LOGISTICS REQUIREMENT — 2026-11-28**
+
+The initial Earth-to-Luna cargo system and the later export of Luna-produced materials to orbit are distinct transport requirements.
+
+- **Initial Earth supply:** The HLT Mk1 and its mission-specific variants are initially built on Earth and bring cargo from Earth to support the Luna buildout. The variants reuse the HLT chassis with different fittings; they do not change the HLT's fundamental Earth-origin cargo-transport purpose. The HLT tanker variant is intended to carry gases for depot replenishment.
+- **Lunar industrial transition:** After Luna has established sufficient industrial, manufacturing, maintenance, and spacecraft-support capability, plan a new, purpose-built lunar-constructed transport platform for moving Luna-produced materials and propellant from the lunar surface to orbital destinations.
+- **Dedicated bulk transport:** This lunar-built platform is expected to be substantially larger than the HLT. It is not simply another HLT variant and should not be constrained by the HLT chassis, Earth-landing capability, or Earth-to-Luna cargo mission.
+- **Initial destinations and cargo:** Orbital depots and construction sites are the intended recipients. LOX is an explicit example of lunar-produced cargo; the platform should also support other suitable lunar-produced bulk materials as the industrial base grows.
+- **Operating model:** The platform is a space logistics vehicle for lunar exports. It is not intended to land on Earth; it returns to Luna for loading, servicing, and turnaround as its design and operating architecture permit.
+- **Timing:** This capability can be developed after the Luna buildout and before the L1 shipyards are established. It is a bridge between surface industrial production and the later orbital shipbuilding infrastructure, not something that must wait for the L1 shipyards.
+
+This is a planned capability and transport requirement, not an existing blueprint or finalized specification. Vehicle architecture, payload, propulsion, lunar launch/landing interface, loading equipment, turnaround, and economics remain OPEN for mission-driven design. Do not silently assign this role to the HLT Mk1 or the Asteroid Relocation Tug.
+
 ### Initial crew-supported settlement and robotic lava-tube development
 
 **OWNER-CONFIRMED INITIAL DEPLOYMENT INTENT — 2026-11-26**
