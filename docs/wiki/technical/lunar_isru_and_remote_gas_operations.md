@@ -65,15 +65,16 @@ This is a planned capability and transport requirement, not an existing blueprin
 
 #### Propulsion and propellant option — locally produced hydrogen/LOX (PROPOSAL — 2026-11-28)
 
-A possible propulsion direction for the future Luna-built orbital transport fleet is **liquid hydrogen/liquid oxygen (LH₂/LOX)**, using hydrogen and oxygen recovered from locally mined PSR water ice. This could reduce the need to import methane for these particular lunar-orbital logistics vehicles once lunar extraction, processing, liquefaction, storage, and transfer capacity are available.
+A possible propulsion direction for the future Luna-built orbital transport fleet is **liquid hydrogen/liquid oxygen (LH₂/LOX)**, using hydrogen and oxygen recovered from locally mined PSR water ice. One potential application is transporting Luna-produced materials and propellant from the lunar surface to the **Earth–Moon L1 Depot**. Locally sourced propellant could reduce the amount of fuel that must first be imported from Earth to support those lunar export deliveries, addressing part of the logistics fuel burden without implying that the entire transport or depot fuel requirement is solved.
 
-- Treat hydrogen/LOX as a **candidate fuel system for suitable Luna-developed transports**, not a universal fuel requirement for every spacecraft.
+- Treat hydrogen/LOX as a **candidate fuel system for suitable Luna-developed transports**, especially the surface-to-orbit/L1 export role, not a universal fuel requirement for every spacecraft.
 - The same lunar water resource can provide both hydrogen and oxygen; LOX may also be produced through other established lunar oxygen-production pathways where suitable.
 - Vehicle design must account for hydrogen's low density, cryogenic storage requirements, insulation, boil-off management, tank volume, and depot/refueling interfaces.
+- The useful fuel balance depends on the actual route, payload, propulsion performance, ascent and transfer requirements, return/turnaround plan, and how much propellant must be retained or replenished at L1 and Luna.
 - Later transport marks could improve or replace propulsion units and/or tank systems as lunar manufacturing and technology advance. A modular upgrade path is a design possibility, not an established Mk1/Mk2/Mk3 specification.
 - Methane/LOX and other propulsion systems remain valid for craft whose mission, storage, performance, or infrastructure requirements favor them.
 
-This is an exploratory owner proposal only. It does not select a final engine, tank architecture, vehicle mark, or fleet-wide standard, and it does not establish that lunar hydrogen production or cryogenic distribution is implemented. Evaluate the option against mission duration, payload, delta-v, storage losses, production capacity, and operating economics before committing to a blueprint.
+This is an exploratory owner proposal only. It does not select a final engine, tank architecture, vehicle mark, or fleet-wide standard, and it does not establish that lunar hydrogen production or cryogenic distribution is implemented. Evaluate the option against mission duration, payload, delta-v, storage losses, production capacity, round-trip logistics, and operating economics before committing to a blueprint.
 
 
 ### Initial crew-supported settlement and robotic lava-tube development
