@@ -62,6 +62,16 @@ The immediate development objective is to establish and operate the Luna settlem
 
 The Rake is **not** intended to become the AI Manager's permanent operating script. Nor should the current Rake implementation be mistaken for the live simulation's decision-making system.
 
+### Three distinct development and operating surfaces (ESTABLISHED INTENT — 2026-11-28)
+
+Do not collapse the following into one generic testing or operations tool:
+
+1. **RSpec** verifies defined code behavior and component/service contracts. It is the automated test suite; it does not replace long-running integrated simulation evaluation.
+2. **Rake experiments and developer tools** exercise candidate mission profiles and operational scenarios outside the normal player experience. They help developers discover gaps, tune assumptions, and revise mission profiles, task definitions, blueprints, and operational data. Rake is not the live simulation runtime and is not itself an Admin UI.
+3. **Pre-player simulation and Admin UI** use the application's simulation capabilities to advance and inspect the developing universe. The Admin UI is an intentional in-application surface for authorized administrators to supervise NPC/AI Manager development, inspect outcomes, and tune supported settings. Pre-player time advancement must process the actual elapsed simulation interval through participating systems. It is not simply a Rake run, a calendar edit, or a player speed control.
+
+Developer-side database snapshots/backups can preserve, restore, and branch simulation states so long-running buildouts need not always be repeated. This is a developer workflow and a design requirement for repeatable testing; it does not establish a user-facing Admin snapshot manager or claim that snapshot tooling is implemented. See [Admin Dashboard and AI Manager](../ui/03_admin_and_ai_manager.md) and [Game Time and Simulation Loop](../engineering/game_time_and_simulation_loop.md).
+
 Once the Rake-driven operation is sufficiently correct, it becomes a reference baseline for the AI Manager:
 
 1. Establish a working scripted baseline that builds and manages the Luna operation, including Earth resupply, Venus gas harvesting, fuel loops, crew survival, and USD financial constraints.
