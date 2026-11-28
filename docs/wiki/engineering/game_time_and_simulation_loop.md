@@ -1,7 +1,7 @@
 ---
 title: Game Time and Simulation Loop
 category: Engineering
-status: DIRECTION — proposed intended flow; owner confirmation pending
+status: DIRECTION — coordinated processing details and implementation remain under review; pre-player/Admin boundary owner-confirmed
 last_updated: 2026-11-09
 ---
 
@@ -14,6 +14,8 @@ last_updated: 2026-11-09
 > **Page status:** `DIRECTION` — this page records a proposed intended flow for review. It is not an implementation specification and does not declare the current loop correct.
 
 The game clock is a shared foundation for simulation systems. Construction, production, resource consumption, craft travel, AI Manager activity, communications, and other time-dependent behavior need to agree on the same game-time progression.
+
+**OWNER-CONFIRMED INTERFACE BOUNDARY — 2026-11-28:** Pre-player simulation controls are part of the in-application Admin UI, not ordinary Player UI and not merely external developer tools. Admin needs supported controls to supervise and tune pre-player buildout; RSpec and Rake experiments remain developer-side tools. The Admin UI must invoke the authoritative coordinated simulation path rather than implement a second clock or simulation engine. Database snapshot/backup and branch operations remain developer-side unless a separate Admin product workflow is approved. See [Admin Dashboard and AI Manager](../ui/03_admin_and_ai_manager.md).
 
 GalaxyGame has two distinct time-progression regimes associated with the **Snap** event:
 
@@ -90,7 +92,7 @@ The same principle applies to construction completion, craft transit, resource p
 - How should a delayed or failed worker recover unprocessed elapsed time without duplicate side effects?
 - What concurrency/locking approach guarantees only one authoritative advancement of a given interval?
 - Which calendar convention is canonical for game time (the current code uses 365-day years)?
-- What are the exact operator permissions and safeguards for pre-player manual time jumps, including scheduled events, subsystem processing, and pending deliveries? Manual jumps are not a normal player control.
+- What are the exact Admin permissions and safeguards for pre-player manual time jumps, including scheduled events, subsystem processing, and pending deliveries? The Admin UI is the intended application surface; exact authorization, confirmation, progress reporting, and recovery behavior remain OPEN. Manual jumps are not a Player control.
 - Are there multiple independent game sessions in scope, or is the current single global GameState a temporary prototype assumption?
 
 No numeric speed curve or processing interval is established by this page.
