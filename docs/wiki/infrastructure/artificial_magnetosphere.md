@@ -128,9 +128,9 @@ Recovered material describes a three-tier evolution of the shield itself (not th
 | Tier 2 | Electromagnetic-core (EM-core) retrofit | 95 %+ | Near-zero maintenance; requires electromagnetic-core synthesis tech |
 | Tier 3 | Wormhole-stabilized | ~100 % | Self-sustaining; requires advanced wormhole tech |
 
-Complementary framing recovered from the frozen `docs/architecture/systems/em_power_shield_tiers.md`: fusion supplies local power, while wormhole-harvested **Exotic Matter (EM)** is associated with specialized high-energy systems such as shields, portals, and tugs. This supports treating the magnetosphere's energy progression as distinct from ordinary settlement power generation.
+The frozen `docs/architecture/systems/em_power_shield_tiers.md` uses “EM” in a way that conflicts with the established project meaning of Exotic Matter. Per current owner clarification, Exotic Matter is reserved for portal and AWS technology and is not a magnetosphere or settlement power source. Its “EM-Core Retrofit” wording must therefore not be interpreted as an Exotic Matter power core.
 
-> **Terminology / architecture conflict — OPEN:** The frozen source explicitly defines its “EM Era” as power from wormhole-harvested Exotic Matter and also names a Tier 2 “EM-Core Retrofit.” This wiki page has previously interpreted “EM-core” as an electromagnetic core and field-generation system. The source does not establish whether the retrofit is an Exotic Matter core, an electromagnetic generator, or a hybrid. Do not silently equate these interpretations; the component's physical mechanism and canonical name need owner review. “EM” on the wormhole pages continues to mean Exotic Matter, not generic electromagnetic energy.
+> **Terminology / architecture conflict — OPEN:** The intended physical mechanism and canonical name of the historical Tier 2 “EM-Core Retrofit” remain unresolved. It may refer to an electromagnetic core/generator, but the frozen source's wording is insufficient to establish that. Keep the tier's implementation and power requirements OPEN until the source design is clarified. Do not associate it with portal/AWS Exotic Matter.
 
 Exact power draw in MW/GW was never recorded and remains OPEN.
 
