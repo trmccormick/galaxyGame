@@ -1,13 +1,15 @@
 > **Wiki section:** Player · **Status:** scenario / test-bench reference — useful stress narrative; not a substitute for agent-tasks status
 
 # Scenario: Super-Mars
+
+> **Scope boundary:** Super-Mars is a hypothetical moonless Mars-like world used to explore AI Manager/planner behavior in a different star system. It is **not** the actual planet Mars in Sol and is not the Sol Mars industrial/logistics hub vision. Do not transfer this scenario's starting conditions, resource assumptions, or orbital-staging solution into the Sol Mars plan. See [Mars Settlement Development Path](../engineering/mars_settlement_development_path.md) for the separate Sol Mars vision.
 > **Code Alignment Status:** `DESIGN INTENT`  
 > *Last Audited:* 2026-11-01  
 > *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
 
 > **Type:** Test Bench Exploration Scenario
 > **Purpose:** Exercises moonless planetary colonization, asteroid interception mechanics, and orbital base staging constraints under validated spatial and physics constants.
-> **Status:** Phase 3 reference scenario — use to stress-test simulation loops before UI expansion.
+ > **Status:** Historical test-bench reference; use only as a separate hypothetical-world scenario, not as the Sol Mars settlement plan.
 
 ---
 
