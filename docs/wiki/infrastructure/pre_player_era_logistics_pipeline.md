@@ -4,7 +4,7 @@
 > *Last Audited:* 2026-11-03  
 > *Audit Summary:* Expanded specification covering autonomous trade corridors, bootstrapping mechanics for unstaffed resource nodes and extraction fleets, transit decay / delta-v expenditure equations, and depot warehousing. Code implementation pending or unverified as of audit baseline.
 
-In the Pre-Player Era, humanity lacks pre-existing deep-space cyclers or heavy tugs. The Sol bootstrap follows the owner-confirmed dependency order below; expansion beyond the Sol foundation is option-driven and adapts to local bodies, resources, technology, and infrastructure. This document specifies backend simulation systems: mass-balance equations, autonomous route scheduling, and transit logistics that operate prior to player intervention.
+In the Pre-Player Era, humanity lacks pre-existing deep-space cyclers or heavy tugs. The Sol bootstrap follows the owner-confirmed dependency order below; after that foundation, Mars and Belt development are option-driven and adapt to local bodies, resources, technology, and infrastructure. The headings below distinguish required bootstrap dependencies from candidate expansion paths; they are not a universal scripted phase sequence. This document describes intended backend simulation systems: mass-balance equations, autonomous route scheduling, and transit logistics that may operate prior to player intervention.
 
 > **Cross-link:** For the downstream ISRU fabrication chain that consumes pre-player-deployed structural materials and propellant, see **[ISRU Fabrication Chain](../technical/isru_fabrication_chain.md)**.  
 > **Cross-link:** Atmospheric composition targets and extraction-rate ceilings are governed by **[Atmospheric Harvesting](atmospheric_harvesting.md)**, which constrains all Venusian-skim and Titan-atm-harvest yield equations used throughout this document.  
@@ -27,20 +27,20 @@ Note: for the initial Luna test profile, early CH4 and N2 prefer Earth imports; 
 
 ---
 
-## 2. Pre-Player Era Sequential Expansion Tree
+## 2. Sol Bootstrap Dependencies and Expansion Options
 
-### Phase 1: Sol Core & Luna Industrial Bootstrapping
+### Required Sol Bootstrap: Luna Foothold and L1 Depot
 * **Heavy Lift Transports (HLTs):** Early starship-type craft handle initial lifts from Earth to Low Earth Orbit (LEO) and Luna.
 * **Luna Surface Industry:** Primary mining and refining of structural materials and PSR water ice.
 * **Venus Skimmers:** Later/optional for the initial test profile — HLT skimmer variants may harvest atmospheric $\text{CO}_2$ and $\text{N}_2$ when infrastructure and craft support exist; not required for early Luna bootstrap.
 * **Fuel & Life Support Production:** Early/test profile may use Earth-imported CH4/N2 and local LOX. Lunar processing of Venusian volatiles and PSR ice into Methalox and life-support gases remains a later scored option.
 * **Depot sequence (owner-confirmed 2026-11-21):** First establish the L1 Depot using Luna-sourced bulk industrial output and Earth-sourced specialized/high-tech imports as needed; then establish the second depot near LEO to support Earth-side launch, refueling, and staging.
 
-### Phase 2: Main Station / Shipyard Infrastructure & Fleet Scaling
+### Required Sol Bootstrap: Near-LEO Depot, Main Station / Shipyard, and Fleet Scaling
 * **Main Station / Shipyard Construction:** Built as orbital installations using Luna-sourced bulk materials and specialized/high-tech imports from Earth as needed; the L1 Depot and near-LEO Depot provide the required fuel and staging support.
 * **Capital Craft Manufacturing:** L1 shipyards provide the industrial capacity to construct specialized **Heavy Tugs** and deep-space **Cyclers**.
 
-### Phase 3: Mars System Access (options — not a single script)
+### Mars System Access (options — not a single script)
 
 Mars access is scored as a set of options. Ranking depends on craft class and technology available at the time. Full option set: **[Station Construction Options](../engineering/station_construction_options.md)**.
 
@@ -53,12 +53,12 @@ Mars access is scored as a set of options. Ranking depends on craft class and te
 * **Tug-class path (when that technology exists):** A later heavy tug class may capture, hollow, and optionally reposition small bodies or (at higher tier) work Phobos/Deimos more aggressively, including slag-engine use of hollowing waste. Valid option — not required for first access.
 * **Import / pure orbital assemble:** Station or major modules from L1 assembled in Martian orbit when local feed is slow or capacity at L1 is abundant.
 
-No single Phase 3 sequence is mandatory. Preferred early path can change as cyclers, tugs, and industrial capacity come online.
+No single Mars access sequence is mandatory. The AI Manager may select, combine, defer, or revisit options as cyclers, tugs, and industrial capacity change.
 
-### Phase 4: Belt Expansion & Asteroid Repositioning
+### Belt Expansion & Asteroid Repositioning (options)
 * **Belt Operations:** Heavy tugs move into the Asteroid Belt to capture and route raw asteroids.
 * **No-Moon Structural Anchoring:** Asteroids are repositioned into orbit around moonless bodies (such as Venus, Eden, and System B) to act as physical structural anchors for permanent AWS/WS stations.
-* **Cycler Network Lock:** Regular cycler transit routes become fully operational, finalizing the pre-player infrastructure network.
+* **Cycler network development:** Establish and expand regular cycler routes as justified by demand, available craft, fuel, and industrial capacity. No single final network topology or completion point is prescribed.
 
 ---
 
