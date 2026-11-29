@@ -166,3 +166,95 @@ The archive's phase labels, mission concepts, scale assumptions, target outcomes
 The current Tug capability correction is applied only to claims that require moving large bodies. It does not silently rewrite unrelated settlement, atmospheric, orbital, cycler, or planetary-engineering concepts.
 
 This page does not create or authorize missions, tasks, mission profiles, blueprints, vehicle specifications, application code, or runtime behavior.
+
+
+## Expanded mission package — manifest v6 (uploaded 2026-11-29)
+
+A later, more detailed archive package identifies itself as the current `venus_settlement_manifest_v6.json`. Its README calls the concept a **Neptune-style industrial approach**: Venus is primarily an atmospheric-resource and advanced-materials hub, with cloud-city habitation; Elysium terraforming is explicitly an optional extreme challenge with negative-to-low return compared with Mars and wormhole-accessed exoplanets.
+
+This package adds concrete alternatives, task outlines, resource lists, profiles, ROI estimates, and AI-selection language. Those values are preserved as **proposal data**, not validated costs, probabilities, yields, implementation contracts, or required AI Manager scoring rules.
+
+### Initial orbital foothold — four distinct options
+
+The manifest's Orbital Depot Establishment option set contains four alternatives:
+
+| Option | Archive description | Stated ROI |
+|---|---|---:|
+| Early asteroid relocation | Capture a Phobos/Deimos-sized body, relocate it, and excavate a basic artificial-moon depot | 0.92 |
+| Temporary orbital platform | Modular reusable platform for initial operations without a full depot | 0.85 |
+| Satellite constellation | Six to eight specialized satellites for atmospheric monitoring, communications, and resource assessment | 0.78 |
+| Direct atmospheric probes | Uncrewed probes sampling the atmosphere without first establishing orbital infrastructure | 0.65 |
+
+The first option is affected by the Tug capability correction: its Phobos/Deimos-sized target is not supported by the current Tug. The package's small-body capture concept may be reconsidered only for targets within a verified craft envelope, or with a separately developed acquisition method. The other three options do not inherently require whole-body relocation.
+
+The source files contain a sequencing ambiguity worth retaining. The v6 manifest lists early asteroid relocation as an option under the initial orbital-depot phase, but the separate `01a_early_asteroid_relocation.json` says it is triggered after a Venus orbital foothold has already been established and depends on `01_orbital_depot_establishment`. Its stated 225-day survey/capture/relocation/excavation breakdown and 200+ capacity are historical proposal estimates, not current Tug capability or a validated depot design.
+
+The temporary platform proposal describes assembly in Earth orbit, transfer to Venus, and activation. The satellite proposal describes a 6–8 satellite constellation and 90 days of work. The direct-probe proposal describes design, atmospheric entry, and data transmission over 135 days. Their stated task durations, vehicle/unit names, and success conditions remain archive assumptions.
+
+### Atmospheric harvesting — proposed resource scope
+
+The v6 harvesting proposal names automated skimmers for CO₂, sulfuric acid, and rare-gas operations, atmospheric resource mapping, and exports to Luna and Mars. Its resource list includes skimmer fleets, gas-collection modules, atmospheric probes, and export tankers.
+
+This is broader than the current Mk1 craft behavior. Current skimmer direction is bulk intake of the actual atmospheric mixture; Mk1's limited onboard CO₂ processing supports its own mission fuel by producing O₂ for its LOX tank and CO as a coproduct. The archive's references to targeted CO₂, sulfuric-acid, or rare-gas extraction should therefore be treated as downstream processing or future equipment proposals—not as a statement that the existing Mk1 skimmer selectively extracts those substances. The archive's Luna export route is an older proposal assumption and does not supersede the current early-Luna import plan.
+
+### Cloud-city alternatives
+
+The package separates three atmospheric facility concepts:
+
+- **Aerostat habitat network:** helium-filled crewed aerostats at a stated 50–60 km altitude, with acid-resistant envelopes, shielded crew compartments, robotic sampling, and proposed atmospheric research and gas processing. The proposal describes orbital assembly and inflation, including helium extraction from Venus's atmosphere. Its cited 1-atmosphere / 20–30°C environment and other research-basis statements are source claims, not independently validated here.
+- **Floating industrial platforms:** larger modular platforms for gas processing, CNT production, and solar-shade experiments. The proposal describes orbital construction followed by controlled descent to operational altitude, CNT-reinforced composites, active cooling, and atmospheric-current utilization. Its use of CNT materials before the dedicated foundry is operational raises a supply/bootstrapping question; the archive does not resolve whether initial CNT is imported, made in a pilot plant, or supplied another way.
+- **Atmospheric elevators:** tethered links between orbital stations and cloud cities, using CNT composites, elevator cars, and counterweight systems. The proposal identifies wind shear, lightning, tether integrity, and orbital-station loads as risks. It lists advanced materials as a prerequisite. This remains a distinct, high-dependency concept—not a default connection between every cloud city and orbit.
+
+The package gives task-level durations of 165 days for the aerostat option, 225 days for floating platforms, and 255 days for atmospheric elevators. These are estimates within the proposal, not comparative schedules established by simulation.
+
+### CNT foundry and industrial integration
+
+The package adds a dedicated Foundry Establishment proposal, described as an orbital CNT foundry and advanced-materials center. Its four tasks cover:
+
+1. CNT synthesis facility construction using atmospheric carbon feedstock and catalytic reactors;
+2. titanium-alloy processing, described as using sulfuric acid and atmospheric metals processing;
+3. CNT-reinforced composite manufacturing;
+4. interplanetary export logistics.
+
+Its stated success targets include 1,000 kg/day CNT at 95% purity, 500 kg/day aerospace-grade titanium alloy, composite tensile strength above 100 GPa, and monthly exports of 50 tonnes CNT, 25 tonnes titanium alloy, and 30 tonnes composites. It also states a 540-day overall duration, 2.5-billion-credit initial investment, 150-million-credit monthly operating cost, 450-million-credit projected monthly revenue, and a 24-month ROI timeline.
+
+All of these are archive targets and economic assumptions, not verified production capability or market demand. In particular, the source does not provide a complete material balance, energy budget, catalyst lifecycle, feedstock purification chain, or demonstrated extraction path for the proposed titanium input. The earlier industrial reference's separation between atmospheric feedstock, downstream processing, and facility location still applies.
+
+The package's Industrial Integration option proposes scaling CO₂, sulfuric-acid, and rare-gas processing, with N₂, O₂, and CO as important Mars-support exports. Its Interplanetary Logistics option describes Venus–Earth–Mars cycler routes and transfer infrastructure. The v4 manifest lineage also explicitly describes a large nonstop Earth–Venus–Mars cycler as a mobile station with smaller tankers or ships docking to transfer resources. This is retained as a transport-network alternative, not a selected vehicle design or fixed route.
+
+### Advanced industrial options
+
+The v6 package groups several options under Advanced Industrial Operations. They are independent utilization choices, not a requirement to deploy all of them.
+
+- **WasteGate Industrial Hub:** atmospheric plasma incineration, deep-crust sequestration, solar-thermal conversion, and industrial waste contracts. Its profile states 720 days, 120 MW, 300 crew-hours/month, and 50,000 tonnes of waste-processing volume; the proposal also claims environmental containment verification and future portal-preparation capacity. These are highly consequential claims requiring separate safety, geology, energy, waste-stream, and containment evaluation.
+- **Asteroid Relocation Network:** expansion to three to five artificial orbital bodies for specialized processing, waste operations, habitation overflow, research, and logistics. The source gives a 450-day total build estimate and a 1,500-unit depot-capacity output metric. Its Phobos/Deimos-like target language and capture assumptions are not current Tug capability.
+- **Portal-Enhanced WasteGate:** a later integration concept for portal transport between Earth, Luna, Mars, asteroid sites, and Venus processing anchors. The package labels this Phase 15 technology and gives a 5,000-ton/day target in its profile. It depends on mature WasteGate infrastructure and separately available portal technology; it is not part of ordinary Venus settlement logistics and is not an authorization to build portals or AWS infrastructure.
+- **Energy-beaming complex:** the README and additional-options file identify orbital solar-power export as an alternative industrial activity.
+- **Bioengineering cloud laboratories:** the README and additional-options file identify cloud-based biotech and industrial-enzyme research as another possible use.
+- **Other additional options:** a mobile high-altitude research outpost, automated atmospheric/resource harvesters, small moonlet capture, and energy-beaming facilities appear in `venus_additional_options.json`. The same file also repeats the Phobos/Deimos relocation idea, which remains subject to the Tug correction.
+
+### Elysium in manifest v6
+
+The v6 package reframes Elysium as one optional extreme terraforming project rather than a normal industrial phase. Its stated comparison is that Venus's industrial atmospheric-resource role is more useful than making Venus habitable, while Mars and wormhole-accessed exoplanets are presented as more attractive terraforming targets.
+
+The package gives a 200–500 year timeline, an overall ROI estimate of -0.3, and a very high risk factor. Its listed goals include removal of the CO₂ atmosphere, temperature reduction, magnetic-field generation, water import, and biosphere establishment. Its profile gives placeholder-scale inputs such as 50,000 solar-shade arrays, 1,000 atmospheric-removal megastructures, 100 magnetic-field generators, 200 water-import infrastructure units, and 50 biosphere complexes, alongside 1,000,000 MW power and 1,000,000 tonnes of monthly imports. These are source-specific proposal quantities, not validated engineering estimates.
+
+The manifest trigger language is not internally consistent: the README says the challenge is triggered only after superior alternatives are exhausted and a timeline greater than 500 years is available; the manifest v6 trigger also uses `timeline > 500_years`, while the profile gives a 200–500 year project duration. Preserve this as an unresolved proposal condition rather than silently choosing a threshold.
+
+The earlier proposal material reviewed before this v6 package contained more detailed Great Dimming, Deluge, and Phase 4 rotation/illumination alternatives. Those concepts remain part of the historical option record, but the current v6 archive does not provide separate mission files for those individual subprojects. Do not infer that v6 has supplied their missing task designs.
+
+## Manifest lineage and source inconsistencies
+
+The archive contains manifests v1 through v6. They are not a clean sequence of compatible revisions: the earlier versions describe materially different structures and dependencies. For example, v1 has a long serial sequence ending in terraforming and wormhole initiation; v2 compares hub, cloud-city, extraction, logistics, and terraforming options; v3/v4 emphasize automated skimmer export and cycler alternatives; v6 reorganizes the package around orbital establishment, harvesting, cloud-city operations, a foundry, industrial integration, logistics, and advanced industrial options.
+
+The v6 README calls this a six-phase plan but enumerates more than six named activities when the foundry and optional Elysium are included. The v6 manifest supports concurrent phases, but also contains dependency and ordering ambiguities. Examples include:
+- the early asteroid relocation option is nested under orbital establishment while its own file depends on orbital establishment already being complete;
+- the atmospheric-elevator option depends on the foundry, while the foundry itself depends on cloud-city operations and the elevator is nested as a cloud-city option;
+- WasteGate and asteroid-network options are nested under Advanced Industrial Operations while their individual files list that parent phase as a dependency;
+- portal-enhanced WasteGate is labelled Phase 15 even though its filename is `06c`.
+
+These are retained as source conflicts. They do not create locked dependencies or justify rewriting the package into a new mission sequence.
+
+The manifest and profiles contain numerous decimal ROI values, risk percentages, capacity units, AI weights, and output targets. No calculation method, calibration evidence, or code contract is supplied in the archive. Treat them as comparative proposal placeholders only, not authoritative AI Manager scores or guarantees.
+
+This expanded package does not change the page's governing interpretation: Venus settlement, industrial expansion, artificial-moon concepts, portal waste logistics, and Elysium are optional approaches that may be independently evaluated, combined, deferred, or rejected.
