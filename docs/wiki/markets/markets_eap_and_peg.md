@@ -1,8 +1,8 @@
 # Markets, EAP, and GCC/USD Peg — Canonical Specification
 
 > **Code Alignment Status:** `PARTIALLY IMPLEMENTED`  
-> *Last Audited:* 2026-11-01  
-> *Audit Summary:* Core marketplace logic is implemented: `Market::Marketplace.get_price`, `place_order`, `execute_trades`, `find_matching_orders`, and `Market::NpcPriceCalculator` for EAP enforcement. GCC/USD peg value (`GCC_TO_USD_INITIAL = 1.0`) and `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00` are documented constants. Unpeg mechanics, fee schedules, and EAP ceiling overrides remain design intent only.
+> *Last Audited:* 2026-11-29  
+> *Audit Summary:* Marketplace/order and NPC pricing components exist, and `Tier1PriceModeler` calculates a destination-specific EAP. The Earth-price source is not yet consistently blueprint-driven: the model checks blueprint/material pricing fields first, then legacy fields, centralized `EconomicConfig` values, and finally a rarity estimate. A general AI Manager EAP rejection ceiling, settlement-configurable import-fee policy, and GCC unpeg mechanics are not established as complete runtime behavior.
 
 > **Wiki section:** Logistics · **Status:** CANONICAL CONSOLIDATION — this page merges the market pair from `resource_and_market_logistics.md`, `market_and_ai_bootstrapping.md`, `financial_engine.md`, and `eap_and_ai_manager_escalation.md`. Each topic below grounds intent in verified code where present; TARGET DESIGN INTENT and OPEN markers are used explicitly.
 
@@ -70,28 +70,69 @@ gcc_minimum_block_reward     => 1
 
 ## 2. Earth Anchor Price (EAP) — Pricing Ceiling
 
-### Verified Definition
+### Owner-confirmed pricing intent
 
-**CONFIRMED in code:** EAP is computed via `Tier1PriceModeler.calculate_eap` which combines:
-- `Earth USD reference cost` (from `EconomicConfig.earth_spot_price(material_id)` in `economic_parameters.yml`)
-- `+ refining factor where applicable` (from `EconomicConfig.refining_factor(process_type)`)
-- `+ transport cost to destination settlement` (via route modifiers and technology multiplier from config)
+The blueprint/catalog record is the source of the **estimated Earth spot price** for the item or material. That estimate is the Earth-side anchor input; EAP is then calculated for the destination location. The estimate is reference data, not a settlement import fee and not a precomputed destination price.
+
+```
+EAP(destination) =
+  (blueprint Earth spot estimate
+   × applicable refining/processing adjustment
+   × applicable USD→GCC conversion)
+  + transport cost to destination
+```
+
+The refining/processing adjustment is included only when the Earth reference and the required delivered product are different grades or processing states. If the blueprint estimate already describes the finished/required product, applying a refining multiplier again would double-count processing. The currency conversion is a unit conversion at the current peg, not an extra economic multiplier.
+
+### Blueprint price data — intended role and open schema questions
+
+- Store an estimated Earth spot price with the relevant blueprint/catalog data, not in operational data and not as a destination-specific EAP.
+- Preserve the price basis: currency, unit (for example per kg or per finished unit), material/product grade, and whether the estimate is raw, refined, or manufactured. A per-unit equipment estimate must not silently be treated as a per-kg commodity price.
+- Record provenance and currency/price observation context where available (source or estimation method, effective date, and confidence/estimate status). These details help distinguish a researched Earth reference from a placeholder.
+- The precise field name, nesting, units for different blueprint classes, and whether a finished-unit estimate or bill-of-materials-derived estimate is authoritative remain OPEN. Do not silently impose a schema in this page.
+
+### Verified implementation — current mismatch
+
+`Tier1PriceModeler` accepts a material-data hash and destination. Its current lookup order is:
+1. `pricing.earth_usd.base_price_per_kg` (commented as the v1.4+ blueprint/material format);
+2. legacy `pricing.earth.base_price_per_kg`;
+3. legacy root field `earth_spot_price_usd_per_kg`;
+4. `EconomicConfig.earth_spot_price(id)` from centralized YAML;
+5. a rarity-based inferred fallback.
+
+Therefore, the code has a blueprint/material-data path, but it does **not** yet guarantee that every relevant blueprint supplies the authoritative estimated Earth spot price. The centralized YAML and rarity fallbacks can mask missing blueprint data. The code also applies a refining factor based on material attributes/configuration; its compatibility with a blueprint estimate that already represents a finished product needs review.
 
 ```ruby
-# Simplified verified flow (matching Tier1PriceModeler.calculate_eap):
-EAP = (earth_spot_price_usd * refining_factor) * usd_to_gcc_peg + transport_cost_GCC
+# Current Tier1PriceModeler calculation
+EAP_GCC = (earth_spot_price_usd * refining_factor) * usd_to_gcc_peg
+          + transport_cost_GCC
 ```
+
+### EAP and settlement import policy are separate
+
+EAP is the location-specific Earth-reference-plus-transport benchmark. A settlement's **import fee** is a separate local economic policy applied at the settlement/colony level; it is not a property of the imported blueprint or the unit's operational data, and it is not part of the underlying Earth spot estimate.
+
+The intended separation is:
+
+- **Blueprint/catalog:** estimated Earth spot price and its basis.
+- **EAP calculation:** applicable processing adjustment, currency conversion, and transport to the destination.
+- **Settlement/colony policy:** whether an import fee applies and its configured rule/value.
+- **Authority:** the player, Admin, or AI Manager may configure the policy where their permissions and delegated authority allow. Exact authority boundaries remain OPEN.
+
+A settlement fee may affect the final amount charged to an importer, but it should remain separately identifiable from EAP so that two settlements can use the same blueprint and Earth reference while applying different local policies. Fee type (flat, percentage, category/origin-based), exemptions, who pays, and whether the fee is retained by the settlement remain OPEN.
 
 ### Verified Properties
 
-| Property | Detail | Code Source |
-|----------|--------|-------------|
-| World-dependent | Transport cost Earth→Luna ≠ Earth→Belt. Each destination has its own EAP per item. | `Tier1PriceModeler` takes `destination:` parameter |
-| Item-dependent | Earth market price varies by resource type (via `earth_spot_price()` lookup) | `EconomicConfig.earth_spot_price(material_id)` |
-| Dynamically calculated | Computed at pricing decision time — never stored as a static value. Snapshot via `ImportOrder.eap_at_order_time` for audit purposes. | `calculate_earth_import_cost()` → `Tier1PriceModeler.new(...).calculate_eap` |
-| AI Manager ceiling | AI Manager's absolute price ceiling for all market purchases. Never pays above EAP unless `emergency: true`. | EAP enforcement verified in `NpcPriceCalculator.cost_based_ask` / `calculate_eap_reference` |
+| Property | Detail | Code / intent status |
+|----------|--------|----------------------|
+| Location-dependent | Transport cost varies by route/destination; EAP is calculated for the requested destination. | `Tier1PriceModeler` accepts `destination:` |
+| Blueprint/catalog-dependent | Earth spot estimate belongs with the blueprint/catalog price data. | Owner-confirmed intent; current model has blueprint/material lookup plus legacy/config fallbacks |
+| Unit- and grade-aware | Price basis must retain its unit and product/processing grade. | Required design constraint; schema remains OPEN |
+| Dynamically destination-calculated | EAP is derived for the destination; an order-time snapshot may be retained for audit. | `Tier1PriceModeler`; verify snapshot persistence path |
+| Settlement import fee | Separate configurable settlement policy, not blueprint or operational data. | Owner-confirmed intent; policy implementation not established |
+| AI Manager ceiling | EAP is an intended procurement reference/ceiling, not a universal cap on every player listing or every market transaction. | General rejection/enforcement gate remains to be verified; see service status notes |
 
-### Emergency Override — Verified
+### Emergency Override — design intent, enforcement unverified
 
 ```ruby
 # Normal behavior (strictly enforced): cost <= eap  → proceed with purchase
