@@ -125,18 +125,22 @@ The Virtual Ledger therefore supports continuing NPC commerce and deferred finan
 
 A grant is explicitly designated development support and is not treated as an ordinary priced purchase or service. The AI Manager must distinguish a grant from normal ledger-recorded trade. DC non-profit status alone does not make its supplies grants.
 
-### Debt and settlement priorities
+### Economic health and AI Manager awareness
 
-The AI Manager should consider both liquid GCC availability and the organization's Virtual Ledger balance. A growing negative balance is a real constraint on future activity, even though the organization can continue eligible trade through the ledger.
+**OWNER CLARIFICATION (2026-11-29)**
 
-As debt grows, a settlement should:
-1. Protect life support, safety, essential maintenance, and critical operating reserves.
-2. Continue viable local production and harvesting, especially where this reduces future import and transport dependence.
-3. Prefer surplus production and services that support recovery or generate value, without undermining critical stockpiles.
-4. Scrutinize discretionary imports, additional ledger-funded commitments, and expansion spending more carefully.
-5. Prioritize activities that restore sustainable operations and generate liquid GCC where GCC is required for cash-only purchases, player-facing contracts, or other obligations.
+The primary purpose of the Virtual Ledger for AI Manager operations is to make the economic condition of each NPC organization visible. The running balance and transaction history help the AI Manager recognize when an organization—particularly a settlement—is consistently consuming more value through its operating needs than it generates through production, sales, and services.
 
-Debt should influence project selection, procurement, stockpiling, and production priorities according to severity and strategic importance. It should not automatically shut down a settlement, cause indiscriminate liquidation of productive assets, or interrupt essential survival operations.
+That imbalance should influence operational decisions. The AI Manager may need to find ways to generate more liquid GCC, increase useful or saleable production, improve utilization, reduce avoidable costs and imports, defer discretionary expansion, or otherwise adjust what the base is doing. The balance is an input to those decisions, not an automatic shutdown trigger.
+
+The response must reflect the NPC's role and mandate; NPCs are not all Development Corporations:
+
+- **Development Corporations:** May intentionally invest ahead of revenue while establishing infrastructure and productive capacity. A deficit can be consistent with their development mandate, and assistance from other organizations may be appropriate. The AI Manager should still monitor whether the investment and support remain justified.
+- **Operating corporations:** Should be assessed against the sustainability of their actual business activity, such as whether logistics, manufacturing, or supply operations generate enough value to support their costs.
+- **Settlements:** Should be assessed against ongoing life-support, maintenance, production, import, and development needs. Persistent operating shortfalls may call for more useful production, lower expenses, local substitutes, or a change in priorities.
+- **Supporting organizations:** May provide GCC, goods, or services to another NPC when that support is consistent with their own mandate and the wider development plan. Assistance does not erase the recipient's underlying economic condition.
+
+A negative balance is therefore a signal whose meaning depends on organizational purpose, planned investment, operating performance, and available support. The AI Manager should protect essential survival operations while looking for a sustainable way to improve the organization's position. This is economic decision support, not a detailed debt-collection or banking simulation.
 
 ### Existing implementation and design gaps
 
@@ -152,13 +156,11 @@ However, the full intended economic behavior still needs review:
 Treat the Virtual Ledger as an early running-balance credit design with partial code foundations, not as a completed credit-card workflow. Do not add a bilateral receivable/payable subledger unless later requirements show that account balances and transaction history are insufficient.
 
 **OPEN**
-- What liquid GCC reserve should an NPC retain before using ledger credit?
-- Is there a credit limit, and is it fixed, organization-specific, or based on assets, mandate, and operating needs?
-- How often are balances reconciled and settled when GCC becomes available?
-- Does settlement automatically use available GCC above a protected reserve, or require an AI Manager decision?
-- How are persistent high balances, defaults, restructuring, or grants handled?
-- How should account balance severity map to AI Manager operating priorities?
-- How should goods and services be represented in the transaction history, including valuation and inventory-transfer linkage?
+- What minimum economic indicators and history does the AI Manager need to distinguish a temporary development investment from a persistent operating shortfall?
+- How should the AI Manager evaluate sustainability differently for Development Corps, operating corporations, settlements, and supporting organizations?
+- What assistance or inter-organization support is appropriate, and how should it influence the recipient's operating decisions?
+- What lightweight GCC reserve, credit, and settlement behavior is needed to support those decisions without building a full banking simulation?
+- How should goods and services be represented in transaction history and linked to inventory transfers?
 
 ## Stockpiles and Target Buffers
 
