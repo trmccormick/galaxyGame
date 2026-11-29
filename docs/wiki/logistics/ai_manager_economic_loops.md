@@ -116,6 +116,29 @@ USD and GCC are the two currencies currently in view, not an architectural limit
 
 The exact division between GCC issuance, reserves, account administration, credit policy, and settlement operations also remains to be specified; describing LDC as the central GCC bank does not by itself settle those implementation details.
 
+### LDC diversified Earth-facing revenue and development funding
+
+**OWNER CLARIFICATION (2026-11-29)**
+
+LDC should be able to build a diversified portfolio of Earth-connected revenue streams rather than depending on a single government contract, customer, or commodity. The purpose is to sustain LDC's own operations and create a durable funding base from which it can maintain existing footholds and help establish or expand other Development Corporations.
+
+Potential revenue sources include:
+
+- **Research and material supply contracts:** Supplying lunar-sourced materials to Earth-based research or industrial customers. Helium-3 is one possible example, alongside other materials where a real customer, usable grade, production capability, and economically viable delivery route exist.
+- **Leased research and industrial facilities:** Renting laboratory space, clean rooms, workshops, storage, and specialized equipment to universities, government agencies, and commercial research organizations.
+- **Scientific infrastructure contracts:** Building, operating, or maintaining remote instruments and installations, such as lunar far-side radio telescopes, observatories, communications relays, and research stations.
+- **Data-center services:** Leasing capacity for data storage, processing, communications, and other compute services from lunar or orbital facilities where power, cooling, connectivity, reliability, and customer demand make the service viable.
+- **Logistics and support services:** Cargo handling, warehousing, maintenance, local procurement, transport coordination, and other services for Earth organizations operating in space.
+- **Lunar products and utilities:** Selling locally produced materials, consumables, power, or other services where LDC has surplus capacity and a customer market.
+
+These are candidate business lines, not a claim that every line is immediately available or profitable. Each requires suitable infrastructure, customers, capacity, and a viable operating and transport cost. Some may begin as contracted services; others may become recurring lease or supply revenue as the lunar foothold matures.
+
+Earth-facing contracts and sales can generate USD. LDC can use those receipts for Earth imports and for payments to Earth-connected suppliers such as Astrolift, which may accept USD or GCC under the initial peg. LDC's space-side services, leases, and NPC trade can also generate GCC. Revenue should be recorded by source, customer, contract or service, and currency actually received.
+
+The AI Manager should evaluate the portfolio as a whole: recurring versus one-time income, customer and commodity concentration, contract duration and renewal risk, operating and capital costs, import and transport exposure, available cash by currency, and committed development obligations. A profitable contract or revenue line should not be assumed to subsidize every other activity automatically; the allocation of surplus between LDC reserves, maintenance, and support for other DCs is a development-policy decision that remains to be defined.
+
+The strategic objective is financial resilience and continuity of the development network, not maximizing LDC's standalone profit. Diversified commercial income gives LDC more ways to maintain its own foothold and provide planned funding, resources, or services to other DCs.
+
 ### Example — LDC maintains a NASA lunar far-side radio telescope
 
 NASA contracts LDC to maintain a radio telescope in a crater on the lunar far side. This illustrates LDC's ability to operate across the Earth and space economies while using the initial USD/GCC peg for equivalent-value settlement:
