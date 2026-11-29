@@ -93,27 +93,70 @@ Equipment lifetime/output, capital and maintenance allocation, input valuation, 
 
 ## Virtual Ledger (Inter-NPC / Development Corps)
 
-**DIRECTION** (concept existed; rules consolidated here)
+**DIRECTION — early design, refined by owner clarification (2026-11-29)**
 
-Non-profit Development Corporations (LDC and regional DCs) and certain trusted logistics entities operate a Virtual Ledger.
+Development Corporations (DCs) are non-profit development organizations. They cooperate with settlements and other NPC organizations to build and sustain infrastructure. Their non-profit status does not make goods or services free, and ordinary inter-entity supply should not silently become a grant.
 
-- Inter-settlement transfers of critical goods (life support, structural materials, emergency packs) can be executed as ledger debits/credits **without liquid GCC**.
-- The ledger exists to prevent death spirals caused by temporary GCC shortages.
-- Player-facing market orders **always** require liquid GCC. The ledger is never used for player transactions.
-- Accumulated ledger debt influences AI Manager decision-making once thresholds are crossed (see Austerity below).
+The Virtual Ledger is an **inter-NPC account and deferred-settlement mechanism**, not a second currency, a barter-only market, or a source of newly created GCC.
 
-**Clarifications (owner, 2026-11-23):**
-- The Virtual Ledger is **inter-NPC credit / clearing**, not a second player currency. Player-facing markets and mission payouts always require **liquid GCC**.
-- Purpose: keep non-profit Development Corps and trusted logistics entities able to move critical goods and services when liquid GCC is uneven, so bases do not die for lack of cash on an internal transfer.
-- Example: LDC (mint) can ship equipment or fuel to a new settlement or to AstroLift on ledger credit; AstroLift can run transport on credit; when AstroLift (or the new base) is paid in real GCC for work, ledger obligations are reduced/cleared and remaining GCC stays liquid.
-- High ledger debt should push a base toward austerity and GCC-earning activity, not unlimited bailout. Exact thresholds and clearing rules remain OPEN.
-- Implementation is present but **untested in full gameplay loops**; treat runtime behavior as verify-against-code until playtested.
+### Normal payment and deferred settlement
+
+- NPC corporations and settlements should be paid in **liquid GCC when it is available** and using it does not compromise critical operating reserves.
+- When immediate GCC settlement is unavailable or is being deferred under the organizations' internal settlement arrangements, the Virtual Ledger records the value owed between the actual counterparties.
+- The goods or service still changes hands through the normal inventory and logistics systems. Recording a ledger obligation does not move physical goods, create transport capacity, or replace delivery.
+- Value is recorded using the agreed transaction price / applicable market valuation. The same goods or service should not receive a different price merely because settlement is deferred.
+- The ledger obligation remains outstanding until it is settled, offset by a reciprocal obligation, or explicitly adjusted under an agreed arrangement. It must not disappear simply because the physical transfer completed.
+- GCC is the normal settlement medium for off-world NPC obligations when it becomes available. USD is used when the underlying obligation is genuinely USD-denominated (for example, an Earth-side procurement or contract), or when the parties explicitly agree to a documented conversion. Do not silently treat USD and GCC as interchangeable or assume a conversion rate without using the currency system.
+
+### Example — AstroLift and Luna
+
+AstroLift purchases LOX from the Luna settlement, while Luna purchases a transport service from AstroLift.
+
+1. Luna delivers the LOX to AstroLift; the physical inventory transfer is recorded.
+2. AstroLift provides the contracted transport service to Luna; the service delivery is recorded.
+3. Each transaction is valued at its agreed price. If immediate GCC is not used, the ledger records the corresponding obligation between the two organizations.
+4. The two obligations can be offset against each other to determine the net amount one organization still owes the other.
+5. The remaining net balance is settled in GCC when available, or remains outstanding for later settlement under the agreed arrangement.
+
+This is not barter: each side's supply and service has its own value and record. Netting simply prevents unnecessary circular currency transfers when the same counterparties owe one another.
+
+### Grants, credit, and emergency support
+
+Keep these arrangements distinct:
+
+- **Grant:** Explicit development support that does not require repayment. It is not a ledger debt.
+- **Ledger credit / deferred payment:** A normal priced supply or service for which payment is due later.
+- **Emergency assistance:** Exceptional support for a survival or continuity need. Whether it is a grant or repayable obligation must be identified when recorded.
+
+The AI Manager should not assume every DC-to-DC shipment is a grant merely because both organizations are non-profit.
+
+### Debt and settlement priorities
+
+Debt is an operational constraint, not an automatic shutdown. The AI Manager should consider both an organization's liquid GCC and its net outstanding obligations.
+
+As debt grows, a settlement should:
+1. Protect life support, safety, essential maintenance, and critical operating reserves.
+2. Continue viable local production and harvesting, especially where this reduces future import and transport dependence.
+3. Prefer using surplus production or services to reduce outstanding obligations where doing so does not undermine critical stockpiles.
+4. Scrutinize discretionary imports, new credit, and expansion commitments more carefully.
+5. Prioritize activity that restores sustainable operations and earns liquid GCC where GCC is needed for player-facing purchases, contracts, or other cash-only obligations.
+
+Debt should influence project selection, procurement, stockpiling, and production priorities according to severity and the strategic importance of the activity. It should not cause indiscriminate liquidation of productive assets or interrupt essential survival operations.
+
+### Accounting requirements and implementation boundary
+
+A negative account balance alone is not a sufficient long-term representation of inter-NPC debt. The ledger needs to preserve the actual counterparties, originating transaction, amount and valuation basis, any currency denomination, outstanding amount, due/settlement status, and any offsets or repayments. Physical delivery records and financial obligations must remain distinguishable.
+
+The current code has account overdraft support and a basic ledger-entry/audit structure, but it does not yet implement this complete bilateral credit-and-clearing model. In particular, the current transfer recorder is not itself a deferred-payment engine, and the debt reconciliation / USD settlement path is incomplete. Treat this section as design direction, not a claim of complete runtime behavior.
 
 **OPEN**
-- Exact schema, clearing cycles, and amortization rules.
-- Which for-profit logistics corps are granted ledger access and under what conditions.
-
----
+- Which NPC organizations qualify for ledger access, and under what trust/credit limits?
+- Whether normal GCC settlement is immediate per transaction or periodically netted, provided GCC is available and reserves remain safe.
+- Settlement frequency, maturity/due dates, and whether obligations accrue fees or interest (no such charge is assumed).
+- Netting rules across counterparties, currencies, locations, and related organizations.
+- Which goods or services may be accepted as agreed non-cash settlement, and how their value is established.
+- Credit limits, debt warning/restriction thresholds, restructuring, and recovery from persistent insolvency.
+- Exact schema and integration with inventory transfers, market orders, service contracts, and AI Manager priorities.
 
 ## Stockpiles and Target Buffers
 
