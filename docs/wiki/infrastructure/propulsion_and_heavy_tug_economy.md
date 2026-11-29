@@ -15,7 +15,7 @@ The current general-purpose spacecraft families defined for the early design bas
 |---|---|---|
 | **HLT (Heavy Lift Transport)** | Surface-capable transport design originating in Earth cargo-lift requirements. Its design retains atmospheric entry and landing capability, including in later Mk versions. | Earth-to-orbit cargo lift and surface logistics, with adaptations for other transport and mission roles. The design is also useful for Mars surface operations. It may be manufactured away from Earth without changing its underlying design heritage. |
 | **Cycler** | Space-only craft; does not need atmospheric entry or landing capability. | Long-range/interplanetary transportation on established routes. It can temporarily provide carrier services by transporting equipment and smaller craft. Initial cyclers are constructed in orbit at the Earth–Moon L1 shipyard. |
-| **Tug** | Space-only craft; designed for orbital work rather than surface landing. | Heavy-duty orbital construction, body capture, station-keeping, and (with appropriate later capability) asteroid/moon relocation. Initial tugs are constructed in orbit at the Earth–Moon L1 shipyard. |
+| **Tug** | Space-only craft; designed for orbital work rather than surface landing. | Heavy-duty orbital construction, body capture, station-keeping, and relocation of suitable smaller objects within the Tug's capability; whole-moon relocation is the Atlas seed-platform mission. Initial tugs are constructed in orbit at the Earth–Moon L1 shipyard. |
 
 **Design heritage is not the same as manufacturing location.** An HLT built at an orbital or planetary shipyard remains an HLT whose architecture retains atmospheric-entry and landing requirements. Conversely, space-built craft that never land can omit those systems and devote their mass, volume, structure, and equipment to space operations. The tug and cycler are examples of this space-only design approach.
 
@@ -304,7 +304,7 @@ Phase 4: Belt Expansion & Asteroid Repositioning
 
 | # | Item | Source Notes |
 |---|------|-------------|
-| **OPEN-1** | Exact Mk1/Mk2/Mk3 mass thresholds for tug classes | Mk1 can relocate suitable smaller asteroids but cannot relocate Phobos or Deimos as whole moons. Later Mk2/Mk3 whole-moon relocation remains a possible option; numeric thresholds are not established. |
+| **OPEN-1** | Exact Asteroid Relocation Tug mass thresholds by mark | The surviving Tug design supports smaller-object relocation but does not substantiate whole-moon relocation. Whole-moon relocation belongs to Atlas; numeric Tug thresholds and any later-mark extensions remain OPEN. |
 | **OPEN-2** | Thrust figures, Isp, delta-v budgets per tug class | Delta-v formula present in pre-player pipeline but all values are **[PROPOSED / PLACEHOLDER]** and not game-validated. |
 | **OPEN-3** | Fleet counts (how many HLTs, how many heavy tugs) | No fleet count numbers stated anywhere in wiki sources. |
 | **OPEN-4** | Cost per tug class (GCC) | Mission cost tables exist in frozen docs but are not yet wiki-validated. |
