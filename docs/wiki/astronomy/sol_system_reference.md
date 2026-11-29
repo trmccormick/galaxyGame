@@ -6,7 +6,7 @@
 
 > **Code Alignment Status:** `DESIGN INTENT`  
 > *Last Audited:* 2026-11-11  
-> *Audit Summary:* Corrected Venus methane production claim (Venus provides CO₂ feedstock; CH₄ synthesized on Luna via Sabatier). Updated the Phobos/Deimos orbital-engineering options on 2026-11-27: direct-mounted slag drives may gradually adjust or stabilize moon orbits; Mk1 tug cannot relocate either whole moon, while later tug generations may be evaluated separately. Fixed three broken wiki links to resolve to docs/ paths. Preserved all other content as consistent with established design intent.
+> *Audit Summary:* Corrected Venus methane production claim (Venus provides CO₂ feedstock; CH₄ synthesized on Luna via Sabatier). Updated the Phobos/Deimos relocation direction on 2026-11-28: Atlas is the working seed/construction platform that builds propulsion engines directly into and integrates them with the target moon; the moon becomes the long-duration propulsion platform. The surviving Tug design does not substantiate whole-moon relocation. Fixed three broken wiki links to resolve to docs/ paths. Preserved all other content as consistent with established design intent.
 
 This page is a concrete reference for the **Sol system** as it exists in Galaxy Game — bodies, roles, infrastructure milestones, and wormhole context. It is **not** the procedural template (that lives on [Celestial Systems Template](celestial_systems.md)); use that page to create per-system docs for procedurally generated systems.
 
@@ -94,7 +94,7 @@ Mars becomes solvent through hub economics: branch and core volume pass through 
 | **Role in logistics loop** | Raw material extraction: Ceres for water-ice and hydration-salts; 16 Psyche for nickel-iron ore; broader belt for structural materials |
 | **Key infrastructure** | Belt capture barges; heavy tug operations (Phase 4); asteroid relocation tugs |
 
-The Main Belt is the system's raw material source. Heavy tugs manufactured at L1 deploy to the belt for asteroid capture and relocation within their class capabilities; the Mk1 can move suitable smaller asteroids, including a potential belt-asteroid station shell for Venus, but cannot relocate Phobos or Deimos as whole moons. Phobos/Deimos orbital engineering is a separate long-term option: install slag drives directly on either moon and use waste slag as reaction mass to gradually raise, reshape, or stabilize its orbit. A later Mk2/Mk3 tug may also make whole-moon relocation possible. These are distinct options for the AI Manager to evaluate, not a fixed sequence or a claim that the Mk1 tug performs the moon-mounted work.
+The Main Belt is the system's raw material source. Heavy tugs manufactured at L1 deploy to the belt for asteroid capture and relocation within their class capabilities; the Mk1 can move suitable smaller asteroids, including a potential belt-asteroid station shell for Venus, but cannot relocate Phobos or Deimos as whole moons. Whole-moon relocation is assigned to the Atlas seed/construction concept: Atlas prepares the target and establishes propulsion engines and supporting infrastructure integrated directly into the moon, which then performs the long-duration relocation burn. The Asteroid Relocation Tug and Atlas are distinct platforms with distinct mission scales; the Tug's later marks are not assumed to inherit Atlas's moon-relocation role. The Atlas engine architecture and performance remain OPEN.
 
 ### Titan (moon of Saturn)
 
