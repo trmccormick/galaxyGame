@@ -33,18 +33,14 @@ EAP is the price ceiling the AI Manager will pay for a resource at a given locat
 **ESTABLISHED INTENT:** the AI Manager owner confirmed that EAP is:
 
 ```
-EAP(destination) =
-  (blueprint estimated Earth spot price
-   × applicable processing/refining adjustment
-   × applicable USD→GCC conversion)
-  + transport cost to destination
-```
+EAP(destination) = Earth spot price for the shipped material/product + transport cost to destination
 
-- The estimated Earth spot price belongs with the blueprint/catalog data; it is the shared Earth-side input, not a destination-specific price.
-- Preserve the estimate's unit and grade (for example, USD/kg of raw material versus USD per finished unit). Apply a processing/refining adjustment only when the reference product differs from the required delivered product.
-- At the current bootstrap peg, USD→GCC is a currency conversion, not an additional economic multiplier.
-- A settlement/colony import fee is a separate local policy. It is not part of the blueprint price or base EAP and may differ by settlement.
-- The fee's value/type and the authority to set it (player, Admin, or AI Manager under applicable permissions) remain open policy decisions.
+- The estimated Earth spot price belongs with the material/catalog record or blueprint data; it is the shared Earth-side input, not a destination-specific price.
+- Material commodities such as LOX should carry their own estimated Earth spot price in the material record.
+- For manufactured items, use a finished-product estimate where available; otherwise, an estimate may be derived from the raw-material bill of materials or another documented cost basis.
+- The estimate must describe the shipped item. Do not add raw-material value again when it is already included in a finished-product estimate.
+- Add destination transport costs to calculate EAP. Convert USD to GCC as a currency denomination conversion where needed; do not apply a refining/processing multiplier to the Earth estimate.
+- Use mass-based valuation plus transport only as a fallback when no Earth spot estimate is available. The fallback rate and method remain OPEN.
 
 The AI Manager's intended procurement ceiling is EAP before any separately identified settlement import fee. The exact enforcement path remains subject to code verification.
 - If local player offers exceed EAP, the AI Manager falls back to internal harvest or import rather than accepting the gouge.
