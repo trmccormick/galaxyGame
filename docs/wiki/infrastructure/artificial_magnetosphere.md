@@ -118,19 +118,19 @@ This is a passive benefit of atmospheric retention, not an immediate terraformin
 
 ---
 
-## Power / Technology Tiers (Recovered)
+## Historical Shield-Tier Claims (Unverified)
 
-Recovered material describes a three-tier evolution of the shield itself (not three competing locations):
+A legacy source describes three shield-retention tiers. Preserve these as historical proposals only; they are not a validated power progression or an approved implementation sequence.
 
-| Tier | Power basis | Retention (recovered) | Notes |
-|------|-------------|------------------------|-------|
-| Tier 1 | Fusion-powered | 60–80 % | High maintenance, heat-limited |
-| Tier 2 | Electromagnetic-core (EM-core) retrofit | 95 %+ | Near-zero maintenance; requires electromagnetic-core synthesis tech |
-| Tier 3 | Wormhole-stabilized | ~100 % | Self-sustaining; requires advanced wormhole tech |
+| Historical tier | Legacy label / basis | Retention claim | Current treatment |
+|---|---|---:|---|
+| Tier 1 | Fusion-powered | 60–80 % | Historical claim; compatible in broad terms with fusion as a possible power source, but the stated retention figure and operating design remain unverified. |
+| Tier 2 | “EM-Core Retrofit” | 95 %+ | **Unresolved.** Do not expand “EM” as Exotic Matter or electromagnetic without owner/source confirmation. No mechanism, hardware, or power basis is established. |
+| Tier 3 | Wormhole-stabilized | ~100 % | Historical claim only. Its physical mechanism, relationship to AWS/portal technology, power requirements, and whether it is a magnetosphere upgrade at all remain unresolved. |
 
-The frozen `docs/architecture/systems/em_power_shield_tiers.md` uses “EM” in a way that conflicts with the established project meaning of Exotic Matter. Per current owner clarification, Exotic Matter is reserved for portal and AWS technology and is not a magnetosphere or settlement power source. Its “EM-Core Retrofit” wording must therefore not be interpreted as an Exotic Matter power core.
+The frozen `docs/architecture/systems/em_power_shield_tiers.md` conflates Exotic Matter with a general power transition and applies “EM” to a shield retrofit. Per current owner clarification, Exotic Matter is reserved for portal and AWS technology; it is not a magnetosphere, settlement, industrial, tug, or shield power source. The source's “EM-Core Retrofit” wording must not be interpreted as an Exotic Matter power core.
 
-> **Terminology / architecture conflict — OPEN:** The intended physical mechanism and canonical name of the historical Tier 2 “EM-Core Retrofit” remain unresolved. It may refer to an electromagnetic core/generator, but the frozen source's wording is insufficient to establish that. Keep the tier's implementation and power requirements OPEN until the source design is clarified. Do not associate it with portal/AWS Exotic Matter.
+**Terminology / architecture conflict — OPEN:** The meaning of “EM-Core” is unknown. Do not silently rename it “electromagnetic core,” assume it is a generator, or build it into the shield architecture. Tier 2's mechanism and Tier 3's wormhole relationship require owner/source clarification before either is treated as a design path.
 
 Exact power draw in MW/GW was never recorded and remains OPEN.
 
