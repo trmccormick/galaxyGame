@@ -99,6 +99,21 @@ Development Corporations (DCs) are non-profit development organizations. They co
 
 The current design is closer to a **running corporate credit account** (similar in broad behavior to a credit-card account) than a separate currency or a detailed bilateral invoice-clearing system. The Virtual Ledger allows eligible NPC organizations to conduct valued transactions without requiring an immediate GCC transfer for every exchange. The account balance accumulates the net financial position; transaction records provide the supporting history.
 
+### LDC as central GCC bank and Virtual Ledger overseer
+
+**OWNER CLARIFICATION (2026-11-29)**
+
+The Lunar Development Corporation (LDC) is the founding DC and the central banking organization for the NPC corporate economy. It oversees the Virtual Ledger used by all NPC corporations, including Development Corporations and for-profit NPC corporations.
+
+The Virtual Ledger is shared NPC financial infrastructure; it is not a DC-only facility. The distinction is in organizational mandate and account administration, not in whether an NPC corporation participates:
+- **All NPC corporations** use the Virtual Ledger for their GCC-denominated inter-organization accounting.
+- **LDC** oversees the Virtual Ledger and performs the central bank role for GCC in this setup.
+- **DCs** use the same ledger, but their accounts and activity must be interpreted in light of their development mandate. LDC additionally provides development funding, resources, and support to other DCs.
+- **For-profit NPC corporations** use the same GCC ledger while remaining commercially independent organizations whose transactions, investments, and support decisions reflect their own business interests.
+- **Player corporations** remain outside the NPC corporate ledger structure and participate through ordinary commercial transactions with NPC organizations.
+
+LDC's banking and ledger-oversight role is specifically for **GCC**. Do not generalize it into authority over USD or every currency used in the wider economy. The exact division between GCC issuance, reserves, account administration, credit policy, and settlement operations remains to be specified; describing LDC as the central GCC bank does not by itself settle those implementation details.
+
 ### Normal GCC payment and Virtual Ledger credit
 
 - NPC corporations and settlements should receive **GCC when it is available** and using it does not compromise critical operating reserves.
