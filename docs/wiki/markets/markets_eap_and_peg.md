@@ -20,12 +20,12 @@
 
 ### Design Intent
 
-Galaxy Game uses a two-currency system during the bootstrap phase:
+Galaxy Game initially uses USD and GCC during the bootstrap phase. The currency/accounting architecture must remain extensible so additional currencies can be introduced without redesigning accounts or transactions.
 
 | Currency | Scope |
 |----------|-------|
-| **USD** (United States Dollars) | Earth-side corporations, Earth-origin import invoicing and transport costs at the Luna/L1 interface only. Terrestrial entities do not hold or trade in GCC. |
-| **GCC** (Galactic Crypto Currency) | All off-world player accounts, colony budgets, courier contracts, market orders, and inter-settlement trade denominated in GCC. |
+| **USD** (United States Dollars) | Earth-side commerce, Earth-origin import invoicing, and Earth-connected NPC corporations. Some Earth-based NPCs that operate in space may also hold and accept GCC. |
+| **GCC** (Galactic Crypto Currency) | The central space-economy currency for off-world accounts, colony budgets, courier contracts, market orders, and inter-settlement trade. Earth-connected NPCs such as LDC and Astrolift may also hold and accept GCC. |
 
 ### Verified Code — Bootstrap Peg
 
@@ -39,8 +39,10 @@ INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00  # USD/kg for Earth import baseline
 **CONFIRMED in `EconomicConfig` (`app/services/economic_config.rb`):**
 
 - `EconomicConfig.usd_to_gcc_peg` reads from `currency.usd_to_gcc_peg` in `economic_parameters.yml`; defaults to 1.0.
-- This is the **single source of truth** for all peg conversions at runtime — no service may hardcode a numeric conversion rate.
+- This is the **single source of truth** for the initial peg value at runtime — no service may hardcode a numeric conversion rate.
 - All references must use `EconomicConfig.usd_to_gcc_peg` or its designated successor constant.
+- While the initial peg is 1:1, parties that accept both currencies may settle an obligation in either currency at the pegged value. No conversion is needed to establish equivalent value; the account/transaction must still record the currency actually transferred.
+- The peg supports equivalent-value settlement; it does not mean every NPC accepts both currencies or that USD becomes part of the GCC Virtual Ledger. Acceptance is a commercial counterparty policy.
 
 ### TARGET DESIGN INTENT — GCC Decoupling (Unpeg)
 
@@ -80,7 +82,7 @@ EAP(destination) =
   + transport cost to destination
 ```
 
-The Earth spot price is the Earth-side reference value for the actual material or finished product being shipped. Transport cost is then added to produce the destination-specific EAP. Currency conversion is applied as a denomination conversion where EAP is represented in GCC; it is not an additional economic multiplier.
+The Earth spot price is the Earth-side reference value for the actual material or finished product being shipped. Transport cost is then added to produce the destination-specific EAP. Under the initial 1:1 USD/GCC peg, the Earth spot value has the same numeric value in either denomination, so no value conversion is needed to establish the EAP equivalent. The EAP/accounting record should still identify its currency. If the peg is later removed, the applicable exchange rate will be needed when expressing EAP in a different currency.
 
 The intended data coverage is broad: provide an estimated Earth spot price for most tradable materials and products, even where no directly quoted finished-product price is readily available. In those cases, the estimate may be derived from the raw materials in the item's bill of materials or another documented cost basis. The estimate should represent the shipped item's Earth-equivalent value, not add its raw-material value on top of a finished-product value.
 
