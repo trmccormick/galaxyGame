@@ -128,10 +128,9 @@ Recovered material describes a three-tier evolution of the shield itself (not th
 | Tier 2 | Electromagnetic-core (EM-core) retrofit | 95 %+ | Near-zero maintenance; requires electromagnetic-core synthesis tech |
 | Tier 3 | Wormhole-stabilized | ~100 % | Self-sustaining; requires advanced wormhole tech |
 
-Complementary framing recovered from electromagnetic-power documents: fusion supplies local power; electromagnetic systems handle "big science" loads (shields, portals, tugs).
+Complementary framing recovered from the frozen `docs/architecture/systems/em_power_shield_tiers.md`: fusion supplies local power, while wormhole-harvested **Exotic Matter (EM)** is associated with specialized high-energy systems such as shields, portals, and tugs. This supports treating the magnetosphere's energy progression as distinct from ordinary settlement power generation.
 
-> **Terminology note:** On this page "EM-core" and "electromagnetic systems" refer to electromagnetic power and field generation for the magnetosphere.  
-> Exotic Matter (also abbreviated EM on the wormhole/portal pages) is a separate concept and is documented only under Natural Wormholes & Exotic Matter and Portals & AWS.
+> **Terminology / architecture conflict — OPEN:** The frozen source explicitly defines its “EM Era” as power from wormhole-harvested Exotic Matter and also names a Tier 2 “EM-Core Retrofit.” This wiki page has previously interpreted “EM-core” as an electromagnetic core and field-generation system. The source does not establish whether the retrofit is an Exotic Matter core, an electromagnetic generator, or a hybrid. Do not silently equate these interpretations; the component's physical mechanism and canonical name need owner review. “EM” on the wormhole pages continues to mean Exotic Matter, not generic electromagnetic energy.
 
 Exact power draw in MW/GW was never recorded and remains OPEN.
 
