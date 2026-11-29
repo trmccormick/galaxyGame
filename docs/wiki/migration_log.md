@@ -2,6 +2,12 @@
 
 # Migration Log
 
+### 2026-11-29 — Local production valuation for AI Manager market decisions
+
+Expanded [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md) and [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md) with the owner-confirmed direction for valuing locally sourced materials and locally manufactured goods independently of EAP. EAP remains an Earth-import reference; it is not a mandatory valuation for lunar materials or products with no meaningful Earth spot price. Added a candidate unit-cost model that amortizes equipment capital over useful lifetime saleable output and allocates maintenance/replacements, feedstock, energy, consumables, labor/robot operations, and facility overhead. A local selling-price estimate may add a profit margin, with margin distinguished from markup. The AI Manager may use these estimates when listing surplus and evaluating purchases, while considering operational value, internal production alternatives, stockpiles, market conditions, and its non-competitive mandate. As players participate, actual local supply, demand, competition, and transactions should increasingly influence prices; estimates do not control player listings. Exact cost allocation, lifetime output, margin policy, and market-history rules remain open. No application code, blueprints, material data, or runtime behavior changed.
+
+
+
 Records which legacy documents have been absorbed into the wiki, so the sources can be archived with confidence. Add a row when a source is harvested. A source is archived or removed only after the owner approves it here.
 
 Legacy paths are written as plain text on purpose: wiki pages link only to other wiki pages.
