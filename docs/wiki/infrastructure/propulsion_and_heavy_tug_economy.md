@@ -176,8 +176,7 @@ Heavy tugs (specifically the **Asteroid Relocation Tug** class) are manufactured
 | Mission | Description | Phase |
 |---------|-------------|-------|
 | **Smaller-asteroid relocation** | Capture and relocate suitable smaller asteroids within the tug's capability; the Mk1 can support this scale of relocation, including a possible belt-asteroid shell/foundation for Venus stations | Phase 3–4 |
-| **Phobos/Deimos orbital engineering** | Separate long-term option: install slag drives directly on either moon and use waste slag as reaction mass for gradual orbital adjustment or stabilization; not a tug relocation mission | Long-term option |
-| **Later-generation whole-moon relocation** | A future Mk2/Mk3 tug or later capability may physically relocate Phobos or Deimos; exact feasibility and thresholds remain OPEN | Long-term option |
+| **Atlas moon-relocation seed mission** | Atlas prepares the target and establishes engines and supporting infrastructure integrated directly into the moon; the moon performs the long-duration relocation burn | Long-term option; engineering OPEN |
 | **Belt Capture** | Move into the Asteroid Belt to capture raw asteroids (Ceres, 16 Psyche-class bodies) | Phase 4 |
 | **No-Moon Anchoring** | Reposition asteroids into orbit around moonless bodies (Venus, Eden, System B) as physical structural anchors for AWS/WS stations | Phase 4 |
 | **Post-Snap Recovery** | Transit through stabilized portals to Eden's legacy anchor site; haul EM-loaded legacy WS to exit coordinates | Post-Snap |
