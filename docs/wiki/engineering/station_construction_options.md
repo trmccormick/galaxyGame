@@ -74,6 +74,17 @@ Outside the origin system the preferred pattern flips: start with orbital presen
 
 Mars follows the default **orbital-first** pattern (unlike Earth). Phobos and Deimos are available low-gravity orbital sources. **No single path is correct.** The AI Manager scores local mass, fuel, craft class, survey results, and timeline, then chooses (or mixes) options.
 
+### Off-world fabrication as an interplanetary supply network
+
+The lunar industrial pattern can inform Mars and later Venus without requiring either world to copy Luna's settlement sequence. The objective is to develop local capacity to turn available feedstocks into useful bulk construction goods—such as panels, I-beams, trusses, shielding, tanks, and other 3D-printed or assembled components—and export them where demand exists.
+
+- **Luna** is the early demonstrated-pattern candidate: local resources and industrial fabrication can support settlement growth and later orbital construction.
+- **Mars** can develop comparable fabrication using its own surface resources and/or orbital facilities. Phobos and Deimos may offer attractive production and export sites because their surface gravity is far lower than Luna's, potentially reducing the energy needed to export manufactured mass. The overall economics remain open: microgravity handling, anchoring, excavation, feedstock quality, processing, power, equipment deployment, and transport infrastructure may offset some of the gravity advantage.
+- **Venus** may supply its own orbital network and interplanetary customers through its atmospheric and materials industries, including CNT-based panels and composites where the feedstocks and processes support them. This complements rather than automatically replaces metal and other structural-material supply.
+- **Earth** remains the source for high-technology components and specialized systems that off-world industry cannot yet manufacture economically; it is not the intended source of bulk station mass.
+
+This is a distributed industrial capability, not a fixed three-world supply contract. Each location's production mix, export capacity, and economic advantage should be evaluated independently.
+
 ### Mars-specific settlement design: reuse capabilities, not Luna's mission sequence
 
 Mars is not a second Luna, and its settlement mission should not be a copy of the lunar precursor or lunar settlement sequence. Some capabilities and operating patterns may be reusable—robotic survey and site characterization, staged equipment deployment, power and communications, local resource assessment, excavation and protected-volume preparation, ISRU, maintenance, and logistics—but the mission sequence, equipment package, site choices, resource assumptions, and priorities must be designed around Mars.
