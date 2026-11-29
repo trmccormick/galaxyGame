@@ -1,7 +1,7 @@
 # Sol System Reference
 
 > **Wiki section:** Astronomy · **Status:** DIRECTION  
-> *Last Updated:* 2026-11-14  
+> *Last Updated:* 2026-11-29  
 > *Related:* [Celestial Systems Template](celestial_systems.md), [Natural Wormholes & EM](../technical/natural_wormholes_and_em.md), [Artificial Magnetosphere](../infrastructure/artificial_magnetosphere.md), [Venus–Mars Ballistic Corridor](../technical/venus_mars_ballistic_corridor.md)
 
 > **Code Alignment Status:** `DESIGN INTENT`  
@@ -165,10 +165,10 @@ The artificial magnetosphere is the primary long-term solution for retaining a r
 - **Position:** Mars–Sun L1 (approximately 1 million miles ahead of Mars)
 - **Core hardware:** Superconducting magnet coils, nuclear/fusion power cores, heavy structural alloys
 - **Material sourcing:** Superconducting material mined from Ceres/Belt, delivered to Mars L1 depot for assembly
-- **Tier evolution:** Tier 1 (fusion-powered, 60–80% retention) → Tier 2 (Electromagnetic-core (EM-core) retrofit, 95%+) → Tier 3 (wormhole-stabilized, ~100%)
+- **Historical shield tiers:** Legacy Tier 1/2/3 retention claims are unverified; the “EM-Core” mechanism and wormhole-stabilized tier remain unresolved. Exotic Matter is not a magnetosphere power source.
 - **Prerequisite relationship:** High-throughput atmospheric injection requires the magnetosphere to be active before gas injection begins
 
-> **Cross-link:** For full magnetosphere architecture, power tiers, and alternative designs, see **[Artificial Magnetosphere](../infrastructure/artificial_magnetosphere.md)**.
+The historical tier labels are retained for reference only, not as an approved progression or implementation plan. See **[Artificial Magnetosphere](../infrastructure/artificial_magnetosphere.md)** for the current treatment and open questions.
 
 ### Venus–Mars Ballistic Corridor (Brute-Force Loop)
 
