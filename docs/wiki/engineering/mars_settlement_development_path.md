@@ -20,6 +20,15 @@ The archive is being retained because it preserves the original concepts and rel
 
 **We are not building `missions_v2` for this plan now.** The current work is to document the design intent and identify which parts remain useful, which need revision, and which assumptions need validation. The old package's phase labels, mission IDs, task structure, and execution order are historical source material—not a current implementation specification.
 
+
+## Distinction from the Super-Mars test scenario
+
+**Sol Mars and Super-Mars are separate design subjects.** This page concerns the actual planet Mars in the Sol system and its optional long-term role as an industrial and logistics hub connecting the outer and inner Solar System.
+
+[Scenario: Super-Mars](../astronomy/scenario_super_mars.md) is a separate AI Manager test-bench concept: a hypothetical, moonless Mars-like terrestrial world in another star system. It explores planner reasoning when a world has no natural moons, including constructed orbital staging and possible asteroid-interception alternatives. It is not a proposed development plan for Sol Mars, and its starting conditions, resource assumptions, staging constraints, and scenario-specific mechanics must not be imported into the Sol Mars vision.
+
+The [Foothold Planner](../logistics/ai_manager_logic.md) represents the more general planning concern: evaluating viable foothold options against a world's actual resources, moons, small bodies, accessibility, and logistics. That generic planner reasoning can apply to Sol Mars and many other worlds; the Super-Mars example remains only one distinct test case. Reusing a planning pattern does not make the scenario's world assumptions or solution mandatory elsewhere.
+
 ## Development concept
 
 The outline below preserves the broad development logic of the archive while distinguishing the part currently being reconsidered. It describes related capabilities and dependencies, not a mandatory scripted sequence. Some industrial and scientific work may proceed in parallel when resources and infrastructure permit.
