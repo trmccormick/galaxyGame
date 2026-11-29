@@ -123,6 +123,9 @@ When you close a major gap or lock an option on a topic page, add a short dated 
 
 ### Recent doc updates
 
+- **2026-11-29** — Mars moon outposts: Luna settlement pattern as Phobos/Deimos test baseline (not mandatory live strategy); AI Manager scoring alternatives recorded on station construction options.
+- **2026-11-28** — HLT exploratory Mk path (Mk1 Luna ops; Mk2 Venus / Mk3 Titan later); depot-first refueling proposal; Atlas whole-moon relocation vs smaller Asteroid Relocation Tug; lunar-built orbital bulk transport and LH2/LOX export proposal; propulsion wording aligned with Earth-import early CH4/N2 test profile.
+- **2026-11-26** — Worldhouse engineering page: sealed tubes/valleys; occupancy independent of full-tube pressurization.
 - **2026-11-27** — Initial Luna test profile: Earth-import CH₄/N₂, local LOX; Venus HLT Mk1 and Titan harvesters deferred (Mk2+ may restore skimmer loop later). PSR-for-methane and full skimmer receive/refuel plant removed from early critical path; retained as later options. Tank-farm and cryo/inflatable storage listed as options for AI Manager scoring. Strategic Luna→depots objective unchanged.
 - **2026-11-23** — Locked AI Manager market role (non-competitive, EAP ceiling, 80/90 thin-market band, demand-driven participation). Section 1 market-balancing summary aligned; Virtual Ledger clarified as inter-NPC credit.
 - **2026-11-21** — Continued frozen gameplay-source review: retained logistics-provider and player hauling-contract concepts as DIRECTION; rejected unbounded surface-resource, fixed ECLSS-loss, and legacy market-maker assumptions; confirmed the current Luna ISRU wiki already reconciles much of the older Luna lifecycle material. See [Logistics and Hauling](logistics/logistics_and_hauling.md) and [Migration Log](migration_log.md).
