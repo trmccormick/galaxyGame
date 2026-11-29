@@ -1040,3 +1040,8 @@ Added [Mars Settlement Development Path](engineering/mars_settlement_development
 ### 2026-11-29 — Distinguish Sol Mars from the Super-Mars test scenario
 
 Clarified the boundary between the optional preferred development path for the actual planet Mars in Sol and the separate Super-Mars AI Manager test-bench concept for a hypothetical moonless Mars-like world in another star system. Added explicit cross-references and cautions so Super-Mars starting conditions, resource assumptions, and orbital-staging solutions are not treated as Sol Mars requirements. Kept generic Foothold Planner reasoning distinct from the scenario-specific example. This is a documentation clarification only; no scenario mechanics, planner behavior, missions, blueprints, application code, or runtime behavior changed.
+
+
+### 2026-11-29 — Exploratory Atlas adaptation of Mars moon repositioning
+
+Added an exploratory option to [Mars Settlement Development Path](engineering/mars_settlement_development_path.md) based on the historical `mars_phobos_deimos_repositioning` mission package. Preserved the archive's repositioning objective and useful planning concerns while distinguishing its original coordinated-tug/capture execution concept from the later Atlas concept of installing propulsion and supporting infrastructure directly on a target moon for a long-duration maneuver. Phobos and Deimos remain independent candidates; neither repositioning nor moving both moons is assumed, and destination orbits, Atlas deployment arrangement, and mission details remain open. This is wiki reference material only—not an approved mission, task list, schedule, vehicle specification, blueprint, or implementation commitment. No application code, blueprints, missions, or runtime behavior changed.
