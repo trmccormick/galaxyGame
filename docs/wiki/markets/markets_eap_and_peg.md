@@ -46,9 +46,11 @@ INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00  # USD/kg for Earth import baseline
 
 ### TARGET DESIGN INTENT — GCC Decoupling (Unpeg)
 
-> **[TARGET DESIGN INTENT ONLY]** The fixed peg is dropped when the off-world economy matures — specifically when GCC-side volume and trade value rival the USD/Earth channel. After unpeg, USD and GCC floating rates diverge and seeded blueprint prices drift with play rather than remaining frozen to the Earth catalog.
+> **[FUTURE RESEARCH — NOT A CURRENT IMPLEMENTATION REQUIREMENT]** The 1:1 peg is a bootstrap arrangement, not a permanent promise. As the space economy matures, GCC activity may eventually outgrow the Earth-side USD channel that supported the initial buildout. At that point the economy may be ready to support an independently valued GCC and the peg could be removed. The owner has not selected a trigger or threshold; economic volume alone may not establish currency strength or readiness. Research must later consider productive capacity, trade composition, liquidity, reserves, concentration, and the relationship between real economic activity and ledger/credit volume.
 >
-> **Code status:** `GCC_TO_USD_INITIAL = 1.0` enforces a permanent bootstrap peg in the current codebase. No decoupling trigger or volume threshold logic exists in source. This must be designed, documented, and implemented before the peg is expected to float.
+> After any future unpeg, USD and GCC may have independently determined values, and cross-currency settlement and EAP denomination rules will need to be defined. No exchange-rate model, price-drift rule, transition date, or automatic trigger is selected here.
+>
+> **Code status:** `GCC_TO_USD_INITIAL = 1.0` is the configured initial peg. No decoupling trigger or independent exchange-rate mechanism exists in the current design described here. Unpegging is deferred research, not a near-term implementation task.
 
 ### GCC as Cryptocurrency — Verified Mining Parameters
 
