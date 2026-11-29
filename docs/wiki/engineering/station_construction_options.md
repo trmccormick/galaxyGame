@@ -74,24 +74,23 @@ Outside the origin system the preferred pattern flips: start with orbital presen
 
 Mars follows the default **orbital-first** pattern (unlike Earth). Phobos and Deimos are available low-gravity orbital sources. **No single path is correct.** The AI Manager scores local mass, fuel, craft class, survey results, and timeline, then chooses (or mixes) options.
 
-### Settlement-script and testing baseline: apply the Luna pattern to both moons
+### Mars-specific settlement design: reuse capabilities, not Luna's mission sequence
 
-For the Mars settlement script and initial development/testing, reuse the established Luna settlement pattern on **both Phobos and Deimos**. Treat them as two separate moon outposts using the same reusable settlement logic, rather than inventing a Mars-only settlement sequence. This is the implementation and test baseline, not a permanent rule that the live AI Manager must always develop both moons in the same way or at the same time.
+Mars is not a second Luna, and its settlement mission should not be a copy of the lunar precursor or lunar settlement sequence. Some capabilities and operating patterns may be reusable—robotic survey and site characterization, staged equipment deployment, power and communications, local resource assessment, excavation and protected-volume preparation, ISRU, maintenance, and logistics—but the mission sequence, equipment package, site choices, resource assumptions, and priorities must be designed around Mars.
 
-- Instantiate the Luna-pattern settlement/outpost independently for Phobos and Deimos, with each moon's actual survey, resource inventory, environment, available sites, and local constraints supplied as inputs.
-- **Site selection must include an enclosure strategy**, not just a mining target. Survey for a suitable natural subsurface void (including a lava tube where one exists), or a surface feature such as a valley or crater that can be enclosed with constructed structures.
-- **Mining may create the settlement void over time.** Excavation associated with resource extraction may produce a usable cavity that can be progressively reinforced, stabilized, sealed, and fitted out for protected operations. The cavity is not automatically safe or habitable: geometry, structural integrity, regolith/rock behavior, radiation and thermal conditions, access, sealing, and life-support requirements must be assessed.
-- The AI Manager should compare adapting a natural enclosure, constructing an enclosure over/within a terrain feature, and developing an excavation-created void. A site may also use a combination, such as an initial surface-protected worksite followed by expansion into a mined cavity.
-- Exercise the same core settlement progression and reusable infrastructure logic on both bodies; do not assume their resources or operating conditions are identical.
-- The test harness may run both outposts to verify that the Luna pattern is reusable across two bodies. The live AI Manager remains free to choose one first, develop both concurrently, develop them sequentially, or defer one according to its scoring.
-- Keep orbital depots and stations as separate infrastructure choices. A moon outpost does not automatically become a depot or station, and early development does not require hollowing or relocation.
-- Cycler/HLT delivery, imported propellant seeding, and later local production remain logistics options to be tested against available craft, inventories, and infrastructure.
+- **Survey Mars-specific opportunities first.** Phobos, Deimos, Mars orbit, and the Martian surface are distinct operating environments. Their resource inventories, useful sites, access costs, and strategic value must be assessed independently; do not assume both moons need the same outpost or role.
+- **Reuse capabilities selectively.** Lunar experience can inform robotic deployment, mapping, resource prospecting, power/comms setup, excavation, habitat sealing, and local fabrication where those capabilities fit the Martian objective. Reuse does not mean copying the lunar mission manifest or task order.
+- **Keep the settlement objective distinct from orbital infrastructure.** A moon outpost does not automatically become a depot or station. Orbital depots, transfer hubs, moon operations, and surface settlements are separate choices that may support one another.
+- **Choose the enclosure and worksite strategy from local evidence.** A natural void, a protected surface feature, or an excavation-created cavity may be considered where appropriate. The existence of a cavity does not prove it is structurally sound or habitable; geometry, stability, radiation and thermal conditions, access, sealing, and life support all require assessment.
+- **Do not prescribe two-moon development.** The AI Manager may prioritize Phobos, Deimos, Mars orbit, the surface, a combination, or defer a location. Any test baseline should exercise the selected Mars mission design rather than assume identical Luna-pattern outposts on both moons.
+- **Treat delivery and fuel as real constraints.** Cycler/HLT delivery, imported propellant seeding, local production, and later station construction are options to evaluate against craft capability, inventories, transfer windows, and existing infrastructure.
+- **Keep Atlas separate from initial settlement.** Atlas-led moon-integrated propulsion and whole-moon relocation are later, independent strategic/engineering options—not prerequisites for early Mars access or settlement.
 
-This baseline deliberately reuses the Luna pattern to reduce duplicated settlement logic and provide a consistent test case. It does not lock the Mars system to a one-moon bootstrap, nor does it make Atlas a prerequisite.
+The reusable element is a library of capabilities and lessons, not a mandatory Luna-to-Mars script. Mars-specific mission design remains OPEN and should be informed by its own archived proposals, surveys, logistics analysis, and strategic objectives.
 
-**Not required by the baseline:** hollowing either moon into a station/depot, relocating either moon, or installing moon-integrated propulsion. Those remain separate AI Manager options.
+**Historical Mars gateway proposals:** Older plans assigning Phobos a hybrid manufacturing-station role and Deimos a specialized fuel-depot role remain useful historical options to compare. They are not approved fixed roles or prerequisites.
 
-**Dry moon:** structural feedstock may still be valid early; propellant stays imported (or from another known source) until a deliberate later path (e.g. fusion-tier industry + slag on a tug-class hollow program, or Mars surface volatiles) is chosen. Fusion itself has material needs; do not collapse “dry ⇒ slag drives” into one step.
+**Dry moon:** structural feedstock may still be valid early; propellant stays imported (or from another known source) until a deliberate later path is chosen. Do not assume that a dry body automatically implies a slag-drive or hollowing program; fusion and other propulsion systems have their own material and infrastructure requirements.
 
 ### Other options the AI Manager may score
 
@@ -162,9 +161,9 @@ Venus also follows the default **orbital-first** pattern. It has no useful nativ
 
 ---
 
-### Enclosure and excavation choices within the Luna-pattern baseline
+### Enclosure and excavation choices (reusable principles, applied by site)
 
-The reusable Luna settlement pattern should treat the protected operating volume as a site-dependent choice:
+Where a Mars settlement requires a protected operating volume, the following enclosure approaches may be evaluated. These are reusable engineering principles, not a claim that Mars should copy the lunar mission:
 
 1. Adapt a suitable natural subsurface void, if survey identifies one.
 2. Enclose a suitable surface feature, such as a valley or crater, using engineered structures.
@@ -177,7 +176,7 @@ The AI Manager's site and method scoring should consider usable volume and geome
 
 The AI Manager should compare the following as selectable and combinable development options, not as mutually exclusive hard-coded plans:
 
-- **Luna-pattern outposts:** establish one or both moon settlements using the reusable Luna settlement pattern. Score Phobos and Deimos separately; the same pattern does not imply identical local resources or results.
+- **Mars-specific outposts:** assess Phobos, Deimos, Mars orbit, and surface footholds independently. Reuse suitable lunar capabilities where useful, but derive the mission, package, and sequence from Mars-specific objectives and survey results.
 - **Hollowed-moon facilities:** hollow a moon and install suitable equipment, storage, habitation, or industrial facilities within it. This may complement a surface/outpost operation rather than replace it.
 - **Moon-sourced orbital construction:** harvest local material and use it to construct separate orbital stations, depots, or other infrastructure.
 - **Hybrid moon and orbital development:** retain mining/outpost operations on a moon while also building separate orbital infrastructure from its output.
@@ -186,7 +185,7 @@ The AI Manager should compare the following as selectable and combinable develop
 
 Scoring should account for at least: expected accessible resource yield; survey confidence and resource uncertainty; settlement and industrial equipment mass; construction time and throughput; crew-support and safety requirements; transport capacity, launch/transfer costs, and propellant availability; power and maintenance; expected output to orbital construction; benefits of shared infrastructure versus duplicated infrastructure; opportunity cost of developing the second moon; strategic value of keeping a moon in its natural orbit; and the technology/engineering readiness of any relocation option.
 
-The AI Manager may select a mixed strategy—for example, a Luna-pattern mining outpost on each moon, hollowed facilities on only one, and a separate orbital depot built from whichever moon has the stronger industrial feedstock. A score is a decision aid based on current conditions and objectives, not a guarantee that one option is universally best. Exact weights, thresholds, uncertainty treatment, and scoring implementation remain OPEN.
+The AI Manager may select a mixed strategy—for example, a robotic survey and lean outpost at one selected location, a separate orbital depot, and later industrial or protected-volume development where the evidence supports it. A score is a decision aid based on current conditions and objectives, not a guarantee that one option is universally best. Exact weights, thresholds, uncertainty treatment, and scoring implementation remain OPEN.
 
 ---
 
