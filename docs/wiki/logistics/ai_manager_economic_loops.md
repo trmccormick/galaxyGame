@@ -33,14 +33,20 @@ EAP is the price ceiling the AI Manager will pay for a resource at a given locat
 **ESTABLISHED INTENT:** the AI Manager owner confirmed that EAP is:
 
 ```
-EAP = Earth reference price + transport cost to this location
+EAP(destination) =
+  (blueprint estimated Earth spot price
+   × applicable processing/refining adjustment
+   × applicable USD→GCC conversion)
+  + transport cost to destination
 ```
 
-- **Refining:** include only where applicable (e.g. Earth price is for a raw grade and the local need is refined).
-- **Peg:** at bootstrap, GCC/USD is 1:1 — peg is unit conversion from USD reference into GCC, not an extra economic multiplier in the EAP formula.
-- Aligns with `financial_engine.md` / markets canonical language: Earth USD reference cost (+ refining where applicable) + transport cost.
+- The estimated Earth spot price belongs with the blueprint/catalog data; it is the shared Earth-side input, not a destination-specific price.
+- Preserve the estimate's unit and grade (for example, USD/kg of raw material versus USD per finished unit). Apply a processing/refining adjustment only when the reference product differs from the required delivered product.
+- At the current bootstrap peg, USD→GCC is a currency conversion, not an additional economic multiplier.
+- A settlement/colony import fee is a separate local policy. It is not part of the blueprint price or base EAP and may differ by settlement.
+- The fee's value/type and the authority to set it (player, Admin, or AI Manager under applicable permissions) remain open policy decisions.
 
-The AI Manager will not pay more than EAP under normal conditions.
+The AI Manager's intended procurement ceiling is EAP before any separately identified settlement import fee. The exact enforcement path remains subject to code verification.
 - If local player offers exceed EAP, the AI Manager falls back to internal harvest or import rather than accepting the gouge.
 
 ### Local NPC trading band (DIRECTION — accepted seed)
