@@ -134,6 +134,14 @@ The same site or industrial proposal may score differently in each state. A loca
 
 This is an open long-term dependency to research. It does not establish that Mars must develop fusion locally, that fusion is required for every Mars settlement, or that a particular imported reactor design is selected.
 
+### Recovered helium-3 supply concept
+
+The frozen [Luna Base Establishment mission profile](../../mission_profiles/LUNA_BASE_ESTABLISHMENT.md) identifies helium-3 (He-3) recovered from lunar regolith by TEU processing as a potential fusion resource. Its market concept has LDC export He-3 to Earth during the early period for fusion research, then supply growing local demand when Luna and L1 fusion power plants become available, with longer-term He-3 fuel demand supporting inner-system expansion.
+
+The same profile explicitly marks dedicated He-3 fuel processing as **untested**. It proposes isotope handling, fuel preparation, and high-value storage/containment as facility functions, while warning that an existing uranium-focused reprocessing blueprint is only a structural reference and must not be used as a direct He-3 facility specification. This is a candidate supply-chain input to evaluate if a future Mars reactor uses He-3; it does not establish that Mars itself has a He-3 plant, that all fusion designs use He-3, or that a complete He-3 fuel cycle is available.
+
+The frozen tug and propulsion references also mention helium-3 or deuterium/helium-3 in **fusion propulsion** configurations. Those references concern vehicle propulsion and must not be treated as specifications for stationary settlement reactors. Reactor fuel choice, isotope processing, and the Luna-to-Mars supply route remain OPEN.
+
 ### Historical volatile-fed chemical power option
 
 The frozen [Planetary Terraforming SOP](../../gameplay/PLANETARY_TERRAFORMING_SOP.md) describes a separate chemical-energy route for Mars: imported Saturnian hydrogen combined with imported Venusian oxygen, producing water and released energy through the reaction
