@@ -50,7 +50,7 @@ The seed platform's purpose is to deliver and operate the construction capabilit
 | Phobos | 1.0659 × 10¹⁶ kg |
 | Deimos | 1.4762 × 10¹⁵ kg |
 
-Objects around 10¹⁰ kg are small asteroids (roughly 200 m across), not Phobos-sized bodies. Do not use the 10¹⁰ kg tug decision threshold as a proxy for either Martian moon.
+Objects around 10¹⁰ kg (10 million tonnes) are small asteroids (roughly 200 m across), not Phobos-sized bodies. Do not use the 10¹⁰ kg tug decision threshold as a proxy for either Martian moon.
 
 **OPEN engineering work:** Atlas hull/chassis and landing/anchoring arrangement; excavation and structural preparation; engine type and count; embedded versus structurally attached geometry; thrust magnitude and vectoring; power generation and distribution; reaction-mass source, processing, and feed; thermal rejection; control/communications; construction time and materials; staged commissioning and safety; total relocation duration and orbital objective. No thrust, power, engine count, or mission duration is established by this direction.
 
