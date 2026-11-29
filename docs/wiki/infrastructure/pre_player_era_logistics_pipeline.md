@@ -21,6 +21,10 @@ In the Pre-Player Era, humanity lacks pre-existing deep-space cyclers or heavy t
   * Venusian atmospheric skimming provides Carbon Dioxide ($\text{CO}_2$) and Nitrogen ($\text{N}_2$).
   * Combining Venusian $\text{CO}_2$ with Lunar $\text{H}_2$ via the Sabatier reaction ($\text{CO}_2 + 4\text{H}_2 \rightarrow \text{CH}_4 + 2\text{H}_2\text{O}$) synthesizes **Methalox ($\text{CH}_4/\text{LOX}$) propellant** for the Heavy Lift Transport (HLT) fleet and provides nitrogen/oxygen breathing mixes for habitats.
 
+Note: for the initial Luna test profile, early CH4 and N2 prefer Earth imports; this Venus-Luna Sabatier loop is a later/alternate option, not required to start Luna ops.
+  
+> *Note:* for the initial Luna test profile, early CH₄ and N₂ prefer Earth imports; this Venus-Luna Sabatier loop is a later/alternate option, not required to start Luna ops.
+
 ---
 
 ## 2. Pre-Player Era Sequential Expansion Tree
@@ -28,8 +32,8 @@ In the Pre-Player Era, humanity lacks pre-existing deep-space cyclers or heavy t
 ### Phase 1: Sol Core & Luna Industrial Bootstrapping
 * **Heavy Lift Transports (HLTs):** Early starship-type craft handle initial lifts from Earth to Low Earth Orbit (LEO) and Luna.
 * **Luna Surface Industry:** Primary mining and refining of structural materials and PSR water ice.
-* **Venus Skimmers:** Early HLT skimmer variants harvest atmospheric $\text{CO}_2$ and $\text{N}_2$.
-* **Fuel & Life Support Production:** Lunar refineries process imported Venusian volatiles and PSR ice into Methalox fuel and life-support gases.
+* **Venus Skimmers:** Later/optional for the initial test profile — HLT skimmer variants may harvest atmospheric $\text{CO}_2$ and $\text{N}_2$ when infrastructure and craft support exist; not required for early Luna bootstrap.
+* **Fuel & Life Support Production:** Early/test profile may use Earth-imported CH4/N2 and local LOX. Lunar processing of Venusian volatiles and PSR ice into Methalox and life-support gases remains a later scored option.
 * **Depot sequence (owner-confirmed 2026-11-21):** First establish the L1 Depot using Luna-sourced bulk industrial output and Earth-sourced specialized/high-tech imports as needed; then establish the second depot near LEO to support Earth-side launch, refueling, and staging.
 
 ### Phase 2: Main Station / Shipyard Infrastructure & Fleet Scaling
