@@ -80,11 +80,11 @@ Venus is the system's industrial powerhouse because of its location and planetar
 | Attribute | Value |
 |---|---|
 | **Type** | Terrestrial planet |
-| **Role in logistics loop** | Central gateway and outer-system staging hub; intercepts incoming raw ore from Ceres/Psyche; processes and holds volatile imports from Saturn; schedules inward distribution to Venus, Luna, and LEO |
-| **Key infrastructure** | Mars-orbit transfer hub; Phobos/Deimos station conversions; artificial magnetosphere (L1 superconducting dipole) |
-| **Surface operations** | Begin only after core cycler loop is online; surface markets mature as trade volume increases |
+| **Role in logistics loop** | Early settlement and orbital-access destination; longer-term candidate for outer-system staging, resource aggregation, and inward distribution as logistics networks mature |
+| **Key infrastructure** | Mars-orbit transfer and depot infrastructure as developed; independently selected Phobos/Deimos and surface operations; Mars–Sun L1 artificial magnetosphere as a later atmospheric-retention capability |
+| **Surface operations** | Mars settlement can begin before artificial-wormhole capability. Surface and moon operations develop according to Mars-specific survey results, mission objectives, transport capacity, and available infrastructure |
 
-Mars becomes solvent through hub economics: branch and core volume pass through Mars, generating revenue that funds solvent demand so Venus and other suppliers keep exporting. Without hub economics, Mars cannot pay, Venus throttles export, and resource flow stalls.
+Mars may develop into a major logistics and economic hub, with branch and core trade generating revenue and supporting inward distribution. That is a longer-term strategic/economic role, not a prerequisite for first Mars access or an assertion that a fixed moon-conversion sequence must occur. Early Mars development uses the transport and construction capabilities actually available at the time; it does not depend on full-scale artificial wormholes.
 
 ### Main Belt (Ceres / Asteroid Belt)
 
@@ -185,16 +185,16 @@ The corridor is gated behind cycler operations: real terraforming programs do no
 
 ### Pre-Player Era Logistics Pipeline
 
-The deterministic expansion sequence that bootstraps all Sol infrastructure:
+The Sol bootstrap has a required dependency order, while expansion beyond that foundation is option-driven:
 
-1. **Phase 1:** Luna foothold and industrial bootstrapping; establish the L1 Depot using Luna bulk output and Earth-sourced specialized imports.
-2. **Phase 2:** Establish the second depot near LEO, then build the main station / shipyard infrastructure and scale the fleet.
-3. **Phase 3:** Mars Moon Conversion & Slag Economy (tug deployment, Phobos/Deimos hollowing, slag propulsion)
-4. **Phase 4:** Belt Expansion & Asteroid Repositioning (belt operations, no-moon anchoring, cycler network lock)
+1. **Required bootstrap:** establish the Luna foothold and industrial capability; use Luna bulk output and Earth-sourced specialized imports to establish the L1 Depot.
+2. **Required bootstrap:** establish the second depot near LEO, then the main station / shipyard infrastructure and supporting fleet capacity.
+3. **Mars access and development:** evaluate Mars-orbit, Phobos/Deimos, and surface options according to survey results, technology, craft capability, fuel, and logistics. No fixed moon-conversion or Mars settlement sequence is required.
+4. **Belt expansion:** evaluate belt extraction, capture, relocation, and cycler-network options as technology and industrial capacity permit. These are strategic expansion choices, not an automatic next phase.
 
-> **Cross-link:** For the full pipeline specification including autonomous trade corridors, bootstrapping mechanics, and transit decay models, see **[Pre-Player Era Logistics Pipeline](../infrastructure/pre_player_era_logistics_pipeline.md)** and **[Station Construction Pipeline](../infrastructure/pre_player_era_logistics_station_construction_pipeline.md)**.
+Only the Luna → L1 Depot → near-LEO Depot → main station / shipyard order is the established Sol bootstrap dependency. Later Mars and Belt development paths remain selectable and may overlap, be deferred, or be pursued in a different order.
 
----
+> **Cross-link:** For the option set and autonomous trade-corridor design intent, see [Pre-Player Era Logistics Pipeline](../infrastructure/pre_player_era_logistics_pipeline.md) and [Station Construction Options](../engineering/station_construction_options.md).
 
 ## Corporate / Institutional Actors in Sol
 
