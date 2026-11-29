@@ -64,12 +64,11 @@ Nuclear sources remain valuable for baseload or for locations where orbital beam
 A frozen architecture document, `docs/architecture/systems/em_power_shield_tiers.md`, describes a broader technology progression:
 
 - **Fusion-era local power:** fusion is characterized as a reliable, understood source for colonization-scale local loads, including surface cities, factories, and skimmers. The same source explicitly identifies high maintenance and heat-dissipation demands.
-- **Wormhole-derived Exotic Matter (EM):** a later energy era is described as having near-infinite available power from harvested Exotic Matter. Its strategic role is to support specialized, high-energy systems—described in the source as shields, portals, and tugs—rather than simply replacing ordinary local power generation.
-- **Complementary roles:** the source frames fusion as the local power foundation and Exotic Matter as an enabler for major infrastructure and advanced systems.
+- **Exotic Matter (EM):** not a settlement or industrial power source. Its use belongs to portal and Artificial Wormhole Station (AWS) technology. It must not be included as a general power-generation tier or treated as a replacement for fusion, fission, solar, or other ordinary power systems.
 
-This is a recovered historical technology concept, not a confirmed schedule or a specification for a Mars settlement reactor. It does not establish that fusion is available to early Mars, resolve the industrial and maintenance dependencies described in [Mars Settlement Development Path](../engineering/mars_settlement_development_path.md), or replace the current near-term orbital-solar/beaming option for high-power surface habitats.
+The frozen document's references to EM-powered infrastructure are therefore not carried forward as a general energy option. Any portal/AWS Exotic Matter requirements belong in the relevant wormhole and portal documentation, not in settlement power planning.
 
-**Unresolved source conflict:** this page currently treats fusion as a longer-term aspirational option, while the frozen energy-progression document calls fusion reliable and understood in its “early colonization” era. The intended technology-era boundary, availability across different settlements, and relationship between fusion and orbital beaming require review. The frozen document's “EM” means wormhole-harvested **Exotic Matter**, not ordinary electromagnetic power.
+**Unresolved source conflict:** this page currently treats fusion as a longer-term aspirational option, while the frozen energy-progression document calls fusion reliable and understood in its “early colonization” era. The intended technology-era boundary and availability across different settlements require review. The frozen document's broader use of EM as an energy era is not accepted as a settlement-power model.
 
 ---
 
