@@ -10,7 +10,7 @@
 
 This page is the wiki home for near-term and longer-term power options that unlock different scales of settlement and surface habitat. High continuous power density is the primary gate for comfortable, large-volume habitats (see the thought exercise in [Surface Habitat Options](surface_habitat_options.md)).
 
-No major conflicting prior power architecture was found; this page consolidates the preferred near-term direction (orbital beaming) and the fallback options.
+Earlier architecture material contains a broader long-term energy progression that is not fully reconciled with this page's near-term options. The recovered distinction between fusion-era local power and wormhole-derived Exotic Matter for specialized high-energy systems is recorded below as historical design intent; its technology timing and implementation remain OPEN.
 
 ---
 
@@ -58,6 +58,18 @@ No major conflicting prior power architecture was found; this page consolidates 
 - Fusion — longer-term aspirational option; not required for the near-term design direction.
 
 Nuclear sources remain valuable for baseload or for locations where orbital beaming is impractical, but they are not the preferred first solution for unlocking large surface habitats.
+
+### Recovered long-term energy progression (historical design intent)
+
+A frozen architecture document, `docs/architecture/systems/em_power_shield_tiers.md`, describes a broader technology progression:
+
+- **Fusion-era local power:** fusion is characterized as a reliable, understood source for colonization-scale local loads, including surface cities, factories, and skimmers. The same source explicitly identifies high maintenance and heat-dissipation demands.
+- **Wormhole-derived Exotic Matter (EM):** a later energy era is described as having near-infinite available power from harvested Exotic Matter. Its strategic role is to support specialized, high-energy systems—described in the source as shields, portals, and tugs—rather than simply replacing ordinary local power generation.
+- **Complementary roles:** the source frames fusion as the local power foundation and Exotic Matter as an enabler for major infrastructure and advanced systems.
+
+This is a recovered historical technology concept, not a confirmed schedule or a specification for a Mars settlement reactor. It does not establish that fusion is available to early Mars, resolve the industrial and maintenance dependencies described in [Mars Settlement Development Path](../engineering/mars_settlement_development_path.md), or replace the current near-term orbital-solar/beaming option for high-power surface habitats.
+
+**Unresolved source conflict:** this page currently treats fusion as a longer-term aspirational option, while the frozen energy-progression document calls fusion reliable and understood in its “early colonization” era. The intended technology-era boundary, availability across different settlements, and relationship between fusion and orbital beaming require review. The frozen document's “EM” means wormhole-harvested **Exotic Matter**, not ordinary electromagnetic power.
 
 ---
 
