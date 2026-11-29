@@ -34,6 +34,7 @@ EAP is the price ceiling the AI Manager will pay for a resource at a given locat
 
 ```
 EAP(destination) = Earth spot price for the shipped material/product + transport cost to destination
+```
 
 - The estimated Earth spot price belongs with the material/catalog record or blueprint data; it is the shared Earth-side input, not a destination-specific price.
 - Material commodities such as LOX should carry their own estimated Earth spot price in the material record.
