@@ -31,10 +31,31 @@ Generated systems will not match Sol. Different moons, no moons, dry rock, ice, 
 7. **New foothold → NPC Development Corporation.** When the AI Manager establishes a new foothold settlement, it generally forms a new NPC Development Corporation on that world or celestial body to own and oversee the settlement’s development. Ownership is explicit from day one and remains distinct from any later Colony governance (see settlement ownership and governance).
 8. **Craft roles and scale limits stay distinct.** Cyclers use various drives and can act as mobile construction bases. The asteroid relocation tug is a separate space-only platform with its own propulsion options and size-dependent relocation capabilities. Mk1 can relocate suitable smaller asteroids, but it cannot relocate Phobos or Deimos as whole moons. That is a Mk1 capability limit, not a permanent prohibition on a later Mk2/Mk3 tug class.
 9. Early controlled-Sol runs and missions_v2 / profile rake testing exercise the option set; they do not lock a single sequence beyond the required Sol bootstrap.
-10. **Moon-mounted orbital engineering is separate from tug relocation.** Slag drives installed directly on Phobos or Deimos are a possible long-horizon option for gradually raising, reshaping, or stabilizing a moon's orbit using waste slag as reaction mass. This is distinct from the tug's own propulsion and relocation mission. The AI Manager may compare this approach with later-generation tug relocation if and when that capability exists.
+10. **Atlas-led moon relocation is a separate platform and infrastructure mission.** Atlas is the working moon-relocation seed platform, not a tug expected to carry and operate the entire moon-moving engine. It establishes construction, processing, power, and installation capability at the target moon; the propulsion system is built into and integrated with the moon itself. The moon then serves as the long-duration propulsion platform. Exact embedded-engine arrangement, thrust distribution, power architecture, propellant handling, construction sequence, and performance remain OPEN.
 
 ---
 
+## Atlas Moon-Relocation Seed Platform — ESTABLISHED WORKING DIRECTION (2026-11-28)
+
+The Asteroid Relocation Tug and Atlas have distinct mission roles. The surviving Tug design and its current implementation do not substantiate the capability to relocate Phobos or Deimos as whole moons. The original Tug mission intent included those moons, but that intent must not be confused with demonstrated capability in the surviving Tug design. The Tug remains the smaller-object relocation platform within its actual class limits.
+
+**Atlas is the working platform for whole-moon relocation.** Atlas is treated as a seed/construction craft: it travels to the target moon, anchors and prepares the site, hollows and processes local material as required, and establishes the equipment and industrial capability needed to construct the moon's propulsion system. Atlas does not carry a single complete engine sized to move the entire moon.
+
+The current direction is to **build propulsion engines directly into and integrate them with the moon**. The moon itself becomes the long-duration propulsion platform. Depending on engineering, this may involve multiple embedded or structurally integrated engine installations, supported by distributed power, propellant/reaction-mass processing, thermal management, controls, and thrust-vector coordination. This supersedes the earlier loose framing of independent surface propulsion modules as a Tug operating mode; those modules belong to the Atlas-led moon construction concept, not to the Asteroid Relocation Tug's fit.
+
+The seed platform's purpose is to deliver and operate the construction capability. The moon-integrated propulsion system performs the sustained relocation burn after installation and commissioning. This is a working architecture direction, not a completed engineering specification.
+
+| Body | Reference mass |
+|---|---:|
+| Phobos | 1.0659 × 10¹⁶ kg |
+| Deimos | 1.4762 × 10¹⁵ kg |
+
+Objects around 10¹⁰ kg are small asteroids (roughly 200 m across), not Phobos-sized bodies. Do not use the 10¹⁰ kg tug decision threshold as a proxy for either Martian moon.
+
+**OPEN engineering work:** Atlas hull/chassis and landing/anchoring arrangement; excavation and structural preparation; engine type and count; embedded versus structurally attached geometry; thrust magnitude and vectoring; power generation and distribution; reaction-mass source, processing, and feed; thermal rejection; control/communications; construction time and materials; staged commissioning and safety; total relocation duration and orbital objective. No thrust, power, engine count, or mission duration is established by this direction.
+
+---
+ 
 ## Earth–Moon Reference Pattern (required Sol bootstrap)
 
 Earth / L1 is the **required origin-system bootstrap**, not merely a preferred exception.
@@ -71,7 +92,7 @@ One coherent early path mirrors early Luna at similar intensity: enough industry
 7. **Mars surface** comes later, after orbital/moon presence and material feed are underway.
 8. Second moon, second cycler, heavier industry = optional expansions once the refuel loop works.
 
-**Out of scope for this early path:** embedded slag drives on the moons, moon-as-station/depot, and whole-moon relocation. These remain separate long-term options. Direct-mounted slag drives are one possible orbital-engineering approach, not a required step in the early lean path.
+**Out of scope for this early path:** Atlas-led moon relocation and moon-integrated propulsion, moon-as-station/depot, and whole-moon relocation. These remain separate long-term options and are not required for the early lean path.
 
 **Dry moon:** structural feedstock may still be valid early; propellant stays imported (or from another known source) until a deliberate later path (e.g. fusion-tier industry + slag on a tug-class hollow program, or Mars surface volatiles) is chosen. Fusion itself has material needs; do not collapse “dry ⇒ slag drives” into one step.
 
@@ -89,11 +110,11 @@ One coherent early path mirrors early Luna at similar intensity: enough industry
 4. **Small-asteroid capture → hollow → station**  
    Requires an asteroid relocation tug. The Mk1 tug can relocate suitable smaller asteroids; for example, a suitable belt asteroid may be moved to Venus and converted into a station shell or structural foundation. The slag-engine / hollowing loop belongs to the tug's own relocation operations. Do not infer that Mk1 can relocate Phobos or Deimos.
 
-5. **Direct-mounted slag drives on Phobos/Deimos**  
-   Install propulsion directly on a moon and use waste slag as reaction mass to make gradual orbital adjustments over time, potentially raising, reshaping, or stabilizing its orbit. This is a separate orbital-engineering option, not the Mk1 tug relocating the moon. Required power, installation logistics, slag throughput, thrust direction, and achievable orbital changes remain OPEN.
+5. **Atlas-led moon-integrated propulsion**  
+   Use Atlas as a seed/construction platform to prepare the target moon and build propulsion engines directly into and integrate them with the moon. The moon becomes the long-duration propulsion platform; Atlas establishes and commissions the infrastructure rather than carrying the complete moon-moving engine. Engine layout, power, reaction mass, thrust, and construction details remain OPEN.
 
-6. **Later-generation whole-moon relocation**  
-   A more capable Mk2/Mk3 tug or later technology may make physical relocation of Phobos or Deimos possible. This remains a future option; exact class capability, mass thresholds, and mission economics are OPEN. The Mk1 limitation does not rule it out.
+6. **Atlas whole-moon relocation mission**  
+   Atlas is the current working direction for relocating Phobos or Deimos. This is distinct from the Tug's smaller-object mission and is not a claim that the Tug's Mk1/Mk2/Mk3 progression can move either moon. Atlas and its moon-integrated propulsion infrastructure require substantial redesign and engineering validation.
 
 7. **Two-moon / multi-cycler expansion**  
    After one outpost + depot loop is healthy, open the second moon and/or add cyclers as capacity allows.
@@ -139,7 +160,7 @@ Venus also follows the default **orbital-first** pattern. It has no useful nativ
 | **Cycler** | Interplanetary delivery; mobile construction base; various drives (not slag-only). Configs (e.g. Mars Constructor) carry mining/construction gear and can transfer units to depot/station. |
 | **HLT / Mk-I support craft** | Move equipment from cycler to surface or small body; **in-place work only** — does not reposition Phobos/Deimos-class bodies. |
 | **Asteroid relocation tug** | Capture and relocate suitable bodies within its class limits; Mk1 can move smaller asteroids but not Phobos/Deimos. Its own slag engines can use hollowing waste as reaction mass; hybrid propulsion is possible. Later marks may expand relocation capability. |
-| **Phobos/Deimos-mounted drives** | Separate long-horizon orbital-engineering option: installed directly on a moon to use waste slag as reaction mass for gradual orbital adjustment or stabilization. Not a tug relocation operation. |
+| **Atlas seed platform + moon-integrated propulsion** | Prepares the target moon and establishes engines and supporting infrastructure built directly into/integrated with the moon; the moon performs the long-duration relocation burn. |
 | **Depot / station** | Permanent nodes; receive transferred gear; depot especially important for cycler refueling once seeded. |
 
 ---
