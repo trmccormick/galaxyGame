@@ -1,0 +1,162 @@
+# Mars Settlement Development Path
+
+> **Status:** DESIGN INTENT / OPTIONAL DEVELOPMENT PATH  
+> **Scope:** Preferred long-term Mars vision retained from the legacy `mars_settlement` package, with the Mars-moon strategy explicitly under reconsideration.  
+> **Implementation:** This page is a design reference. It is not a `missions_v2` mission definition, task list, implementation commitment, or required outcome for every generated system.
+
+## Purpose and strategic role
+
+This page documents one optional, long-horizon path for Mars: the preferred vision in which Mars grows into a major **industrial, logistical, and economic hub connecting the outer Solar System with the inner Solar System**.
+
+Mars is not intended to be only a settlement that consumes imported resources. In this vision, its orbital and surface infrastructure, resource processing, advanced manufacturing, construction capacity, and transport connections allow it to aggregate resources and production from the outer system, serve inner-system markets, and support traffic and development in both directions. Mars becomes a bridge between the two regions of Sol.
+
+This is a preferred design vision, not a guaranteed AI Manager outcome. The AI Manager and NPC organizations may pursue other viable Mars development paths, combine only parts of this one, defer it, or choose different priorities according to local conditions, economics, technology, and available infrastructure.
+
+## Source and documentation intent
+
+The primary historical source is the retained `mars_settlement.zip` package. It contains a broad, integrated long-term Mars program: orbital infrastructure concepts, surface footholds, industrial ISRU, advanced mining, CNT/composite manufacturing, the Valles Marineris Worldhouse, atmospheric enrichment, human settlement, and planetary warming.
+
+The archive is being retained because it preserves the original concepts and relationships that would otherwise be easy to lose. This wiki page is the maintained design reference to consult if and when this optional path is later translated into `missions_v2`.
+
+**We are not building `missions_v2` for this plan now.** The current work is to document the design intent and identify which parts remain useful, which need revision, and which assumptions need validation. The old package's phase labels, mission IDs, task structure, and execution order are historical source material—not a current implementation specification.
+
+## Development concept
+
+The outline below preserves the broad development logic of the archive while distinguishing the part currently being reconsidered. It describes related capabilities and dependencies, not a mandatory scripted sequence. Some industrial and scientific work may proceed in parallel when resources and infrastructure permit.
+
+### 1. Mars orbital access and logistics foundation
+
+The legacy plan begins with an orbital gateway built around Phobos and Deimos, supported by cyclers, depots, communications, staging, and transfer infrastructure. Its original concept assigned specialized roles:
+
+- **Phobos:** a hybrid resource-processing and manufacturing location, combining local-material use with larger orbital construction capability.
+- **Deimos:** a specialized propellant depot and crew-staging location.
+- **Orbital integration:** connect orbital facilities to cycler routes and interplanetary supply lines.
+
+These are the archive's original concepts, not settled assignments. **The moon strategy is the part of this plan being reconsidered.** Preserve the source concepts for comparison, but do not treat a two-moon architecture, either moon's assigned role, or whole-moon conversion as a prerequisite for the broader Mars vision. Mars-orbit infrastructure, one-moon development, two-moon development, imported modules, or other combinations remain candidates for later evaluation.
+
+Mars access and early settlement do not require full-scale artificial-wormhole capability. The infrastructure must be achievable with the transport, propulsion, construction, and logistics capabilities available at the time.
+
+### 2. Scientific assessment and surface foothold
+
+The archive includes a legacy-organics assessment covering Gale Crater, Jezero Crater, and Valles Marineris, alongside precursor assessment of potential surface settlement locations.
+
+Its principal surface foothold concept is a protected outpost associated with the Noctis Labyrinthus lava-tube region. The intended capabilities include:
+
+- Precursor mapping and assessment of candidate underground structures.
+- Evaluation of stability, access, sealing potential, radiation protection, and thermal conditions.
+- Deployment of power, communications, robotic operations, and initial crew-support infrastructure.
+- Local extraction and processing to reduce imported consumables.
+- A foothold capable of supporting later industrial development and construction.
+
+No specific tube, cavity, or site is assumed suitable without assessment. The organics concept is a scientific survey option; its historical discovery framing, thresholds, and proposed gameplay effects require independent validation.
+
+### 3. Industrial ISRU and resource infrastructure
+
+The original path expands from a survival-oriented foothold into a productive industrial base. The archive describes:
+
+- Scaling local resource extraction and processing.
+- Oxygen production, liquefaction, and storage.
+- Water and fuel-related processing where local resources and validated process chains support it.
+- Tank farms and distribution infrastructure.
+- Expanded mining and stockpiling to support large construction projects.
+
+The important strategic transition is from an outpost dependent on imported supplies to a settlement able to support its own growth and supply other operations. Production rates, resource availability, energy requirements, and storage capacity remain to be reconciled with current game data and unit capabilities.
+
+### 4. Advanced mining and material stockpiling
+
+The archive's construction-supporting mining program includes large-scale silica extraction for glazing, iron-bearing material extraction and steel production for structural members, rare-earth and specialty-material sourcing, underground mining networks, and large stockpiles with quality control and preservation.
+
+These activities provide the material base for large habitats and industrial expansion. The specific deposits, yields, processing efficiencies, and required stockpile quantities are not established by the archive and must be validated.
+
+### 5. Advanced materials and CNT/composite manufacturing
+
+The retained CNT-foundry concept uses Martian atmospheric carbon feedstock together with processed regolith-derived metals and other inputs to produce carbon nanotubes, titanium alloys, and advanced composites.
+
+The concept matters to the hub vision because it gives Mars a potential high-value manufacturing and export role, rather than limiting its economy to raw-resource extraction or local consumption. It also supports the archive's large-scale construction ambitions.
+
+The foundry was described as a parallel industrial development strand, not necessarily something that must wait for every surface-settlement milestone. Its feedstock assumptions, separation and processing chains, power demand, product quality, production rates, and export economics remain unvalidated. The archive's numerical performance claims are not approved game values.
+
+### 6. Planetary protection and atmospheric retention
+
+The legacy plan includes an artificial magnetosphere near Mars–Sun L1 as a long-term atmospheric-retention capability. Its role is to reduce atmospheric loss and support later atmosphere-building work.
+
+The source package describes a progression from an initial fusion-powered installation toward later exotic-matter or wormhole-linked upgrades. Those technology tiers and performance figures are historical proposals, not established specifications. The magnetosphere's engineering, power architecture, deployment location, retention performance, maintenance, and relationship to current wormhole technology require separate validation.
+
+This is a long-horizon planetary-engineering capability, not a prerequisite for the first orbital foothold or initial surface settlement.
+
+### 7. Valles Marineris Worldhouse
+
+The Worldhouse is one of the archive's defining megastructure concepts: a large protected and pressurized inhabited volume associated with Valles Marineris.
+
+The proposed construction approach includes:
+
+- An I-beam or ribbed structural framework.
+- Aerogel-insulated panel systems and sealing.
+- Construction and maintenance access, including a dedicated maintenance-robot transport network.
+- Pressurization, environmental control, and life-support integration.
+- Incremental habitat zoning and development within the protected volume.
+
+The archived Safeguard concept describes an incremental progression from open terrain, to structural framework, to sealed panels, to developed habitat. The Worldhouse is a major optional expansion objective in this path, not a condition that every Mars settlement must satisfy. Structural spans, pressure loads, material quantities, thermal behavior, construction rates, and life-support scaling require engineering review.
+
+### 8. Atmospheric enrichment and external resource connections
+
+The archive proposes long-range atmospheric imports and gas balancing, including Venus as a major CO₂ source and other outer-system sources for additional volatiles. It also connects water/oxygen supply to Ceres development and broader interplanetary logistics.
+
+This strand is deliberately long-term. **Venus and Titan long-range harvesting are not part of the early Mars baseline.** They are deferred until the appropriate later HLT capabilities—Mk2 and Mk3—and supporting depot, tanker, and cycler infrastructure are available. Their eventual contribution can be evaluated as those capabilities mature; the old manifest does not authorize early deployment or establish a viable transport chain.
+
+The archive's specific source assignments (including Venus, Titan, Saturn, Jupiter, and Ceres), gas recipes, import volumes, and atmospheric targets remain proposals to evaluate. Mars's hub role depends on building a sustainable two-way logistics economy, not on assuming that every proposed source is available or that Mars must import all of its strategic inputs.
+
+### 9. Human settlement, industrial society, and planetary warming
+
+The legacy path extends beyond a technical outpost into a larger human settlement and civilization, with population centers, advanced manufacturing, economic development, and local institutions. It then describes long-horizon planetary warming and broader terraforming concepts, including orbital solar reflectors, atmospheric aerosols, and surface-albedo modification.
+
+These are distinct but related development goals. The growth of a human settlement, the construction and operation of protected habitats, the expansion of industrial capacity, and planetary-scale environmental engineering need not be one indivisible project. Their timing and relationship should be evaluated against the actual infrastructure, economic demand, environmental model, and available technology.
+
+The archive's warming targets, biological milestones, gas quantities, and claims about the speed or completeness of terraforming are not established values.
+
+## Economic and logistics identity
+
+For this preferred path, Mars's strategic purpose is to become a system-wide industrial and logistics connector:
+
+- **Outer-system to Mars:** aggregate selected resources, materials, and products from the belt and outer-system settlements through viable transport networks.
+- **Mars as a processing and manufacturing center:** refine resources, manufacture advanced materials, build and maintain infrastructure, and support ships and settlements.
+- **Mars to the inner system:** distribute useful materials, manufactured goods, services, and logistics capacity toward inner-system markets and infrastructure.
+- **Two-way network:** Mars also receives inner-system equipment, specialized inputs, people, and trade. It is a hub, not a one-directional export point.
+
+This strategic identity supersedes the archive's narrow description of Mars as primarily a resource consumer. Imports remain necessary, especially during early development and for specialized inputs, but they are not the intended permanent economic identity of Mars in this vision.
+
+The exact trade routes, corporate roles, currencies, depot locations, fleet capacity, and economic balance are not fixed by this page. They should be developed consistently with the wider NPC economy and logistics model.
+
+## What is retained, what is changing, and what remains open
+
+| Area | Documentation treatment |
+|---|---|
+| Mars as an inner/outer-system industrial and logistics hub | Core intent of this optional preferred path |
+| Surface foothold, industrial ISRU, mining, stockpiling | Retain as major development strands; validate scale and details |
+| CNT/composite foundry and advanced manufacturing | Retain as an important industrial/export concept; validate inputs and outputs |
+| Valles Marineris Worldhouse | Retain as a major optional megastructure concept |
+| Magnetosphere, atmospheric enrichment, warming | Retain as long-horizon planetary-engineering concepts; validate prerequisites and assumptions |
+| Phobos/Deimos conversion and assigned roles | Preserve as historical concepts, but actively reconsider the moon strategy |
+| Venus/Titan long-range harvesting | Defer until HLT Mk2/Mk3 and supporting logistics are available |
+| Legacy phase labels, mission IDs, task structures, manifest and profile | Historical organization only; do not treat as current `missions_v2` design |
+| Resource yields, production rates, costs, technology claims, and terraforming numbers | Unvalidated source assumptions; do not promote to game data without review |
+
+## Archive reconciliation notes
+
+The legacy package is a complete long-term plan, but its files contain organizational inconsistencies that must be reconciled if this path is ever rebuilt:
+
+- The README repeats a Phase 1 heading and describes moved or renamed phases, while some JSON filenames and their internal phase labels disagree.
+- The orbital profile focuses on the orbital establishment package and does not represent the full settlement and terraforming program described by the README.
+- The organics assessment appears in the profile but is not consistently represented in its completion conditions.
+- The manifest bundles multiple craft and long-range capabilities that do not establish current fleet availability or early-mission feasibility.
+- The README labels some work as implemented; those labels are statements from the historical package and are not verification of current GalaxyGame code.
+
+Do not resolve these conflicts by trusting a filename, phase number, README heading, or mission ID in isolation. Preserve the underlying concepts and intended relationships, then reconcile the source material against current design decisions when a future implementation effort is authorized.
+
+## Future translation boundary
+
+If this optional path is selected for future implementation, this page—not the legacy archive's old task structure—should be the design starting point. At that time, the plan can be decomposed into `missions_v2` objectives and tasks, with dependencies, parallelizable work, alternative routes, and technology/economic constraints represented in the current system.
+
+That future translation must preserve the strategic intent while allowing the AI Manager to choose among viable options. It must not turn this preferred Mars vision into a mandatory outcome for every system or every NPC development run.
+
+Until that work is explicitly started, this remains a maintained design reference only. No `missions_v2` tasks, mission profiles, blueprints, application code, or runtime behavior are created or implied by this document.
