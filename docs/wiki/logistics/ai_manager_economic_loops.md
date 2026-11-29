@@ -142,6 +142,24 @@ The response must reflect the NPC's role and mandate; NPCs are not all Developme
 
 A negative balance is therefore a signal whose meaning depends on organizational purpose, planned investment, operating performance, and available support. The AI Manager should protect essential survival operations while looking for a sustainable way to improve the organization's position. This is economic decision support, not a detailed debt-collection or banking simulation.
 
+### Development footholds and shared economic viability
+
+**OWNER CLARIFICATION (2026-11-29)**
+
+A Development Corporation's purpose is to establish and maintain a foothold that gives players practical access to a world. Its success should therefore not be judged solely as an isolated, profit-maximizing business. Keeping the foothold viable is in the shared interest of the DC, future player operators, NPC commercial partners, and the wider regional economy.
+
+The foothold creates value beyond its own direct production:
+- **Player access:** Player corporations can lease space and use established facilities rather than build an entire base before beginning operations.
+- **DC revenue:** Leases and paid services—such as power, life support, storage, docking, and other infrastructure—can provide recurring GCC income to offset operating and development costs.
+- **Commercial opportunity:** Logistics, mining, manufacturing, and other for-profit NPCs may invest in or support the DC or its settlement when a functioning foothold enables their own routes, workforce, customers, supply chain, or other commercial interests.
+- **Regional development:** A viable foothold creates a market, supports trade and services, and can make nearby operations more practical.
+
+This support is not limited to grants or non-profit assistance. It may be an ordinary commercial investment, lease, purchase, service contract, or other mutually useful relationship. The supporting NPC's decision should reflect its own mandate and expected strategic or commercial benefit; for-profit status does not rule out supporting infrastructure that it depends on.
+
+Accordingly, AI Manager economic-health decisions should consider the DC's development mandate and the network of organizations and players that benefit from the foothold. A temporary deficit may be justified while access, facilities, customers, and revenue streams are being established. The AI Manager should look at direct revenue, leases, service income, production, operating costs, committed support, and regional dependencies together. A foothold's viability is a shared strategic outcome, not a requirement that every DC activity immediately show a standalone profit.
+
+The specific lease, service-pricing, investment, and support mechanisms—and how their value is represented in the Virtual Ledger—remain OPEN. This records design intent, not an implemented economic system.
+
 ### Existing implementation and design gaps
 
 The current code is built around per-entity, per-currency Financial::Account balances. NPC organizations and colonies can overdraw; Account#transfer_funds moves the recorded balance between accounts and records transactions. Financial::LedgerEntry and VirtualLedgerService provide an additional record of NPC/off-market transfers, including goods-transfer entries. The current implementation therefore has account-balance and transaction-history foundations; it should not be described as having no ledger accounting.
