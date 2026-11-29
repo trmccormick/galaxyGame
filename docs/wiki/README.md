@@ -110,6 +110,7 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [Surface habitat options](infrastructure/surface_habitat_options.md) | Surface habitat thought exercise: dome pressurization, oxygen setup, power gate |
 | [Life-support systems & waste recycling](infrastructure/life_support_systems_and_waste_recycling.md) | Unit-based habitat life support, waste and water recovery, existing processing units, integrated HVAC assumptions, and facility scaling |
 | [Station construction options](engineering/station_construction_options.md) | Options for station build pipelines |
+| [Mars Settlement Development Path](engineering/mars_settlement_development_path.md) | Optional preferred Mars vision: industrial/logistics hub linking inner and outer Sol; legacy concepts retained, moon strategy under reconsideration |
 | [Interstellar communications](engineering/interstellar_communications.md) | Light-speed EM plus store-and-forward relays and physical carriers; portals and wormholes shorten carrier routes, not signal travel time. **Resolved:** historical FTL-communications discrepancy documented. |
 | [Game time and simulation loop](engineering/game_time_and_simulation_loop.md) | Proposed shared game clock, simulation advancement flow, pause/speed behavior, and code gaps |
 | [Unit & Manufacturing blueprints](engineering/unit_and_manufacturing_blueprints.md) | Canonical wiki entry for crafted equipment JSON schemas, build pipelines, and operational data roles (design intent only) |
