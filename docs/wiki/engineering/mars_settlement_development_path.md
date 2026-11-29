@@ -59,6 +59,28 @@ The original planning concerns can still inform a future study, including orbita
 
 This entry records an option for later reference only. It does not create a mission, task list, vehicle blueprint, schedule, or implementation commitment.
 
+### Exploratory asteroid-conversion alternatives for Mars orbital infrastructure
+
+Two retained archive packages explore converting small asteroids or moons into different kinds of orbital facilities. They are useful as **separate facility concepts**, not as evidence that their original tug-based acquisition methods remain viable.
+
+**Orbital propellant depot.** The `asteroid_conversion_orbital_depot` package describes adapting a small asteroid or captured moon into a cryogenic propellant depot. Its conversion concept includes robotic surface assessment and access, interior excavation and reinforcement, utility installation, cryogenic tank modules, automated controls, high-flow refueling ports, pumps, power, and operational testing. The profile's start conditions explicitly allow either tug relocation or direct access, but its selection/relocation task list still specifies an asteroid tug and tug-assisted trajectory execution. This makes the package a useful source for the *depot conversion* concept even if a suitable body is developed in place or a different positioning method is later evaluated.
+
+**Planetary staging and industrial hub.** The separate `asteroid_conversion_planetary_staging_hub` package describes a much larger converted body intended to support manufacturing, research, crew accommodation, cargo handling, mission staging, and orbital traffic management. Its internal development concepts—multiple access points, large cavities, structural reinforcement, industrial utilities, manufacturing/research facilities, and staging systems—may be considered independently of its original heavy-tug relocation plan. The profile and selection/relocation phase explicitly depend on heavy-tug relocation, so that acquisition method is not carried forward as a current option without redesign.
+
+The two packages represent different scales and purposes: a **propellant depot** is a focused logistics facility, while a **planetary staging hub** is a much larger industrial and operational center. They should not be collapsed into one design or assumed to be sequential upgrades of the same body. A body already in a useful orbit could potentially be assessed for either role; alternatively, Atlas-style propulsion installed on a target body could be studied as a separate way to reposition a candidate before conversion. Neither path is selected.
+
+The planetary-staging archive includes Venus-specific assumptions such as a 65 MW solar target and Venus-proximity optimization, as well as a 200-person crew-capacity target and large industrial quantities. Those values are historical scenario parameters, not Mars requirements or validated facility specifications. Likewise, the orbital-depot package's 120-day estimate, tank count, pump count, and other quantities are archive assumptions only. The packages' environmental-compatibility labels (including Phobos-like or Deimos-like bodies) identify intended template applicability; they do not establish that either actual Martian moon is suitable for every proposed conversion.
+
+For Mars, these archives broaden the options to evaluate alongside the Atlas repositioning concept:
+- Develop an existing moon or asteroid in its current orbit if its location and physical properties support the intended facility.
+- Evaluate a propellant-depot conversion as a focused logistics foothold.
+- Evaluate a larger industrial/staging conversion as a distinct, more demanding facility concept.
+- If repositioning is useful, study Atlas target-installed propulsion separately from the facility conversion work.
+
+The historical Phobos/Deimos repositioning package itself contains a useful orbital-mechanics analysis task, but its second planning task is tug-formation assembly and all three execution tasks require an `asteroid_relocation_tug`. The orbital analysis objective can inform later study; the tug-specific assembly, capture, and thrust execution steps are not current Atlas instructions. The destination orbits, maneuver feasibility, body suitability, conversion scale, and relationship between any depot and larger hub remain open.
+
+These are exploratory references only. They do not establish that either moon should be moved, that both moons should be converted, or that Mars must build either facility. No mission/task definitions, vehicle blueprints, or implementation requirements are created by recording these concepts.
+
 ### 2. Scientific assessment and surface foothold
 
 The archive includes a legacy-organics assessment covering Gale Crater, Jezero Crater, and Valles Marineris, alongside precursor assessment of potential surface settlement locations.
