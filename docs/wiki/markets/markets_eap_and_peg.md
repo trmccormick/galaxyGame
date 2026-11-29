@@ -72,7 +72,7 @@ gcc_minimum_block_reward     => 1
 
 ### Owner-confirmed pricing intent
 
-The blueprint/catalog record is the source of the **estimated Earth spot price** for the item or material. That estimate is the Earth-side anchor input; EAP is then calculated for the destination location. The estimate is reference data, not a settlement import fee and not a precomputed destination price.
+The relevant material/catalog record or blueprint record is the source of the **estimated Earth spot price** for an item or material, depending on what is being shipped. That estimate is the Earth-side anchor input; EAP is then calculated for the destination location. The estimate is reference data, not a settlement import fee and not a precomputed destination price. EAP is an import-equivalent reference, not a mandatory valuation for goods produced locally.
 
 ```
 EAP(destination) =
@@ -86,7 +86,7 @@ The intended data coverage is broad: provide an estimated Earth spot price for m
 
 For a material commodity such as liquid oxygen (LOX), the material record itself should carry the estimated Earth spot price used when calculating EAP for LOX shipments. A blueprint for a manufactured item may carry a finished-product estimate, or a documented estimate derived from its constituent materials when a suitable finished-product reference is unavailable.
 
-The mass-based valuation is a fallback only when no Earth spot estimate can be obtained. It is not added when an Earth spot estimate exists.
+The mass-based valuation is a fallback only when no Earth spot estimate can be obtained. It is not added when an Earth spot estimate exists. For goods produced locally, the AI Manager may instead use a local production-cost/value estimate; locally sourced materials do not need an EAP merely because they are tradable.
 
 ### Blueprint price data — intended role and open schema questions
 
@@ -153,6 +153,40 @@ The AI Manager dislikes emergency imports and adjusts future long-term planning 
 ### AstroLift Structural Enforcement
 
 AstroLift (the seeded NPC corporation owning the cycler network) enforces EAP structurally across the market: if any seller (player or NPC) prices above EAP, rational buyers will wait for the next AstroLift shipment instead, keeping the market honest regardless of individual seller pricing behavior.
+
+---
+
+## Local Production Valuation — AI Manager Decision Support
+
+**OWNER-CONFIRMED DESIGN DIRECTION**
+
+EAP is useful for evaluating Earth imports, but it should not be the universal pricing basis for locally sourced materials or locally manufactured products. The AI Manager needs a separate local valuation path so it can decide what to offer when buying and what sustainable price to ask when listing goods, including before a meaningful player market exists.
+
+For a locally manufactured product such as a 3D-printed lunar I-beam, a candidate cost basis is:
+
+```
+Unit local production cost =
+  (allocated equipment capital cost over useful life
+   + allocated lifetime maintenance and replacement costs
+   + feedstock and processing costs
+   + energy, consumables, labor/robot operations, and facility overhead)
+  / lifetime saleable output
+```
+
+The equipment investment is amortized across realistic saleable output over its useful production life, not simply divided by calendar years. Maintenance and replacement costs are allocated over the same output basis. Feedstock costs should use the local valuation of the inputs; if those inputs are themselves locally produced, their cost should not automatically be replaced by an Earth EAP.
+
+A local selling-price estimate may add a configured profit margin to unit production cost. Keep **markup** and **profit margin** distinct: for a target margin (m), price = cost / (1 - m); for a markup (u), price = cost × (1 + u). The intended margin policy and allocation details remain OPEN.
+
+### How the AI Manager can use the estimates
+
+- **Listing locally produced goods:** use sustainable local production cost as a reference floor, then consider inventory surplus, demand, market history, competition, and the AI Manager's non-competitive mandate. The cost estimate is not a command to force buyers to pay that price.
+- **Buying locally available goods:** compare the asking price with the item's operational/use value, the cost and time of producing it internally, available inventory, alternative suppliers, and import-equivalent cost where EAP is meaningful. Do not buy solely because an offer is below EAP.
+- **Locally sourced raw materials:** estimate their local extraction/processing economics or useful replacement value. They may be tradable without an Earth reference price and without EAP.
+- **Market transition:** before sufficient transactions exist, use documented cost/value estimates as decision aids. As player activity creates reliable supply-and-demand history, observed local market prices should increasingly inform bids and asks.
+
+These estimates guide the AI Manager's own market decisions; they do not impose prices on player listings. Player participation can change local prices through supply, demand, competition, and actual transactions.
+
+**OPEN:** equipment lifetime/output assumptions, capital and maintenance allocation, feedstock valuation, overhead allocation, margin policy, minimum market-history sample/window, and how the AI Manager balances cost recovery against affordability and its survival mandate. This is design intent, not a claim that a complete local production valuation engine is implemented.
 
 ---
 
