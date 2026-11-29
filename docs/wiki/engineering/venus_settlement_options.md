@@ -189,6 +189,13 @@ The first option is affected by the Tug capability correction: its Phobos/Deimos
 
 The source files contain a sequencing ambiguity worth retaining. The v6 manifest lists early asteroid relocation as an option under the initial orbital-depot phase, but the separate `01a_early_asteroid_relocation.json` says it is triggered after a Venus orbital foothold has already been established and depends on `01_orbital_depot_establishment`. Its stated 225-day survey/capture/relocation/excavation breakdown and 200+ capacity are historical proposal estimates, not current Tug capability or a validated depot design.
 
+The asteroid-relocation proposal is not the only, or necessarily the preferred, way to obtain an orbital station. A station can instead be built from transported components and assembled in Venus orbit. Candidate supply sources include:
+- **Luna:** lunar industry can manufacture structural members, panels, pressure modules, tanks, and other station components for shipment through the developing Sol depot network. This is a natural extension of lunar settlement and orbital-manufacturing capability, but the component catalogue, production scale, and transport economics remain open.
+- **Mars:** if Martian industry develops the ability to manufacture and assemble components in orbit, Mars could become an additional supplier to Venus. This is a future capability option, not an assumption that Mars can supply the initial Venus foothold.
+- **Earth:** Earth-supplied modules and components remain an alternative, particularly for early construction before off-world production is available or economical.
+
+This separates **station construction** from **host-body acquisition**. Relocating an asteroid may still be useful where a suitable body offers valuable feedstock, shielding, or an appropriate host structure, but it is not required simply to create an orbital facility. Conventional modular construction can be evaluated on its own merits. See [Station Construction Options](station_construction_options.md) for broader construction approaches.
+
 The temporary platform proposal describes assembly in Earth orbit, transfer to Venus, and activation. The satellite proposal describes a 6–8 satellite constellation and 90 days of work. The direct-probe proposal describes design, atmospheric entry, and data transmission over 135 days. Their stated task durations, vehicle/unit names, and success conditions remain archive assumptions.
 
 ### Atmospheric harvesting — proposed resource scope
