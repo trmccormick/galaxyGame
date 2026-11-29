@@ -79,6 +79,9 @@ Mars follows the default **orbital-first** pattern (unlike Earth). Phobos and De
 For the Mars settlement script and initial development/testing, reuse the established Luna settlement pattern on **both Phobos and Deimos**. Treat them as two separate moon outposts using the same reusable settlement logic, rather than inventing a Mars-only settlement sequence. This is the implementation and test baseline, not a permanent rule that the live AI Manager must always develop both moons in the same way or at the same time.
 
 - Instantiate the Luna-pattern settlement/outpost independently for Phobos and Deimos, with each moon's actual survey, resource inventory, environment, available sites, and local constraints supplied as inputs.
+- **Site selection must include an enclosure strategy**, not just a mining target. Survey for a suitable natural subsurface void (including a lava tube where one exists), or a surface feature such as a valley or crater that can be enclosed with constructed structures.
+- **Mining may create the settlement void over time.** Excavation associated with resource extraction may produce a usable cavity that can be progressively reinforced, stabilized, sealed, and fitted out for protected operations. The cavity is not automatically safe or habitable: geometry, structural integrity, regolith/rock behavior, radiation and thermal conditions, access, sealing, and life-support requirements must be assessed.
+- The AI Manager should compare adapting a natural enclosure, constructing an enclosure over/within a terrain feature, and developing an excavation-created void. A site may also use a combination, such as an initial surface-protected worksite followed by expansion into a mined cavity.
 - Exercise the same core settlement progression and reusable infrastructure logic on both bodies; do not assume their resources or operating conditions are identical.
 - The test harness may run both outposts to verify that the Luna pattern is reusable across two bodies. The live AI Manager remains free to choose one first, develop both concurrently, develop them sequentially, or defer one according to its scoring.
 - Keep orbital depots and stations as separate infrastructure choices. A moon outpost does not automatically become a depot or station, and early development does not require hollowing or relocation.
@@ -158,6 +161,17 @@ Venus also follows the default **orbital-first** pattern. It has no useful nativ
 | **Depot / station** | Permanent nodes; receive transferred gear; depot especially important for cycler refueling once seeded. |
 
 ---
+
+### Enclosure and excavation choices within the Luna-pattern baseline
+
+The reusable Luna settlement pattern should treat the protected operating volume as a site-dependent choice:
+
+1. Adapt a suitable natural subsurface void, if survey identifies one.
+2. Enclose a suitable surface feature, such as a valley or crater, using engineered structures.
+3. Develop a usable void progressively through mining and excavation, then reinforce, stabilize, seal, and fit it out as appropriate.
+4. Combine these approaches where an initial protected worksite can support later excavation and expansion.
+
+The AI Manager's site and method scoring should consider usable volume and geometry, geological/structural stability, excavation yield and by-product value, reinforcement and sealing requirements, access and material-handling routes, environmental protection, construction energy and time, and whether the excavation can serve both production and settlement needs. The existence of a cavity must not be treated as proof that it is suitable for occupancy.
 
 ## Mars Development Scoring: Alternatives and Trade-offs
 
