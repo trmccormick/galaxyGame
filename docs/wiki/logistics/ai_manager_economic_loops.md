@@ -20,7 +20,7 @@ Where older material is still valid it is brought forward. Where the new brainst
 2. Its primary mandate is to **keep the base alive** (life support, structural integrity, basic services).
 3. Player capital (taxes, docking fees, portal tolls) is the preferred fuel for discretionary activity. In the absence of player activity the AI Manager falls back to self-reliance.
 4. The same loops run in the pre-player phase and during isolation (e.g. Eden disconnect). There is no special “player-present” code path required for basic survival.
-5. **Local production preferred over importing finished bulk.** Prefer importing equipment/tech and producing locally over long-transit import of consumables and feedstock when local production is viable. EAP still caps what is paid for imports; it does not override the preference to onshore production.
+5. **Local production preferred over importing finished bulk.** Prefer importing equipment/tech and producing locally over long-transit import of consumables and feedstock when local production is viable. EAP is an import-equivalent reference for Earth-sourced goods; it is not the required pricing basis for locally sourced materials or locally manufactured products.
 
 ---
 
@@ -67,6 +67,27 @@ This 80/90 band is the accepted bootstrap seed (Luna and similar early hubs). It
 The AI Manager will **not** pay above EAP under normal conditions. Emergency override remains the only exception (see markets EAP page and escalation ladder).
 
 Buy orders remain **demand-driven**. The AI Manager only posts a buy order for the quantity needed to reach its target stockpile buffer. Once the buffer is met the order is removed or reduced to daily consumption.
+
+---
+
+## Local Production Cost and Market Decisions
+
+**OWNER-CONFIRMED DESIGN DIRECTION**
+
+The AI Manager needs valuation options for both buying and listing goods so its operations remain economically viable. EAP remains useful for Earth-import comparisons, but locally sourced materials and locally manufactured products may have no meaningful Earth spot price and should not be forced through EAP.
+
+For a locally manufactured item such as a 3D-printed lunar I-beam, estimate unit production cost by allocating equipment investment across its useful lifetime saleable output, then including maintenance and replacement costs, feedstock, energy, consumables, labor/robot operations, and appropriate facility overhead. A local selling-price estimate may include a profit margin. Keep margin distinct from markup: target margin (m) implies price = cost / (1 - (m)); markup (u) implies price = cost × (1 + (u)).
+
+For locally sourced raw materials, use an estimate of extraction and processing cost or a defensible local replacement/use value. A locally produced input should carry its local cost basis into downstream manufacturing rather than automatically inheriting an Earth EAP. Avoid double-counting feedstock when calculating a finished product.
+
+### AI Manager use
+
+- **When listing:** use local unit cost as a sustainability reference, then account for stockpile needs, surplus, demand, competition, market history, and the AI Manager's non-competitive role. Cost is a reference, not a guaranteed market-clearing price.
+- **When buying:** compare the asking price with operational value, internal production cost and delay, available inventory, alternative suppliers, and EAP where an Earth import is a realistic alternative.
+- **When no market history exists:** use documented cost/value estimates as initial decision aids.
+- **As players participate:** let actual local transactions, supply, demand, and competition increasingly determine local prices. These estimates do not control player listing prices.
+
+Equipment lifetime/output, capital and maintenance allocation, input valuation, overhead, margin policy, and market-history sufficiency remain OPEN. This is intended decision support, not a claim that a complete local valuation engine exists in code.
 
 ---
 
