@@ -76,20 +76,26 @@ The blueprint/catalog record is the source of the **estimated Earth spot price**
 
 ```
 EAP(destination) =
-  (blueprint Earth spot estimate
-   × applicable refining/processing adjustment
-   × applicable USD→GCC conversion)
+  Earth spot price (USD, for the shipped material/product)
   + transport cost to destination
-```
 
-The refining/processing adjustment is included only when the Earth reference and the required delivered product are different grades or processing states. If the blueprint estimate already describes the finished/required product, applying a refining multiplier again would double-count processing. The currency conversion is a unit conversion at the current peg, not an extra economic multiplier.
+The Earth spot price is the Earth-side reference value for the actual material or finished product being shipped. Transport cost is then added to produce the destination-specific EAP. Currency conversion is applied as a denomination conversion where EAP is represented in GCC; it is not an additional economic multiplier.
+
+The intended data coverage is broad: provide an estimated Earth spot price for most tradable materials and products, even where no directly quoted finished-product price is readily available. In those cases, the estimate may be derived from the raw materials in the item's bill of materials or another documented cost basis. The estimate should represent the shipped item's Earth-equivalent value, not add its raw-material value on top of a finished-product value.
+
+For a material commodity such as liquid oxygen (LOX), the material record itself should carry the estimated Earth spot price used when calculating EAP for LOX shipments. A blueprint for a manufactured item may carry a finished-product estimate, or a documented estimate derived from its constituent materials when a suitable finished-product reference is unavailable.
+
+The mass-based valuation is a fallback only when no Earth spot estimate can be obtained. It is not added when an Earth spot estimate exists.
 
 ### Blueprint price data — intended role and open schema questions
 
-- Store an estimated Earth spot price with the relevant blueprint/catalog data, not in operational data and not as a destination-specific EAP.
-- Preserve the price basis: currency, unit (for example per kg or per finished unit), material/product grade, and whether the estimate is raw, refined, or manufactured. A per-unit equipment estimate must not silently be treated as a per-kg commodity price.
-- Record provenance and currency/price observation context where available (source or estimation method, effective date, and confidence/estimate status). These details help distinguish a researched Earth reference from a placeholder.
-- The precise field name, nesting, units for different blueprint classes, and whether a finished-unit estimate or bill-of-materials-derived estimate is authoritative remain OPEN. Do not silently impose a schema in this page.
+- Store an estimated Earth spot price with the relevant material/catalog record or blueprint data, not in operational data and not as a destination-specific EAP.
+- Material commodities such as LOX should have their own estimated Earth spot price in the material record; that value is the Earth-price input when that material is shipped.
+- For manufactured items, use a finished-product Earth estimate where available. Where it is not available, derive an estimate from the item's raw-material bill of materials or another documented cost basis.
+- The estimate must describe the shipped material/product at the relevant unit and grade. Do not add raw-material value again when the finished-product estimate already includes it.
+- Preserve the price basis: currency, unit (for example per kg or per finished unit), material/product grade, and estimate method. A per-unit equipment estimate must not silently be treated as a per-kg commodity price.
+- Record provenance and price context where available (source or estimation method, effective date, and confidence/estimate status).
+- The precise field name, nesting, and exact bill-of-materials cost treatment remain OPEN. Do not silently impose a schema in this page.
 
 ### Verified implementation — current mismatch
 
@@ -100,13 +106,15 @@ The refining/processing adjustment is included only when the Earth reference and
 4. `EconomicConfig.earth_spot_price(id)` from centralized YAML;
 5. a rarity-based inferred fallback.
 
-Therefore, the code has a blueprint/material-data path, but it does **not** yet guarantee that every relevant blueprint supplies the authoritative estimated Earth spot price. The centralized YAML and rarity fallbacks can mask missing blueprint data. The code also applies a refining factor based on material attributes/configuration; its compatibility with a blueprint estimate that already represents a finished product needs review.
+Therefore, the code has a blueprint/material-data path, but it does **not** yet guarantee that every relevant material or product supplies the intended Earth spot estimate. The centralized YAML and rarity fallbacks can mask missing catalog data. The current refining-factor application conflicts with the owner-confirmed simple Earth-price-plus-transport model and must be removed from EAP calculation; do not apply it to an Earth estimate that already represents the shipped material or finished product.
 
 ```ruby
-# Current Tier1PriceModeler calculation
-EAP_GCC = (earth_spot_price_usd * refining_factor) * usd_to_gcc_peg
+# Intended EAP calculation
+EAP_GCC = earth_spot_price_usd * usd_to_gcc_peg
           + transport_cost_GCC
 ```
+
+When no Earth spot estimate can be obtained, the model may use a mass-based valuation plus transport as a fallback. The mass valuation rate and exact fallback policy remain OPEN.
 
 ### EAP and settlement import policy are separate
 
