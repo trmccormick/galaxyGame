@@ -113,7 +113,7 @@ The reusable element is a library of capabilities and lessons, not a mandatory L
    Atlas is the current working direction for relocating Phobos or Deimos. This is distinct from the Tug's smaller-object mission and is not a claim that the Tug's Mk1/Mk2/Mk3 progression can move either moon. Atlas and its moon-integrated propulsion infrastructure require substantial redesign and engineering validation.
 
 7. **One-moon versus two-moon development**  
-   Score developing Phobos first, Deimos first, both in parallel, or one after the other. The settlement-script test baseline exercises the Luna pattern on both moons, but the live AI Manager may choose a different order or leave one undeveloped when resource, transport, cost, risk, or strategic conditions favor that result. Additional cyclers are another capacity option, not an automatic requirement.
+   Score developing Phobos first, Deimos first, both in parallel, or one after the other. There is no fixed two-moon settlement-script baseline. The live AI Manager may choose Phobos first, Deimos first, both in parallel, one after the other, or neither initially when resource, transport, cost, risk, or strategic conditions favor another path. Additional cyclers are another capacity option, not an automatic requirement.
 
 8. **Surface-first**  
    Usually scores poorly against orbital-first default; only when orbital options are blocked or clearly worse.
@@ -125,7 +125,7 @@ Magnetosphere / L1 shield construction remains **independent** of moon relocatio
 
 ### Mars L1 infrastructure sub-options (DIRECTION / OPEN)
 
-**One valid logistics path among others.** A cycler + HLT can deliver equipment and support a lean mining outpost on either or both moons (survey first; hollowing not required), followed by a separate orbital depot and later station/surface development as resources and capacity allow. The settlement-script/testing baseline reuses the Luna pattern on both moons; the live AI Manager scores whether to develop one first, both in parallel, or sequentially. Ranking depends on technology, resource surveys, transport capacity, and the wider system state.
+**One valid logistics path among others.** A cycler + HLT can deliver equipment and support a lean mining outpost on either or both moons (survey first; hollowing not required), followed by a separate orbital depot and later station/surface development as resources and capacity allow. There is no assumed Luna-pattern script for either moon and no requirement to develop both. Ranking depends on Mars-specific objectives, technology, resource surveys, transport capacity, and the wider system state.
 
 * **Compact L1 magnetic shield station (~1–2 MW class).** Early / pre-settlement option: deploy a magnetic dipole station at Mars–Sun L1 before high-throughput atmospheric modification. Primary effect — deflects solar wind, creates protective magnetosheath over the planet, halts atmospheric stripping.
 * **Modular octagonal CNT panel array at the same L1 location** (mid-to-late phase). Later option that can serve dual roles: local power generation for station systems + light reflection / concentration toward the surface. The frame is a standard 100 m class octagonal CNT structure with interchangeable PV or reflector infill and optional embedded solar-wind H₂ capture mesh. Panel geometry, ratios, and specific design parameters are **DIRECTION / design candidate**, not locked.
