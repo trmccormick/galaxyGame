@@ -6,7 +6,7 @@
 
 **Status**: DIRECTION / OPEN (Sol bootstrap ESTABLISHED)  
 **Last Updated**: 2026-11-14  
-**Related**: [Orbital Body Conversion and Positioning Options](orbital_body_conversion_and_positioning_options.md), [artificial_magnetosphere.md](../infrastructure/artificial_magnetosphere.md), [terraforming_options.md](../infrastructure/terraforming_options.md), [propulsion_and_heavy_tug_economy.md](../infrastructure/propulsion_and_heavy_tug_economy.md), [settlement_progression_and_footholds.md](../player/settlement_progression_and_footholds.md), [settlement_ownership_and_governance.md](../player/settlement_ownership_and_governance.md), surface habitat and power pages, AI Manager economic loops
+**Related**: [Venus Industrial Development Options](venus_industrial_development_options.md), [Orbital Body Conversion and Positioning Options](orbital_body_conversion_and_positioning_options.md), [artificial_magnetosphere.md](../infrastructure/artificial_magnetosphere.md), [terraforming_options.md](../infrastructure/terraforming_options.md), [propulsion_and_heavy_tug_economy.md](../infrastructure/propulsion_and_heavy_tug_economy.md), [settlement_progression_and_footholds.md](../player/settlement_progression_and_footholds.md), [settlement_ownership_and_governance.md](../player/settlement_ownership_and_governance.md), surface habitat and power pages, AI Manager economic loops
 
 This page is the wiki home for orbital station and depot construction options. The governing rule is that these are **options** the AI Manager evaluates against local mass, fuel, craft class, existing infrastructure, and timeline. Nothing is hard-scripted as the single required path beyond the required Sol bootstrap.
 
@@ -154,16 +154,30 @@ Use that page when evaluating whether a body should be developed in place, reloc
 
 ## Venus Option Set
 
-Venus also follows the default **orbital-first** pattern. It has no useful native large moons in the Phobos/Deimos class, so options collapse to:
+Venus follows an orbital-first and atmospheric-industrial development pattern. It has no useful native large moon in the Phobos/Deimos class in the current design framing. Its industrial network is based on cloud cities / high-altitude platforms, orbital facilities, atmospheric processing, and imported asteroid material. The initial two stations are an establishment foothold, not a fixed final network size.
 
-1. **Local orbital / small-body relocation + hollow + fit-out**  
-   Bring a suitable small body (tug class required for relocation), convert it, and use it as structural core or platform for depot and station. The Mk1 tug's viable relocation scope includes suitable smaller asteroids; a Venus station shell is one example. This does not imply Mk1 can relocate a major moon.
+The Venus options are not limited to creating artificial moons:
 
-2. **Pure orbital assemble / module import**  
-   Build from delivered modules when no suitable body is available or tug capacity is lacking.
+1. **Conventional orbital assembly / module import**  
+   Assemble stations and depots from delivered modules. This avoids dependence on a suitable asteroid host body, at the cost of delivered structural mass and construction logistics.
 
-3. **Surface-to-orbit once local industry exists**  
-   Higher energy cost (gravity well); used after (or in support of) the orbital layer, not as the primary bootstrap.
+2. **Imported asteroid feedstock**  
+   Bring suitable asteroids into the Venusian industrial system for processing into useful materials and products. The asteroid is a material source; it does not have to become a permanent station shell.
+
+3. **Small-body relocation and conversion**  
+   A suitable smaller asteroid may be relocated by an Asteroid Relocation Tug operating within its actual capability, then assessed and converted into a station shell, depot, storage node, or industrial platform. This preserves a possible role for the Mk1 Tug without reviving the frozen Phobos/Deimos-sized target claims or treating historical performance figures as validated.
+
+4. **In-place development**  
+   If a suitable body is already in a useful orbit or can be accessed without major relocation, assess and develop it in place. No specific Venusian host body or orbit is established by this option.
+
+5. **Cloud-city and orbital network expansion**  
+   Add atmospheric platforms and conventional orbital facilities as production, storage, traffic, maintenance, and customer needs justify them. A fixed artificial-moon network is not a prerequisite for Venus's industrial role.
+
+The frozen Tug documents' **Venus Artificial Moon Network**—a first Phobos/Deimos-sized asteroid followed by a three-to-five-body network—is retained as a historical facility-network concept only. Its target masses, mission durations, fuel, costs, ROI, and depot capacities are not validated specifications or current Tug capabilities. The useful facility functions (processing, storage, crew support, logistics, research) may be provided by other facility types or distributed across the Venusian network.
+
+Atlas is not an automatic replacement for the old Venus Tug concept. Atlas is a separate exploratory whole-moon relocation architecture; Venus's current design does not identify a suitable large target body or require such a relocation.
+
+Venus industrial development does not depend on surface mines, surface factories, or routine surface access. Its atmospheric and orbital facilities, imported solid feedstock, and logistics links are the intended foundation. For the maintained overview and source caveats, see [Venus Industrial Development Options](venus_industrial_development_options.md).
 
 **Targets at Venus** are ordinary industrial infrastructure (orbital propellant/volatile depot, staging / manufacturing station, mass-driver support, etc.). These are **not** Artificial Wormhole Stations (AWS). AWS is a separate, later-gated system.
 
