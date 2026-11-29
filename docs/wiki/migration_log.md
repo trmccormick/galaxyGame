@@ -1,3 +1,13 @@
+### 2026-11-29 — Harvest archived Mars settlement package
+
+Reviewed the uploaded `mars_settlement.zip` archive, including the orbital mission profile and manifest, Phobos/Deimos conversion and station/depot tasks, Mars surface outposts, ISRU/tank farms, advanced mining, CNT foundry, Worldhouse construction, atmospheric enrichment, gateway shielding, human settlement, warming, and the Mars moon resource analysis.
+
+Expanded [Station Construction Options](engineering/station_construction_options.md) with a historical-options section. Retained the archive's Phobos hybrid-station / Deimos fuel-depot concept, Noctis Labyrinthus precursor and protected outpost, Valles Marineris Worldhouse, CNT foundry, legacy-organics survey, and long-range atmospheric/terraforming programs as candidate concepts—not required mission steps or approved implementation details.
+
+Recorded source-quality caveats: the archive's README phase labels and ordering are inconsistent; several JSON internal filename fields do not match their file names; the orbital profile's phase list and success conditions do not align; the profile covers only the orbital setup while the README describes a much larger track; and the resource analysis contains unverified body-composition and yield assumptions. The manifest also bundles Mars/Titan harvesters, multiple relocation tugs, and Ceres/Belt support that do not establish early-Mars capability or availability.
+
+No archived mission files were modified, and no application code, blueprints, mission definitions, or runtime behavior changed. The archive was used only as a historical source for wiki design options and caveats.
+
 ### 2026-11-29 — Mars-specific settlement direction and optional Martian Ascension storyline
 
 Updated [Station Construction Options](engineering/station_construction_options.md) to clarify that Mars is not a copy of the Luna settlement mission. Lunar experience may contribute reusable capabilities—survey, robotic deployment, power/comms, excavation, protected-volume preparation, ISRU, and logistics—but Mars requires its own mission sequence, equipment package, site selection, and priorities. Removed the former test-baseline wording that assumed the Luna pattern would be instantiated on both Phobos and Deimos. Phobos, Deimos, Mars orbit, and the surface are evaluated independently; the AI Manager may choose or combine options. Updated the Mars L1 sub-option and scoring examples accordingly.
