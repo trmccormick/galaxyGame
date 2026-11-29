@@ -78,6 +78,7 @@ The blueprint/catalog record is the source of the **estimated Earth spot price**
 EAP(destination) =
   Earth spot price (USD, for the shipped material/product)
   + transport cost to destination
+```
 
 The Earth spot price is the Earth-side reference value for the actual material or finished product being shipped. Transport cost is then added to produce the destination-specific EAP. Currency conversion is applied as a denomination conversion where EAP is represented in GCC; it is not an additional economic multiplier.
 
@@ -123,7 +124,7 @@ EAP is the location-specific Earth-reference-plus-transport benchmark. A settlem
 The intended separation is:
 
 - **Blueprint/catalog:** estimated Earth spot price and its basis.
-- **EAP calculation:** applicable processing adjustment, currency conversion, and transport to the destination.
+- **EAP calculation:** Earth spot price for the shipped item, currency denomination conversion where needed, and transport to the destination.
 - **Settlement/colony policy:** whether an import fee applies and its configured rule/value.
 - **Authority:** the player, Admin, or AI Manager may configure the policy where their permissions and delegated authority allow. Exact authority boundaries remain OPEN.
 
@@ -134,7 +135,7 @@ A settlement fee may affect the final amount charged to an importer, but it shou
 | Property | Detail | Code / intent status |
 |----------|--------|----------------------|
 | Location-dependent | Transport cost varies by route/destination; EAP is calculated for the requested destination. | `Tier1PriceModeler` accepts `destination:` |
-| Blueprint/catalog-dependent | Earth spot estimate belongs with the blueprint/catalog price data. | Owner-confirmed intent; current model has blueprint/material lookup plus legacy/config fallbacks |
+| Material/catalog-dependent | Earth spot estimate belongs with the material record or blueprint/catalog price data for the shipped item. | Owner-confirmed intent; current model has blueprint/material lookup plus legacy/config fallbacks |
 | Unit- and grade-aware | Price basis must retain its unit and product/processing grade. | Required design constraint; schema remains OPEN |
 | Dynamically destination-calculated | EAP is derived for the destination; an order-time snapshot may be retained for audit. | `Tier1PriceModeler`; verify snapshot persistence path |
 | Settlement import fee | Separate configurable settlement policy, not blueprint or operational data. | Owner-confirmed intent; policy implementation not established |
