@@ -49,6 +49,14 @@ The same authoritative simulation data may need different presentations for diff
 
 These are different workflows and information needs, not merely different permission levels. Respect the established boundaries among Player views, Admin workspaces, and the simulation and operational systems behind them.
 
+The three interface/tooling boundaries are deliberate:
+
+- **Player UI** is the normal game experience and exposes only player-authorized actions in the player's operating context.
+- **Admin UI** is an in-application product surface for authorized administration, NPC/world operations, simulation supervision, and supported configuration/tuning. It is not synonymous with a developer console.
+- **Developer tools** remain separate from the application UI and support code development, RSpec verification, Rake experiments, diagnostics, and lower-level state preservation or recovery.
+
+A capability being useful during development does not automatically make it a Developer tool: repeated operational inspection, configuration, supervision, and tuning may belong in Admin when designed as supported application workflows. Conversely, RSpec, arbitrary Rake execution, code patching, and technical debugging do not become Admin features merely because they exercise the same simulation.
+
 ### Reusable presentation techniques to consider
 
 The following are useful design techniques to evaluate as individual views and workflows are developed. They are principles and options, not mandatory controls or finalized layouts:
@@ -126,7 +134,7 @@ This research and reuse practice is intended to help GalaxyGame make informed ch
 
 ## Change History
 
-- **2026-11-23** — Clarified that NPC and player-directed autonomous operations use one shared AI Manager; recorded the distinct sources of direction, asset scope, delegated authority, and task provenance in the AI Manager design and Admin UI documentation.
+- **2026-11-28** — Clarified the three separate surfaces: Player UI, in-application Admin UI for supported simulation administration/testing/tuning, and external Developer tools for RSpec, Rake experiments, code debugging, and low-level operations.\n- **2026-11-23** — Clarified that NPC and player-directed autonomous operations use one shared AI Manager; recorded the distinct sources of direction, asset scope, delegated authority, and task provenance in the AI Manager design and Admin UI documentation.
 - **2026-11-23** — Added [Mission Profiles, Templates, Tasks, and Execution](07_mission_profiles_tasks_and_execution.md): shared Admin/Player views, Admin-managed task/template libraries, template-first Player profile cloning, custom JSON editing, task reuse by reference, body/site selection, survey prerequisites, and operational mission oversight.
 
 - **2026-11-04** — Created the UI & Experience section as the home for Galaxy Game interface design intent.

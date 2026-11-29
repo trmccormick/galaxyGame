@@ -1,5 +1,5 @@
 > **Wiki section:** UI & Experience · **Status:** Established dashboard separation; individual workspaces and layouts remain DIRECTION / OPEN  
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-11-28
 
 # Admin Dashboard and AI Manager
 
@@ -21,6 +21,36 @@ The dashboards have distinct entry points, navigation, audience context, and aut
 A player may be allowed to operate a business or owned assets at an NPC foothold, but that does not give the player control of the NPC settlement or its shared infrastructure. Conversely, Admin authority over NPC bases does not imply operational authority over player bases.
 
 Admin also has genuinely administrative-only workspaces, including shared Task and Mission Template Library management, global operational monitoring, configuration, diagnostics, and application administration. Those do not need Player duplicates.
+
+### Admin UI is not Developer tooling — ESTABLISHED INTENT (2026-11-28)
+
+The Admin Dashboard is an intentional, in-application product interface for authorized administration of the running GalaxyGame application and its simulated universe. It is not merely a developer console, and it must not be reduced to a collection of debugging tools. Admin capabilities are part of the application even when they support testing, tuning, or supervising simulation behavior.
+
+Keep three distinct surfaces and purposes:
+
+- **Player UI:** normal participation in the shared universe. Players manage their own bases, assets, businesses, and authorized objectives through the Player views and contexts. They do not receive global simulation-speed, pause, or manual time-jump controls.
+- **Admin UI:** application-integrated administrative workspaces. Authorized Admins inspect and manage NPC-controlled bases and world/simulation systems, configure and tune supported operational behavior, supervise pre-player universe buildout, and inspect results. Admin controls must use the application's real services, authorization, validation, and persistence; the UI must not duplicate simulation logic.
+- **Developer tools:** separate tools used to develop, patch, test, diagnose, and debug the codebase. RSpec, Rake experiments, developer scripts, direct database inspection, and low-level backup/restore utilities belong to this development workflow unless a deliberate, safe administrative capability is separately designed into the application. Developer tools are not an extra Admin permission tier.
+
+Some underlying simulation capabilities may be exercised by both Admin workflows and developer experiments, but that overlap does not merge the interfaces or their purposes. In particular, a Rake experiment is not an Admin screen, and an Admin simulation-control workspace is not a substitute for RSpec or developer debugging.
+
+### Admin simulation operations and tuning
+
+The Admin UI should provide supported in-application workflows for the administrative tasks that need repeated inspection, supervision, and tuning. The intended capability set includes:
+
+- Inspect current simulation time, run state, and relevant subsystem progress.
+- Start, pause, resume, and adjust pre-player simulation advancement within authorized operational limits.
+- Request explicit pre-player time advancement/time skips and show progress, completion, errors, and resulting state.
+- Inspect AI Manager objectives, decisions, priorities, selected work, mission progress, resource flows, settlement condition, failures, and outcomes.
+- Configure and tune exposed Admin-owned simulation and AI Manager settings, with clear indication of the active configuration and the consequences of changes.
+- Supervise NPC/world buildout and intervene through supported administrative actions when required.
+- Inspect historical results and compare the current state with saved or selected baselines where supported.
+
+These controls must operate the authoritative simulation through application services. A time skip must process the elapsed interval through the coordinated simulation path and all participating systems; it must not merely change the displayed date or stored clock. The UI should report what was actually processed and persisted rather than imply success from a submitted request.
+
+This does **not** mean every developer experiment or low-level operation belongs in Admin. RSpec execution, arbitrary Rake task invocation, code patching, stack-level debugging, unrestricted database editing, and developer-only snapshot manipulation remain outside the Admin UI unless a separate owner-approved application requirement is established. Database snapshots/backups are a developer-side means of preserving, restoring, or branching pre-player simulation states; a user-facing Admin snapshot workflow is not established by this decision.
+
+The pre-player controls are for building, observing, testing, and tuning the AI-managed universe before player access. They are not player-facing speed controls and do not grant an Admin the ability to alter the shared post-Snap player-universe clock at will. See [Game Time and Simulation Loop](../engineering/game_time_and_simulation_loop.md) and [AI Manager & Autonomous Coordinators](../services/ai_manager.md).
 
 AI Manager is a major workspace within Admin for system-wide supervision and shared-library administration. Players use the same underlying AI Manager capabilities through a Player-scoped control surface for their own objectives, policies, missions, and assets. It is one autonomous-management system, not separate NPC and Player implementations.
 

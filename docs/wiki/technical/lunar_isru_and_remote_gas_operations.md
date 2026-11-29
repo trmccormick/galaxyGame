@@ -18,7 +18,7 @@ Luna is the first complete operational benchmark for the settlement simulation a
 
 - Surface construction, power, life support, storage, maintenance, and production.
 - Earth-side procurement and resupply, including shipment timing and available USD.
-- Remote atmospheric harvesting and delivery, including Venus-derived gas supplies (deferred for the initial test profile; scored as a later option).
+- Remote atmospheric harvesting and delivery (Venus/Titan-derived gas) as a **later scored option** for the initial test profile; early CH₄/N₂ prefer Earth imports (see Initial test profile below and [Skimmers & mixed volatiles](../logistics/skimmer_and_mixed_volatiles.md)).
 - Fuel production, storage, consumption, and transport loops.
 - Crew survival and continuity during delays, equipment failures, and shortages.
 - Revenue and available cash sufficient to pay for purchases; the AI Manager must not assume unlimited funds.
@@ -46,17 +46,48 @@ Rake scripts and integration tests are development/validation instruments. They 
 
 The L1 and near-LEO depots are separate required milestones with distinct roles; references that combine them, reverse their order, or place shipyards before the second depot are stale relative to this owner-confirmed progression. The exact build plans, task combinations, concurrency, costs, yields, and schedules remain matters for simulation and operational evaluation.
 
+### Lunar-built orbital materials transport — planned progression
+
+**OWNER-CONFIRMED LOGISTICS REQUIREMENT — 2026-11-28**
+
+The initial Earth-to-Luna cargo system and the later export of Luna-produced materials to orbit are distinct transport requirements.
+
+- **Initial Earth supply:** The HLT Mk1 and its mission-specific variants are initially built on Earth and bring cargo from Earth to support the Luna buildout. The variants reuse the HLT chassis with different fittings; they do not change the HLT's fundamental Earth-origin cargo-transport purpose. The HLT tanker variant is intended to carry gases for depot replenishment.
+- **Lunar industrial transition:** After Luna has established sufficient industrial, manufacturing, maintenance, and spacecraft-support capability, plan a new, purpose-built lunar-constructed transport platform for moving Luna-produced materials and propellant from the lunar surface to orbital destinations.
+- **Dedicated bulk transport:** This lunar-built platform is expected to be substantially larger than the HLT. It is not simply another HLT variant and should not be constrained by the HLT chassis, Earth-landing capability, or Earth-to-Luna cargo mission.
+- **Initial destinations and cargo:** Orbital depots and construction sites are the intended recipients. LOX is an explicit example of lunar-produced cargo; the platform should also support other suitable lunar-produced bulk materials as the industrial base grows.
+- **Manufacturing progression:** The initial purpose of Luna's 3D printers is to support construction and expansion of the lava-tube settlement, producing components such as I-beams, panels, reinforcement, and other settlement structures. As Luna's industrial base grows, that manufacturing capability can expand and transition toward producing components and larger assemblies for orbital construction. This is a progression from building out Luna's own settlement to supplying infrastructure beyond the lunar surface.
+- **Manufactured structures and export:** The larger lunar-built transport platform may carry large or complete printed structural assemblies to orbit, including pieces too large for the HLT Mk1 to transport. This can let Luna manufacture and export substantial orbital-construction elements rather than relying only on small components assembled in orbit. The exact size, degree of completion, and handling method of transported assemblies remain open.
+- **Operating model:** The platform is a space logistics vehicle for lunar exports. It is not intended to land on Earth; it returns to Luna for loading, servicing, and turnaround as its design and operating architecture permit.
+- **Timing:** This capability can be developed after the Luna buildout and before the L1 shipyards are established. It is a bridge between surface industrial production and the later orbital shipbuilding infrastructure, not something that must wait for the L1 shipyards.
+
+This is a planned capability and transport requirement, not an existing blueprint or finalized specification. Vehicle architecture, payload, propulsion, lunar launch/landing interface, loading equipment, turnaround, and economics remain OPEN for mission-driven design. Do not silently assign this role to the HLT Mk1 or the Asteroid Relocation Tug.
+
+#### Propulsion and propellant option — locally produced hydrogen/LOX (PROPOSAL — 2026-11-28)
+
+A possible propulsion direction for the future Luna-built orbital transport fleet is **liquid hydrogen/liquid oxygen (LH₂/LOX)**, using hydrogen and oxygen recovered from locally mined PSR water ice. One potential application is transporting Luna-produced materials and propellant from the lunar surface to the **Earth–Moon L1 Depot**. Locally sourced propellant could reduce the amount of fuel that must first be imported from Earth to support those lunar export deliveries, addressing part of the logistics fuel burden without implying that the entire transport or depot fuel requirement is solved.
+
+- Treat hydrogen/LOX as a **candidate fuel system for suitable Luna-developed transports**, especially the surface-to-orbit/L1 export role, not a universal fuel requirement for every spacecraft.
+- The same lunar water resource can provide both hydrogen and oxygen; LOX may also be produced through other established lunar oxygen-production pathways where suitable.
+- Vehicle design must account for hydrogen's low density, cryogenic storage requirements, insulation, boil-off management, tank volume, and depot/refueling interfaces.
+- The useful fuel balance depends on the actual route, payload, propulsion performance, ascent and transfer requirements, return/turnaround plan, and how much propellant must be retained or replenished at L1 and Luna.
+- Later transport marks could improve or replace propulsion units and/or tank systems as lunar manufacturing and technology advance. A modular upgrade path is a design possibility, not an established Mk1/Mk2/Mk3 specification.
+- Methane/LOX and other propulsion systems remain valid for craft whose mission, storage, performance, or infrastructure requirements favor them.
+
+This is an exploratory owner proposal only. It does not select a final engine, tank architecture, vehicle mark, or fleet-wide standard, and it does not establish that lunar hydrogen production or cryogenic distribution is implemented. Evaluate the option against mission duration, payload, delta-v, storage losses, production capacity, round-trip logistics, and operating economics before committing to a blueprint.
+
+
 ### Initial crew-supported settlement and robotic lava-tube development
 
 **OWNER-CONFIRMED INITIAL DEPLOYMENT INTENT — 2026-11-26**
 
 The initial Luna deployment is planned to establish enough occupied surface capability to support an ISS-scale crew, using multiple inflatable habitation modules and the necessary surface equipment. This is a bootstrap settlement package, not a requirement to finish and pressurize the entire lava tube before people arrive.
 
-The crew is required for the planned initial permanently shadowed region (PSR) water-ice mining activity. Under this operating plan, the crew establishes and supports the mining operation at the lunar site; do not silently replace this with an assumed fully robotic initial mining operation. The exact division of work between crew and machines, crew complement, shift model, mining equipment package, and duration remain open.
+The crew is one possible way to support the planned initial permanently shadowed region (PSR) water-ice mining activity. Under this operating plan, the crew establishes and supports the mining operation at the lunar site; PSR mining can alternatively be pursued by robotic means once infrastructure permits — crew vs robotic for PSR mining remains OPEN.
 
 In parallel, robotic construction continues work on the lava-tube Worldhouse: sealing and progressively developing the larger protected geological volume while the crew occupies the initial habitat modules and conducts the planned surface operations. The inflatable modules and their life-support capability provide the initial occupied settlement; the developing lava tube is the larger environmental structure. These are related but distinct deployment and completion milestones.
 
-The crew's initial occupancy therefore does not depend on completion of the whole Worldhouse. Conversely, the existence of an occupied habitat does not mean the tube has been fully sealed, brought to its target pressure, or composition-conditioned. Robotic construction/sealing and the crew-supported PSR mining operation proceed as parallel workstreams, subject to their actual logistical and safety dependencies.
+The crew's initial occupancy therefore does not depend on completion of the whole Worldhouse. Conversely, the existence of an occupied habitat does not mean the tube has been fully sealed, brought to its target pressure, or composition-conditioned. Robotic construction/sealing and PSR mining proceed as parallel workstreams, subject to their actual logistical and safety dependencies; PSR mining is not a prerequisite for initial occupancy.
 
 ### Luna buildout as a multi-profile experiment
 
@@ -127,7 +158,7 @@ The initial Luna buildout was pivoted toward **permanently shadowed region (PSR)
 
 This water-ice resource path is distinct from the TEU/PVE regolith-processing chain described above; it is not another name for that chain and should not be forced into its unresolved processing order. The intended resource is PSR water ice, with hydrogen recovered for Luna's industrial and fuel requirements. The detailed mining equipment, water handling and separation steps, production rates, storage, transport from PSR sites, and exact integration with the lunar fuel loop remain OPEN pending reconciliation with current unit data and blueprints.
 
-The fuel-loop rationale is specifically to combine this water-derived H₂ with CO₂ available to Luna, enabling local methane production for HLT engine propellant. This lunar production path is distinct from the Titan mission's proposed simple onboard gas separator, which would recover methane/ethane from Titan's atmosphere; the Titan craft would carry additional O₂ because the separator does not supply the matching oxidizer. The early simulation must validate and tune the lunar chain—including water extraction and processing, hydrogen availability, CO₂ supply and conditioning, methane synthesis, oxygen/oxidizer handling, storage, transfer, consumption, and losses—so that the resulting production rate and inventories can sustain the intended craft operations. This is a target for simulation validation, not a claim that the current equipment chain already closes the loop at adequate rates. The PSR path is part of the initial Luna strategy, with deployment expected after humans occupy the initial base; it should not be treated as an already validated production system.
+The fuel-loop rationale is specifically to combine this water-derived H₂ with CO₂ available to Luna, enabling local methane production for HLT engine propellant. This lunar production path is distinct from the Titan mission's proposed simple onboard gas separator, which would recover methane/ethane from Titan's atmosphere; the Titan craft would carry additional O₂ because the separator does not supply the matching oxidizer. When CH₄ is Earth-imported for the initial test profile, PSR water-ice mining is not on the early critical path solely to feed methane synthesis; it remains a later option for local water/H₂/fuel independence and possible methane synthesis from local components. This should be evaluated through simulation rather than treated as an established production requirement.
 
 ## 3. Planetary Umbilical Hub: Routing Concept
 
@@ -156,7 +187,7 @@ For Luna operations, this means:
 - Do not assume a skimmer can produce a gas that its equipment and source atmosphere cannot provide.
 - Do not assume atmospheric harvesting is a substitute for the surface ISRU chain; the two supply paths provide different feedstocks and capabilities.
 
-The current operational benchmark specifically includes Venus atmospheric gas harvesting and its integration with Luna's fuel and supply loops. Craft fuel requirements, payload configuration, turnaround, and return logistics must follow the current craft designs and mission requirements—not the older mission profile's simplified fuel-exchange assumptions.
+The current operational benchmark includes Venus atmospheric gas harvesting and its integration with Luna's fuel and supply loops as a design concept; for the initial test profile, Venus harvesting is deferred and full integration is a later scored option. Craft fuel requirements, payload configuration, turnaround, and return logistics must follow the current craft designs and mission requirements—not the older mission profile's simplified fuel-exchange assumptions.
 
 ### Docking, unloading, and turnaround
 
