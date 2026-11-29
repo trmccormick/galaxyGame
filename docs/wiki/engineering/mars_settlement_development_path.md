@@ -107,6 +107,33 @@ The original path expands from a survival-oriented foothold into a productive in
 
 The important strategic transition is from an outpost dependent on imported supplies to a settlement able to support its own growth and supply other operations. Production rates, resource availability, energy requirements, and storage capacity remain to be reconciled with current game data and unit capabilities.
 
+### Power development and the fusion dependency chain
+
+Early Mars development must be evaluated without assuming that fusion power is already available. Solar generation is weaker at Mars than at Luna, and atmospheric dust, dust accumulation on arrays, and regional or seasonal conditions can reduce dependable output. Mars's roughly 24.6-hour day/night cycle is much shorter than Luna's roughly two-week night, however, so the storage and continuity problem is different rather than uniformly worse. Site conditions, generation mix, storage, backup capacity, transmission, and industrial duty cycle all matter.
+
+The long-term Mars vision includes energy-intensive mining, refining, electrolysis, materials processing, manufacturing, and infrastructure construction. Fusion could eventually support these loads, but it must not be treated as an immediately available utility or as a free technology unlock. Early Mars may not yet possess the industrial base needed to manufacture, maintain, or replace the specialized systems on which a fusion installation depends.
+
+This creates a potential **industrial bootstrap dependency**:
+
+- **Reactor and plant delivery:** the reactor, power-conversion equipment, shielding or containment systems as applicable, controls, cooling/thermal-management equipment, and installation machinery must be transported to Mars or developed through another viable route.
+- **Specialized materials and components:** reactor-specific materials, precision components, electronics, sensors, control systems, and other critical inputs must be available at the required quality. Which materials and consumables are required depends on the eventual reactor design and remains OPEN.
+- **Fuel and operating supply:** the fuel cycle, replenishment requirements, processing equipment, and any breeding or recycling systems must be established for the selected technology. No particular fusion fuel cycle or local Mars resource source is assumed here.
+- **Operations and maintenance:** trained personnel or sufficiently capable automation, diagnostics, repair tools, replacement parts, and safe operating procedures must be available. A reactor that can be delivered but cannot be reliably maintained is not dependable industrial power.
+- **Industrial prerequisites:** mining, refining, precision manufacturing, chemical processing, and logistics may be needed to support some or all of the above. Early Mars may lack these capabilities, creating a circular dependency between fusion-supported growth and the industry needed to support fusion.
+- **Redundancy and resilience:** the AI should account for outages, maintenance intervals, critical spares, backup generation, and the consequences of losing a major power source. One imported reactor should not automatically be treated as an indefinitely reliable foundation.
+
+An imported, externally manufactured fusion plant could still be a way to help bootstrap Mars industry. That is a possible way through the dependency, not proof that the dependency disappears: the AI must account for the cost and availability of the reactor, its supporting systems, its fuel/operating chain, transport, installation, maintenance, and replacement. A locally supported fusion industry is a later capability, not an assumed starting condition.
+
+For future AI Manager evaluation, distinguish at least three states:
+
+1. **Pre-fusion operation:** score sites and proposed industries using the generation, storage, distribution, and backup technologies actually available at that time.
+2. **Imported fusion with external support:** evaluate whether a delivered plant can be installed and operated using imported critical materials, components, fuel-cycle support, expertise, and spares.
+3. **Locally supported fusion:** evaluate whether Mars can manufacture or reliably source critical components and operating inputs, maintain the plant, and replace major systems without a fragile single-source dependency.
+
+The same site or industrial proposal may score differently in each state. A location suitable for mining may not yet support continuous refining or advanced manufacturing. Fusion availability should therefore be assessed against the proposed operation's actual power demand and the maturity of its supporting supply chain, not represented as a universal binary technology flag.
+
+This is an open long-term dependency to research. It does not establish that Mars must develop fusion locally, that fusion is required for every Mars settlement, or that a particular imported reactor design is selected.
+
 ### 4. Advanced mining and material stockpiling
 
 The archive's construction-supporting mining program includes large-scale silica extraction for glazing, iron-bearing material extraction and steel production for structural members, rare-earth and specialty-material sourcing, underground mining networks, and large stockpiles with quality control and preservation.
