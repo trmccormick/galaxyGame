@@ -105,14 +105,29 @@ The current design is closer to a **running corporate credit account** (similar 
 
 The Lunar Development Corporation (LDC) is the founding DC and the central banking organization for the NPC corporate economy. It oversees the Virtual Ledger used by all NPC corporations, including Development Corporations and for-profit NPC corporations.
 
-The Virtual Ledger is shared NPC financial infrastructure; it is not a DC-only facility. The distinction is in organizational mandate and account administration, not in whether an NPC corporation participates:
-- **All NPC corporations** use the Virtual Ledger for their GCC-denominated inter-organization accounting.
-- **LDC** oversees the Virtual Ledger and performs the central bank role for GCC in this setup.
-- **DCs** use the same ledger, but their accounts and activity must be interpreted in light of their development mandate. LDC additionally provides development funding, resources, and support to other DCs.
-- **For-profit NPC corporations** use the same GCC ledger while remaining commercially independent organizations whose transactions, investments, and support decisions reflect their own business interests.
-- **Player corporations** remain outside the NPC corporate ledger structure and participate through ordinary commercial transactions with NPC organizations.
+The Virtual Ledger is shared NPC financial infrastructure, not a DC-only facility. All NPC corporations use it for inter-organization accounting; DCs and for-profit corporations participate under different organizational mandates. The currency architecture must remain extensible rather than hard-coded to two currencies:
+- **All NPC corporations** use the Virtual Ledger. GCC is the central space-economy currency and the normal medium for space-side settlement.
+- **LDC** oversees the Virtual Ledger and performs the central bank role for GCC in this setup. LDC also conducts Earth-facing business and can hold and transact in USD.
+- **DCs** use the same ledger, with their accounts and activity interpreted in light of their development mandate. LDC additionally provides development funding, resources, and support to other DCs.
+- **For-profit NPC corporations** use the same NPC financial infrastructure while remaining commercially independent. Earth-connected corporations may hold both USD and GCC; space-focused corporations may primarily use GCC but are not restricted to it.
+- **Player corporations** are independent market participants, not subsidiaries of the DC structure. Their precise account/settlement relationship to NPC financial services is not established here and should not be assumed.
 
-LDC's banking and ledger-oversight role is specifically for **GCC**. Do not generalize it into authority over USD or every currency used in the wider economy. The exact division between GCC issuance, reserves, account administration, credit policy, and settlement operations remains to be specified; describing LDC as the central GCC bank does not by itself settle those implementation details.
+USD and GCC are the two currencies currently in view, not an architectural limit. Accounts and transactions must identify their currency so additional currencies can be introduced without redesigning the account/ledger foundations. LDC's central-bank and oversight mandate is specifically for GCC; holding or spending USD for Earth-facing operations does not make USD part of the GCC Virtual Ledger or place general USD banking under LDC. Whether USD-denominated NPC transactions are recorded in the same Virtual Ledger, handled through separate currency accounting, or require a distinct settlement path remains OPEN. Do not invent exchange rates, conversion rules, or additional banking behavior for currencies not yet introduced.
+
+The exact division between GCC issuance, reserves, account administration, credit policy, and settlement operations also remains to be specified; describing LDC as the central GCC bank does not by itself settle those implementation details.
+
+### Example — LDC maintains a NASA lunar far-side radio telescope
+
+NASA contracts LDC to maintain a radio telescope in a crater on the lunar far side. This illustrates why LDC must be able to operate across the Earth and space economies without treating USD and GCC as interchangeable:
+
+1. NASA pays LDC in **USD** under the maintenance contract.
+2. LDC uses USD to purchase imported parts, equipment, and supplies from Earth-side vendors.
+3. LDC arranges transport with Astrolift and pays the agreed transportation charge. The payment currency is determined by the contract: it may be USD if Astrolift accepts USD, or GCC if the service is priced and settled in GCC.
+4. LDC records the contract income and each procurement/transport expense in the currency actually used.
+
+If the Astrolift obligation is denominated in GCC, LDC needs an available GCC balance or a separately defined way to obtain GCC; the USD contract revenue must not be silently treated as GCC. If Astrolift accepts USD, that is an ordinary USD commercial payment, not a GCC Virtual Ledger settlement. The exact currency choice, conversion mechanism, and accounting treatment remain open.
+
+This example is an external Earth-funded service contract, not a claim that NASA participates in the NPC Virtual Ledger. It demonstrates LDC's own ability to receive USD, buy Earth imports, and procure space-side services while retaining its separate GCC banking/ledger role.
 
 ### Normal GCC payment and Virtual Ledger credit
 
