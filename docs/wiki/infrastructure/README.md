@@ -2,7 +2,7 @@
 title: Infrastructure — Master Table of Contents
 category: Infrastructure
 status: Active Index
-last_updated: 2026-11-26
+last_updated: 2026-11-29
 ---
 
 # Infrastructure
@@ -91,7 +91,7 @@ Shared technology family for Venus solar-shade functions (optional / progressive
 
 → [`artificial_magnetosphere.md`](./artificial_magnetosphere.md)
 
-L1 magnetic dipole shield design intent for Mars atmospheric retention. Consolidates recovered L1 dipole concept, 3-tier power evolution (Fusion → EM-Core → Wormhole-Stabilized), construction materials, staging, and open quantitative gaps. Prerequisite for high-throughput Venus→Mars mass-driver injection.
+L1 magnetic dipole shield design intent for Mars atmospheric retention. Covers the preferred L1 dipole concept, construction materials, staging, power-source questions, and open quantitative gaps. Exotic Matter is not a magnetosphere power source; the historical “EM-Core” tier remains unresolved terminology. Prerequisite for high-throughput Venus→Mars mass-driver injection.
 
 ---
 
