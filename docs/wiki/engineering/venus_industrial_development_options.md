@@ -24,6 +24,14 @@ The current maintained design direction includes:
 
 Routine surface access, surface mines, and surface factories are not assumed as the basis of Venus's industrial future. The exact locations, facility count, imported asteroid sources, conversion flows, and construction sequence remain OPEN.
 
+### Solar power as an early energy foundation
+
+Venus has a substantially stronger solar resource than Mars and Luna because it is closer to the Sun. This makes solar generation a credible primary power option for early Venus orbital and suitable high-altitude atmospheric facilities; fusion should not be treated as a prerequisite for establishing the ordinary Venus industrial network.
+
+That does not mean solar power is identical or unconstrained at every Venus location. Orbital platforms, cloud-level facilities, and any exceptional surface installation have different illumination, atmospheric attenuation, thermal, deployment, and maintenance conditions. Generation capacity must still be matched to storage, distribution, conversion losses, facility duty cycle, and industrial demand. The long Venus solar day/night cycle also makes platform motion, altitude, latitude, and operating strategy relevant to a specific design.
+
+Fusion may remain a later option for unusually energy-intensive processes, specialized facilities, or resilience, but the current Venus industrial direction does not depend on it. The AI Manager should compare solar-based systems and their actual operating constraints first, while retaining other generation technologies as alternatives where a particular facility justifies them.
+
 ## Orbital infrastructure and imported asteroid options
 
 The industrial network may use several complementary approaches. These are not mutually exclusive and do not require every imported body to become a station.
