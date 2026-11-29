@@ -401,6 +401,24 @@ The `mission_manifest` defines initial deployment state:
 
 ---
 
+## 8.1 Cross-Platform Component Reuse
+
+> **ESTABLISHED INTENT — 2026-11-28**
+
+GalaxyGame uses a shared hardware catalogue across craft, settlements, stations, and other compatible structures. A unit, module, rig, or other component may be designed initially to solve a particular craft's mission or engineering requirement, but that origin does not make the component exclusive to that craft.
+
+- **Design for the mission; engineer for reuse.** A custom component developed for a specialized platform such as Atlas becomes a candidate for the shared catalogue. Other craft, settlements, stations, or structures may use it when their requirements and interfaces are compatible.
+- **Reuse existing hardware where suitable.** Different platforms may have distinct blueprints, dimensions, structural arrangements, and operational configurations while sharing common units, modules, rigs, and component designs.
+- **Custom does not mean craft-exclusive.** A new component may be specialized in capability or scale, but it should not be duplicated merely because another host needs it. Evaluate whether the existing design can serve that host first.
+- **Compatibility remains meaningful.** Reuse is conditional on the host's mounting points, ports, power/data/resource interfaces, structural limits, operating environment, and required performance. A component is not assumed to fit every platform; a larger or modified variant may be justified where the engineering requirements differ.
+- **Keep platform identity separate from equipment identity.** Craft blueprints define the host platform and its available interfaces; operational data defines the installed configuration. Shared hardware does not require different craft to share a chassis or mission role.
+
+The Atlas moon-relocation platform and the smaller Asteroid Relocation Tug illustrate this approach: they remain distinct craft with different mission envelopes, but may draw from the same hardware catalogue and contribute new reusable components to it. The Mining/Industrial Cycler's recorded hardware harmonization with the Atlas Tug is an existing example of cross-platform commonality.
+
+This is an owner-confirmed design principle, not a claim that every proposed component or compatibility relationship is already implemented or validated in code. Specific component interfaces, compatibility rules, and any required variants must be established during engineering.
+
+---
+
 ## 9. Active vs Target Design Map
 
 ### VERIFIED ACTIVE - Fully wired to live code
