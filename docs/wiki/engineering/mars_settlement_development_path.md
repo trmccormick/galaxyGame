@@ -140,7 +140,7 @@ The frozen [Luna Base Establishment mission profile](../../mission_profiles/LUNA
 
 The same profile explicitly marks dedicated He-3 fuel processing as **untested**. It proposes isotope handling, fuel preparation, and high-value storage/containment as facility functions, while warning that an existing uranium-focused reprocessing blueprint is only a structural reference and must not be used as a direct He-3 facility specification. This is a candidate supply-chain input to evaluate if a future Mars reactor uses He-3; it does not establish that Mars itself has a He-3 plant, that all fusion designs use He-3, or that a complete He-3 fuel cycle is available.
 
-The frozen tug and propulsion references also mention helium-3 or deuterium/helium-3 in **fusion propulsion** configurations. Those references concern vehicle propulsion and must not be treated as specifications for stationary settlement reactors. Reactor fuel choice, isotope processing, and the Luna-to-Mars supply route remain OPEN.
+The frozen tug and propulsion references also mention helium-3 or deuterium/helium-3 in **fusion propulsion** configurations. Those references concern vehicle propulsion and must not be treated as specifications for stationary settlement reactors. A separate [Atmospheric Harvesting](../infrastructure/atmospheric_harvesting.md) page sketches a gas-giant hydrogen/He-3 separation stream, but its feed concentrations, separation stages, and estimated yield are explicitly proposed placeholders, not a validated source or processing chain. Keep it as a distinct research option rather than combining it with lunar-regolith TEU recovery. Reactor fuel choice, isotope processing, source selection, and any Luna/outer-system-to-Mars delivery route remain OPEN.
 
 ### Historical volatile-fed chemical power option
 
@@ -170,7 +170,7 @@ The foundry was described as a parallel industrial development strand, not neces
 
 The legacy plan includes an artificial magnetosphere near Mars–Sun L1 as a long-term atmospheric-retention capability. Its role is to reduce atmospheric loss and support later atmosphere-building work.
 
-The source package describes a progression from an initial fusion-powered installation toward later exotic-matter or wormhole-linked upgrades. Those technology tiers and performance figures are historical proposals, not established specifications. The magnetosphere's engineering, power architecture, deployment location, retention performance, maintenance, and relationship to current wormhole technology require separate validation.
+The source package describes a progression from an initial fusion-powered installation toward later “EM-Core” and wormhole-stabilized upgrades. Those technology tiers and performance figures are historical proposals, not established specifications. The owner has clarified that Exotic Matter is reserved for portal and AWS technology, not magnetosphere power; the “EM-Core” term and the wormhole-stabilized tier therefore remain unresolved and must not be interpreted as Exotic Matter-powered shield upgrades. The magnetosphere's engineering, power architecture, deployment location, retention performance, maintenance, and relationship to current wormhole technology require separate validation.
 
 This is a long-horizon planetary-engineering capability, not a prerequisite for the first orbital foothold or initial surface settlement.
 
