@@ -6,7 +6,7 @@
 
 **Status**: DIRECTION / OPEN (Sol bootstrap ESTABLISHED)  
 **Last Updated**: 2026-11-14  
-**Related**: [artificial_magnetosphere.md](../infrastructure/artificial_magnetosphere.md), [terraforming_options.md](../infrastructure/terraforming_options.md), [propulsion_and_heavy_tug_economy.md](../infrastructure/propulsion_and_heavy_tug_economy.md), [settlement_progression_and_footholds.md](../player/settlement_progression_and_footholds.md), [settlement_ownership_and_governance.md](../player/settlement_ownership_and_governance.md), surface habitat and power pages, AI Manager economic loops
+**Related**: [Orbital Body Conversion and Positioning Options](orbital_body_conversion_and_positioning_options.md), [artificial_magnetosphere.md](../infrastructure/artificial_magnetosphere.md), [terraforming_options.md](../infrastructure/terraforming_options.md), [propulsion_and_heavy_tug_economy.md](../infrastructure/propulsion_and_heavy_tug_economy.md), [settlement_progression_and_footholds.md](../player/settlement_progression_and_footholds.md), [settlement_ownership_and_governance.md](../player/settlement_ownership_and_governance.md), surface habitat and power pages, AI Manager economic loops
 
 This page is the wiki home for orbital station and depot construction options. The governing rule is that these are **options** the AI Manager evaluates against local mass, fuel, craft class, existing infrastructure, and timeline. Nothing is hard-scripted as the single required path beyond the required Sol bootstrap.
 
@@ -141,6 +141,14 @@ Magnetosphere / L1 shield construction remains **independent** of moon relocatio
 
 * **Compact L1 magnetic shield station (~1–2 MW class).** Early / pre-settlement option: deploy a magnetic dipole station at Mars–Sun L1 before high-throughput atmospheric modification. Primary effect — deflects solar wind, creates protective magnetosheath over the planet, halts atmospheric stripping.
 * **Modular octagonal CNT panel array at the same L1 location** (mid-to-late phase). Later option that can serve dual roles: local power generation for station systems + light reflection / concentration toward the surface. The frame is a standard 100 m class octagonal CNT structure with interchangeable PV or reflector infill and optional embedded solar-wind H₂ capture mesh. Panel geometry, ratios, and specific design parameters are **DIRECTION / design candidate**, not locked.
+
+---
+
+## Reusable orbital-body conversion reference
+
+The Mars options above are one application of a broader, cross-system design space. The maintained [Orbital Body Conversion and Positioning Options](orbital_body_conversion_and_positioning_options.md) page separates host-body selection, acquisition/positioning, physical conversion, and final facility role. It preserves the historical converted-rock station, propellant-depot, and larger staging-hub concepts without treating their original Tug assumptions, body counts, dimensions, performance figures, or scenario-specific settings as universal.
+
+Use that page when evaluating whether a body should be developed in place, relocated as a suitable smaller object, prepared through staged precursor work, or considered for a distinct Atlas-led whole-moon architecture. The conversion facility may remain a useful option even when its original relocation method is no longer suitable. These concepts may be adapted to other planets and systems, but each target requires its own survey and engineering assessment.
 
 ---
 
