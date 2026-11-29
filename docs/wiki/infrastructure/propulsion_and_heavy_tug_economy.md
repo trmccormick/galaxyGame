@@ -3,7 +3,7 @@
 > **Code Alignment Status:** `DESIGN INTENT`  
 > *Last Audited:* 2026-11-12  
 > *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
-> *Owner clarification updated:* 2026-11-27. Mk1 tug relocation is limited by target-body scale: it can relocate suitable smaller asteroids but cannot relocate Phobos or Deimos as whole moons. Direct-mounted slag drives on those moons are a separate orbital-engineering option, not the Mk1 tug's station-keeping mode. A later Mk2/Mk3 tug may be evaluated for whole-moon relocation. Code implementation remains pending or unverified as of the audit baseline.
+> *Owner clarification updated:* 2026-11-28. The Asteroid Relocation Tug remains the smaller-object relocation craft; the surviving design does not substantiate whole-moon relocation of Phobos or Deimos, although that was part of its original mission intent. Atlas is the working whole-moon relocation seed platform. Atlas establishes construction capability to build propulsion engines directly into and integrate them with the target moon; the moon itself becomes the long-duration propulsion platform. This is not a Tug surface-propulsion mode. Engine architecture and performance remain OPEN. Code implementation remains pending or unverified as of the audit baseline.
 
 This page consolidates all still-valid material about propulsion classes (HLT tiers, tug technology progression) and the heavy-tug economy that operates across the pre-player pipeline, station construction pipeline, Sol system reference, and related pages. It covers what is stated in live wiki sources; gaps are marked **OPEN**.
 
@@ -42,6 +42,24 @@ Unlocks should reflect the capabilities and industrial prerequisites needed to d
 
 **OPEN — exact technology mapping:** The research nodes, technology levels, manufacturing-facility requirements, prerequisites, and unlock order for dedicated carriers, specialized harvesters, and other future spacecraft have not been specified. Do not assign them to particular Technology Levels or research nodes until the technology tree is reviewed and those dependencies are designed. The existing distinction between settlement-wide Technology Level and per-blueprint Mk generation must be preserved; a new spacecraft family is not synonymous with a new Mk generation.
 
+
+---
+
+## Atlas Moon-Relocation Architecture — WORKING DIRECTION (2026-11-28)
+
+Atlas is the seed/construction craft for whole-moon relocation, not a single vehicle carrying a complete engine capable of moving the moon by itself. It arrives at the target, anchors and prepares the site, processes local material, and establishes the manufacturing, power, and installation capability needed to build propulsion engines directly into and integrate them with the moon. The moon then functions as the long-duration propulsion platform.
+
+This unifies the earlier moon-mounted propulsion discussions with the recovered Atlas operational concept: Atlas's industrial equipment and interfaces support on-site construction. The propulsion system is part of the moon's engineered structure rather than a Tug fit or a set of independent Tug-deployed surface modules. The exact relationship between embedded engines, structural mounts, distributed power plants, reaction-mass processing, thermal systems, and control infrastructure is not yet selected.
+
+Reference masses:
+- **Phobos:** 1.0659 × 10¹⁶ kg
+- **Deimos:** 1.4762 × 10¹⁵ kg
+
+Objects around 10¹⁰ kg are small asteroids (roughly 200 m across), not Phobos-sized. The 10¹⁰ kg class must not be used as a substitute for either moon's mass.
+
+The surviving Tug documents contain historical mission claims and numerical examples that are inconsistent with the actual moon masses and the Tug's demonstrated design scale. Treat those claims as legacy errors, not validated Tug capabilities. Atlas itself requires substantial craft redesign, and its integrated propulsion network requires a separate engineering design.
+
+**OPEN:** engine type and count; embedded/integrated geometry; power source and distribution; reaction mass and feed; thermal rejection; thrust vectoring; structural loads; fabrication and installation logistics; commissioning; target orbital change; burn duration; and total mission economics. No specific thrust, power, or engine count is established here.
 
 ---
 
@@ -269,8 +287,10 @@ Fleet scaling follows the required depot and shipyard dependencies.
 Phase 3: Mars-system foothold and orbital infrastructure
   └─ Heavy tugs deploy to Mars system
   └─ In-place moon development and smaller-body tug operations are evaluated separately
-  └─ Direct-mounted Phobos/Deimos slag drives may be selected for gradual orbital adjustment or stabilization
-  └─ Whole-moon relocation is not a Mk1 capability; a later tug generation may be evaluated separately
+  └─ Atlas may be deployed as the seed/construction platform for whole-moon relocation
+  └─ Atlas establishes engines and supporting infrastructure integrated directly into the target moon
+  └─ The moon-integrated propulsion system performs the long-duration relocation burn
+  └─ This Atlas mission is distinct from the Asteroid Relocation Tug; detailed engineering remains OPEN
   └─ HLT-Mk-II fleet (L1 built) operational
 
 Phase 4: Belt Expansion & Asteroid Repositioning
@@ -291,9 +311,9 @@ Phase 4: Belt Expansion & Asteroid Repositioning
 | **OPEN-4** | Cost per tug class (GCC) | Mission cost tables exist in frozen docs but are not yet wiki-validated. |
 | **OPEN-5** | Propulsion technology unlock conditions | Phase 1→2→3 progression described qualitatively; no explicit pre-player phase gates for propulsion tiers. |
 | **OPEN-6** | Heavy Tug radiation exposure model values | Starsim page has **[PROPOSED / PLACEHOLDER]** survival probabilities (~10% unshielded, ~35% Al hull) for 100–500 day transit — not game-validated. |
-| **OPEN-7** | Surface propulsion mode integration | `asteroid_propulsion_module` units for > 10¹⁰ kg targets described in tug guide but not yet integrated into wiki narrative. |
+| **OPEN-7** | Atlas seed-platform and moon-integrated propulsion architecture | Atlas must establish the capability to build propulsion engines and supporting systems directly into/integrated with the target moon. Engine layout, count, thrust, power, reaction mass, thermal rejection, construction sequence, and commissioning remain undefined. |
 | **OPEN-9** | Hybrid tug propulsion and compatible-unit configurations | Modular port compatibility is described, but exact installed fits, supported combinations, and power/propellant interfaces remain to be verified. |
-| **OPEN-10** | Phobos/Deimos-mounted slag-drive implementation | This is a long-term orbital-engineering option; power, installation, slag handling, thrust-vector control, and achievable orbital changes remain OPEN. |
+| **OPEN-10** | Phobos/Deimos mass and moon-relocation performance | Use Phobos = 1.0659 × 10¹⁶ kg and Deimos = 1.4762 × 10¹⁵ kg. A rough thrust/power scale estimate is not a validated design; required burn duration, thrust, engine count, power, and propellant/reaction-mass budgets must be calculated for the selected orbital objective. |
 | **OPEN-8** | Cycler repeat periods and corridor parameters | Pre-player pipeline has a corridor table with **[PROPOSED / PLACEHOLDER]** repeat periods (73 h, 584 h, 26 mo, etc.) — not game-validated. |
 
 ### Resolved: Epstein Drive Purge
