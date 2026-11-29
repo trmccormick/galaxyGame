@@ -183,6 +183,30 @@ This ensures the universe is already alive and has economic history when the fir
 
 ---
 
+## Pre-Player Regional Market Formation and Cycler Trade
+
+**OWNER-CONFIRMED DESIGN DIRECTION**
+
+During the pre-player period, the AI Manager should establish functioning markets through production, purchasing, sales, and trade among NPC settlements and corporations. The objective is not merely to assign initial prices: NPC activity should create supply chains, inventories, trade flows, and transaction history before players arrive.
+
+Markets should be location-aware. Each settlement's economic conditions emerge from the resources and materials available there, its extraction and manufacturing capabilities, its current stockpiles, and its operational and expansion needs. The same material can therefore have different availability and market value at different locations. NPC-to-NPC trades help connect these local economies and reveal where genuine surpluses and shortages exist.
+
+### Cycler role in regional trade
+
+Cyclers provide a way to balance markets between worlds, but their primary economic purpose is to transport finished products and materials that cannot be produced locally (or cannot be produced in sufficient quantity or quality). They should not routinely carry bulk inputs or fuel that a destination can produce economically for itself.
+
+- Prefer local extraction, processing, and manufacturing when viable.
+- Use cyclers to move non-local materials, specialized components, finished goods, and goods needed to cover a real local production shortfall.
+- Use imports to address shortages, bootstrap local capability, or balance uneven regional supply—not as an automatic substitute for local production.
+- Fuel is a major logistics cost. Avoid importing propellant that a location can produce locally at viable cost and scale; import it when local production is unavailable, insufficient, or operationally uneconomic.
+- Cycler capacity and schedules can influence local availability and prices, but should not erase the economic differences between locations.
+
+Pre-player NPC transactions establish the initial market history. Once players arrive, their listings and purchases add competition and demand; actual transactions should increasingly influence local prices. AI Manager cost and value estimates remain decision aids, not controls over player prices.
+
+**OPEN:** trade routing and settlement matching, NPC counterparty selection, shipment scheduling and capacity allocation, transaction-history windows and minimum sample sizes, and the thresholds for choosing local production versus interworld import. This is design intent, not a claim that the full regional trade/cycler economy is implemented.
+
+---
+
 ## LDC Role (Sovereign Mint & Sponsor)
 
 **ESTABLISHED + DIRECTION**
