@@ -1,3 +1,7 @@
+### 2026-11-29 — LDC Earth-funded contracts and extensible currency accounting
+
+Expanded [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md) with the owner's NASA lunar far-side radio telescope example: NASA may pay LDC in USD to maintain a telescope in a lunar crater; LDC uses USD to buy imported parts and supplies from Earth, then contracts Astrolift for transportation. The currency paid to Astrolift depends on the agreement: USD if accepted, or GCC if the transport service is priced and settled in GCC. USD contract revenue cannot be silently treated as GCC, and a GCC-denominated obligation requires available GCC or a separately defined acquisition/settlement mechanism. Clarified that LDC oversees the GCC Virtual Ledger and may also hold and transact in USD for Earth-facing business; USD holdings do not make USD part of the GCC Virtual Ledger or expand LDC's central-bank mandate beyond GCC. Recorded USD and GCC as the two currencies currently in view, not a hard-coded limit: account and transaction records must identify currency, while support for additional currencies should not require redesigning the foundations. Whether USD-denominated NPC transactions use the same Virtual Ledger or a separate accounting/settlement path remains open. No application code, account schema, blueprints, or runtime behavior changed.
+
 > **Wiki section:** Technical · **Status:** living log — one row per source absorbed into the wiki
 
 # Migration Log
