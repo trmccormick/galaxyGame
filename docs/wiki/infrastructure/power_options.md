@@ -70,6 +70,13 @@ The frozen document's references to EM-powered infrastructure are therefore not 
 
 **Unresolved source conflict:** this page currently treats fusion as a longer-term aspirational option, while the frozen energy-progression document calls fusion reliable and understood in its “early colonization” era. The intended technology-era boundary and availability across different settlements require review. The frozen document's broader use of EM as an energy era is not accepted as a settlement-power model.
 
+### Fusion implementation evidence — OPEN
+
+A targeted repository search found no dedicated settlement fusion-reactor blueprint or operational-data specification. The code's `EnergyManagement::POWER_UNIT_TYPES` includes `fusion_reactor`, but the list is explicitly described in its comment as examples to adjust, not a verified reactor registry. A mega-station assembly validation task recommends a `nuclear_reactor_fusion` unit, and a natural-wormhole-anchor operational-data file includes that unit ID; neither establishes a deployable settlement reactor design.
+
+The tug and propulsion references to deuterium/He-3 or fusion drives concern vehicle propulsion and cannot be used as stationary power-plant specifications. Reactor output, fuel cycle, efficiency, thermal rejection, maintenance, specialist components, manufacturing, and operating support remain OPEN. Imported fusion and locally supported fusion must remain distinct capability states in Mars planning.
+
+
 ---
 
 ## Power as a Progression Gate
