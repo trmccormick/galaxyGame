@@ -10,7 +10,7 @@
 
 This page is the wiki home for near-term and longer-term power options that unlock different scales of settlement and surface habitat. High continuous power density is the primary gate for comfortable, large-volume habitats (see the thought exercise in [Surface Habitat Options](surface_habitat_options.md)).
 
-Earlier architecture material contains a broader long-term energy progression that is not fully reconciled with this page's near-term options. The recovered distinction between fusion-era local power and wormhole-derived Exotic Matter for specialized high-energy systems is recorded below as historical design intent; its technology timing and implementation remain OPEN.
+Earlier architecture material contains a broader long-term energy progression that is not fully reconciled with this page's near-term options. The legacy fusion-era statement and the Exotic Matter material are recorded below separately: fusion is a candidate local power technology, while Exotic Matter is a resource used by portal and Artificial Wormhole Station (AWS) technology, not an energy-generation option. Their technology timing and implementation remain OPEN.
 
 ---
 
