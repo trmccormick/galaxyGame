@@ -134,6 +134,16 @@ The same site or industrial proposal may score differently in each state. A loca
 
 This is an open long-term dependency to research. It does not establish that Mars must develop fusion locally, that fusion is required for every Mars settlement, or that a particular imported reactor design is selected.
 
+### Historical volatile-fed chemical power option
+
+The frozen [Planetary Terraforming SOP](../../gameplay/PLANETARY_TERRAFORMING_SOP.md) describes a separate chemical-energy route for Mars: imported Saturnian hydrogen combined with imported Venusian oxygen, producing water and released energy through the reaction
+
+\\[2\\mathrm{H_2} + \\mathrm{O_2} \\rightarrow 2\\mathrm{H_2O} + \\text{energy}\\]
+
+The SOP presents this as a potential high-capacity surface-power and hydration source for lava-tube bases, Worldhouse construction, and Bio-Nursery Dome life support. It is distinct from the same document's Martian Sabatier route, which combines hydrogen with native CO₂ to produce methane and water. Neither route is fusion power.
+
+This remains a **historical option to preserve, not an early-Mars baseline**. The SOP assumes a Saturn-to-inner-system hydrogen supply and Venusian oxygen exports; the source does not specify the power-conversion equipment, efficiency, storage and delivery requirements, operating scale, or how the route competes with local generation and other imports. Current planning defers long-range Venus/Titan harvesting until later HLT capability and supporting depot/tanker/cycler infrastructure exist. The chemical-power route must therefore be re-evaluated against the logistics and industrial capabilities actually available when Mars develops; it is not evidence that this supply chain is already operational or that the AI Manager should assume it.
+
 ### 4. Advanced mining and material stockpiling
 
 The archive's construction-supporting mining program includes large-scale silica extraction for glazing, iron-bearing material extraction and steel production for structural members, rare-earth and specialty-material sourcing, underground mining networks, and large stockpiles with quality control and preservation.
