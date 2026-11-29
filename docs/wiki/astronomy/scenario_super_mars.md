@@ -9,7 +9,7 @@
 
 > **Type:** Test Bench Exploration Scenario
 > **Purpose:** Exercises moonless planetary colonization, asteroid interception mechanics, and orbital base staging constraints under validated spatial and physics constants.
- > **Status:** Historical test-bench reference; use only as a separate hypothetical-world scenario, not as the Sol Mars settlement plan.
+> **Status:** Historical test-bench reference; use only as a separate hypothetical-world scenario, not as the Sol Mars settlement plan.
 
 ---
 
