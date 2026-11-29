@@ -234,6 +234,25 @@ Treat the Virtual Ledger as an early running-balance credit design with partial 
 - What lightweight GCC reserve, credit, and settlement behavior is needed to support those decisions without building a full banking simulation?
 - How should goods and services be represented in transaction history and linked to inventory transfers?
 
+### Current setup review — funding limits, currency boundaries, and settlement gaps
+
+The current design intentionally uses Earth-facing business to help bootstrap the space economy, but Earth revenue is not an unlimited external subsidy. LDC's USD income depends on actual customers, contracts, capacity, and viable delivery costs. Its GCC activity depends on the developing space economy. LDC and other DCs must therefore be assessed against available funds, operating reserves, committed development obligations, and the value of the footholds they support—not treated as having unlimited credit or an automatic Earth bailout.
+
+The initial 1:1 USD/GCC peg makes early cross-economy commerce easier for counterparties that accept both currencies. It does not merge the currencies, make every NPC a dual-currency counterparty, or automatically convert USD contract revenue into GCC. The accounting path must preserve the currency actually received or paid. The unresolved USD-denominated NPC transaction path is especially important because LDC's Earth income and its GCC central-bank role are separate responsibilities.
+
+The code gaps already identified above need a focused review before the running-account design can be treated as operational: the overdraft path has no explicit credit limit in the inspected logic; VirtualLedgerService records audit information but does not implement the complete payment policy; debt reconciliation is skeletal; and the USD settlement method is an empty stub. The exact relationship between account balances, transaction history, ledger entries, liquid GCC transfers, and later settlement must be established without expanding this into a full bilateral banking system unless the simpler model proves insufficient.
+
+**OPEN review questions**
+- What minimum liquid GCC reserve should each NPC retain before an otherwise eligible transaction may use its running Virtual Ledger balance?
+- What lightweight credit/overdraft limits, if any, are needed by organization type, and who authorizes exceptions?
+- What is the intended accounting and settlement path for USD-denominated NPC activity: the same multi-currency account/ledger foundation or a distinct Earth-side path?
+- How are obligations settled when the payer and payee accept different currencies, particularly after the initial peg no longer applies?
+- What reports or indicators let the AI Manager distinguish LDC's available operating capacity from funds already committed to other DCs and footholds?
+- What conditions would justify reducing, pausing, or redirecting LDC support without undermining essential infrastructure or the wider development network?
+
+The long-term possibility that GCC economic activity grows beyond the Earth-side channel is a separate maturity question. It may eventually justify researching removal of the 1:1 peg, but no volume threshold, date, exchange-rate mechanism, or automatic transition is selected here. Treat unpegging as future research, not a current implementation requirement.
+
+
 ## Stockpiles and Target Buffers
 
 **DIRECTION**
@@ -326,19 +345,23 @@ Pre-player NPC transactions establish the initial market history. Once players a
 
 ---
 
-## LDC Role (Sovereign Mint & Sponsor)
+## LDC Role (Founding Development Corporation and GCC Central Bank)
 
-**ESTABLISHED + DIRECTION**
+**OWNER-CONFIRMED ROLE / OPEN OPERATING RULES**
 
-- The Lunar Development Corporation is a non-profit entity whose mandate is human expansion.
-- It acts as the GCC mint. New GCC issuance is conceptually tied to physical infrastructure growth and verified expansion (existing intent).
-- **DIRECTION**: It can seed-fund and underwrite regional Development Corps via Virtual Ledger credit lines and grants.
-- It does not liquidate viable footholds purely for commercial reasons; austerity and export recovery are preferred.
+- The Lunar Development Corporation is the founding non-profit Development Corporation. Its mandate is to establish and sustain the initial foothold and help establish or expand other DCs.
+- LDC is the central banking organization for GCC in the NPC economy and oversees the shared Virtual Ledger used by all NPC corporations, including for-profit NPC corporations. This does not make those corporations LDC subsidiaries.
+- LDC may also conduct Earth-facing business and hold USD. Its USD commercial activity is distinct from its GCC central-bank mandate; it does not make USD part of the GCC Virtual Ledger or place general USD banking under LDC.
+- LDC can support other DCs through funding, resources, equipment, services, or other development assistance. This support is bounded by its available resources, income, commitments, and the wider development plan; it is not an unlimited funding pool.
+- LDC's diversified Earth-facing revenue and its space-side GCC activity can both support its operations and development mandate. See **Virtual Ledger → LDC diversified Earth-facing revenue and development funding** above.
+
+Earlier design notes described LDC as the GCC mint and proposed tying issuance to physical infrastructure growth and verified expansion. That is not sufficient to define the current issuance mechanism. Treat issuance authority, authorization, reserves, supply controls, and the relationship between issuance and economic activity as OPEN until researched and reconciled with the current financial code and owner decisions.
 
 **OPEN**
-- Exact minting rules, inflation controls, and relationship to EAP.
-- Player corporation charter process for receiving LDC development grants.
-- Detailed inter-corp sponsorship dynamics.
+- Exact GCC issuance and authorization rules, reserve policy, and controls on supply.
+- How LDC allocates available resources between its own reserves and operations, existing footholds, and support for other DCs.
+- Player corporation charter process and whether/how player organizations may receive LDC development grants.
+- Detailed inter-corporation sponsorship, investment, and assistance mechanisms.
 
 ---
 
