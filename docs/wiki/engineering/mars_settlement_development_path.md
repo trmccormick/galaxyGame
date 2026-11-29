@@ -45,6 +45,16 @@ These are the archive's original concepts, not settled assignments. **The moon s
 
 Mars access and early settlement do not require full-scale artificial-wormhole capability. The infrastructure must be achievable with the transport, propulsion, construction, and logistics capabilities available at the time.
 
+### Exploratory Phobos/Deimos repositioning with Atlas
+
+The retained historical `mars_phobos_deimos_repositioning` mission package explores repositioning Phobos and Deimos as part of establishing a Mars orbital foothold. Its original execution concept relies on coordinated relocation tugs, capture operations, and subsequent orbital adjustments. This remains useful as a record of the objective and of the planning questions the proposal raised; its tug-based execution assumptions are historical and should not be treated as current vehicle capability.
+
+An alternative worth retaining for future evaluation is adapting the objective to the **Atlas** concept: rather than relying on a tug to capture and push a moon, establish propulsion and supporting infrastructure directly on the target moon so that the moon can perform a long-duration maneuver under its own propulsion. This is an explored architectural option, not a selected mission design or finalized Atlas specification.
+
+The original planning concerns can still inform a future study, including orbital-mechanics assessment, candidate destination-orbit analysis, deployment and construction planning, maneuver monitoring, and post-maneuver orbital-stability verification. Phobos and Deimos should be evaluated independently; the proposal does not require moving both, prescribe a destination orbit, or establish that repositioning is necessary. Whether Atlas infrastructure is built separately on each moon or an initial deployment enables later work on the other is also unresolved.
+
+This entry records an option for later reference only. It does not create a mission, task list, vehicle blueprint, schedule, or implementation commitment.
+
 ### 2. Scientific assessment and surface foothold
 
 The archive includes a legacy-organics assessment covering Gale Crater, Jezero Crater, and Valles Marineris, alongside precursor assessment of potential surface settlement locations.
