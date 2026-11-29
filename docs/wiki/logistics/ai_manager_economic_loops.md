@@ -40,7 +40,7 @@ EAP(destination) = Earth spot price for the shipped material/product + transport
 - Material commodities such as LOX should carry their own estimated Earth spot price in the material record.
 - For manufactured items, use a finished-product estimate where available; otherwise, an estimate may be derived from the raw-material bill of materials or another documented cost basis.
 - The estimate must describe the shipped item. Do not add raw-material value again when it is already included in a finished-product estimate.
-- Add destination transport costs to calculate EAP. Convert USD to GCC as a currency denomination conversion where needed; do not apply a refining/processing multiplier to the Earth estimate.
+- Add destination transport costs to calculate EAP. During the initial 1:1 USD/GCC peg, the same value may be expressed or settled in either currency without a value conversion; record the currency actually used. Do not apply a refining/processing multiplier to the Earth estimate.
 - Use mass-based valuation plus transport only as a fallback when no Earth spot estimate is available. The fallback rate and method remain OPEN.
 
 The AI Manager's intended procurement ceiling is EAP before any separately identified settlement import fee. The exact enforcement path remains subject to code verification.
@@ -112,20 +112,21 @@ The Virtual Ledger is shared NPC financial infrastructure, not a DC-only facilit
 - **For-profit NPC corporations** use the same NPC financial infrastructure while remaining commercially independent. Earth-connected corporations may hold both USD and GCC; space-focused corporations may primarily use GCC but are not restricted to it.
 - **Player corporations** are independent market participants, not subsidiaries of the DC structure. Their precise account/settlement relationship to NPC financial services is not established here and should not be assumed.
 
-USD and GCC are the two currencies currently in view, not an architectural limit. Accounts and transactions must identify their currency so additional currencies can be introduced without redesigning the account/ledger foundations. LDC's central-bank and oversight mandate is specifically for GCC; holding or spending USD for Earth-facing operations does not make USD part of the GCC Virtual Ledger or place general USD banking under LDC. Whether USD-denominated NPC transactions are recorded in the same Virtual Ledger, handled through separate currency accounting, or require a distinct settlement path remains OPEN. Do not invent exchange rates, conversion rules, or additional banking behavior for currencies not yet introduced.
+USD and GCC are the two currencies currently in view, not an architectural limit. Accounts and transactions must identify their currency so additional currencies can be introduced without redesigning the account/ledger foundations. LDC's central-bank and oversight mandate is specifically for GCC; holding or spending USD for Earth-facing operations does not make USD part of the GCC Virtual Ledger or place general USD banking under LDC. During the initial 1:1 GCC/USD peg, an NPC organization that accepts both currencies may settle an obligation in either at the pegged value; no currency conversion is needed to establish equivalent value. The transaction/accounting record still identifies which currency was actually paid or received. Whether USD-denominated NPC transactions are recorded in the same Virtual Ledger or handled through a distinct currency-accounting path remains OPEN. After any future unpeg, exchange-rate valuation and conversion behavior will need separate definition. Do not invent behavior for currencies not yet introduced.
 
 The exact division between GCC issuance, reserves, account administration, credit policy, and settlement operations also remains to be specified; describing LDC as the central GCC bank does not by itself settle those implementation details.
 
 ### Example — LDC maintains a NASA lunar far-side radio telescope
 
-NASA contracts LDC to maintain a radio telescope in a crater on the lunar far side. This illustrates why LDC must be able to operate across the Earth and space economies without treating USD and GCC as interchangeable:
+NASA contracts LDC to maintain a radio telescope in a crater on the lunar far side. This illustrates LDC's ability to operate across the Earth and space economies while using the initial USD/GCC peg for equivalent-value settlement:
 
 1. NASA pays LDC in **USD** under the maintenance contract.
 2. LDC uses USD to purchase imported parts, equipment, and supplies from Earth-side vendors.
-3. LDC arranges transport with Astrolift and pays the agreed transportation charge. The payment currency is determined by the contract: it may be USD if Astrolift accepts USD, or GCC if the service is priced and settled in GCC.
-4. LDC records the contract income and each procurement/transport expense in the currency actually used.
+3. LDC arranges transport with Astrolift, an Earth-based NPC logistics company that is expected to accept both USD and GCC because it operates across the Earth and space economies.
+4. LDC and Astrolift may settle the transport charge in either currency at the initial 1:1 peg. If LDC pays in USD from the NASA contract revenue, no conversion is needed to establish the equivalent GCC value; if it pays in GCC, the same pegged value applies.
+5. Each account and transaction records the currency actually used. The agreed obligation is settled once, not counted as two separate currency amounts.
 
-If the Astrolift obligation is denominated in GCC, LDC needs an available GCC balance or a separately defined way to obtain GCC; the USD contract revenue must not be silently treated as GCC. If Astrolift accepts USD, that is an ordinary USD commercial payment, not a GCC Virtual Ledger settlement. The exact currency choice, conversion mechanism, and accounting treatment remain open.
+The parties' acceptance of both currencies is a commercial settlement choice supported by the initial peg, not a claim that USD becomes part of the GCC Virtual Ledger. Once GCC is unpegged, the parties will need a defined exchange-rate/valuation rule for cross-currency settlement.
 
 This example is an external Earth-funded service contract, not a claim that NASA participates in the NPC Virtual Ledger. It demonstrates LDC's own ability to receive USD, buy Earth imports, and procure space-side services while retaining its separate GCC banking/ledger role.
 
@@ -136,7 +137,7 @@ This example is an external Earth-funded service contract, not a claim that NASA
 - The goods or service still changes hands through the normal inventory and logistics systems. The ledger does not move physical goods or create transport capacity.
 - The transaction retains its agreed value. Deferring GCC settlement does not make the goods or service free, and should not change the transaction price.
 - Virtual Ledger balances accumulate until the organization settles or reduces its outstanding balance through the defined financial process. The ledger is not a new spendable currency and must not mint GCC.
-- GCC remains the normal settlement medium when an organization later has sufficient liquid funds. USD may be relevant to a genuinely Earth-side USD obligation or a supported currency conversion, but must not be silently treated as GCC.
+- GCC remains the normal settlement medium for space-side activity, but an NPC counterparty that accepts both currencies may also accept USD at the initial 1:1 peg to settle an obligation. No value conversion is required while the peg holds; record the currency actually transferred. After unpegging, cross-currency settlement rules must be defined.
 
 ### Example — AstroLift buys LOX at Luna
 
@@ -144,10 +145,10 @@ AstroLift needs LOX from the Luna settlement, while Luna needs AstroLift to tran
 
 1. AstroLift receives the LOX and Luna's inventory is reduced through the normal transfer.
 2. The LOX purchase is valued at the agreed market price.
-3. If AstroLift has sufficient liquid GCC and the transaction uses normal payment, it pays Luna in GCC.
+3. If AstroLift has sufficient liquid funds and the parties accept the currency, it may pay Luna in GCC or USD at the initial 1:1 peg; no conversion is needed to establish equivalent value.
 4. If the transaction uses the Virtual Ledger instead, the value is recorded against the organizations' running account balances; no immediate GCC transfer is required.
 5. The transport service is separately valued and recorded in the same way.
-6. Each organization continues to operate with its accumulated balance. When GCC becomes available, the appropriate account settlement reduces the outstanding balance.
+6. Each organization continues to operate with its accumulated balance. When funds become available, an accepted currency may settle the obligation at the initial peg; the ledger/account records the actual payment currency and reduces the outstanding balance.
 
 The Virtual Ledger therefore supports continuing NPC commerce and deferred financial settlement. It does not require every trade to be represented as a separately managed bilateral loan, invoice, or barter agreement.
 
