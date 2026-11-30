@@ -483,7 +483,7 @@ execute_adapted_mission(adapted_mission) → {
 | Aspect | State |
 |--------|-------|
 | Local production | None online |
-| Pricing engine | Cost-based via `EARTH_COST + transport` at `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00 USD/kg` |
+| Pricing engine | Cost-based via Earth reference + current route/cargo-specific transport; legacy 1320 USD/kg baseline is not a universal rate |
 | GCC/USD peg | Fixed at `GCC_TO_USD_INITIAL = 1.0`, quoted 1:1 in GCC |
 | Warehouse cap | Applies from day one (threshold verified at **0.70** by code) |
 
