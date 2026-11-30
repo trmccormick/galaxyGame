@@ -2,7 +2,7 @@
 
 > **Code Alignment Status:** `DESIGN INTENT`  
 > *Last Audited:* 2026-11-30 
-> *Audit Summary:* DRAFT from an owner and Gemini brainstorm (2026-11-04), written up by Grok and Qwen. Not yet verified against code or frozen docs. Only points marked ESTABLISHED INTENT were stated by the owner.
+> *Audit Summary:* Design-intent page with owner-confirmed economic direction. Market/EAP pricing and selected NPC calculator behavior were rechecked against current code on 2026-11-30; the autonomous NPC market loop, complete buy-side matching, end-to-end AI Manager integration, and full local production valuation remain incomplete or unverified. Virtual Ledger details include owner clarifications from 2026-11-29.
 
 **Status**: DIRECTION (with some ESTABLISHED anchors)  
 **Last Updated**: 2026-11-16 
