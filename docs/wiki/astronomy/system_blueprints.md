@@ -118,6 +118,28 @@ GalaxyGame should have built-in, reusable integrations with two public astronomi
 
 The service endpoints and query protocols reviewed as suitable starting points are SIMBAD TAP (/simbad/sim-tap/sync, with listed mirrors) and NASA Exoplanet Archive TAP (/TAP/sync). The exact mirror/fallback policy, query set, refresh cadence, cache/storage design, normalization schema, and implementation boundaries remain OPEN. This direction does not authorize bulk ingestion or commit to a specific API client architecture.
 
+### Galaxy-scale spatial reference and destination knowledge
+
+**FUTURE DIRECTION / CROSS-SYSTEM DESIGN CONTEXT — 2026-11-29**
+
+StarSim's spatial model and its astronomical data integrations must be able to represent destinations beyond the Milky Way. The Milky Way is the expected primary and more familiar early destination region, but it is not the boundary of the game universe. Other galaxies are valid locations; Andromeda (M31), the nearest large neighboring galaxy, is a useful example of an eventual extragalactic destination. This is a scope requirement for the spatial model, not a commitment to a particular galaxy population, discovery order, or travel capability.
+
+Keep these concepts separate:
+
+- **Astronomical identity and membership:** which star/system or galaxy an object belongs to, based on source data or generated-world identity.
+- **Physical spatial position:** its position in an appropriate real or generated coordinate reference, including frame, epoch, units, uncertainty, and provenance where available.
+- **Knowledge quality:** whether the location is cataloged, inferred, approximately constrained, surveyed, or still unknown. These are useful distinctions for design and presentation, not a finalized status enumeration or schema.
+- **Wormhole topology:** which natural or artificial connections exist between systems. This is a network graph and must not be derived from physical distance, galaxy membership, or map proximity.
+- **AWS destination acquisition:** whether the available spatial solution is sufficiently precise and reliable to target a destination independently. A known system identity or approximate plotted position does not by itself establish that it can be targeted.
+
+The natural Sol–System B connection provides access to the far side and can support surveys that improve positional knowledge of Eden and its surrounding region. Existing data already establishes Eden's Milky Way membership, but the precise real-space location may not yet be adequate for an independent AWS lock. Survey access can improve the solution without guaranteeing that the remaining uncertainty is small enough. The required accuracy, reference frame, and targeting tolerances remain OPEN.
+
+A candidate post-Snap storyline uses System B to prove basic AWS connection operation, Alpha Centauri as a second independently identified nearby target, and further Local Bubble connections to exercise and improve real-space mapping and destination acquisition. Eden can then become independently targetable when its actual position is sufficiently resolved. These examples are optional research/storyline possibilities, not mandatory StarSim generation categories or a fixed technology-tree sequence. See [Portals & AWS](../technical/portals_and_aws.md).
+
+StarSim should provide source-aware spatial information that can be reused by Galaxy View and AWS research rather than creating separate incompatible notions of system location. Generated or uncharted regions without real astronomical anchors remain valid; do not invent a real-world position for them. A wormhole may also connect to a generated region or another galaxy for which no catalog-based real-space anchor is available. Such a destination can still exist in the simulation and network even when its absolute astronomical placement is unknown.
+
+The precise galaxy-scale coordinate model, transformations between local and wider reference frames, source coverage, uncertainty representation, and relationship between StarSim spatial records and AWS targeting remain OPEN. This section establishes the required conceptual separation, not a database schema or implementation task.
+
 ### Game-first plausibility, catalog enrichment, and in-place world refinement
 
 **OWNER-CONFIRMED DESIGN INTENT — 2026-11-25**
