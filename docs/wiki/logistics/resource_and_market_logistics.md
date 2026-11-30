@@ -1,12 +1,12 @@
-> **Wiki section:** Player · **Status:** strong draft with built-in VERIFY flags — prefer this page for market pricing rules
+> **Wiki section:** Logistics · **Status:** legacy implementation notes — reconcile against the canonical market specification
 
 # Resource & Market Logistics — Technical Specification
 > **Code Alignment Status:** `DESIGN INTENT`  
 > *Last Audited:* 2026-11-01  
 > *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
 
-> **STATUS: CANONICAL MARKET INTENT**
-> This page, alongside `market_and_ai_bootstrapping.md`, forms the canonical wiki pair for market logistics, pricing engines, and supply lines. Verify runtime flags against implementation before code changes.
+> **STATUS: SUPPORTING / LEGACY MARKET NOTES**
+> The canonical authority for current market, EAP, autonomous NPC market, and price-discovery intent is [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md). This page retains older implementation notes and code-review findings; where its pricing assumptions conflict with the canonical page, the canonical page governs. Verify runtime flags against implementation before code changes.
 
 > **Cross-link:** For the authoritative pre-player-era logistics routing (Mars cycler hub network, MK1/MK2/MK3 HLT gating, Venus-Luna chemical loop), see **[Station Construction Options](../engineering/station_construction_options.md)**. This page covers player-facing market pricing only.
 
@@ -85,7 +85,7 @@ The expected structure based on design intent:
 ```
 calculate_ask(settlement, resource, supply:)
   1. Check for local production facility → use local cost model if present
-  2. Fall back to Earth import ceiling (INITIAL_TRANSPORTATION_COST_PER_KG)
+  2. Fall back to current delivered Earth alternative (Earth spot estimate + route/cargo-specific transport cost)
   3. Apply scarcity premium if supply is critically low
   4. Return final ask price in GCC
 
