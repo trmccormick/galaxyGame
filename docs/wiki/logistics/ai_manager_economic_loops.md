@@ -8,7 +8,7 @@
 **Last Updated**: 2026-11-16 
 **Related**: [Operational and Economic Feedback Loop](../design/operational_and_economic_feedback_loop.md), [markets_eap_and_peg.md](../markets/markets_eap_and_peg.md), [eap_and_ai_manager_escalation.md](eap_and_ai_manager_escalation.md), [resource_and_market_logistics.md](resource_and_market_logistics.md), [financial_engine.md](financial_engine.md)
 
-This page is the wiki home for how the AI Manager interacts with markets, players, debt, inter-entity transfers, and survival priorities. It harvests and consolidates intent from older design notes while adding the missing austerity and 80/90 band behavior.
+This page is the wiki home for how the AI Manager interacts with markets, players, debt, inter-entity transfers, and survival priorities. It harvests and consolidates intent from older design notes while adding the austerity, settlement funding, and market-participation options.
 
 Where older material is still valid it is brought forward. Where the new brainstorm extends or potentially conflicts with prior notes, the difference is marked for discussion.
 
@@ -23,6 +23,38 @@ Where older material is still valid it is brought forward. Where the new brainst
 5. **Local production preferred over importing finished bulk.** Prefer importing equipment/tech and producing locally over long-transit import of consumables and feedstock when local production is viable. EAP is an import-equivalent reference for Earth-sourced goods; it is not the required pricing basis for locally sourced materials or locally manufactured products.
 
 ---
+
+## Settlement Bootstrap, Funding, and Player Economic Opportunities
+
+**OWNER-CONFIRMED DESIGN INTENT — connected settlement-economy behavior; mechanisms remain open**
+
+The initial settlement must bootstrap itself before players can use it. The settlement is designed with the production and operational capacity to sustain essential functions, produce locally available goods, and maintain its facilities without requiring players. This is its normal baseline capability, not a fallback capability that only exists before player arrival.
+
+A new settlement may use authorized **Virtual Ledger** funding to import initial equipment, goods, and resources needed for bootstrap. That is distinct from ordinary GCC available for market purchases and player payouts. The Virtual Ledger bootstrap facility must not be treated as unlimited routine operating revenue.
+
+Once operating, the settlement must fund its normal financial commitments:
+- It cannot post a buy order unless it has sufficient available GCC to pay for the purchase.
+- It cannot offer a player mission or contract unless it can fund the promised payout.
+- It cannot create payable market or mission obligations beyond its available funds and applicable credit authority.
+- Imports outside the authorized bootstrap process must be reflected in its ongoing finances.
+
+The settlement also needs continuing GCC inflows. NPC production, exports, services, and trade can generate revenue; GCC reserves fund imports, operating expenses, and purchases from players. Player purchases and funded missions/contracts are intended to circulate GCC to players and encourage market activity. They must not be created as unfunded demand.
+
+### NPC self-supply, reserves, and player procurement
+
+NPCs retain their baseline local production and maintenance capacity after players arrive. Where the settlement has the equipment, inputs, capacity, and time to produce a needed good, it should generally use that capability rather than accept an unreasonable player price. Strategic reserves reduce the chance that shortages force emergency purchases. Other NPC suppliers and imports are additional fallbacks when local production is unavailable or insufficient.
+
+This is not an absolute prohibition on high prices. A genuine emergency may justify paying more when a critical need cannot be met through local production, reserves, other NPC suppliers, or timely imports. Emergency purchases should be exceptional and should influence future reserve and supply planning.
+
+When players are available, the AI Manager may buy their goods or services, offer funded work, or redirect its own production capacity to other priorities. If player supply becomes too expensive, unavailable, or unreliable, the settlement can resume that production or use another fallback. NPC self-sufficiency is the foundation that makes player participation an opportunity rather than a dependency.
+
+### GCC, debt, and expansion decisions
+
+Debt load is an input to the AI Manager's decisions, not merely an accounting statistic. Available GCC, income, operating costs, debt and repayment obligations, and reserves should influence how much discretionary expansion the settlement undertakes and which optional services it can provide. Financial strain should make expansion, imports, and services more selective; stronger finances may support additional capacity and player opportunities. Essential life support, safety, and necessary maintenance remain protected.
+
+The connected loop is: production and services support revenue; revenue and authorized bootstrap funding support imports and operations; GCC reserves constrain buy orders and player payouts; debt and financial condition shape discretionary investment and services; and production, procurement, and player activity change the settlement's future supply, revenue, and obligations.
+
+**OPEN:** funding origins and accounting boundaries; Virtual Ledger authorization and limits; reserve targets; treatment of credit and debt; revenue and operating-cost models; emergency purchase criteria; and the decision logic for allocating work between NPC production and player procurement. The 80/90 EAP bands and any particular procurement order remain candidate mechanisms, not locked policy. Do not interpret this page as evidence that the full loop is implemented.
 
 ## Earth Anchor Price (EAP)
 
