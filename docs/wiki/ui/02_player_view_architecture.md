@@ -1,5 +1,5 @@
 > **Wiki section:** UI & Experience · **Status:** Established intent for view boundaries and navigation principles; detailed layouts remain DIRECTION or OPEN  
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-11-29
 
 # Player View Architecture
 
@@ -123,6 +123,24 @@ Keep the following concepts distinct:
 - **Wormhole connectivity:** a travel/network graph independent of physical distance, constellation, and galaxy membership.
 
 For Sol, the constellation context is an angular sky projection as observed from Sol. It is a separate layer/view from the physical Local Bubble neighborhood. Do not draw IAU constellation boundaries as if they were 3D walls or Local Bubble borders. A star system's constellation is determined by its apparent direction from the observing system, not by its 3D proximity to another star.
+
+### Multi-galaxy geography and destination knowledge
+
+**FUTURE NAVIGATION DIRECTION — 2026-11-29**
+
+Galaxy View and the wider navigation model must not be limited to the Milky Way. The Milky Way is the primary and more familiar early spatial context, while other galaxies remain valid destinations and map contexts. Andromeda (M31), the nearest large neighboring galaxy, is a natural example of a much more distant extragalactic region. This does not imply that every such destination is immediately discoverable, targetable, or reachable.
+
+The UI should preserve the existing separation between physical geography and the Wormhole Network:
+
+- Galaxy View presents astronomical positions and spatial context within the selected galaxy or wider extragalactic view, using supported coordinate data and scale-appropriate presentation.
+- The Wormhole Network presents actual natural and artificial connections regardless of physical distance or galaxy membership. A connection between galaxies remains a network edge; it must not be inferred from map proximity.
+- System View remains the local spatial map for navigation inside the selected star system.
+
+The UI should also avoid treating all destination information as equally certain. A system may have a known identity and galaxy membership but only an approximate or incomplete real-space position. It may be surveyed through an existing natural-wormhole route without yet having a sufficiently precise positional solution for an independent AWS connection. Conversely, an AWS connection may exist even where the map's wider astronomical context is incomplete.
+
+Where supported by the underlying data, navigation can distinguish a cataloged or generated identity, known galaxy membership, sourced or inferred position, positional uncertainty/quality, survey coverage, and actual wormhole connectivity. These are conceptual information distinctions, not a finalized set of status badges, database fields, or a requirement to expose every internal confidence value to players. Never invent coordinates or imply that a plotted approximate position is an exact AWS target.
+
+This is relevant to the candidate Sol–System B → Alpha Centauri → Local Bubble expansion → eventual Eden reconnection storyline. StarSim supplies the spatial evidence; AWS uses an adequate destination solution; the UI communicates physical geography and actual network reachability without conflating them. The progression remains a design option, not a fixed map sequence or unlock schedule. See [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md) and [Portals & AWS](../technical/portals_and_aws.md).
 
 ### Real-system catalog and incomplete astronomical data
 
