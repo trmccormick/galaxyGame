@@ -162,14 +162,15 @@ These levers let the same code produce autarkic, ghost, feral, or tomb results d
 
 ## Player Entry and First Contact
 
-**OPEN**
+**OPEN — TIMING AND SEQUENCE NOT LOCKED**
 
-- First-wave players are expected to start in **active, solvent systems** (Sol core and established LDC hubs). Eden's state is unknown and System B is empty (owner, 2026-11-05). Dropping directly into an unknown Eden state is high-risk.
-- Once logistics and capital are established, player corporations can mount expeditions through the new AWS gate.
+- An earlier concept placed first-wave players in **active, solvent systems** (Sol core and established LDC hubs), with Eden as a later expedition destination. That remains a viable option, not a fixed player-start rule.
+- The original story concept also associated the Sol–Eden reopening with player arrival. The exact reconnection time and its relationship to player entry remain open; the two events may be coordinated or separated. Do not assume players must enter directly into Eden, or that Eden must be in a particular condition before player entry.
+- Eden's condition is not a single fixed “unknown” state. It emerges from the AI Manager's actions during isolation and may continue changing as the AI Manager operates and expands the system after reconnection. The regional archetypes above are possible outcomes, including mixed outcomes within the same system.
+- Once the AWS connection is operational, logistics, capital, and expansion can support expeditions and further development in Eden. The AI Manager's priorities and actions help determine how that expansion proceeds and what state the system reaches.
 - **No other traffic is allowed** until the Eden-side WS is converted and operational. Only the tug, EM harvesters, stabilization sats and the cycler carrying the upgrade package may transit during the strain and conversion phase (DIRECTION).
-- Reclamation, salvage, diplomacy with survivor pockets, or pure archaeological recovery become distinct play styles depending on the archetype encountered.
-- Ghost shells and tombs leave physical assets intact; the economic and narrative value is in recovery and restart.
-- The residual pre-Snap EM field becomes a high-value objective once the harvesters are docked and operating from the new AWS.
+- Reclamation, salvage, diplomacy with survivor pockets, or archaeological recovery remain possible activities depending on the actual conditions encountered; they are not prescribed by a fixed archetype.
+- The residual pre-Snap EM field may become a strategic objective once the harvesters are docked and operating from the new AWS.
 
 ---
 
