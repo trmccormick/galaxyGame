@@ -686,6 +686,21 @@ See [Admin and AI Manager Interfaces](03_admin_and_ai_manager.md).
 | [Admin and AI Manager Interfaces](03_admin_and_ai_manager.md) | Admin responsibilities and AI Manager workspace. |
 | [Current UI State and Known Issues](04_current_ui_state_and_known_issues.md) | Dated screenshot observations and implementation status. |
 
+## Mission authoring versus mission storage
+
+**OWNER-CONFIRMED DESIGN DISTINCTION — 2026-11-29**
+
+The `missions_v2` JSON is an example of the intended mission structure and implementation direction; it does not establish that players should author or edit missions as raw JSON. The player-facing experience should make mission creation and management understandable through UI controls and workflows. The game can translate player choices and intent into the internal mission representation.
+
+Keep these concerns distinct while the architecture is developed:
+
+- **Player mission-authoring UI:** Helps players select assets, destinations, objectives, constraints, and desired outcomes without requiring knowledge of internal JSON or task implementation.
+- **Persisted mission data:** A database-backed representation is an option; a JSONB field is one possible storage approach, not a decision. The current `missions_v2` JSON should be treated as an example of structure and intent, not a finalized player-facing format or persistence contract.
+- **Reusable task definitions:** Tasks may continue to be represented as JSON definitions, but that choice is also open. Their representation and lifecycle should support AI Manager use without exposing internal task composition as a requirement for ordinary players.
+- **AI Manager execution:** The AI Manager interprets the accepted mission intent and coordinates available tasks. The UI should not duplicate mission execution logic or create a parallel mission system.
+
+The design goal is for players to express *what they want accomplished* while GalaxyGame manages validation, internal representation, task selection, and execution. Advanced controls may be considered later, but raw JSON authoring is not assumed.
+
 ## Open details
 
 - Final layouts and navigation placement for each context.
