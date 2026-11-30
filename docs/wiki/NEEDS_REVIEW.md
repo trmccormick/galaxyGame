@@ -90,6 +90,24 @@ Live provider access should enrich the game, not prevent generation, loading, or
 - Define the minimum player inputs for a useful mission (asset, destination/itinerary, objectives, constraints, completion conditions) and which details the AI Manager should determine. Avoid exposing internal task composition unless a deliberate advanced workflow requires it.
 These are design and integration questions, not a request to settle exact layouts, coordinate algorithms, color palette, API schemas, mission JSON fields, or route-selection rules in advance.
 
+## 6. Autonomous NPC markets, price discovery, and dynamic transport
+
+**Established direction:** GalaxyGame markets must function before player participation. NPC settlements and corporations create supply and demand from known inventories, consumption, construction/maintenance needs, production capability, and transport availability. Earth spot estimates, BOM/material costs, local production estimates, and current delivered transport costs provide initial pricing information. Completed NPC and player trades progressively inform local prices. The 80% NPC buy / 90% NPC surplus-sell EAP bands are thin-history bootstrap behavior, not permanent local pricing rules.
+
+**Established direction:** transport costs are not fixed. As the AI Manager builds and operates logistics infrastructure—launch staging, LEO/L1 depots, refueling, local propellant supply, orbital shipyards, transports, and cycler/freight routes—effective costs should generally decline on routes that gain usable capacity. Infrastructure must be operational, supplied, connected, and available; its capital, maintenance, fuel, and operating costs remain part of the economy. The legacy 1320 USD/kg constant is a bootstrap reference, not a universal permanent rate.
+
+**Review needed:**
+- Connect route-cost calculation to actual operational infrastructure, provider rates, route availability, and capacity. The inspected `Logistics::TransportCostService` has category rates, route modifiers, and a physics fallback, but `in_situ_refueling_available?` is a placeholder that always returns false.
+- Verify that EAP and all import/landed-cost consumers use the dynamic route-cost service consistently. Identify remaining hard-coded uses of `INITIAL_TRANSPORTATION_COST_PER_KG`; decide which are intentionally legacy bootstrap references and which must be replaced.
+- Define how new infrastructure changes per-unit costs: route legs, fuel availability, provider competition, throughput/utilization, recurring cargo volume, capital amortization, maintenance, and downtime. Do not invent a global percentage discount.
+- Implement/verify autonomous NPC-to-NPC orders and trades so pre-player markets generate real inventories, financial transfers, and completed-trade price history.
+- Complete buy-side matching and reconcile the existing player-sell-to-NPC-buy path with NPC buyers and sellers trading with one another.
+- Connect AI Manager consumption, construction, production, stockpile, and import decisions to market orders and physical logistics; the market must not create goods without inventory/production/transit backing.
+- Define the local price-history method and confidence rules: transaction weighting, sample/volume sufficiency, recency/staleness, market location and resource/grade identity, and handling of thin or disrupted markets.
+- Decide whether local production cost remains a soft NPC ask consideration after local history becomes reliable, and how it interacts with the observed market price and current import alternative.
+
+**Current implementation observations:** market order/trade/price-history components and NPC bid/ask calculation exist. The current code records price history on trade execution and checks a configurable history threshold, but complete NPC-only market formation and end-to-end AI Manager integration are not established. Treat this as a design/implementation gap, not a claim that autonomous market bootstrapping is complete.
+
 ## Related canonical pages
 
 - [StarSim architecture](design/starsim_and_protection_classes.md)
