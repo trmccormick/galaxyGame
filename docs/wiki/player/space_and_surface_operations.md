@@ -127,6 +127,22 @@ The route is sourced from the selected craft's current mission/itinerary, not ha
 
 For coupled transportation, the selected asset's own mission remains distinct. A specialized gas tanker may load at a depot, dock with a cycler for shared transit, undock during destination approach, and complete a separate local delivery. The tanker and cycler therefore have related route events but remain separate craft with separate current positions and mission state.
 
+## Multi-scale navigation and mission handoff
+
+**OWNER-CONFIRMED PLAYER NAVIGATION INTENT — 2026-11-29**
+
+The Player Space navigation views are remote command and monitoring tools. The player does not need to be aboard a craft or physically present at a destination to inspect it, select a destination, or prepare an authorized instruction. The interface must keep the player's operating location distinct from the selected map location and the craft's actual reported location. Command delivery and acknowledgment remain subject to the communications model above.
+
+The same craft and its current/known state should be traceable across the navigation scales:
+- A planetary-focused top-down view shows the craft among a selected planet's or moon's local orbital relationships. For example, a craft leaving Titan can be followed in a Saturn-centered view with other relevant moons and a Saturn-orbit station; the Sun is not required in this focused view.
+- The star-centered System View shows that same craft in the broader Saturn system and its in-system itinerary.
+- The Wormhole Network shows the craft's inter-system route through actual network connections.
+- Galaxy View shows the corresponding system at its astronomical position, with wormhole participation indicated as a visual attribute without confusing it with physical location.
+
+A player can inspect Earth from a remote operating location, select Luna, then choose a particular settlement or facility if Luna has multiple destinations. The body is an intermediate selection, not necessarily the final destination. Selecting a destination does not itself guarantee that a craft can reach it or that a remote command has been delivered.
+
+A player may also use a mission-planning screen to prepare the complete trip and its activities in advance, then assign/submit that plan for AI Manager execution. This is the intended player-facing use of the existing `missions_v2` direction, not a proposal for a separate mission system. `missions_v2` is incomplete and its pieces are not yet connected; the UI contract, mission/task integration, command lifecycle, and exact destination representation remain open. The AI Manager should execute the authorized plan and handle operational decisions within the established authority and communications model.
+
 ## Wormhole reach, unmapped destinations, and system generation
 
 **OWNER-CONFIRMED GAMEPLAY CLARIFICATION — 2026-11-24**
