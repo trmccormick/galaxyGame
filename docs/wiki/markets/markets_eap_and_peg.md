@@ -542,3 +542,111 @@ No EM field simulation, resource quantities, station/portal consumption rates, e
 - How should the AI Manager's reference price inform its own bids/offers without constraining player-set prices?
 
 This is an owner-confirmed direction for further design and review. It is not a finalized EM pricing algorithm or an implementation claim.
+
+# Current implementation and open design questions
+
+> **Status:** Documented as it stands today; no design changes are being made in this work. Every detail below was read from source files, config, scripts, or the cost-schema guide. Statements labelled VERIFIED were confirmed by reading that file; statements labelled REPORTED come directly from the owner's description of intent.
+
+## a) EAP formula and refining factors
+
+**VERIFIED:** `Tier1PriceModeler.calculate_eap` in
+[galaxy_game/app/services/tier1_price_modeler.rb](galaxy_game/app/services/tier1_price_modeler.rb) computes:
+
+```
+EAP = (earth_spot_price_usd * refining_factor) * usd_to_gcc_peg + transport_cost_GCC
+```
+
+Where:
+
+* `earth_spot_price_usd` is looked up from `material_data.pricing.earth_usd.base_price_per_kg`, or the legacy path, or `EconomicConfig.earth_spot_price`, or inferred from rarity.
+* An explicit `refining_cost_factor` in the material data takes priority (VERIFIED in `determine_refining_factor` of tier1_price_modeler.rb); otherwise the key is inferred from material type (`ore` / category `ore` → `ore_to_metal`; `alloy` → `ore_to_alloy`; presence of `processing.refining_method` → `raw_to_processed`; else `default`). The possible keys and their values are **VERIFIED** in [galaxy_game/config/economic_parameters.yml](galaxy_game/config/economic_parameters.yml):
+
+| Factor name | Value (×) | Meaning |
+|---|---|---|
+| `default` | 1.0 | No refining applied |
+| `ore_to_metal` | 2.5 | Smelting and refining adds 2.5× cost |
+| `ore_to_alloy` | 3.0 | Creating alloys adds 3× cost |
+| `raw_to_processed` | 2.0 | General chemical processing |
+| `water_purification` | 1.2 | Water is relatively easy to purify |
+| `gas_liquefaction` | 1.8 | Liquefying gases |
+| `components_assembly` | 4.0 | Assembling components from raw materials |
+| `electronics_fabrication` | 6.0 | Electronics require precise fabrication |
+
+* The determining logic (VERIFIED in tier1_price_modeler.rb) selects the key by material type: `ore` / category `ore` → `ore_to_metal`; `alloy` → `ore_to_alloy`; presence of `processing.refining_method` → `raw_to_processed`; otherwise `default`.
+* `usd_to_gcc_peg` is VERIFIED in economic_parameters.yml as **1.0** (`economy.currency.usd_to_gcc_peg`).
+* `transport_cost_GCC` is computed by `Logistics::TransportCostService.calculate_cost_per_kg(from:, to:, resource:)`.
+
+The transport base rates per kg (VERIFIED in economic_parameters.yml) are:
+
+| Cargo category | Rate (GCC/kg) |
+|---|---|
+| `bulk_material` | 100.0 |
+| `manufactured` | 150.0 |
+| `high_tech` | 200.0 |
+| `specialized` | 250.0 |
+
+Route-specific modifiers from economic_parameters.yml (VERIFIED):
+
+| Route modifier | Value (× base rate) |
+|---|---|
+| `earth_to_leo` | 0.3 |
+| `leo_to_luna` | 0.7 |
+| `earth_to_luna` | 1.0 (baseline) |
+| `luna_to_mars` | 1.2 |
+| `earth_to_mars` | 1.5 |
+| `mars_to_belt` | 1.3 |
+| `earth_to_belt` | 1.8 |
+
+## b) Price order from the cost schema guide
+
+**VERIFIED** in [docs/developer/COST_SCHEMA_CONSUMPTION_GUIDE.md](docs/developer/COST_SCHEMA_CONSUMPTION_GUIDE.md):
+
+1. **Blueprint `cost_schema` (preferred):** Use `unit_cost_gcc`, `installation_cost_gcc`, `maintenance_cost_gcc_per_year`, `research_cost_gcc_per_level` when present in the blueprint.
+2. **Derived Costs (fallback):** Earth Anchor Price `(earth_spot_price × refining_factor) + transport_cost`, or local ISRU.
+3. Qualitative fields (`cost_notes`) are for UI only.
+
+The guide states: *"Standardize how services consume blueprint costs: prefer numeric cost_schema fields; fallback to EAP/local ISRU when absent."* When a blueprint carries explicit `cost_schema` fields, those take precedence over any derived EAP value. The full guide is linked above.
+
+## c) Per-unit fields in unit data
+
+**VERIFIED:** Unit operational data files carry the field `base_cost_eap`. The script
+[galaxy_game/scripts/inject_economic_data.rb](galaxy_game/scripts/inject_economic_data.rb) class `EconomicInjector.calculate_base_cost_eap` writes a default value when the field is missing. **VERIFIED** formula in the injector:
+
+```ruby
+base_cost = mass * complexity_factor * 0.001
+```
+
+Where `mass` comes from `unit_data['mass']` or `operational_data.mass`, falling back to 1000.0 when the unit has neither (VERIFIED in [galaxy_game/scripts/inject_economic_data.rb](galaxy_game/scripts/inject_economic_data.rb) line 69). `complexity_factor` depends on `unit_type` (computer → ×2.0, propulsion → ×3.0, life_support → ×2.5, production → ×1.8) with additional modifiers for `processing_capabilities` (+×1.5) and `resource_management` (+×1.2). These are script-generated defaults — not designed or reviewed prices.
+
+The same injector also writes a **VERIFIED** default of `usd_import_fee = 1000.0` when the field is absent from a unit file.
+
+## d) Owner intent (REPORTED)
+
+* EAP means Earth cost plus transport. If a blueprint has no EAP, fall back to transport cost alone. It is used mainly to estimate cost to the owner and to list items on the market.
+* Import fees are set by each settlement or colony later. Luna is an Earth settlement. They do not belong in blueprints or unit operational data. No settlement fee system is designed yet.
+
+## e) Open questions (OPEN — design documented as-is, nothing is being changed)
+
+1. **Why was a refining factor built into EAP, and is it the right model for processed goods and components?**
+2. Is the order "blueprint EAP, else derived, else transport alone" implemented the way the owner remembers?
+3. Should `usd_import_fee` leave the unit_operational_data template and unit files? (Owner: yes, it should be set per settlement.)
+4. Should the injector and verify scripts be retired or changed? (The verify script errors when `usd_import_fee` is missing.)
+5. Route modifiers are hardcoded Sol-centric pairs and are the wrong shape. Real transfers are dominated by the departure burn, with small corrections after, so transport cost should derive from each craft's propellant for the required delta-v. Cyclers are a separate mode, where the burns belong to the craft that dock and undock. How cost should be calculated is OPEN.
+
+Owner intent (REPORTED): transport cost is fuel use and the value of the cargo. Time is not treated as a cost for uncrewed craft, and most craft are uncrewed. Manned craft are adjusted when they are designed. Transport costs are what funds logistics companies to move cargo. The intent is to develop the model from existing patterns in the space industry and in other shipping companies.
+
+VERIFIED locations where hardcoded route values appear:
+
+- `economic_parameters.yml` (`route_modifiers` block): `earth_to_leo: 0.3`, `leo_to_luna: 0.7`, `earth_to_luna: 1.0`, `luna_to_mars: 1.2`, `earth_to_mars: 1.5`, `mars_to_belt: 1.3`, `earth_to_belt: 1.8`.
+- `Logistics::TransportCostService` (transport_cost_service.rb): Earth→Luna special case with in-situ refueling at LEO/Luna (lines ~26–40), plus a route-key lookup and physics-based fallback.
+- `Logistics::ShippingCalculator` (shipping_calculator.rb, lines 4–7): its own `LAUNCH_COSTS` table — `'earth_to_leo' => 2700`, `'leo_to_moon' => 4050`, `'earth_to_moon' => 6750` (GCC per kg).
+- `Mission::TransitEngine` (transit_engine.rb): the dynamic main path (`calculate_transfer_window` → `compute_transit_days_dynamic` at line 381 and `compute_hohmann_delta_v` at line 323, both from orbital elements); legacy hardcoded constants kept for backward compatibility (lines 458–461) — `earth_to_venus_transit_days: 146`, `earth_to_luna_transit_days: 7`, `earth_to_titan_transit_days: 1388`, `earth_to_mars_transit_days: 259` — used by `fallback_transfer_window` (line 440) which calls `compute_transit_days` (line 478). `compute_transit_days_dynamic` calls `fallback_transit_days` (line 416) when an orbit radius is zero. `compute_transit_days` defaults to 365 days for unknown pairs.
+
+Which of these are actually used in production paths is OPEN.
+2. **Is the order "blueprint EAP, else derived, else transport alone" implemented the way the owner remembers?** Need to confirm that tier1_price_modeler and downstream consumers follow this precedence in production code.
+3. **Should `usd_import_fee` leave the unit_operational_data template and unit files?** Owner says yes — it should be set per settlement, not stored in unit data.
+4. **Should the injector and verify scripts be retired or changed?** The verify script [verify_economic_data.rb](galaxy_game/scripts/verify_economic_data.rb) errors when `usd_import_fee` is missing from a unit, which is the very field the owner says should not live there.
+
+## f) No code or data changes
+
+> **Nothing was changed in code, config, scripts, templates or data as part of this documentation.**
