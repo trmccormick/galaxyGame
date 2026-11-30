@@ -1,3 +1,11 @@
+### 2026-11-29 — Player wormhole wayfinding and alternative routes clarified
+
+Updated [Player View Architecture](ui/02_player_view_architecture.md) to record the intended player-facing role of the Wormhole Network: given the player's current/starting system and a destination, GalaxyGame navigation finds paths through the network and presents multiple alternatives where available. The original BFS pathfinder is the foundation to tune and extend. Clarified the separation between the connectivity map, route-finding service, GalaxyGame API adapter, and JavaScript presentation. Recorded that wormholes are bidirectional; the model's legacy `one_way` enum/handling is a discrepancy, not approved gameplay intent.
+
+Expanded [Needs Review](NEEDS_REVIEW.md) with the concrete follow-up work: reconcile the navigator's stale query fields with the current Wormhole model, implement bidirectional graph traversal, distinguish visible connections from trip-specific traversal eligibility, decide how alternatives are ranked/presented, and inspect the actual dashboard JavaScript before finalizing API responses. The number of alternatives and route comparison criteria remain open.
+
+Documentation only. No application code, API endpoints, JavaScript, tests, model behavior, or runtime routing changed. Frozen architecture documents were not modified.
+
 ### 2026-11-29 — GalaxyGame API/dashboard scope narrowed to game requirements
 
 Refined the spatial, astronomy-integration, and UI documentation after clarifying the intended dashboard reuse. The EVE Dashboard reference is the owner's friend's separate Python/JavaScript application that connects to EVE Online's API; GalaxyGame is adapting selected JavaScript from that application, not porting EVE Online or adopting its game/data model. The GalaxyGame API is the adapter that translates authoritative game data for the UI, and the JavaScript may also be changed where the source application does not provide the behavior GalaxyGame needs.
