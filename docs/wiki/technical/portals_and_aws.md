@@ -4,7 +4,7 @@
 > *Audit Summary:* Owner-confirmed technology lineage and player-arrival prerequisite reviewed. Related wormhole and consortium source paths inspected; existing code is only partially aligned and does not establish the post-Snap research, reconnection, portal-miniaturization, or player-entry sequence.
 
 **Status**: DIRECTION / OPEN  
-**Last Updated**: 2026-11-14  
+**Last Updated**: 2026-11-29  
 **Related**: [natural_wormholes_and_em.md](natural_wormholes_and_em.md), [eden_disconnect_and_emergent_history.md](../player/eden_disconnect_and_emergent_history.md), [terraforming_options.md](../infrastructure/terraforming_options.md), logistics pages
 
 This page is the wiki home for **intra-system portals**, **Wormhole Stations (WS)**, and **Artificial Wormhole Stations (AWS)**. Natural wormhole physics, mass limits, the Snap, counterbalance, and Exotic Matter (EM) behavior live on [Natural Wormholes & EM](natural_wormholes_and_em.md). WS and AWS are station/infrastructure roles defined by the technologies they house and operate; neither station's physical mass creates wormhole counterbalance.
@@ -45,6 +45,33 @@ Keep the previously explored alternatives available without treating them as a c
 - An intermediate or gradual entry model may be considered if it preserves the intended narrative role of Eden while addressing universe scale and mobility.
 
 No option is selected. The reconnection date, player-entry relationship, and Eden's condition at reconnection remain open. Portal availability is a related but distinct gameplay decision: it may be adjusted to solve player mobility regardless of which timing model is chosen. The AI Manager's actions in Eden are a major determinant of the system players eventually encounter. Keep the narrative, simulation, technology-lineage, and gameplay rationales distinct.
+
+
+## Candidate AWS destination-acquisition and network-expansion direction
+
+**CANDIDATE STORYLINE / RESEARCH DIRECTION — 2026-11-29; NOT A LOCKED SEQUENCE**
+
+The post-Snap breakthrough remains the development of full-scale artificial wormhole technology. The additional challenge is that being able to create and maintain an artificial connection does not automatically provide the information needed to select and independently target any desired destination. AWS development therefore has two related but distinct problems:
+
+- **Connection engineering:** create, open, stabilize, and maintain an artificial wormhole.
+- **Destination acquisition:** determine a target's real-space location with sufficient accuracy and confidence to establish an independent connection.
+
+A possible research and expansion progression is:
+
+1. **System B — first experimental AWS connection.** Use the known System B endpoint associated with the existing natural-wormhole topology to prove the artificial connection technology and its operating procedures. This demonstrates connection engineering without requiring Sol to solve arbitrary destination acquisition at the same time.
+2. **Alpha Centauri — independent nearby target.** A second connection to Alpha Centauri could test whether Sol can identify and target a separately known real stellar system rather than relying on an endpoint inherited from the natural-wormhole topology. The existing StarSim real-star identity and astrometry work provides a plausible data foundation.
+3. **Local Bubble and nearby-system expansion.** Additional nearby connections could validate and improve astronomical position resolution, system identification, destination selection, and the practical limits of AWS targeting.
+4. **Eden — eventual independent reconnection.** Existing data establishes that Eden is in the Milky Way. The natural Sol–System B connection also gives Sol a route to survey the Eden side and improve its positional knowledge. However, survey access and accumulated observations may still be insufficient for an independent Eden destination lock. A later, sufficiently accurate real-space solution could allow Sol to target Eden with AWS and reconnect to the established settlements.
+
+This is a candidate progression, not a required order of named destinations, a fixed set of intermediate systems, or a selected technology-tree unlock schedule. System B and Alpha Centauri are useful examples of different targeting problems; other suitable systems may serve the same research purpose. The Local Bubble is a nearby expansion context, not a boundary on the wider game universe.
+
+**Galaxy-scale scope:** StarSim, navigation, and AWS destination acquisition must not assume that all possible destinations are within the Milky Way. Milky Way systems are expected to provide the more familiar and common early destination pool. Other galaxies remain valid spatial and network destinations; Andromeda (M31), the nearest large neighboring galaxy, is an important example for future expansion. A system's galaxy membership and astronomical position are distinct from whether an AWS connection to it is technically achievable.
+
+**Natural access as a survey reference:** the open natural Sol–System B connection provides access to the far side and can support observation, surveying, and improved positional estimates. It does not guarantee that Sol possesses the precise coordinates, reference data, or targeting solution required to reproduce an independent connection to Eden. The degree to which natural-wormhole access improves the Eden lock, and what residual uncertainty remains, are OPEN.
+
+**Technology-tree implications:** retain full-scale AWS as the intended major breakthrough. Destination identification, astronomical mapping, target-solution quality, and operational connection capability may become separate research concerns or supporting capabilities. The additional targeting work can extend the post-Snap research and expansion history, while portal miniaturization remains a later offshoot of mature full-scale AWS technology. Do not copy the old frozen EM tree's numbered levels or treat this candidate progression as a finalized unlock chain.
+
+This direction also connects the storyline to [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md) and the [Player View Architecture](../ui/02_player_view_architecture.md): StarSim supplies sourced and generated spatial knowledge; AWS consumes an adequate destination solution; navigation presents physical geography separately from the wormhole network. The exact data contract, targeting tolerances, research dependencies, and timeline remain OPEN.
 
 Portals and AWS do not replace cyclers, freighters, or mass-driver bulk pipelines.
 
