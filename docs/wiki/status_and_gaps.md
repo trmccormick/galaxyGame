@@ -186,3 +186,11 @@ The wiki now records the intended EM supply relationship across [Natural Wormhol
 **Review gaps:** determine whether useful real-world analogues exist; design a simplified cost estimate if not; establish the transition criteria and history window for market averages; determine system-versus-settlement aggregation and thin-market fallbacks; inspect existing NPC pricing/procurement behavior; and resolve EM field quantities, depletion, ejection, station/portal consumption, stockpile targets, WTC replenishment, storage/listing fees, and local/import procurement behavior.
 
 This is design documentation only. The complete EM field/resource simulation and EM-specific valuation behavior have not been implemented. No numerical values or formulas were introduced.
+
+## 2026-11-30 — Market bootstrap and dynamic transport review
+
+The canonical market specification and AI Manager economic-loop pages now state that NPC markets must function before players arrive, using known Earth/catalog prices, BOM/material estimates, local production capability, inventories, operating demand, and NPC trade. Completed NPC and player transactions progressively inform local prices; the 80/90 EAP bands remain thin-history bootstrap behavior.
+
+Transport is explicitly dynamic: operational depots, refueling, local propellant, shipyards, transports, and cycler/freight capacity should reduce effective costs on supported routes. The legacy 1320 USD/kg constant is a bootstrap reference, not a universal permanent rate.
+
+**Implementation gaps:** `TransportCostService` has route/category pricing scaffolding, but its inspected in-situ refueling check is a stub and full live-infrastructure integration into EAP is unverified. Market models, NPC price calculation, trade execution, and price history exist, but autonomous NPC-to-NPC trading, complete buy-side matching, and end-to-end AI Manager market/procurement integration remain incomplete or unverified. See [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md), [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md), and [Needs Review](NEEDS_REVIEW.md).
