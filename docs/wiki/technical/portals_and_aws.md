@@ -23,17 +23,26 @@ The **Wormhole Transit Consortium (WTC)** develops the artificial wormhole techn
 
 The portal technology's player-facing availability was brought forward from its original later position for a gameplay reason, not because the owner preferred a different scientific or technological lineage. A practical issue emerged: once players establish multiple bases across a large universe, how can they travel between those bases quickly enough for the wider game to remain convenient and playable? Earlier portal access was identified as one possible solution. This is a gameplay accommodation to a mobility requirement; it does not rewrite the underlying research lineage or establish that portals would naturally be developed at that earlier point.
 
-**PLAYER ENTRY TIMING — OPEN DESIGN QUESTION**
+**PLAYER ENTRY AND THE EDEN STORYLINE — ESTABLISHED NARRATIVE INTENT; IMPLEMENTATION TIMING OPEN**
 
-The timing of player entry and the timing of portal availability should be evaluated together. The current infrastructure-gated entry concept is one option, not a final commitment. At least three broad approaches remain available:
+The original player-entry concept is tied to reopening the Sol–Eden connection. The intended story moment is that Eden is opened back up as players enter the universe, and its condition is unknown at that point. Eden is therefore a narrative discovery and an unresolved frontier at the moment of reconnection, not simply a mature, fully mapped destination that the AI Manager is expected to finish developing before players arrive.
 
-- **Earlier player entry with earlier portal availability:** players join while the universe is less developed, participate in more of its growth, and receive portal access earlier to make travel between their expanding set of bases practical. This solves a mobility problem by advancing a derived technology in the player-facing progression.
-- **Later player entry into a more established universe:** Sol Corps and the AI Manager develop the universe for longer before players arrive. Players could enter with more systems discovered or developed, more infrastructure and destinations to access, and a broader universe to explore from the outset. This may reduce pressure to advance some player-facing technologies, although it does not by itself prove that rapid travel between player bases is unnecessary.
-- **Intermediate or gradual entry:** players arrive after a minimum level of universe development, with further systems and infrastructure continuing to emerge. This may balance early participation with a richer starting universe, but raises its own question of what level of development is sufficient.
+This means the player-entry question cannot be reduced to “wait until the universe is more settled so players have more systems to visit.” Delaying entry could allow Sol and other parts of the universe to develop further, but it may also change the intended timing and impact of the Eden reconnection and the experience of encountering Eden in its unknown state. The Eden storyline is a key constraint to preserve when considering alternative entry models.
 
-No option is currently selected. Earlier entry offers more direct participation in the universe's formative expansion but risks a sparse starting environment and greater pressure for gameplay-driven technology adjustments. Later entry offers a more developed universe and more systems to access, but delays player participation in that formative period. A gradual approach may balance these benefits but needs its own entry criteria and pacing model.
+**PLAYER MOBILITY IS A SEPARATE GAMEPLAY PRESSURE**
 
-The open question is therefore not simply when portals unlock. It is **when players should enter the shared universe, what state the universe should be in when they arrive, and how much of the original technology progression should be adjusted to support the chosen player experience**. Revisit portal timing, the player-arrival prerequisite, and the EM/artificial-wormhole research progression together when this broader entry model is evaluated. Do not treat the current portal unlock timing as proof of the original scientific order.
+The original portal technology progression placed intra-system portals later, as a miniaturized offshoot of full-scale artificial wormhole research. Their player-facing availability was brought forward because a separate gameplay issue emerged: once players establish multiple bases across a large universe, they need a practical way to travel quickly between them. That adjustment addresses mobility; it was not the reason for the Eden reconnection or a change to the intended scientific lineage.
+
+**OPEN DESIGN QUESTION — HOW SHOULD ENTRY, EDEN RECONNECTION, AND UNIVERSE DEVELOPMENT ALIGN?**
+
+Options remain open, but each must be assessed against the Eden story beat as well as the size and maturity of the accessible universe:
+
+- **Keep the original narrative timing:** players enter around the event that reopens Eden, encountering its unknown state as part of the initial experience. The universe may be less developed at entry, and portal availability or other mobility support may need to be adjusted for gameplay.
+- **Delay player entry and the Eden reconnection together:** allow Sol and the AI Manager more time to develop the wider universe, then reopen Eden when players arrive. This could provide more established systems and destinations, but changes how long Eden remains disconnected and may alter the intended narrative pacing.
+- **Separate broader universe development from the Eden reveal:** allow more systems or infrastructure to develop before player entry while retaining Eden's reopening as the defining arrival event. The exact chronology and what players know before the reconnection would need careful design.
+- **Use an intermediate or gradual entry model:** introduce players after some universe development but preserve the Eden reconnection as a major story transition. The entry criteria, sequence, and player knowledge remain undefined.
+
+No option is selected. The key unresolved decision is how much pre-entry universe development is desirable **without losing the intended story moment of reopening Eden into an unknown state as players enter**. Portal timing remains a related but distinct decision: it may be adjusted to solve player mobility regardless of which entry model is chosen. Revisit the player-arrival prerequisite, Eden reconnection sequence, portal availability, and the player-facing EM/artificial-wormhole progression together, while keeping their narrative, scientific, and gameplay rationales distinct.
 
 Portals and AWS do not replace cyclers, freighters, or mass-driver bulk pipelines.
 
