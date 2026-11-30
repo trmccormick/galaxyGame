@@ -1,7 +1,7 @@
 # Eden Disconnect and Emergent History
 
 **Status**: OPEN  
-**Last Updated**: 2026-11-14  
+**Last Updated**: 2026-11-29  
 **Related**: [settlement_progression_and_footholds.md](settlement_progression_and_footholds.md), [ai_manager_economic_loops.md](../logistics/ai_manager_economic_loops.md), [portals_and_aws.md](../technical/portals_and_aws.md), [natural_wormholes_and_em.md](../technical/natural_wormholes_and_em.md), existing snap-event and post-snap reconnection material
 
 This page is the wiki home for the state of the Eden system after the Snap / disconnect event. Prior documentation covers the Snap itself and reconnection protocols. This page records the emergent post-isolation outcome space and ties it to the actual wormhole physics that caused the Snap.
@@ -15,6 +15,19 @@ Eden's state is **not pre-scripted**, and the time at which Sol reconnects to it
 The system does not become static when the artificial connection opens. The portal/AWS connection can be established and expansion can proceed; the AI Manager may continue making decisions that develop, support, reorganize, or otherwise change Eden after reconnection as well. The state encountered at any particular point is therefore the result of the system's history and the AI Manager's actions up to that point, not a preselected archetype or a permanently frozen snapshot. The archetypes below are outcome patterns from the prior exploration, not mutually exclusive system-wide states or a closed list.
 
 **Eden system selection (owner-confirmed, 2026-11-19):** Eden is the system selected for the expansion/terraforming opportunity, not a permanent commitment to one particular generated-system file. Its essential requirement is that it offer better terraforming targets than Sol. The currently used generated candidate (`AOL-732356`) may be adjusted or replaced by another dynamically generated system if a better candidate is needed. Sol remains the primary map whose existing data has special preservation importance; other generated systems are replaceable. See [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md).
+
+
+### Eden's known galactic identity and unresolved independent targeting
+
+**OWNER-CONFIRMED CONTEXT / TARGETING QUESTION OPEN — 2026-11-29**
+
+Existing data establishes that Eden is located in the **Milky Way**. Its galactic identity is not the missing information. What remains unresolved is the sufficiently precise real-space location and target solution needed for Sol to establish an independent artificial-wormhole connection.
+
+The open natural connection from Sol through System B gives Sol access to the Eden side and an opportunity to survey it. Those observations can improve the available positional information and help constrain Eden's location. However, having a route to Eden and being able to survey the region do not automatically mean Sol has enough exact data to lock an independent AWS connection onto Eden.
+
+This distinction supports a possible research progression in which early AWS work proves connection operation at a known endpoint, subsequent nearby-system connections test independent destination acquisition, and wider StarSim mapping improves spatial resolution before an independent Eden lock becomes possible. The exact amount of information available through natural-wormhole surveying, the remaining positional uncertainty, and the threshold required for AWS targeting remain OPEN. See [Portals & AWS](../technical/portals_and_aws.md) and [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md).
+
+Eden's actual location, the timing of its independent reconnection, and its condition when that occurs remain separate questions. Do not treat the known Milky Way membership as proof that the precise target coordinates are already available, and do not make Eden's state or reconnection date a fixed technology-tree milestone.
 
 ---
 
