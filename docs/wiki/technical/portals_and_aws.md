@@ -9,17 +9,31 @@
 
 This page is the wiki home for **intra-system portals**, **Wormhole Stations (WS)**, and **Artificial Wormhole Stations (AWS)**. Natural wormhole physics, mass limits, the Snap, counterbalance, and Exotic Matter (EM) behavior live on [Natural Wormholes & EM](natural_wormholes_and_em.md). WS and AWS are station/infrastructure roles defined by the technologies they house and operate; neither station's physical mass creates wormhole counterbalance.
 
-## Technology lineage and player-arrival prerequisite
+## Technology lineage, portal timing, and player-entry options
 
-**ESTABLISHED DESIGN INTENT — owner, 2026-11-14**
+**ESTABLISHED TECHNOLOGY LINEAGE — owner-confirmed design intent**
 
 The historical Snap is caused by accumulated mass transfer through a natural wormhole without the required stabilization technology. It is an emergent event shaped by the AI Manager's system-development decisions and the wormhole model, not a planned research milestone. The Snap drives Sol corporations and the AI Manager to pursue wormhole research more aggressively.
 
-That post-Snap research develops full-scale artificial wormhole technology. It is used to open an artificial wormhole connection from Sol to the Eden system, reconnecting Sol with Eden's already-established settlements. The technology is then miniaturized into intra-system portal technology. Portals are therefore an offshoot of artificial wormhole research, not an unrelated invention or a technology that predates the Snap.
+That post-Snap research develops full-scale artificial wormhole technology. It is used to open an artificial wormhole connection from Sol to the Eden system, reconnecting Sol with Eden's already-established settlements. In the original technology progression, intra-system portal technology was a later, miniaturized offshoot of full-scale artificial wormhole research. Portals are therefore derived from artificial wormhole technology, not an unrelated invention or a technology that predates the Snap.
 
-The **Wormhole Transit Consortium (WTC)** develops the artificial wormhole technology and manages the inter-system wormhole network. Intra-system portals are a derived technology for rapid movement within a solar system between bases equipped with portal endpoints; they do not replace the inter-system network's role. The Consortium's precise legal structure, ownership, and operating rules remain OPEN unless separately established.
+The **Wormhole Transit Consortium (WTC)** develops the artificial wormhole technology and manages the inter-system wormhole network. Intra-system portals provide rapid movement within a solar system between bases equipped with portal endpoints; they do not replace the inter-system network's role. The Consortium's precise legal structure, ownership, and operating rules remain OPEN unless separately established.
 
-**Player arrival is gated on this infrastructure being in place.** Players enter after the artificial wormhole connection to Eden has been opened and the wormhole network and portal technology have been established for use. This does not mean every individual base necessarily has a portal; rapid portal travel is available between bases equipped with the technology.
+**PLAYER-GAMEPLAY ADJUSTMENT — portal availability moved earlier**
+
+The portal technology's player-facing availability was brought forward from its original later position for a gameplay reason, not because the owner preferred a different scientific or technological lineage. A practical issue emerged: once players establish multiple bases across a large universe, how can they travel between those bases quickly enough for the wider game to remain convenient and playable? Earlier portal access was identified as one possible solution. This is a gameplay accommodation to a mobility requirement; it does not rewrite the underlying research lineage or establish that portals would naturally be developed at that earlier point.
+
+**PLAYER ENTRY TIMING — OPEN DESIGN QUESTION**
+
+The timing of player entry and the timing of portal availability should be evaluated together. The current infrastructure-gated entry concept is one option, not a final commitment. At least three broad approaches remain available:
+
+- **Earlier player entry with earlier portal availability:** players join while the universe is less developed, participate in more of its growth, and receive portal access earlier to make travel between their expanding set of bases practical. This solves a mobility problem by advancing a derived technology in the player-facing progression.
+- **Later player entry into a more established universe:** Sol Corps and the AI Manager develop the universe for longer before players arrive. Players could enter with more systems discovered or developed, more infrastructure and destinations to access, and a broader universe to explore from the outset. This may reduce pressure to advance some player-facing technologies, although it does not by itself prove that rapid travel between player bases is unnecessary.
+- **Intermediate or gradual entry:** players arrive after a minimum level of universe development, with further systems and infrastructure continuing to emerge. This may balance early participation with a richer starting universe, but raises its own question of what level of development is sufficient.
+
+No option is currently selected. Earlier entry offers more direct participation in the universe's formative expansion but risks a sparse starting environment and greater pressure for gameplay-driven technology adjustments. Later entry offers a more developed universe and more systems to access, but delays player participation in that formative period. A gradual approach may balance these benefits but needs its own entry criteria and pacing model.
+
+The open question is therefore not simply when portals unlock. It is **when players should enter the shared universe, what state the universe should be in when they arrive, and how much of the original technology progression should be adjusted to support the chosen player experience**. Revisit portal timing, the player-arrival prerequisite, and the EM/artificial-wormhole research progression together when this broader entry model is evaluated. Do not treat the current portal unlock timing as proof of the original scientific order.
 
 Portals and AWS do not replace cyclers, freighters, or mass-driver bulk pipelines.
 
