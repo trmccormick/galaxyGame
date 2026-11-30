@@ -21,7 +21,7 @@
 
 **Test posture:** RSpec unit specifications exist for the base client and both provider clients. The provider specs use injected/doubled base clients and fixture JSON; they exercise query construction and parsing logic without proving that the live providers accept the queries or return the assumed schema. This documentation review did not execute the specs or make live provider requests. Do not describe the clients as tested integrations.
 
-**Not yet implemented:** provider-backed validation, consumer integration, durable normalized records, formal provenance/uncertainty storage, cache/refresh policy, and matching/reconciliation policy.
+**Not yet implemented:** provider-backed validation and consumer integration. More formal storage, provenance, cache/refresh, and matching policies can be considered when actual consumers need them; they are not prerequisites for basic dashboard integration.
 
 ### Intended consumers
 
@@ -38,16 +38,15 @@
 - The existing code is an implementation starting point, not yet a validated enrichment dependency. Do not wire it into StarSim generation or mapping as trusted data until live requests, provider response formats, and failure cases have been checked.
 - A successful TAP response with zero rows is a no-match for that query, not proof that an astronomical object or planet does not exist.
 - A malformed or unexpected successful response must be distinguishable from a genuine zero-row result. The current provider parsers appear to map malformed JSON or missing `data` to the same empty/no-match metadata; this needs review before consumers rely on it.
-- No provenance schema, cache design, or matching thresholds are required to validate the clients in isolation, but those decisions are required before persistent cross-consumer integration.
+- No elaborate provenance schema, cache design, or matching thresholds are required to validate the clients in isolation or to begin a focused integration. Retain enough source identity to distinguish catalog information from generated game data.
 
 ### Must wait (OPEN decisions)
 
 | Item | Why it must wait |
 |---|---|
-| Provenance schema | Not yet designed; observed vs generated tagging requires a stable schema. |
-| Matching thresholds | Confidence thresholds and candidate-selection criteria remain OPEN. |
-| Persistent cache / mirror / refresh policy | Cache storage design, mirror/fallback policy, and refresh cadence are OPEN. |
-| Normalization schema | Cross-provider field normalization is not yet defined. |
+| Real-system matching behavior | Use a sensible, reviewable match based on the fields available; more formal confidence thresholds can wait until experience shows they are needed. |
+| Retained lookup data | Decide whether and how much to cache when a real consumer is integrated; no bulk catalog or elaborate refresh service is required. |
+| Shared field shape | Normalize only the fields actually consumed by StarSim or the map/API; do not design a comprehensive astronomy schema in advance. |
 
 ## 2A. GalaxyGame API and dashboard boundary
 
@@ -82,7 +81,7 @@ This is an adapter/integration boundary, not a requirement to preserve EVE-speci
 - The clients are not referenced by the inspected StarSim generation or system-lookup consumer paths; their intended consumers remain future integration points.
 - The SIMBAD query selects `mainid`, `alias`, and other columns, while the parser also attempts to read an `identifier` column. Confirm the provider's actual TAP response column names and whether the query needs to select a matching identifier field.
 - Confirm that every selected SIMBAD field and the assumed JSON response structure are valid for the current TAP endpoint. In particular, validate coordinate frame/epoch semantics rather than treating hard-coded metadata as authoritative without checking provider definitions.
-- The SIMBAD query currently requests RA/Dec and proper-motion-related values but does not establish a complete 3D galactic position. Galaxy-scale placement needs usable distance/parallax (and uncertainty), a documented transformation, and a common spatial reference.
+- The SIMBAD query currently requests RA/Dec and proper-motion-related values. Confirm what those values mean and whether they are sufficient for the immediate map use. Additional distance/parallax or transformations are only needed if a selected feature requires that level of spatial placement.
 - The NASA client returns selected host/planet parameters, but the completeness, units, uncertainties, aliases/host-name matching, and table semantics need validation against current archive responses.
 - A provider timeout, HTTP error, malformed response, successful empty result, and a genuine matching result must remain distinguishable to callers.
 
@@ -93,8 +92,8 @@ The following are explicitly out of scope for this doc and for any integration w
 - Bulk ingestion pipelines (targeted lookups only)
 - Per-consumer provider clients (all providers share `BaseTapClient`)
 - Coupling to StarSim SPEC drafts
-- Defining the full provenance schema in this document (it remains required before persistent integration)
-- Defining cache / mirror / refresh policy in this document (these remain integration decisions)
+- Defining a comprehensive provenance schema before a concrete consumer needs it
+- Defining an elaborate cache / mirror / refresh service before targeted lookups require it
 - Setting matching thresholds in this document (they remain open)
 - Rewriting owner-confirmed sections of `system_blueprints.md`
 
