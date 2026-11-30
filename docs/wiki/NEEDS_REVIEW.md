@@ -108,6 +108,8 @@ These are design and integration questions, not a request to settle exact layout
 
 **Current implementation observations:** market order/trade/price-history components and NPC bid/ask calculation exist. The current code records price history on trade execution and checks a configurable history threshold, but complete NPC-only market formation and end-to-end AI Manager integration are not established. Treat this as a design/implementation gap, not a claim that autonomous market bootstrapping is complete.
 
+- **Documentation/code cross-check:** `technical/system_commands.md` still describes Earth import transactions as posting at the 1320 USD/kg constant. Verify the actual command/service path and update that page to distinguish a deliberate bootstrap fallback from current dynamic route pricing. Also search remaining runtime uses of the constant so no active import path silently treats it as a universal rate.
+
 ## Related canonical pages
 
 - [StarSim architecture](design/starsim_and_protection_classes.md)
