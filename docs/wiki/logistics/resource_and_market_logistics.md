@@ -68,7 +68,7 @@ Both methods take the settlement as context because pricing is settlement-relati
 
 **Rule 0 — Markets Are Regional.** Price and inventory information is local to each settlement's marketplace. Information about prices, demand, or inventory in other systems becomes stale while traveling — there is no real-time cross-system price feed. Persistent demand (such as nitrogen on a world without local production) does not guarantee a particular price or purchasing capacity when a shipment arrives; the destination market may have absorbed that demand by the time cargo gets there, or may lack the warehouse capacity or GCC liquidity to buy at the expected rate.
 
-**Rule 1 — Earth Import Ceiling.** For any resource that has no local production source at the settlement, the NPC ask price anchors to `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00 USD/kg` converted at the current GCC peg. At `GCC_TO_USD_INITIAL = 1.0`, this means 1320.00 GCC/kg is the ceiling for Earth-import-dependent resources. `[VERIFY AGAINST SOURCE — confirm calculator uses this constant as ceiling]`
+**Rule 1 — Earth import reference.** For any resource that has no local production source at the settlement, compare local supply with the current delivered Earth alternative: Earth spot estimate + current route-specific transport cost. The 1320.00 USD/kg constant is a legacy bootstrap reference, not a universal ceiling. Whether the AI Manager's intended EAP rejection ceiling is enforced by the current runtime path remains a separate verification item.
 
 **Rule 2 — Local Production Override.** When a settlement has active local production facilities for a resource, the calculator switches from Earth import pricing to a locally-derived cost model. The local cost is computed from facility operational costs, energy consumption, and throughput capacity — not from the Earth import baseline. `[VERIFY AGAINST SOURCE — confirm local facility detection logic and cost model]`
 
@@ -252,11 +252,15 @@ Heavy Lift Transport (HLT) classes are **gated by operational range** to prevent
 * **MK2 / MK3 Cyclers — Outer-System Gated:** All runs beyond the inner-system triangle (Mars moons, Belt anchor positions, no-moon asteroid repositioning) require MK2 or MK3 class cyclers built at L1 shipyards per the pre-player pipeline. These long-range transports carry redundant power. **Cycler propulsion is not settled** (`OPEN`): the intent (owner, 2026-11-02; designs are early) is that a cycler accepts several compatible engine types, possibly more than one type on a single craft. Slag propellant, made from hollowing small moons and asteroids, is the main propellant of the **Tug** craft, not a defined cycler engine. The Fusion Torch Drive is a later-tech-tree propulsion design and is not part of the current cycler design.
 * **No direct Titan-to-Luna or Titan-to-Earth transport:** All off-world logistics routes transit through the **Mars cycler hub network** (Phobos/Deimos relay stations). Direct deep-space hauls bypassing the Mars hub are not permitted under current infrastructure rules. `[VERIFY — confirm Mars-hub routing enforcement in market service logic]`
 
-### Earth Import Cost Model
+### Earth Import Cost Model — dynamic route cost
 
-All Earth-origin resources carry the base transport cost of `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00 USD/kg`. At the bootstrap peg of 1 USD = 1 GCC, this equals **1,320.00 GCC/kg** for any Earth import.
+The legacy `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00 USD/kg` value is a bootstrap-era reference, not a fixed transport charge for every Earth-origin resource or destination. The initial 1:1 USD/GCC peg makes the numeric values equivalent at bootstrap, but it does not make the transport rate permanent.
 
-This figure represents the break-even point above which local or off-world sourcing becomes economically rational. Any local production pathway with an effective cost below 1,320.00 GCC/kg generates positive economic value for the settlement.
+Use the current route- and cargo-specific transport cost when calculating delivered Earth imports and destination EAP. Relevant factors include cargo category/mass, route distance and gravity-well costs, provider rates, route modifiers, and operational logistics infrastructure such as launch staging, depots, refueling, propellant supply, shipyards, transports, and cycler/freight capacity.
+
+As the AI Manager builds and operates the logistics network, the effective cost per unit should generally fall on routes that benefit from the new capacity and infrastructure. Do not apply a discount merely because infrastructure is planned; it must be operational, supplied, connected, and have capacity. Include capital, maintenance, fuel, and operating costs in the appropriate cost model rather than treating transport as free.
+
+Transport costs therefore change over time and by route. Recalculate current quotes/EAP when route conditions change, while preserving completed transaction prices as historical records. Local/off-world sourcing should be compared with the current delivered alternative, not a permanent 1,320 GCC/kg threshold.
 
 ### Off-World Harvesting Economics
 
