@@ -179,6 +179,25 @@ Space View is for navigation. It helps the player understand where a selected cr
 
 The top-down System View remains the spatial view for navigation within a star system. The Wormhole Network is the separate view for navigation between star systems. Both may represent ordered destinations and route progress, but they use different spatial and travel models. Galaxy View supplies physical astronomical neighborhood context and must not be confused with either route model.
 
+### Player inter-system route finding
+
+**ESTABLISHED PLAYER NAVIGATION INTENT — 2026-11-29**
+
+The Wormhole Network is not only a connectivity display. It supports player wayfinding between star systems. Given the player's current/starting system and a selected destination, GalaxyGame's navigation service should find and present paths through the available wormhole network.
+
+A destination may be reachable by more than one path. The player should be able to review alternative routes rather than being limited to a single shortest path. The original breadth-first search (BFS) implementation credited in `WormholeNavigator` is a sound foundation for graph pathfinding; the intended direction is to tune and extend that work, not replace it with an unnecessarily elaborate routing system.
+
+Keep the responsibilities distinct:
+
+- **Wormhole Network map:** presents systems and their actual wormhole connections, independent of their physical astronomical positions.
+- **Navigation service:** evaluates the network from the player's starting system to the selected destination and returns one or more paths.
+- **GalaxyGame API:** adapts authoritative GalaxyGame system, connection, and route data to the JavaScript presentation needs. It does not redefine the game model to match the source dashboard.
+- **JavaScript presentation:** displays the network and available route choices; it may be adapted where the source dashboard does not support GalaxyGame's intended behavior.
+
+Wormholes are bidirectional. Do not expose or design player routing around one-way wormholes. The current model's `one_way` enum/handling is a code/design discrepancy to reconcile, not approved gameplay intent. Physical map proximity, galaxy membership, and astronomical coordinates do not determine network adjacency or route availability.
+
+The navigator should ultimately account for the game's actual connection and traversal rules. The exact distinction between showing a known network connection and treating it as currently viable for a particular trip, as well as route ranking and the amount of alternative routes to return, remains open for review. This is design intent, not a claim that the current navigator or API already implements it.
+
 ### Celestial current positions and uninitialized spatial records — ESTABLISHED UI INTENT (owner, 2026-11-24)
 
 The System View prefers authoritative current celestial positions from StarSim's active spatial state and its declared coordinate-frame metadata. It does not calculate authoritative ephemerides or future orbital motion in the browser. Supplied orbital elements may be rendered as orbit geometry, but an orbit path is not itself a current body position or an ephemeris.
