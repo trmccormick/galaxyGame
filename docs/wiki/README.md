@@ -131,6 +131,7 @@ Agent and implementer reference for **continuing work** — status, conventions,
 | Page | Notes |
 |------|--------|
 | [Status and gaps](status_and_gaps.md) | In-repo documentation posture, known gaps, where to dig (no external status repo) |
+| [Needs Review](NEEDS_REVIEW.md) | Open cross-cutting architecture and implementation questions requiring investigation; not a task tracker |
 | [Migration log](migration_log.md) | Which legacy documents have been absorbed into the wiki |
 | [AI Manager logic](logistics/ai_manager_logic.md) | Canonical front door for AI priority loops, ACM boundaries, and system behavior |
 | [System commands](technical/system_commands.md) | Console / simulation command reference (re-verify names before relying on them) |
