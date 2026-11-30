@@ -343,6 +343,8 @@ The intended gameplay boundary and its open details are documented in [Space and
 
 GalaxyGame should provide a distinct Player **Route Planner** where players can create, review, name, save, and reuse preferred travel routes. The supplied EVE Dashboard Chain Map is the initial visual and interaction reference for this capability. The intent is to adapt its Chain Map presentation and useful JavaScript into the Rails 8.1 UI prototype, then adapt its assumptions and behavior to GalaxyGame. It is a starting point for the route-planning interface, not a commitment to EVE Dashboard's network mechanics or data model.
 
+The EVE Dashboard reference is the owner's friend's separate Python/JavaScript application that connects to EVE Online's API. GalaxyGame is borrowing and adapting selected JavaScript from that application; it is not the EVE Online client, and the source application's JavaScript is not assumed to be complete for GalaxyGame. The GalaxyGame API must translate authoritative game data for the UI, while the JavaScript can also be changed to support GalaxyGame-specific behavior. Neither should force the game's data model to imitate EVE's API.
+
 The Route Planner supports both routing scales:
 - **Inter-system / wormhole travel:** plan a journey through connected star systems and wormhole transitions, including chosen intermediate systems and preferred connections.
 - **In-system travel:** plan movement among relevant locations within a solar system, such as orbital infrastructure, celestial bodies, asteroids, settlements, harvesting sites, and other supported destinations.
