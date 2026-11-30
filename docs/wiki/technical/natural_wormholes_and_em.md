@@ -12,6 +12,22 @@ This page is the wiki home for natural wormhole behavior, relative stability, ma
 
 This is an evolving design record, not a claim that the complete physical model or technology stack is already specified or implemented. The early concepts already establish the direction of an interconnected system; continued review is intended to refine the relationships, identify missing engineering details, and guide implementation. Preserve owner-confirmed intent while marking working hypotheses and unresolved mechanics explicitly. An incomplete early implementation does not, by itself, invalidate the design direction.
 
+## Historical EM technology-tree proposals and current scope
+
+**HISTORICAL OPTIONS — PRESERVED, NOT CURRENT CAPABILITY**
+
+The frozen `docs/architecture/systems/em_technology_tree.md` records an older proposed progression from natural-wormhole EM harvesting through stabilization, AWS construction, portal technology, and a later warp-drive branch. Its level numbers and strict unlock sequence are historical framing; the current research lineage is described in [Portals & AWS](portals_and_aws.md), where post-Snap artificial-wormhole research leads to the Sol–Eden reconnection and portal miniaturization.
+
+The older material explored several distinct uses that should not be collapsed into one meaning of “EM power”:
+
+- **Natural-wormhole harvesting and aperture stabilization:** harvested EM was proposed as a resource that could be focused or returned to natural apertures. The current design retains EM capture and return as a stabilization/recovery process, with returned EM restoring the corresponding aperture's accumulated mass-transfer capacity. Exact yields, losses, and required amounts remain OPEN.
+- **AWS construction and operation:** the legacy tree required significant EM reserves for AWS development and described ongoing EM supply for stabilization infrastructure. Current design likewise uses EM as a required resource in artificial-wormhole infrastructure, but the division between EM consumption, electrical/fusion power, and gravitational counterbalance remains as documented in [Portals & AWS](portals_and_aws.md).
+- **Portal operation:** the old tree characterized portal EM consumption as low. Current working direction is more specific: EM initiates the rift and may reinforce it or restore transfer capacity, while fusion/electrical power and magnetic containment maintain the open aperture. Exact consumption remains OPEN.
+- **Warp-drive propulsion:** the old tree proposed using EM to generate a ship's warp bubble and described EM reserves, particle accumulation, and arrival hazards. This is a historical advanced-technology proposal, not a current propulsion capability or a basis for ordinary tug/ship power planning.
+- **EM as an alternative energy source:** the companion frozen `em_power_shield_tiers.md` explicitly proposed a broader “EM Era,” including near-infinite power and applications such as shields and tugs. The owner has clarified that EM was likely explored historically as an alternative energy source. Preserve that research direction as an option considered; it is not a current general-purpose power capability, and its conversion mechanism and engineering limits have not been established.
+
+These historical proposals are not being labeled erroneous or permanently excluded. They are also not automatically promoted into current design. Current active design uses EM in the natural-wormhole / AWS / portal system; future energy, shield, tug, or warp applications require a defined mechanism, supporting research, and an explicit design decision. Do not infer that EM's role as a harvested or consumed resource automatically means it can be converted into ordinary electrical power.
+
 ## 1. Natural wormholes are not permanently stable
 
 **ESTABLISHED DESIGN INTENT — 2026-11-13**
