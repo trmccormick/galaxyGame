@@ -1,5 +1,5 @@
 > **Wiki section:** UI & Experience · **Status:** Established intent for view boundaries and navigation principles; detailed layouts remain DIRECTION or OPEN  
-> **Last Updated:** 2026-11-27
+> **Last Updated:** 2026-11-29
 
 # Player View Architecture
 
@@ -96,6 +96,27 @@ Space remains one Player navigation context, with three coordinated but independ
 
 These are coordinated navigation maps, not three separate game worlds or a hierarchy of physical containment. Selecting a craft synchronizes its reported current-system context across the maps, while each map retains its own spatial meaning and data. Galaxy View must not filter or remove remote Wormhole Network endpoints.
 
+### Coordinated map scales, remote destination selection, and mission planning
+
+**OWNER-CONFIRMED NAVIGATION INTENT — 2026-11-29**
+
+The three Space maps represent the same game universe and the same underlying system, craft, location, and mission state at different spatial scales. They are coordinated views, not independent simulations and not cockpit/piloting interfaces. The player is an off-asset remote operator: selecting or inspecting a remote location does not move the player there or imply that the player is aboard the selected craft.
+
+- **Galaxy View** retains astronomical geography. The selected/active system is identifiable at this scale, and systems with wormhole connectivity may receive a distinct visual treatment without moving them from their astronomical positions. This map must remain legible by limiting the displayed neighborhood/scope and using restrained markers and selective labels; it should not attempt to label and describe every plotted system simultaneously.
+- **Wormhole Network** remains a separate connectivity view. It shows the network topology and route options independently of physical astronomical distance. Galaxy View may indicate that a system participates in the wormhole network, but it does not become a second network graph.
+- **System View** is a top-down view of the selected star system for following craft and navigating among its local destinations. It should show relevant orbital relationships and the craft's reported position, planned stops, and movement at a useful schematic scale. It need not display every celestial body at once or preserve literal relative-size scale when that makes the view unreadable.
+- **Planetary System View** is a closer top-down view centered on the selected planet or moon and its local orbital context. For example, a Saturn-focused view can show Saturn's moons, a station, and a craft departing Titan without also showing the Sun. Parent-centered orbital relationships matter: moons orbit their parent planet, not the system star. A craft moving between Titan and a Saturn-orbit station should remain the same tracked craft in the broader System View.
+
+The maps should carry the selected craft, its reported current location, destination, and mission/itinerary context between scales. Each view changes the amount and kind of spatial detail, not the identity or state of the underlying objects. A displayed route connector is an itinerary representation, not a calculated physical trajectory unless trajectory data is supplied.
+
+**Remote destination selection:** The player may inspect a remote system and select a destination without being physically present there. Destination selection can drill down through Galaxy/System → planet or moon → a specific settlement, station, depot, or other supported facility. If a celestial body has multiple possible destinations, the player must be able to choose the intended one rather than treating the body itself as an unambiguous final destination. Selecting a map object is not, by itself, a command to move an asset.
+
+**Mission-planning relationship:** The player may issue a direct destination/route instruction or prepare a larger journey and operational plan in the mission-planning UI. The intended mission system is `missions_v2`; the UI is to provide the missing player-facing authoring and inspection experience, not create a parallel mission engine or duplicate mission semantics. The owner-confirmed intent of `missions_v2` is present, but its pieces are not yet fully connected; the current JSON/task structure and UI contract must be verified as integration proceeds. The AI Manager is intended to interpret and execute the authorized plan, subject to craft capability, route feasibility, resources, autonomy, and communications. This does not make remote commands instantaneous.
+
+**Visual-reference boundary:** EVE Dashboard's Fleet View is a reference for useful map presentation and interaction behavior (scope, marker hierarchy, selective labels, pan/zoom, selection, and route display). Its source JavaScript is not the current GalaxyGame implementation and is not the EVE Online client. The task is to adapt the original dashboard JavaScript to GalaxyGame and add GalaxyGame-specific JavaScript where needed. The current GalaxyGame UI has drifted from the original source in places; neither the current rough UI nor the reference dashboard is a finished specification. The dashboard does not supply GalaxyGame's planetary/orbital navigation view, which must be developed for GalaxyGame.
+
+**Still open:** exact map density/range rules, zoom-dependent label policy, node color/overlay encoding, orbital layout scaling, and the final interaction between direct orders and mission authoring. See [Needs Review](../NEEDS_REVIEW.md).
+
 ### Stellar classification in system-node colors
 
 **OWNER-CONFIRMED UI DIRECTION — 2026-11-24**
@@ -123,6 +144,24 @@ Keep the following concepts distinct:
 - **Wormhole connectivity:** a travel/network graph independent of physical distance, constellation, and galaxy membership.
 
 For Sol, the constellation context is an angular sky projection as observed from Sol. It is a separate layer/view from the physical Local Bubble neighborhood. Do not draw IAU constellation boundaries as if they were 3D walls or Local Bubble borders. A star system's constellation is determined by its apparent direction from the observing system, not by its 3D proximity to another star.
+
+### Multi-galaxy geography and destination knowledge
+
+**FUTURE NAVIGATION DIRECTION — 2026-11-29**
+
+Galaxy View and the wider navigation model must not be limited to the Milky Way. The Milky Way is the primary and more familiar early spatial context, while other galaxies remain valid destinations and map contexts. Andromeda (M31), the nearest large neighboring galaxy, is a natural example of a much more distant extragalactic region. This does not imply that every such destination is immediately discoverable, targetable, or reachable.
+
+The UI should preserve the existing separation between physical geography and the Wormhole Network:
+
+- Galaxy View presents astronomical positions and spatial context within the selected galaxy or wider extragalactic view, using supported coordinate data and scale-appropriate presentation.
+- The Wormhole Network presents actual natural and artificial connections regardless of physical distance or galaxy membership. A connection between galaxies remains a network edge; it must not be inferred from map proximity.
+- System View remains the local spatial map for navigation inside the selected star system.
+
+The UI should also avoid treating all destination information as equally certain. A system may have a known identity and galaxy membership but only an approximate or incomplete real-space position. It may be surveyed through an existing natural-wormhole route without yet having a sufficiently precise positional solution for an independent AWS connection. Conversely, an AWS connection may exist even where the map's wider astronomical context is incomplete.
+
+Where supported by the underlying data, navigation can distinguish a cataloged or generated identity, known galaxy membership, sourced or inferred position, positional uncertainty/quality, survey coverage, and actual wormhole connectivity. These are conceptual information distinctions, not a finalized set of status badges, database fields, or a requirement to expose every internal confidence value to players. Never invent coordinates or imply that a plotted approximate position is an exact AWS target.
+
+This is relevant to the candidate Sol–System B → Alpha Centauri → Local Bubble expansion → eventual Eden reconnection storyline. StarSim supplies the spatial evidence; AWS uses an adequate destination solution; the UI communicates physical geography and actual network reachability without conflating them. The progression remains a design option, not a fixed map sequence or unlock schedule. See [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md) and [Portals & AWS](../technical/portals_and_aws.md).
 
 ### Real-system catalog and incomplete astronomical data
 
@@ -153,11 +192,32 @@ The UI does not need bulk catalog ingestion to support this model. A small, cura
 
 This is a data/presentation rule, not a commitment to a specific catalog provider, ingestion volume, matching algorithm, or main-app schema.
 
+**Current integration status — 2026-11-29:** Provider client classes for SIMBAD and the NASA Exoplanet Archive now exist in the main application, with isolated unit specifications, but live provider behavior has not yet been validated and the inspected clients are not yet wired into StarSim or the system-lookup path. The prototype's derived catalog/display data must therefore remain a separate presentation aid; it is not proof that a reusable, provenance-aware main-app astronomy catalog is available. See [Astronomy Shared Services](../astronomy/shared_services_integration_boundaries.md) and [Needs Review](../NEEDS_REVIEW.md).
+
 **ESTABLISHED NAVIGATION INTENT — 2026-11-24**
 
 Space View is for navigation. It helps the player understand where a selected craft is, where it is intended to go, and the route or itinerary it is following. Its maps provide spatial context for choosing destinations and reviewing planned or reported travel. Space View is not a general operations dashboard, a spacecraft-piloting interface, or a place to directly steer or maneuver craft. Do not expand its scope into unrelated space-system management without discussing that change with the owner.
 
 The top-down System View remains the spatial view for navigation within a star system. The Wormhole Network is the separate view for navigation between star systems. Both may represent ordered destinations and route progress, but they use different spatial and travel models. Galaxy View supplies physical astronomical neighborhood context and must not be confused with either route model.
+
+### Player inter-system route finding
+
+**ESTABLISHED PLAYER NAVIGATION INTENT — 2026-11-29**
+
+The Wormhole Network is not only a connectivity display. It supports player wayfinding between star systems. Given the player's current/starting system and a selected destination, GalaxyGame's navigation service should find and present paths through the available wormhole network.
+
+A destination may be reachable by more than one path. The player should be able to review alternative routes rather than being limited to a single shortest path. The original breadth-first search (BFS) implementation credited in `WormholeNavigator` is a sound foundation for graph pathfinding; the intended direction is to tune and extend that work, not replace it with an unnecessarily elaborate routing system.
+
+Keep the responsibilities distinct:
+
+- **Wormhole Network map:** presents systems and their actual wormhole connections, independent of their physical astronomical positions.
+- **Navigation service:** evaluates the network from the player's starting system to the selected destination and returns one or more paths.
+- **GalaxyGame API:** adapts authoritative GalaxyGame system, connection, and route data to the JavaScript presentation needs. It does not redefine the game model to match the source dashboard.
+- **JavaScript presentation:** displays the network and available route choices; it may be adapted where the source dashboard does not support GalaxyGame's intended behavior.
+
+Wormholes are bidirectional. Do not expose or design player routing around one-way wormholes. The current model's `one_way` enum/handling is a code/design discrepancy to reconcile, not approved gameplay intent. Physical map proximity, galaxy membership, and astronomical coordinates do not determine network adjacency or route availability.
+
+The navigator should ultimately account for the game's actual connection and traversal rules. The exact distinction between showing a known network connection and treating it as currently viable for a particular trip, as well as route ranking and the amount of alternative routes to return, remains open for review. This is design intent, not a claim that the current navigator or API already implements it.
 
 ### Celestial current positions and uninitialized spatial records — ESTABLISHED UI INTENT (owner, 2026-11-24)
 
@@ -322,6 +382,8 @@ The intended gameplay boundary and its open details are documented in [Space and
 **ESTABLISHED PLAYER SPACE VIEW DIRECTION — 2026-11-21**
 
 GalaxyGame should provide a distinct Player **Route Planner** where players can create, review, name, save, and reuse preferred travel routes. The supplied EVE Dashboard Chain Map is the initial visual and interaction reference for this capability. The intent is to adapt its Chain Map presentation and useful JavaScript into the Rails 8.1 UI prototype, then adapt its assumptions and behavior to GalaxyGame. It is a starting point for the route-planning interface, not a commitment to EVE Dashboard's network mechanics or data model.
+
+The EVE Dashboard reference is the owner's friend's separate Python/JavaScript application that connects to EVE Online's API. GalaxyGame is borrowing and adapting selected JavaScript from that application; it is not the EVE Online client, and the source application's JavaScript is not assumed to be complete for GalaxyGame. The GalaxyGame API must translate authoritative game data for the UI, while the JavaScript can also be changed to support GalaxyGame-specific behavior. Neither should force the game's data model to imitate EVE's API.
 
 The Route Planner supports both routing scales:
 - **Inter-system / wormhole travel:** plan a journey through connected star systems and wormhole transitions, including chosen intermediate systems and preferred connections.
@@ -623,6 +685,21 @@ See [Admin and AI Manager Interfaces](03_admin_and_ai_manager.md).
 | [Branding and Entry Experience](01_branding_and_entry_experience.md) | Shared visual identity and entry experience. |
 | [Admin and AI Manager Interfaces](03_admin_and_ai_manager.md) | Admin responsibilities and AI Manager workspace. |
 | [Current UI State and Known Issues](04_current_ui_state_and_known_issues.md) | Dated screenshot observations and implementation status. |
+
+## Mission authoring versus mission storage
+
+**OWNER-CONFIRMED DESIGN DISTINCTION — 2026-11-29**
+
+The `missions_v2` JSON is an example of the intended mission structure and implementation direction; it does not establish that players should author or edit missions as raw JSON. The player-facing experience should make mission creation and management understandable through UI controls and workflows. The game can translate player choices and intent into the internal mission representation.
+
+Keep these concerns distinct while the architecture is developed:
+
+- **Player mission-authoring UI:** Helps players select assets, destinations, objectives, constraints, and desired outcomes without requiring knowledge of internal JSON or task implementation.
+- **Persisted mission data:** A database-backed representation is an option; a JSONB field is one possible storage approach, not a decision. The current `missions_v2` JSON should be treated as an example of structure and intent, not a finalized player-facing format or persistence contract.
+- **Reusable task definitions:** Tasks may continue to be represented as JSON definitions, but that choice is also open. Their representation and lifecycle should support AI Manager use without exposing internal task composition as a requirement for ordinary players.
+- **AI Manager execution:** The AI Manager interprets the accepted mission intent and coordinates available tasks. The UI should not duplicate mission execution logic or create a parallel mission system.
+
+The design goal is for players to express *what they want accomplished* while GalaxyGame manages validation, internal representation, task selection, and execution. Advanced controls may be considered later, but raw JSON authoring is not assumed.
 
 ## Open details
 

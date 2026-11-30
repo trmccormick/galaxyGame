@@ -10,7 +10,7 @@
 
 This page is the wiki home for near-term and longer-term power options that unlock different scales of settlement and surface habitat. High continuous power density is the primary gate for comfortable, large-volume habitats (see the thought exercise in [Surface Habitat Options](surface_habitat_options.md)).
 
-No major conflicting prior power architecture was found; this page consolidates the preferred near-term direction (orbital beaming) and the fallback options.
+Exotic Matter (EM) is currently used by portal and Artificial Wormhole Station (AWS) technology. Other future uses may be possible, but they are not defined and are outside the scope of current power planning. This does not rule them out; revisit them if and when they become a focus. Fusion remains a separate candidate local power technology.
 
 ---
 
@@ -58,6 +58,24 @@ No major conflicting prior power architecture was found; this page consolidates 
 - Fusion — longer-term aspirational option; not required for the near-term design direction.
 
 Nuclear sources remain valuable for baseload or for locations where orbital beaming is impractical, but they are not the preferred first solution for unlocking large surface habitats.
+
+### Recovered long-term energy progression (historical design intent)
+
+A frozen architecture document, `docs/architecture/systems/em_power_shield_tiers.md`, describes a broader technology progression:
+
+- **Fusion-era local power:** fusion is characterized as a reliable, understood source for colonization-scale local loads, including surface cities, factories, and skimmers. The same source explicitly identifies high maintenance and heat-dissipation demands.
+- **Exotic Matter (EM):** current design use is in portal and Artificial Wormhole Station (AWS) technology. Older design material also explored possible future applications, including EM-based energy generation, advanced shields or atmospheric-retention systems, tug/vehicle systems, and warp-drive propulsion. These examples are preserved as possible future paths, not current capabilities or selected designs. Their mechanisms, feasibility, costs, and relationship to the current EM supply model are undefined and outside current power-planning scope.
+
+These examples are retained so they can be revisited if the technology and simulation later develop in that direction. They are not being discarded, but they should not be used as assumptions in current settlement, tug, shield, or propulsion planning. Current portal/AWS Exotic Matter requirements remain documented in the relevant wormhole and portal pages.
+
+**Unresolved source conflict:** this page currently treats fusion as a longer-term aspirational option, while the frozen energy-progression document calls fusion reliable and understood in its “early colonization” era. The intended technology-era boundary and availability across different settlements require review. Broader EM applications remain possible future design space, not a current settlement-power model.
+
+### Fusion implementation evidence — OPEN
+
+A targeted repository search found no dedicated settlement fusion-reactor blueprint or operational-data specification. The code's `EnergyManagement::POWER_UNIT_TYPES` includes `fusion_reactor`, but the list is explicitly described in its comment as examples to adjust, not a verified reactor registry. A mega-station assembly validation task recommends a `nuclear_reactor_fusion` unit, and a natural-wormhole-anchor operational-data file includes that unit ID; neither establishes a deployable settlement reactor design.
+
+The tug and propulsion references to deuterium/He-3 or fusion drives concern vehicle propulsion and cannot be used as stationary power-plant specifications. Reactor output, fuel cycle, efficiency, thermal rejection, maintenance, specialist components, manufacturing, and operating support remain OPEN. Imported fusion and locally supported fusion must remain distinct capability states in Mars planning.
+
 
 ---
 

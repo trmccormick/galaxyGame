@@ -12,6 +12,39 @@ This page is the wiki home for natural wormhole behavior, relative stability, ma
 
 This is an evolving design record, not a claim that the complete physical model or technology stack is already specified or implemented. The early concepts already establish the direction of an interconnected system; continued review is intended to refine the relationships, identify missing engineering details, and guide implementation. Preserve owner-confirmed intent while marking working hypotheses and unresolved mechanics explicitly. An incomplete early implementation does not, by itself, invalidate the design direction.
 
+## Historical EM technology-tree proposals and current scope
+
+**HISTORICAL OPTIONS — PRESERVED, NOT CURRENT CAPABILITY**
+
+The frozen `docs/architecture/systems/em_technology_tree.md` records an older proposed progression from natural-wormhole EM harvesting through stabilization, AWS construction, portal technology, and a later warp-drive branch. Its level numbers and strict unlock sequence are historical framing; the current research lineage is described in [Portals & AWS](portals_and_aws.md), where post-Snap artificial-wormhole research leads to the Sol–Eden reconnection and portal miniaturization.
+
+The older material explored several distinct uses that should not be collapsed into one meaning of “EM power”:
+
+- **Natural-wormhole harvesting and aperture stabilization:** harvested EM was proposed as a resource that could be focused or returned to natural apertures. The current design retains EM capture and return as a stabilization/recovery process, with returned EM restoring the corresponding aperture's accumulated mass-transfer capacity. Exact yields, losses, and required amounts remain OPEN.
+- **AWS construction and operation:** the legacy tree required significant EM reserves for AWS development and described ongoing EM supply for stabilization infrastructure. Current design likewise uses EM as a required resource in artificial-wormhole infrastructure, but the division between EM consumption, electrical/fusion power, and gravitational counterbalance remains as documented in [Portals & AWS](portals_and_aws.md).
+- **Portal operation:** the old tree characterized portal EM consumption as low. Current working direction is more specific: EM initiates the rift and may reinforce it or restore transfer capacity, while fusion/electrical power and magnetic containment maintain the open aperture. Exact consumption remains OPEN.
+- **Warp-drive propulsion:** the old tree proposed using EM to generate a ship's warp bubble and described EM reserves, particle accumulation, and arrival hazards. This is a historical advanced-technology proposal, not a current propulsion capability or a basis for ordinary tug/ship power planning.
+- **Other possible future applications:** older design material gives examples worth preserving as possible future paths: EM-based energy generation, advanced shields or atmospheric-retention systems (including the historical “EM-Core” terminology), tug/vehicle applications, and warp-drive propulsion. These are examples from earlier exploration, not current capabilities, selected designs, or commitments to implement them. Their mechanisms and feasibility remain undefined and outside the current scope.
+
+Current active design uses EM in the natural-wormhole / AWS / portal system. The examples above are retained in the wiki for possible future consideration; they are not discarded, but they should not be treated as requirements or assumptions for current settlement power, shield, tug, or propulsion design. Do not infer that EM's role as a harvested or consumed resource automatically defines how any other application would work.
+
+## Additional legacy wormhole logistics and topology proposals
+
+**HISTORICAL / UNVERIFIED — NOT CURRENT MODEL AUTHORITY**
+
+A focused review also found older wormhole material in `docs/architecture/logistics/wormhole_system.md` and `docs/storyline/05_physics_topology.md`. These documents contain useful options and terminology, but their formulas and operating rules conflict with the current aperture-specific model in this page and should not be treated as validated requirements.
+
+| Legacy proposal | Current treatment |
+|---|---|
+| **Hot starts / cold starts:** systems with recent residual EM blooms could harvest locally, while systems without a natural-wormhole history would need processed EM imported from Sol. | Preserve as a logistics scenario to evaluate. The current design recognizes finite residual EM fields after a natural connection snaps, but does not establish a universal hot/cold classification, a mandatory Sol supply bridge, or the old `SystemArchitect` behavior as current policy. |
+| **Brown-dwarf “logistics batteries” / siphons:** high-mass, low-radiation systems were proposed as hubs for wormhole infrastructure, with local H/N volatiles supporting EM-capture facilities. | Retain as a possible site-selection and logistics concept. Brown-dwarf hub suitability, resource value, and network role need separate evaluation; volatiles do not themselves produce Exotic Matter in the current model. |
+| **System-wide mass-limit equation:** `Mass_Limit = (System_Mass × Stability_Index) / EM_Surplus`. | Not adopted. The current design evaluates each aperture independently; counterbalance, that aperture's own mass-transfer limit, accumulated throughput, and instability are distinct quantities. The legacy equation also places EM surplus in the denominator without a validated physical derivation. |
+| **AWS station as physical mass-damper:** older topology notes assign an AWS station a direct gravitational-anchor role, double mass limit, and reduce EM fuel costs by 50%. | Superseded by the current distinction: the artificial wormhole/rift at the appropriate opposing location provides the artificial gravitational anchor; the AWS is the station housing and operating its technology. No fixed doubling or 50% saving is established. |
+| **Fixed slot counts and maintenance multipliers:** gas-giant/brown-dwarf anchor slots, 0.5–0.7× maintenance factors, 0.85× AWS factors, and a 5× inter-galactic maintenance tax. | Historical quantitative proposals only. No current equations, code-backed configuration, or owner-confirmed values establish these constants. |
+| **Strategic mass-dump snap and asset retrieval:** the AI Manager could deliberately overload a low-value link and return mobile assets before a planned shift. | Keep distinct from the current Hammer Protocol and natural Snap rules. A deliberate shift, an uncontrolled Snap, and an operational decision to stop maintaining a link are separate outcomes; the old “mass dump” procedure is not a current mandated behavior. |
+
+The source files are retained unchanged. Their status as older architecture/storyline proposals does not make them useless: AI Manager may later compare hot/cold-start logistics, brown-dwarf hub locations, and deliberate link-retirement strategies once the physical and economic models are defined. Do not copy their constants or equations into implementation without reconciliation.
+
 ## 1. Natural wormholes are not permanently stable
 
 **ESTABLISHED DESIGN INTENT — 2026-11-13**

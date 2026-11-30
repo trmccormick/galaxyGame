@@ -1,0 +1,101 @@
+# Needs Review
+
+> **Wiki section:** Technical · **Status:** focused open questions, not an implementation task list  
+> **Last reviewed:** 2026-11-29
+
+This page tracks concrete questions that affect GalaxyGame's system data, API, and navigation UI. It is deliberately limited to issues that can affect gameplay or prevent the intended UI from working. It is not a request to build a comprehensive astronomy or mapping platform. Do not duplicate or redirect work already being handled separately in the external `agent-tasks` repository.
+
+## 1. GalaxyGame API and dashboard integration
+
+**Question:** What data does the existing Python/JavaScript dashboard need, and how should the GalaxyGame API provide it?
+
+The dashboard is a separate application written by the owner's friend. It connects to EVE Online's API; GalaxyGame is reusing selected JavaScript and interaction patterns, not porting EVE Online or adopting its game model.
+
+- Inventory the actual data consumed by the reusable JavaScript (map nodes, identifiers, positions, links, labels, selected-object details, and route information).
+- Define GalaxyGame API responses that adapt the game's existing models and relationships to those needs.
+- Change the JavaScript where its current assumptions or features do not support GalaxyGame's views and navigation.
+- Keep game rules and authoritative state in GalaxyGame. The API is the translation boundary; it must not force the database or game model to imitate the source dashboard.
+- Keep Galaxy View (physical neighborhood), System View (local system layout), and Wormhole Network (connectivity) distinct.
+
+**Scope guardrail:** Reuse working JavaScript where it helps. Do not preserve EVE-specific assumptions merely for compatibility, and do not build a generalized mapping framework before a concrete view needs it.
+
+### Player route finding and alternative paths
+
+**Established intent:** The player should be able to request a route from their current/starting system to a selected destination. GalaxyGame's navigation service searches the wormhole network and can return multiple alternative paths; the player is not restricted to the single shortest path. The original BFS implementation is the foundation to tune and extend.
+
+**Review needed:**
+- Reconcile `WormholeNavigator` with the current `Wormhole` model. The inspected navigator queries `origin_system_id`, `destination_system_id`, and `status`; the model instead uses `solar_system_a_id`, `solar_system_b_id`, and the `stability` enum.
+- Implement network traversal as bidirectional. The current model's `one_way` enum and traversal handling conflict with the owner's confirmed design that wormholes are not one-way; do not carry that legacy behavior into the API or player UI.
+- Decide which connection states should appear on the network map and which should qualify as currently viable for a specific route. Keep network visibility distinct from traversal eligibility.
+- Determine how route alternatives should be found, ranked, and presented. Shortest path is useful, but the player should be able to compare other viable paths; the number of alternatives and comparison criteria are not yet fixed.
+- Inspect the actual `fleet_map.js` / `chain.js` inputs and interactions before finalizing the API contract. The API adapts GalaxyGame's authoritative data; the JavaScript may be changed as needed.
+
+The network map is a connectivity graph, not an astronomical map. Physical distance, plotted map position, constellation, and galaxy membership do not define wormhole adjacency. Do not prescribe a more elaborate routing algorithm or fixed ranking policy before the real use cases and current code are reviewed.
+
+## 2. Generated systems and real astronomical identities
+
+**Question:** How should a generated GalaxyGame system be associated with a real astronomical system or star when a useful match exists?
+
+The intended options remain:
+- Use a real-system seed and complete it with generated content.
+- Generate a system around a real star when its identity and position are known but its planetary system is not.
+- Keep a fully generated system with no real-world counterpart when no defensible match is available or no match is wanted.
+
+Preserve the distinction between a real star's identity/known data and generated planets or other generated content. A catalog no-match is not proof that no real object or planet exists. Do not force a match just to give every generated system a real identity.
+
+**Review needed:** Check the existing identifiers, JSON seed conventions, and current SIMBAD / NASA Exoplanet Archive clients to determine the smallest reliable association and lookup behavior. Matching thresholds and richer provenance can remain simple or deferred until actual use requires more.
+
+## 3. Minimum spatial data needed by the game and maps
+
+**Observed code issue:** `SpatialLocation` stores X/Y/Z without storing units or a frame, and celestial-body initialization can create a zero-coordinate placeholder. Consumers therefore need a reliable way to interpret a position and avoid treating an uninitialized placeholder as a calculated location.
+
+**Review needed:**
+- Establish the minimum context needed to interpret each position (for example, local system coordinates versus a system's wider map position) and its units.
+- Distinguish an unavailable/uninitialized position from a valid position at the origin.
+- Confirm the intended `spatial_context` and `locationable` association semantics before changing or extending their use.
+- Use the existing orbital data and calculation code where it is adequate; identify only the specific local-position behavior needed by System View and gameplay.
+
+A complete coordinate transformation framework, detailed uncertainty model, and universal ephemeris service are not prerequisites unless a defined game mechanic needs them.
+
+## 4. Astronomy provider validation and use
+
+**Observed code:** `Astronomy::BaseTapClient`, `Astronomy::Result`, `Astronomy::SimbadClient`, and `Astronomy::NasaExoplanetArchiveClient` exist with isolated RSpec specifications. Those specs use fixtures and injected/doubled transport; they do not establish live provider compatibility. The inspected StarSim and lookup paths do not yet consume the clients.
+
+**Review needed:**
+- Verify the current query fields and response parsing against each provider.
+- Correct the known SIMBAD query/parser identifier-field mismatch if confirmed.
+- Keep provider errors, malformed responses, and successful no-match results distinct.
+- Integrate targeted lookups only where they help real-system association, seed completion, or map display.
+
+Live provider access should enrich the game, not prevent generation, loading, or play when a service is unavailable. Bulk ingestion, elaborate normalization, long-term cache policy, and detailed provenance storage are not immediate prerequisites.
+
+## 5. Player navigation presentation and mission-planning integration
+
+**Question:** How should the coordinated Space navigation views present the same craft and destination state at different spatial scales, and how should player selections reach the existing mission/AI Manager design?
+
+**Established intent:** Galaxy View is physical astronomical geography; Wormhole Network is the independent inter-system connectivity graph; System View is a top-down star-system navigation map; and Planetary System View is a focused, top-down parent-centered orbital view. The same craft, reported position, destination, and itinerary should remain identifiable when the player changes scale. These are remote navigation/command views, not cockpit controls.
+
+**Review needed:**
+- Inspect the original EVE Dashboard Fleet View JavaScript against the current GalaxyGame adaptation and identify where the current implementation has drifted. Reuse useful source behavior (map scope, marker hierarchy, selective labels, pan/zoom, selection, and route presentation); add GalaxyGame-specific JavaScript where the source does not cover the required view. Do not treat EVE Dashboard as EVE Online or import its API/domain rules.
+- Determine a practical visible-neighborhood/range and label-density policy for Galaxy View. The map should remain readable and focused; zoom/scope should reveal more context without displaying every label and detail at once.
+- Reconcile the latest direction to visually distinguish wormhole-connected systems in Galaxy View with the existing stellar spectral-class node-fill rule. Decide whether connectivity uses a separate ring, halo, outline, marker, or another treatment; do not silently overload the same color channel.
+- Define the useful top-down System View and focused Planetary System View presentation. Keep parent-centered moon orbits, permit schematic display scaling for legibility, and avoid crowding the view with every system object. Identify which orbital/craft/location data already exists and what is missing.
+- Define how selected craft, current reported position, destination, active leg, and planned stops remain synchronized across Galaxy, Wormhole, System, and Planetary System views without conflating physical coordinates and network-layout coordinates.
+- Define destination drill-down from system to planet/moon to a specific settlement, station, depot, or facility. A body with multiple destinations must allow the player to choose the intended one.
+- Clarify how direct destination/route instructions and full mission planning relate in the UI. The intended mission foundation is `missions_v2`, but its pieces are not yet connected; inspect the current implementation before defining a UI/API contract. Do not create a parallel mission engine or assume the existing JSON/task schema is final.
+- Preserve the remote-command lifecycle: player operating location, selected map location, craft location, command delivery/receipt/acceptance, execution, and acknowledgment are distinct. Existing authorized craft/AI Manager work may continue during communication gaps; new remote orders are not instantaneous.
+
+- Decide the player-facing mission-authoring experience independently of the internal `missions_v2` representation. The JSON currently serves as an example of structure/intent; players should not be assumed to author raw JSON. Evaluate whether mission instances are persisted in database JSONB or another representation; no persistence choice is made here.
+- Decide how reusable task definitions are stored and versioned. Keeping tasks as JSON remains an option, but is not yet a locked requirement. Keep player mission intent, persisted mission instance data, task definitions, and AI Manager execution responsibilities distinct.
+- Define the minimum player inputs for a useful mission (asset, destination/itinerary, objectives, constraints, completion conditions) and which details the AI Manager should determine. Avoid exposing internal task composition unless a deliberate advanced workflow requires it.
+These are design and integration questions, not a request to settle exact layouts, coordinate algorithms, color palette, API schemas, mission JSON fields, or route-selection rules in advance.
+
+## Related canonical pages
+
+- [StarSim architecture](design/starsim_and_protection_classes.md)
+- [System Blueprints & Procedural Generation](astronomy/system_blueprints.md)
+- [Astronomy Shared Services](astronomy/shared_services_integration_boundaries.md)
+- [Player View Architecture](ui/02_player_view_architecture.md)
+- [Game Time and Simulation Loop](engineering/game_time_and_simulation_loop.md)
+- [Portals & AWS](technical/portals_and_aws.md)
+- [Status and Gaps](status_and_gaps.md)

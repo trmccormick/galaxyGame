@@ -1,7 +1,7 @@
 # Eden Disconnect and Emergent History
 
 **Status**: OPEN  
-**Last Updated**: 2026-11-14  
+**Last Updated**: 2026-11-29  
 **Related**: [settlement_progression_and_footholds.md](settlement_progression_and_footholds.md), [ai_manager_economic_loops.md](../logistics/ai_manager_economic_loops.md), [portals_and_aws.md](../technical/portals_and_aws.md), [natural_wormholes_and_em.md](../technical/natural_wormholes_and_em.md), existing snap-event and post-snap reconnection material
 
 This page is the wiki home for the state of the Eden system after the Snap / disconnect event. Prior documentation covers the Snap itself and reconnection protocols. This page records the emergent post-isolation outcome space and ties it to the actual wormhole physics that caused the Snap.
@@ -10,9 +10,24 @@ This page is the wiki home for the state of the Eden system after the Snap / dis
 - Portal technology is derived from later AWS research. At the time of the Snap, portals do not exist.
 - EM harvesting / redirection technology is also a product of AWS research. Eden does **not** possess it during the isolation period.
 
-The state of Eden when players first reach it is **not pre-scripted**. It emerges from the same AI Manager survival loops that run everywhere else, applied under the physical conditions created by the Snap.
+Eden's state is **not pre-scripted**, and the time at which Sol reconnects to it is also **OPEN**. The earlier design exploration considered multiple possible regional and settlement outcomes rather than one canonical post-Snap condition. During the disconnection, the AI Manager's survival, economic, infrastructure, and settlement decisions shape what remains and how different locations fare under isolation. The reconnection date determines how long those processes have had to operate, but it is not a fixed narrative timer.
+
+The system does not become static when the artificial connection opens. The portal/AWS connection can be established and expansion can proceed; the AI Manager may continue making decisions that develop, support, reorganize, or otherwise change Eden after reconnection as well. The state encountered at any particular point is therefore the result of the system's history and the AI Manager's actions up to that point, not a preselected archetype or a permanently frozen snapshot. The archetypes below are outcome patterns from the prior exploration, not mutually exclusive system-wide states or a closed list.
 
 **Eden system selection (owner-confirmed, 2026-11-19):** Eden is the system selected for the expansion/terraforming opportunity, not a permanent commitment to one particular generated-system file. Its essential requirement is that it offer better terraforming targets than Sol. The currently used generated candidate (`AOL-732356`) may be adjusted or replaced by another dynamically generated system if a better candidate is needed. Sol remains the primary map whose existing data has special preservation importance; other generated systems are replaceable. See [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md).
+
+
+### Eden's known galactic identity and unresolved independent targeting
+
+**OWNER-CONFIRMED CONTEXT / TARGETING QUESTION OPEN — 2026-11-29**
+
+Existing data establishes that Eden is located in the **Milky Way**. Its galactic identity is not the missing information. What remains unresolved is the sufficiently precise real-space location and target solution needed for Sol to establish an independent artificial-wormhole connection.
+
+The open natural-wormhole route gives Sol access to the far side of the connection and an opportunity to survey the connected region. That survey activity and the resulting reference data can improve the available positional information and help constrain Eden's location. However, access through the natural route and better regional observations do not automatically mean Sol has enough exact data to lock an independent AWS connection onto Eden.
+
+This distinction supports a possible research progression in which early AWS work proves connection operation at a known endpoint, subsequent nearby-system connections test independent destination acquisition, and wider StarSim mapping improves spatial resolution before an independent Eden lock becomes possible. The exact amount of information available through natural-wormhole surveying, the remaining positional uncertainty, and the threshold required for AWS targeting remain OPEN. See [Portals & AWS](../technical/portals_and_aws.md) and [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md).
+
+Eden's actual location, the timing of its independent reconnection, and its condition when that occurs remain separate questions. Do not treat the known Milky Way membership as proof that the precise target coordinates are already available, and do not make Eden's state or reconnection date a fixed technology-tree milestone.
 
 ---
 
@@ -98,11 +113,13 @@ Mixed outcomes within a single system are expected and desirable.
 
 ## Post-Snap research, reconnection, and player arrival
 
-**ESTABLISHED DESIGN INTENT — owner, 2026-11-14**
+**ESTABLISHED TECHNOLOGY LINEAGE; RECONNECTION AND PLAYER-ENTRY TIMING OPEN**
 
-The Snap is the catalyst for more aggressive wormhole research by Sol corporations and the AI Manager. The research develops artificial wormhole technology, which opens an artificial connection from Sol to Eden and reconnects the already-established settlements. The Wormhole Transit Consortium (WTC) develops this technology and manages the inter-system wormhole network. Miniaturization of the artificial wormhole technology produces intra-system portals as an offshoot; portals provide rapid movement between equipped bases within a solar system. See [Portals & AWS](../technical/portals_and_aws.md).
+The Snap is the catalyst for more aggressive wormhole research by Sol corporations and the AI Manager. The research develops full-scale artificial wormhole technology, which can be used to open an artificial connection from Sol to Eden and reconnect the settlements already established there. The Wormhole Transit Consortium (WTC) develops this technology and manages the inter-system wormhole network. Miniaturization of the artificial wormhole technology produces intra-system portals as a later offshoot; portals provide rapid movement between equipped bases within a solar system. See [Portals & AWS](../technical/portals_and_aws.md).
 
-Players enter only after the artificial wormhole connection to Eden has been opened and the required network and portal technology are established. Player arrival is therefore later than both the Snap and the beginning of post-Snap research. The exact research duration and operational readiness criteria remain OPEN.
+The original story concept associated reopening the Sol–Eden connection with player arrival, but the exact reconnection time and its relationship to player entry were explored as open questions, not fixed dates or locked prerequisites. Do not infer that the portal must open at the instant players enter, that player entry must wait for a particular Eden outcome, or that delaying player entry automatically delays reconnection by the same interval. The portal can be opened and expansion into Eden can proceed on the timeline selected by the simulation and broader game design.
+
+Eden's condition at reconnection is also open and emergent. The disconnection-period outcomes described on this page are shaped by the AI Manager's actions and the conditions in the system. After reconnection, the AI Manager may continue operating and expanding in Eden, changing the system further before or after player arrival. What players encounter depends on that accumulated history and the AI Manager's decisions, not on a single pre-authored Eden state. Exact research duration, operational readiness criteria, reconnection timing, and player-entry relationship remain OPEN.
 
 ## Reconnection Sequence
 
@@ -158,14 +175,15 @@ These levers let the same code produce autarkic, ghost, feral, or tomb results d
 
 ## Player Entry and First Contact
 
-**OPEN**
+**OPEN — TIMING AND SEQUENCE NOT LOCKED**
 
-- First-wave players are expected to start in **active, solvent systems** (Sol core and established LDC hubs). Eden's state is unknown and System B is empty (owner, 2026-11-05). Dropping directly into an unknown Eden state is high-risk.
-- Once logistics and capital are established, player corporations can mount expeditions through the new AWS gate.
+- An earlier concept placed first-wave players in **active, solvent systems** (Sol core and established LDC hubs), with Eden as a later expedition destination. That remains a viable option, not a fixed player-start rule.
+- The original story concept also associated the Sol–Eden reopening with player arrival. The exact reconnection time and its relationship to player entry remain open; the two events may be coordinated or separated. Do not assume players must enter directly into Eden, or that Eden must be in a particular condition before player entry.
+- Eden's condition is not a single fixed “unknown” state. It emerges from the AI Manager's actions during isolation and may continue changing as the AI Manager operates and expands the system after reconnection. The regional archetypes above are possible outcomes, including mixed outcomes within the same system.
+- Once the AWS connection is operational, logistics, capital, and expansion can support expeditions and further development in Eden. The AI Manager's priorities and actions help determine how that expansion proceeds and what state the system reaches.
 - **No other traffic is allowed** until the Eden-side WS is converted and operational. Only the tug, EM harvesters, stabilization sats and the cycler carrying the upgrade package may transit during the strain and conversion phase (DIRECTION).
-- Reclamation, salvage, diplomacy with survivor pockets, or pure archaeological recovery become distinct play styles depending on the archetype encountered.
-- Ghost shells and tombs leave physical assets intact; the economic and narrative value is in recovery and restart.
-- The residual pre-Snap EM field becomes a high-value objective once the harvesters are docked and operating from the new AWS.
+- Reclamation, salvage, diplomacy with survivor pockets, or archaeological recovery remain possible activities depending on the actual conditions encountered; they are not prescribed by a fixed archetype.
+- The residual pre-Snap EM field may become a strategic objective once the harvesters are docked and operating from the new AWS.
 
 ---
 

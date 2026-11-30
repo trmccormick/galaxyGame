@@ -20,7 +20,7 @@ Where older material is still valid it is brought forward. Where the new brainst
 2. Its primary mandate is to **keep the base alive** (life support, structural integrity, basic services).
 3. Player capital (taxes, docking fees, portal tolls) is the preferred fuel for discretionary activity. In the absence of player activity the AI Manager falls back to self-reliance.
 4. The same loops run in the pre-player phase and during isolation (e.g. Eden disconnect). There is no special “player-present” code path required for basic survival.
-5. **Local production preferred over importing finished bulk.** Prefer importing equipment/tech and producing locally over long-transit import of consumables and feedstock when local production is viable. EAP still caps what is paid for imports; it does not override the preference to onshore production.
+5. **Local production preferred over importing finished bulk.** Prefer importing equipment/tech and producing locally over long-transit import of consumables and feedstock when local production is viable. EAP is an import-equivalent reference for Earth-sourced goods; it is not the required pricing basis for locally sourced materials or locally manufactured products.
 
 ---
 
@@ -33,14 +33,17 @@ EAP is the price ceiling the AI Manager will pay for a resource at a given locat
 **ESTABLISHED INTENT:** the AI Manager owner confirmed that EAP is:
 
 ```
-EAP = Earth reference price + transport cost to this location
+EAP(destination) = Earth spot price for the shipped material/product + transport cost to destination
 ```
 
-- **Refining:** include only where applicable (e.g. Earth price is for a raw grade and the local need is refined).
-- **Peg:** at bootstrap, GCC/USD is 1:1 — peg is unit conversion from USD reference into GCC, not an extra economic multiplier in the EAP formula.
-- Aligns with `financial_engine.md` / markets canonical language: Earth USD reference cost (+ refining where applicable) + transport cost.
+- The estimated Earth spot price belongs with the material/catalog record or blueprint data; it is the shared Earth-side input, not a destination-specific price.
+- Material commodities such as LOX should carry their own estimated Earth spot price in the material record.
+- For manufactured items, use a finished-product estimate where available; otherwise, an estimate may be derived from the raw-material bill of materials or another documented cost basis.
+- The estimate must describe the shipped item. Do not add raw-material value again when it is already included in a finished-product estimate.
+- Add destination transport costs to calculate EAP. During the initial 1:1 USD/GCC peg, the same value may be expressed or settled in either currency without a value conversion; record the currency actually used. Do not apply a refining/processing multiplier to the Earth estimate.
+- Use mass-based valuation plus transport only as a fallback when no Earth spot estimate is available. The fallback rate and method remain OPEN.
 
-The AI Manager will not pay more than EAP under normal conditions.
+The AI Manager's intended procurement ceiling is EAP before any separately identified settlement import fee. The exact enforcement path remains subject to code verification.
 - If local player offers exceed EAP, the AI Manager falls back to internal harvest or import rather than accepting the gouge.
 
 ### Local NPC trading band (DIRECTION — accepted seed)
@@ -56,7 +59,7 @@ When the settlement has excess inventory it is willing to sell, and when it has 
 This 80/90 band is the accepted bootstrap seed (Luna and similar early hubs). It creates a 10% spread for player/NPC arbitrage while keeping the AI Manager's hard ceiling at full EAP.
 
 **Clarifications (owner, 2026-11-23):**
-- EAP is the local import-equivalent ceiling (Earth reference + transport; refining only if applicable). Earth-side references should reflect real processing, storage, and transport costs (e.g. atmospheric N₂/O₂ are not free at the point of industrial use).
+- EAP is the local import-equivalent reference (Earth spot estimate + destination transport). Any processing already represented in the shipped item's Earth estimate must not be applied again as a refining/processing multiplier. Earth-side references should reflect the condition of the shipped material (e.g. atmospheric N₂/O₂ are not free at the point of industrial use).
 - The 80/90 band is for thin or missing market history and to prevent player gouging of NPCs. It is not a permanent market-making spread and not a guaranteed player arb.
 - The AI may post affordable, demand-driven buy orders and thereby inject GCC to players; it prefers players to do the work. Paid missions require liquid GCC — without it, no payout missions.
 - After markets have real history (including post-Eden reconnection), prefer observed prices inside EAP; retain 80/90 as a thin-book fallback.
@@ -67,29 +70,188 @@ Buy orders remain **demand-driven**. The AI Manager only posts a buy order for t
 
 ---
 
-## Virtual Ledger (Inter-NPC / Development Corps)
+## Local Production Cost and Market Decisions
 
-**DIRECTION** (concept existed; rules consolidated here)
+**OWNER-CONFIRMED DESIGN DIRECTION**
 
-Non-profit Development Corporations (LDC and regional DCs) and certain trusted logistics entities operate a Virtual Ledger.
+The AI Manager needs valuation options for both buying and listing goods so its operations remain economically viable. EAP remains useful for Earth-import comparisons, but locally sourced materials and locally manufactured products may have no meaningful Earth spot price and should not be forced through EAP.
 
-- Inter-settlement transfers of critical goods (life support, structural materials, emergency packs) can be executed as ledger debits/credits **without liquid GCC**.
-- The ledger exists to prevent death spirals caused by temporary GCC shortages.
-- Player-facing market orders **always** require liquid GCC. The ledger is never used for player transactions.
-- Accumulated ledger debt influences AI Manager decision-making once thresholds are crossed (see Austerity below).
+For a locally manufactured item such as a 3D-printed lunar I-beam, estimate unit production cost by allocating equipment investment across its useful lifetime saleable output, then including maintenance and replacement costs, feedstock, energy, consumables, labor/robot operations, and appropriate facility overhead. A local selling-price estimate may include a profit margin. Keep margin distinct from markup: target margin (m) implies price = cost / (1 - (m)); markup (u) implies price = cost × (1 + (u)).
 
-**Clarifications (owner, 2026-11-23):**
-- The Virtual Ledger is **inter-NPC credit / clearing**, not a second player currency. Player-facing markets and mission payouts always require **liquid GCC**.
-- Purpose: keep non-profit Development Corps and trusted logistics entities able to move critical goods and services when liquid GCC is uneven, so bases do not die for lack of cash on an internal transfer.
-- Example: LDC (mint) can ship equipment or fuel to a new settlement or to AstroLift on ledger credit; AstroLift can run transport on credit; when AstroLift (or the new base) is paid in real GCC for work, ledger obligations are reduced/cleared and remaining GCC stays liquid.
-- High ledger debt should push a base toward austerity and GCC-earning activity, not unlimited bailout. Exact thresholds and clearing rules remain OPEN.
-- Implementation is present but **untested in full gameplay loops**; treat runtime behavior as verify-against-code until playtested.
+For locally sourced raw materials, use an estimate of extraction and processing cost or a defensible local replacement/use value. A locally produced input should carry its local cost basis into downstream manufacturing rather than automatically inheriting an Earth EAP. Avoid double-counting feedstock when calculating a finished product.
 
-**OPEN**
-- Exact schema, clearing cycles, and amortization rules.
-- Which for-profit logistics corps are granted ledger access and under what conditions.
+### AI Manager use
+
+- **When listing:** use local unit cost as a sustainability reference, then account for stockpile needs, surplus, demand, competition, market history, and the AI Manager's non-competitive role. Cost is a reference, not a guaranteed market-clearing price.
+- **When buying:** compare the asking price with operational value, internal production cost and delay, available inventory, alternative suppliers, and EAP where an Earth import is a realistic alternative.
+- **When no market history exists:** use documented cost/value estimates as initial decision aids.
+- **As players participate:** let actual local transactions, supply, demand, and competition increasingly determine local prices. These estimates do not control player listing prices.
+
+Equipment lifetime/output, capital and maintenance allocation, input valuation, overhead, margin policy, and market-history sufficiency remain OPEN. This is intended decision support, not a claim that a complete local valuation engine exists in code.
 
 ---
+
+## Virtual Ledger (Inter-NPC / Development Corps)
+
+**DIRECTION — early design; owner clarification (2026-11-29)**
+
+Development Corporations (DCs) are non-profit development organizations. They cooperate with settlements and other NPC organizations to build and sustain infrastructure. Their non-profit status does not make goods or services free.
+
+The current design is closer to a **running corporate credit account** (similar in broad behavior to a credit-card account) than a separate currency or a detailed bilateral invoice-clearing system. The Virtual Ledger allows eligible NPC organizations to conduct valued transactions without requiring an immediate GCC transfer for every exchange. The account balance accumulates the net financial position; transaction records provide the supporting history.
+
+### LDC as central GCC bank and Virtual Ledger overseer
+
+**OWNER CLARIFICATION (2026-11-29)**
+
+The Lunar Development Corporation (LDC) is the founding DC and the central banking organization for the NPC corporate economy. It oversees the Virtual Ledger used by all NPC corporations, including Development Corporations and for-profit NPC corporations.
+
+The Virtual Ledger is shared NPC financial infrastructure, not a DC-only facility. All NPC corporations use it for inter-organization accounting; DCs and for-profit corporations participate under different organizational mandates. The currency architecture must remain extensible rather than hard-coded to two currencies:
+- **All NPC corporations** use the Virtual Ledger. GCC is the central space-economy currency and the normal medium for space-side settlement.
+- **LDC** oversees the Virtual Ledger and performs the central bank role for GCC in this setup. LDC also conducts Earth-facing business and can hold and transact in USD.
+- **DCs** use the same ledger, with their accounts and activity interpreted in light of their development mandate. LDC additionally provides development funding, resources, and support to other DCs.
+- **For-profit NPC corporations** use the same NPC financial infrastructure while remaining commercially independent. Earth-connected corporations may hold both USD and GCC; space-focused corporations may primarily use GCC but are not restricted to it.
+- **Player corporations** are independent market participants, not subsidiaries of the DC structure. Their precise account/settlement relationship to NPC financial services is not established here and should not be assumed.
+
+USD and GCC are the two currencies currently in view, not an architectural limit. Accounts and transactions must identify their currency so additional currencies can be introduced without redesigning the account/ledger foundations. LDC's central-bank and oversight mandate is specifically for GCC; holding or spending USD for Earth-facing operations does not make USD part of the GCC Virtual Ledger or place general USD banking under LDC. During the initial 1:1 GCC/USD peg, an NPC organization that accepts both currencies may settle an obligation in either at the pegged value; no currency conversion is needed to establish equivalent value. The transaction/accounting record still identifies which currency was actually paid or received. Whether USD-denominated NPC transactions are recorded in the same Virtual Ledger or handled through a distinct currency-accounting path remains OPEN. After any future unpeg, exchange-rate valuation and conversion behavior will need separate definition. Do not invent behavior for currencies not yet introduced.
+
+The exact division between GCC issuance, reserves, account administration, credit policy, and settlement operations also remains to be specified; describing LDC as the central GCC bank does not by itself settle those implementation details.
+
+### LDC diversified Earth-facing revenue and development funding
+
+**OWNER CLARIFICATION (2026-11-29)**
+
+LDC should be able to build a diversified portfolio of Earth-connected revenue streams rather than depending on a single government contract, customer, or commodity. The purpose is to sustain LDC's own operations and create a durable funding base from which it can maintain existing footholds and help establish or expand other Development Corporations.
+
+Potential revenue sources include:
+
+- **Research and material supply contracts:** Supplying lunar-sourced materials to Earth-based research or industrial customers. Helium-3 is one possible example, alongside other materials where a real customer, usable grade, production capability, and economically viable delivery route exist.
+- **Leased research and industrial facilities:** Renting laboratory space, clean rooms, workshops, storage, and specialized equipment to universities, government agencies, and commercial research organizations.
+- **Scientific infrastructure contracts:** Building, operating, or maintaining remote instruments and installations, such as lunar far-side radio telescopes, observatories, communications relays, and research stations.
+- **Data-center services:** Leasing capacity for data storage, processing, communications, and other compute services from lunar or orbital facilities where power, cooling, connectivity, reliability, and customer demand make the service viable.
+- **Logistics and support services:** Cargo handling, warehousing, maintenance, local procurement, transport coordination, and other services for Earth organizations operating in space.
+- **Lunar products and utilities:** Selling locally produced materials, consumables, power, or other services where LDC has surplus capacity and a customer market.
+
+These are candidate business lines, not a claim that every line is immediately available or profitable. Each requires suitable infrastructure, customers, capacity, and a viable operating and transport cost. Some may begin as contracted services; others may become recurring lease or supply revenue as the lunar foothold matures.
+
+Earth-facing contracts and sales can generate USD. LDC can use those receipts for Earth imports and for payments to Earth-connected suppliers such as Astrolift, which may accept USD or GCC under the initial peg. LDC's space-side services, leases, and NPC trade can also generate GCC. Revenue should be recorded by source, customer, contract or service, and currency actually received.
+
+The AI Manager should evaluate the portfolio as a whole: recurring versus one-time income, customer and commodity concentration, contract duration and renewal risk, operating and capital costs, import and transport exposure, available cash by currency, and committed development obligations. A profitable contract or revenue line should not be assumed to subsidize every other activity automatically; the allocation of surplus between LDC reserves, maintenance, and support for other DCs is a development-policy decision that remains to be defined.
+
+The strategic objective is financial resilience and continuity of the development network, not maximizing LDC's standalone profit. Diversified commercial income gives LDC more ways to maintain its own foothold and provide planned funding, resources, or services to other DCs.
+
+### Example — LDC maintains a NASA lunar far-side radio telescope
+
+NASA contracts LDC to maintain a radio telescope in a crater on the lunar far side. This illustrates LDC's ability to operate across the Earth and space economies while using the initial USD/GCC peg for equivalent-value settlement:
+
+1. NASA pays LDC in **USD** under the maintenance contract.
+2. LDC uses USD to purchase imported parts, equipment, and supplies from Earth-side vendors.
+3. LDC arranges transport with Astrolift, an Earth-based NPC logistics company that is expected to accept both USD and GCC because it operates across the Earth and space economies.
+4. LDC and Astrolift may settle the transport charge in either currency at the initial 1:1 peg. If LDC pays in USD from the NASA contract revenue, no conversion is needed to establish the equivalent GCC value; if it pays in GCC, the same pegged value applies.
+5. Each account and transaction records the currency actually used. The agreed obligation is settled once, not counted as two separate currency amounts.
+
+The parties' acceptance of both currencies is a commercial settlement choice supported by the initial peg, not a claim that USD becomes part of the GCC Virtual Ledger. Once GCC is unpegged, the parties will need a defined exchange-rate/valuation rule for cross-currency settlement.
+
+This example is an external Earth-funded service contract, not a claim that NASA participates in the NPC Virtual Ledger. It demonstrates LDC's own ability to receive USD, buy Earth imports, and procure space-side services while retaining its separate GCC banking/ledger role.
+
+### Normal GCC payment and Virtual Ledger credit
+
+- NPC corporations and settlements should receive **GCC when it is available** and using it does not compromise critical operating reserves.
+- When immediate GCC payment is unavailable or the transaction is permitted to use the Virtual Ledger, the transaction is recorded against the participating organizations' account balances without requiring an immediate movement of liquid GCC.
+- The goods or service still changes hands through the normal inventory and logistics systems. The ledger does not move physical goods or create transport capacity.
+- The transaction retains its agreed value. Deferring GCC settlement does not make the goods or service free, and should not change the transaction price.
+- Virtual Ledger balances accumulate until the organization settles or reduces its outstanding balance through the defined financial process. The ledger is not a new spendable currency and must not mint GCC.
+- GCC remains the normal settlement medium for space-side activity, but an NPC counterparty that accepts both currencies may also accept USD at the initial 1:1 peg to settle an obligation. No value conversion is required while the peg holds; record the currency actually transferred. After unpegging, cross-currency settlement rules must be defined.
+
+### Example — AstroLift buys LOX at Luna
+
+AstroLift needs LOX from the Luna settlement, while Luna needs AstroLift to transport a shipment.
+
+1. AstroLift receives the LOX and Luna's inventory is reduced through the normal transfer.
+2. The LOX purchase is valued at the agreed market price.
+3. If AstroLift has sufficient liquid funds and the parties accept the currency, it may pay Luna in GCC or USD at the initial 1:1 peg; no conversion is needed to establish equivalent value.
+4. If the transaction uses the Virtual Ledger instead, the value is recorded against the organizations' running account balances; no immediate GCC transfer is required.
+5. The transport service is separately valued and recorded in the same way.
+6. Each organization continues to operate with its accumulated balance. When funds become available, an accepted currency may settle the obligation at the initial peg; the ledger/account records the actual payment currency and reduces the outstanding balance.
+
+The Virtual Ledger therefore supports continuing NPC commerce and deferred financial settlement. It does not require every trade to be represented as a separately managed bilateral loan, invoice, or barter agreement.
+
+### Grants and non-repayable development support
+
+A grant is explicitly designated development support and is not treated as an ordinary priced purchase or service. The AI Manager must distinguish a grant from normal ledger-recorded trade. DC non-profit status alone does not make its supplies grants.
+
+### Economic health and AI Manager awareness
+
+**OWNER CLARIFICATION (2026-11-29)**
+
+The primary purpose of the Virtual Ledger for AI Manager operations is to make the economic condition of each NPC organization visible. The running balance and transaction history help the AI Manager recognize when an organization—particularly a settlement—is consistently consuming more value through its operating needs than it generates through production, sales, and services.
+
+That imbalance should influence operational decisions. The AI Manager may need to find ways to generate more liquid GCC, increase useful or saleable production, improve utilization, reduce avoidable costs and imports, defer discretionary expansion, or otherwise adjust what the base is doing. The balance is an input to those decisions, not an automatic shutdown trigger.
+
+The response must reflect the NPC's role and mandate; NPCs are not all Development Corporations:
+
+- **Development Corporations:** May intentionally invest ahead of revenue while establishing infrastructure and productive capacity. A deficit can be consistent with their development mandate, and assistance from other organizations may be appropriate. The AI Manager should still monitor whether the investment and support remain justified.
+- **Operating corporations:** Should be assessed against the sustainability of their actual business activity, such as whether logistics, manufacturing, or supply operations generate enough value to support their costs.
+- **Settlements:** Should be assessed against ongoing life-support, maintenance, production, import, and development needs. Persistent operating shortfalls may call for more useful production, lower expenses, local substitutes, or a change in priorities.
+- **Supporting organizations:** May provide GCC, goods, or services to another NPC when that support is consistent with their own mandate and the wider development plan. Assistance does not erase the recipient's underlying economic condition.
+
+A negative balance is therefore a signal whose meaning depends on organizational purpose, planned investment, operating performance, and available support. The AI Manager should protect essential survival operations while looking for a sustainable way to improve the organization's position. This is economic decision support, not a detailed debt-collection or banking simulation.
+
+### Development footholds and shared economic viability
+
+**OWNER CLARIFICATION (2026-11-29)**
+
+A Development Corporation's purpose is to establish and maintain a foothold that gives players practical access to a world. Its success should therefore not be judged solely as an isolated, profit-maximizing business. Keeping the foothold viable is in the shared interest of the DC, future player operators, NPC commercial partners, and the wider regional economy.
+
+The foothold creates value beyond its own direct production:
+- **Player access:** Player corporations can lease space and use established facilities rather than build an entire base before beginning operations.
+- **DC revenue:** Leases and paid services—such as power, life support, storage, docking, and other infrastructure—can provide recurring GCC income to offset operating and development costs.
+- **Commercial opportunity:** Logistics, mining, manufacturing, and other for-profit NPCs may invest in or support the DC or its settlement when a functioning foothold enables their own routes, workforce, customers, supply chain, or other commercial interests.
+- **Regional development:** A viable foothold creates a market, supports trade and services, and can make nearby operations more practical.
+
+This support is not limited to grants or non-profit assistance. It may be an ordinary commercial investment, lease, purchase, service contract, or other mutually useful relationship. The supporting NPC's decision should reflect its own mandate and expected strategic or commercial benefit; for-profit status does not rule out supporting infrastructure that it depends on.
+
+Accordingly, AI Manager economic-health decisions should consider the DC's development mandate and the network of organizations and players that benefit from the foothold. A temporary deficit may be justified while access, facilities, customers, and revenue streams are being established. The AI Manager should look at direct revenue, leases, service income, production, operating costs, committed support, and regional dependencies together. A foothold's viability is a shared strategic outcome, not a requirement that every DC activity immediately show a standalone profit.
+
+The specific lease, service-pricing, investment, and support mechanisms—and how their value is represented in the Virtual Ledger—remain OPEN. This records design intent, not an implemented economic system.
+
+### Existing implementation and design gaps
+
+The current code is built around per-entity, per-currency Financial::Account balances. NPC organizations and colonies can overdraw; Account#transfer_funds moves the recorded balance between accounts and records transactions. Financial::LedgerEntry and VirtualLedgerService provide an additional record of NPC/off-market transfers, including goods-transfer entries. The current implementation therefore has account-balance and transaction-history foundations; it should not be described as having no ledger accounting.
+
+However, the full intended economic behavior still needs review:
+- The NPC account overdraft permission currently has no explicit credit limit in the inspected Account#can_overdraft? logic.
+- The current VirtualLedgerService.record_transfer records an audit entry; it does not itself implement the complete transaction/payment policy.
+- LedgerManager.reconcile_npc_debts is skeletal, and settle_with_usd is an empty stub.
+- The existing code does not establish the full rules for when liquid GCC must be used versus when ledger credit is permitted, how balances are periodically settled, or how debt severity changes AI Manager priorities.
+- The existing ledger entry scope and entry types also need review before treating them as a complete NPC accounting history.
+
+Treat the Virtual Ledger as an early running-balance credit design with partial code foundations, not as a completed credit-card workflow. Do not add a bilateral receivable/payable subledger unless later requirements show that account balances and transaction history are insufficient.
+
+**OPEN**
+- What minimum economic indicators and history does the AI Manager need to distinguish a temporary development investment from a persistent operating shortfall?
+- How should the AI Manager evaluate sustainability differently for Development Corps, operating corporations, settlements, and supporting organizations?
+- What assistance or inter-organization support is appropriate, and how should it influence the recipient's operating decisions?
+- What lightweight GCC reserve, credit, and settlement behavior is needed to support those decisions without building a full banking simulation?
+- How should goods and services be represented in transaction history and linked to inventory transfers?
+
+### Current setup review — funding limits, currency boundaries, and settlement gaps
+
+The current design intentionally uses Earth-facing business to help bootstrap the space economy, but Earth revenue is not an unlimited external subsidy. LDC's USD income depends on actual customers, contracts, capacity, and viable delivery costs. Its GCC activity depends on the developing space economy. LDC and other DCs must therefore be assessed against available funds, operating reserves, committed development obligations, and the value of the footholds they support—not treated as having unlimited credit or an automatic Earth bailout.
+
+The initial 1:1 USD/GCC peg makes early cross-economy commerce easier for counterparties that accept both currencies. It does not merge the currencies, make every NPC a dual-currency counterparty, or automatically convert USD contract revenue into GCC. The accounting path must preserve the currency actually received or paid. The unresolved USD-denominated NPC transaction path is especially important because LDC's Earth income and its GCC central-bank role are separate responsibilities.
+
+The code gaps already identified above need a focused review before the running-account design can be treated as operational: the overdraft path has no explicit credit limit in the inspected logic; VirtualLedgerService records audit information but does not implement the complete payment policy; debt reconciliation is skeletal; and the USD settlement method is an empty stub. The exact relationship between account balances, transaction history, ledger entries, liquid GCC transfers, and later settlement must be established without expanding this into a full bilateral banking system unless the simpler model proves insufficient.
+
+**OPEN review questions**
+- What minimum liquid GCC reserve should each NPC retain before an otherwise eligible transaction may use its running Virtual Ledger balance?
+- What lightweight credit/overdraft limits, if any, are needed by organization type, and who authorizes exceptions?
+- What is the intended accounting and settlement path for USD-denominated NPC activity: the same multi-currency account/ledger foundation or a distinct Earth-side path?
+- How are obligations settled when the payer and payee accept different currencies, particularly after the initial peg no longer applies?
+- What reports or indicators let the AI Manager distinguish LDC's available operating capacity from funds already committed to other DCs and footholds?
+- What conditions would justify reducing, pausing, or redirecting LDC support without undermining essential infrastructure or the wider development network?
+
+The long-term possibility that GCC economic activity grows beyond the Earth-side channel is a separate maturity question. It may eventually justify researching removal of the 1:1 peg, but no volume threshold, date, exchange-rate mechanism, or automatic transition is selected here. Treat unpegging as future research, not a current implementation requirement.
+
 
 ## Stockpiles and Target Buffers
 
@@ -159,19 +321,47 @@ This ensures the universe is already alive and has economic history when the fir
 
 ---
 
-## LDC Role (Sovereign Mint & Sponsor)
+## Pre-Player Regional Market Formation and Cycler Trade
 
-**ESTABLISHED + DIRECTION**
+**OWNER-CONFIRMED DESIGN DIRECTION**
 
-- The Lunar Development Corporation is a non-profit entity whose mandate is human expansion.
-- It acts as the GCC mint. New GCC issuance is conceptually tied to physical infrastructure growth and verified expansion (existing intent).
-- **DIRECTION**: It can seed-fund and underwrite regional Development Corps via Virtual Ledger credit lines and grants.
-- It does not liquidate viable footholds purely for commercial reasons; austerity and export recovery are preferred.
+During the pre-player period, the AI Manager should establish functioning markets through production, purchasing, sales, and trade among NPC settlements and corporations. The objective is not merely to assign initial prices: NPC activity should create supply chains, inventories, trade flows, and transaction history before players arrive.
+
+Markets should be location-aware. Each settlement's economic conditions emerge from the resources and materials available there, its extraction and manufacturing capabilities, its current stockpiles, and its operational and expansion needs. The same material can therefore have different availability and market value at different locations. NPC-to-NPC trades help connect these local economies and reveal where genuine surpluses and shortages exist.
+
+### Cycler role in regional trade
+
+Cyclers provide a way to balance markets between worlds, but their primary economic purpose is to transport finished products and materials that cannot be produced locally (or cannot be produced in sufficient quantity or quality). They should not routinely carry bulk inputs or fuel that a destination can produce economically for itself.
+
+- Prefer local extraction, processing, and manufacturing when viable.
+- Use cyclers to move non-local materials, specialized components, finished goods, and goods needed to cover a real local production shortfall.
+- Use imports to address shortages, bootstrap local capability, or balance uneven regional supply—not as an automatic substitute for local production.
+- Fuel is a major logistics cost. Avoid importing propellant that a location can produce locally at viable cost and scale; import it when local production is unavailable, insufficient, or operationally uneconomic.
+- Cycler capacity and schedules can influence local availability and prices, but should not erase the economic differences between locations.
+
+Pre-player NPC transactions establish the initial market history. Once players arrive, their listings and purchases add competition and demand; actual transactions should increasingly influence local prices. AI Manager cost and value estimates remain decision aids, not controls over player prices.
+
+**OPEN:** trade routing and settlement matching, NPC counterparty selection, shipment scheduling and capacity allocation, transaction-history windows and minimum sample sizes, and the thresholds for choosing local production versus interworld import. This is design intent, not a claim that the full regional trade/cycler economy is implemented.
+
+---
+
+## LDC Role (Founding Development Corporation and GCC Central Bank)
+
+**OWNER-CONFIRMED ROLE / OPEN OPERATING RULES**
+
+- The Lunar Development Corporation is the founding non-profit Development Corporation. Its mandate is to establish and sustain the initial foothold and help establish or expand other DCs.
+- LDC is the central banking organization for GCC in the NPC economy and oversees the shared Virtual Ledger used by all NPC corporations, including for-profit NPC corporations. This does not make those corporations LDC subsidiaries.
+- LDC may also conduct Earth-facing business and hold USD. Its USD commercial activity is distinct from its GCC central-bank mandate; it does not make USD part of the GCC Virtual Ledger or place general USD banking under LDC.
+- LDC can support other DCs through funding, resources, equipment, services, or other development assistance. This support is bounded by its available resources, income, commitments, and the wider development plan; it is not an unlimited funding pool.
+- LDC's diversified Earth-facing revenue and its space-side GCC activity can both support its operations and development mandate. See **Virtual Ledger → LDC diversified Earth-facing revenue and development funding** above.
+
+Earlier design notes described LDC as the GCC mint and proposed tying issuance to physical infrastructure growth and verified expansion. That is not sufficient to define the current issuance mechanism. Treat issuance authority, authorization, reserves, supply controls, and the relationship between issuance and economic activity as OPEN until researched and reconciled with the current financial code and owner decisions.
 
 **OPEN**
-- Exact minting rules, inflation controls, and relationship to EAP.
-- Player corporation charter process for receiving LDC development grants.
-- Detailed inter-corp sponsorship dynamics.
+- Exact GCC issuance and authorization rules, reserve policy, and controls on supply.
+- How LDC allocates available resources between its own reserves and operations, existing footholds, and support for other DCs.
+- Player corporation charter process and whether/how player organizations may receive LDC development grants.
+- Detailed inter-corporation sponsorship, investment, and assistance mechanisms.
 
 ---
 

@@ -118,6 +118,29 @@ GalaxyGame should have built-in, reusable integrations with two public astronomi
 
 The service endpoints and query protocols reviewed as suitable starting points are SIMBAD TAP (/simbad/sim-tap/sync, with listed mirrors) and NASA Exoplanet Archive TAP (/TAP/sync). The exact mirror/fallback policy, query set, refresh cadence, cache/storage design, normalization schema, and implementation boundaries remain OPEN. This direction does not authorize bulk ingestion or commit to a specific API client architecture.
 
+**Current source status — reviewed 2026-11-29:** The main application now contains `Astronomy::BaseTapClient`, `Astronomy::Result`, `Astronomy::SimbadClient`, and `Astronomy::NasaExoplanetArchiveClient`. RSpec unit specifications exist for these classes, but the provider-client specs use injected/doubled transport clients and fixture responses. They do not verify that the live providers accept the current ADQL queries or return the assumed response schema. The clients have not yet been validated against live provider endpoints in this review, and code search found no use of the provider clients in the StarSim or system-lookup consumer paths. Treat them as implemented but externally unvalidated and not yet integrated.
+
+The present SIMBAD query/parser and NASA field mapping need provider-backed checks before their results are relied on. For the current game/UI work, validate the fields actually needed for identity, known system data, and map placement. A complete 3D galactic position is not a prerequisite for associating a real-system identity or displaying the catalog position information that is available. See [Astronomy Shared Services](shared_services_integration_boundaries.md) and [Needs Review](../NEEDS_REVIEW.md).
+
+
+### Galaxy-scale locations, identity, and wormhole connections
+
+**FUTURE DIRECTION / GAMEPLAY CONTEXT — 2026-11-29**
+
+GalaxyGame can include systems in the Milky Way and other galaxies. The Milky Way is the expected primary region; Andromeda is one example of a possible neighboring-galaxy destination. This does not require every generated system to have a precise real-space location.
+
+Keep the practical distinctions clear:
+
+- **System identity and galaxy membership** identify what a system is and which galaxy or generated region it belongs to.
+- **Map position** places a system in Galaxy View when a useful real or generated position is available. Some generated or uncharted systems may have no such position.
+- **Wormhole connectivity** describes which systems are connected. The Wormhole Network is a graph, not a physical-distance map; a wormhole can connect systems whose wider-space positions are unknown.
+- **AWS destination acquisition** is a separate gameplay question: knowing a system's identity or approximate map location does not automatically mean it can be targeted independently.
+
+The Sol–System B connection, Alpha Centauri, the Local Bubble, and Eden remain useful examples for exploring how system identity, map position, survey knowledge, and AWS targeting may develop. They are not a fixed implementation sequence or a requirement to build a complete galaxy-coordinate framework now. See [Portals & AWS](../technical/portals_and_aws.md).
+
+For current integration, prioritize stable system identity, optional real-system association, usable map positions where available, local system positions, and explicit wormhole links. Do not invent coordinates for unanchored systems or prevent them from existing and being reachable through the network. More precise cross-galaxy positioning and targeting can be added if gameplay later requires it.
+
+
 ### Game-first plausibility, catalog enrichment, and in-place world refinement
 
 **OWNER-CONFIRMED DESIGN INTENT — 2026-11-25**

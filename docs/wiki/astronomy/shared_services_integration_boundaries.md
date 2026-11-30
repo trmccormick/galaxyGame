@@ -1,8 +1,8 @@
 # Astronomy Shared Services — Integration Boundaries
 
-> **Code Alignment Status:** `DESIGN INTENT`  
-> *Last Audited:* 2026-11-27  
-> *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
+> **Code Alignment Status:** `PARTIALLY IMPLEMENTED — PROVIDER VALIDATION OPEN`  
+> *Last Audited:* 2026-11-29  
+> *Audit Summary:* Shared TAP transport and provider-specific clients now exist in code, with isolated RSpec unit specifications. The provider requests and response contracts have not yet been validated against live SIMBAD or NASA Exoplanet Archive endpoints, and neither consumer integration is established.
 
 > **Wiki section:** Development · **Status:** current  
 > **Created:** 2026-11-26  
@@ -10,19 +10,18 @@
 
 ## 1. Service Inventory
 
-### Implemented
+### Implemented in source; external behavior not yet validated
 
-| Service | Class / File | Status |
+| Service | Class / File | Current status |
 |---|---|---|
-| Base TAP client | `Astronomy::BaseTapClient` (`galaxy_game/app/services/astronomy/base_tap_client.rb`) | Implemented — shared HTTP base for all TAP providers. Returns `Astronomy::Result`. |
-| Result value object | `Astronomy::Result` (`galaxy_game/app/services/astronomy/result.rb`) | Implemented — structured success/failure outcome with `error_kind` classification. |
+| Base TAP client | `Astronomy::BaseTapClient` (`galaxy_game/app/services/astronomy/base_tap_client.rb`) | Implemented. Shared HTTP GET/TAP transport and transport-failure classification; returns `Astronomy::Result`. |
+| Result value object | `Astronomy::Result` (`galaxy_game/app/services/astronomy/result.rb`) | Implemented. Carries transport success/failure, status, raw body, error kind, and informal metadata. It is not a catalog provenance model. |
+| SIMBAD client | `Astronomy::SimbadClient` (`galaxy_game/app/services/astronomy/simbad_client.rb`) | Implemented. Builds a targeted ADQL query and parses selected identity/astrometry fields. Live query and response compatibility unverified. |
+| NASA Exoplanet Archive client | `Astronomy::NasaExoplanetArchiveClient` (`galaxy_game/app/services/astronomy/nasa_exoplanet_archive_client.rb`) | Implemented. Queries confirmed-planet data and composes informal planet/host metadata. Live query and response compatibility unverified. |
 
-### Planned (will use the shared base client)
+**Test posture:** RSpec unit specifications exist for the base client and both provider clients. The provider specs use injected/doubled base clients and fixture JSON; they exercise query construction and parsing logic without proving that the live providers accept the queries or return the assumed schema. This documentation review did not execute the specs or make live provider requests. Do not describe the clients as tested integrations.
 
-| Service | Planned class / file | Status |
-|---|---|---|
-| SIMBAD TAP client | `Astronomy::SimbadTapClient` (to be created) | Planned — will use `BaseTapClient`; no file yet. |
-| NASA Exoplanet Archive TAP client | `Astronomy::NasaEaTapClient` (to be created) | Planned — will use `BaseTapClient`; no file yet. |
+**Not yet implemented:** provider-backed validation and consumer integration. More formal storage, provenance, cache/refresh, and matching policies can be considered when actual consumers need them; they are not prerequisites for basic dashboard integration.
 
 ### Intended consumers
 
@@ -33,20 +32,33 @@
 
 ## 2. Safe Now vs Must Wait
 
-### Safe now (optional enrichment, full failure tolerance)
+### Current implementation boundary
 
-- The shared `BaseTapClient` already classifies transport failures (`:timeout`, `:unavailable`, `:unsuccessful`) and never raises for network errors — it returns a failed `Result`.
-- Consumers may safely call the base client today as an optional enrichment layer: on timeout or unavailable, generation continues; an empty result set from a provider means unknown, not absence.
-- No provenance schema, cache design, or matching thresholds are required to begin using the base client for targeted lookups.
+- The transport wrapper classifies the network and HTTP outcomes described below, and the provider clients preserve those outcomes when parsing successful responses.
+- The existing code is an implementation starting point, not yet a validated enrichment dependency. Do not wire it into StarSim generation or mapping as trusted data until live requests, provider response formats, and failure cases have been checked.
+- A successful TAP response with zero rows is a no-match for that query, not proof that an astronomical object or planet does not exist.
+- A malformed or unexpected successful response must be distinguishable from a genuine zero-row result. The current provider parsers appear to map malformed JSON or missing `data` to the same empty/no-match metadata; this needs review before consumers rely on it.
+- No elaborate provenance schema, cache design, or matching thresholds are required to validate the clients in isolation or to begin a focused integration. Retain enough source identity to distinguish catalog information from generated game data.
 
 ### Must wait (OPEN decisions)
 
 | Item | Why it must wait |
 |---|---|
-| Provenance schema | Not yet designed; observed vs generated tagging requires a stable schema. |
-| Matching thresholds | Confidence thresholds and candidate-selection criteria remain OPEN. |
-| Persistent cache / mirror / refresh policy | Cache storage design, mirror/fallback policy, and refresh cadence are OPEN. |
-| Normalization schema | Cross-provider field normalization is not yet defined. |
+| Real-system matching behavior | Use a sensible, reviewable match based on the fields available; more formal confidence thresholds can wait until experience shows they are needed. |
+| Retained lookup data | Decide whether and how much to cache when a real consumer is integrated; no bulk catalog or elaborate refresh service is required. |
+| Shared field shape | Normalize only the fields actually consumed by StarSim or the map/API; do not design a comprehensive astronomy schema in advance. |
+
+## 2A. GalaxyGame API and dashboard boundary
+
+The existing Python/JavaScript dashboard is a separate application written by the owner's friend and connects to EVE Online's API. GalaxyGame is reusing selected JavaScript and interaction patterns from that application; it is not importing EVE Online's game model or treating the dashboard as a complete solution.
+
+- GalaxyGame's models and game rules remain authoritative.
+- The GalaxyGame API translates existing game data into payloads that the reusable JavaScript can consume.
+- The JavaScript may be changed or extended when its current assumptions or capabilities do not fit GalaxyGame's Galaxy View, System View, or Wormhole Network.
+- The API should adapt the data for the UI; the underlying game data should not be reshaped merely to imitate the source application's API.
+- Inspect the actual JavaScript inputs before defining endpoints or adding model fields. Reuse what works and implement only the missing behavior GalaxyGame needs.
+
+This is an adapter/integration boundary, not a requirement to preserve EVE-specific schemas or build a generalized mapping framework.
 
 ## 3. Failure Semantics
 
@@ -60,23 +72,32 @@
 
 ## 4. Observed vs Generated Separation
 
-- **Observed values** come from SIMBAD or NASA Exoplanet Archive via the shared TAP client and carry source identifiers, provenance, and measurement context.
+- **Intended observed values** come from SIMBAD or NASA Exoplanet Archive via the shared TAP client and should retain source identifiers, provenance, and measurement context. The current clients expose informal result metadata; a durable observation/provenance record is not implemented.
 - **Generated values** come from StarSim's procedural generation path (`system_generator_service.rb`) and represent simulated content.
-- Observed values stay distinguishable from generated ones; precedence between them is OPEN. Consumers must not conflate the two categories or silently overwrite one with the other.
+- Observed values must remain distinguishable from generated ones; precedence between them is OPEN. Consumers must not conflate the two categories or silently overwrite one with the other.
 
-## 5. Non-goals
+## 5. Current integration gaps to validate
+
+- The clients are not referenced by the inspected StarSim generation or system-lookup consumer paths; their intended consumers remain future integration points.
+- The SIMBAD query selects `mainid`, `alias`, and other columns, while the parser also attempts to read an `identifier` column. Confirm the provider's actual TAP response column names and whether the query needs to select a matching identifier field.
+- Confirm that every selected SIMBAD field and the assumed JSON response structure are valid for the current TAP endpoint. In particular, validate coordinate frame/epoch semantics rather than treating hard-coded metadata as authoritative without checking provider definitions.
+- The SIMBAD query currently requests RA/Dec and proper-motion-related values. Confirm what those values mean and whether they are sufficient for the immediate map use. Additional distance/parallax or transformations are only needed if a selected feature requires that level of spatial placement.
+- The NASA client returns selected host/planet parameters, but the completeness, units, uncertainties, aliases/host-name matching, and table semantics need validation against current archive responses.
+- A provider timeout, HTTP error, malformed response, successful empty result, and a genuine matching result must remain distinguishable to callers.
+
+## 6. Non-goals
 
 The following are explicitly out of scope for this doc and for any integration work that follows:
 
 - Bulk ingestion pipelines (targeted lookups only)
 - Per-consumer provider clients (all providers share `BaseTapClient`)
 - Coupling to StarSim SPEC drafts
-- Provenance schema design
-- Cache / mirror / refresh policy design
-- Matching threshold configuration
+- Defining a comprehensive provenance schema before a concrete consumer needs it
+- Defining an elaborate cache / mirror / refresh service before targeted lookups require it
+- Setting matching thresholds in this document (they remain open)
 - Rewriting owner-confirmed sections of `system_blueprints.md`
 
-## 6. Pointers to OPEN Items in system_blueprints.md
+## 7. Pointers to OPEN Items in system_blueprints.md
 
 | OPEN item | Location in system_blueprints.md |
 |---|---|

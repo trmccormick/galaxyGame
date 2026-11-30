@@ -68,6 +68,24 @@ The API should expose the latest authoritative spatial positions and their coord
 
 ---
 
+### Spatial data representation and current code boundary — PARTIALLY IMPLEMENTED / OPEN
+
+StarSim supplies the system and celestial-body information used by simulation and navigation. Keep the following meanings distinct because the game and its maps use them differently:
+
+- **System identity and membership:** which system and galaxy/region an object belongs to. A generated system does not need a real astronomical counterpart.
+- **System map position:** an optional wider-space location used to place a system in Galaxy View. It may be unknown for generated or uncharted regions.
+- **Local system position:** the location of stars, planets, moons, craft, and other objects within a star system, used by System View and relevant simulation behavior.
+- **Parent-relative orbital data:** the orbital relationship of a moon or satellite to its actual parent body.
+- **Wormhole connectivity:** a connection between systems, represented by the network. It is not a physical map position.
+
+The active `spatial_locations` table stores X/Y/Z values and polymorphic `spatial_context` / `locationable` associations. It does not store units or a position-validity flag. Celestial-body initialization can create a `(0,0,0)` placeholder, so a consumer cannot assume that every existing coordinate record is a calculated position. The association semantics also need confirmation before extending the model: celestial-body locations currently use the `spatial_context` association, while `locationable` is a separate polymorphic relationship.
+
+**Practical direction:** define enough context for the game and API to tell a local-system position from a wider system-map position, interpret its units, and recognize when a position is unavailable or only a placeholder. Do not add a universal frame/transformation system, detailed uncertainty model, or generalized astronomy engine unless a specific gameplay or UI requirement calls for it.
+
+The existing `Mission::TransitEngine` provides orbital calculations for transit planning, with current approximations. Review whether it or the existing orbital elements are sufficient for the local System View and gameplay needs before proposing a separate position service. Galaxy-scale placement, AWS targeting precision, and more advanced multi-star dynamics should be addressed only to the extent that an actual feature requires them.
+
+See [System Blueprints](../astronomy/system_blueprints.md), [Astronomy Shared Services](../astronomy/shared_services_integration_boundaries.md), [Player View Architecture](../ui/02_player_view_architecture.md), and [Needs Review](../NEEDS_REVIEW.md).
+
 ### Initial-state construction from known reality — ESTABLISHED INTENT (owner, 2026-11-24)
 
 A new GalaxyGame universe should begin from a dated, evidence-based snapshot of the real world wherever reliable starting information exists. The default start date is the real-world current date/time when the game is created (recorded explicitly as the simulation epoch). The game then advances from that fixed snapshot on its accelerated shared game clock. External real-world feeds are initialization sources, not a continuing authority that silently changes an active universe.

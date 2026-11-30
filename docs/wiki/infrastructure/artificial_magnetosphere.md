@@ -118,20 +118,19 @@ This is a passive benefit of atmospheric retention, not an immediate terraformin
 
 ---
 
-## Power / Technology Tiers (Recovered)
+## Historical Shield-Tier Claims (Unverified)
 
-Recovered material describes a three-tier evolution of the shield itself (not three competing locations):
+A legacy source describes three shield-retention tiers. Preserve these as historical proposals only; they are not a validated power progression or an approved implementation sequence.
 
-| Tier | Power basis | Retention (recovered) | Notes |
-|------|-------------|------------------------|-------|
-| Tier 1 | Fusion-powered | 60–80 % | High maintenance, heat-limited |
-| Tier 2 | Electromagnetic-core (EM-core) retrofit | 95 %+ | Near-zero maintenance; requires electromagnetic-core synthesis tech |
-| Tier 3 | Wormhole-stabilized | ~100 % | Self-sustaining; requires advanced wormhole tech |
+| Historical tier | Legacy label / basis | Retention claim | Current treatment |
+|---|---|---:|---|
+| Tier 1 | Fusion-powered | 60–80 % | Historical claim; compatible in broad terms with fusion as a possible power source, but the stated retention figure and operating design remain unverified. |
+| Tier 2 | “EM-Core Retrofit” | 95 %+ | **Unresolved.** Do not expand “EM” as Exotic Matter or electromagnetic without owner/source confirmation. No mechanism, hardware, or power basis is established. |
+| Tier 3 | Wormhole-stabilized | ~100 % | Historical claim only. Its physical mechanism, relationship to AWS/portal technology, power requirements, and whether it is a magnetosphere upgrade at all remain unresolved. |
 
-Complementary framing recovered from electromagnetic-power documents: fusion supplies local power; electromagnetic systems handle "big science" loads (shields, portals, tugs).
+The frozen `docs/architecture/systems/em_power_shield_tiers.md` uses “EM” in a historical energy/shield progression. The owner has clarified that Exotic Matter was likely explored at the time as an alternative energy source, while its current design use is portals and AWS. The old proposal is preserved as an explored option, not a current magnetosphere or settlement-power capability and not something permanently ruled out. The source's “EM-Core Retrofit” wording remains ambiguous: it may reflect that historical Exotic Matter energy concept, but its precise mechanism, hardware, and relationship to the shield have not been established.
 
-> **Terminology note:** On this page "EM-core" and "electromagnetic systems" refer to electromagnetic power and field generation for the magnetosphere.  
-> Exotic Matter (also abbreviated EM on the wormhole/portal pages) is a separate concept and is documented only under Natural Wormholes & Exotic Matter and Portals & AWS.
+**Terminology / architecture conflict — OPEN:** The meaning of “EM-Core” is not fully specified. Do not silently rename it “electromagnetic core,” assume a particular generator or Exotic Matter conversion mechanism, or build it into the current shield architecture. The historical EM-as-energy proposal is retained for future research; Tier 2's mechanism and Tier 3's wormhole relationship require clarification before either is treated as a viable design path.
 
 Exact power draw in MW/GW was never recorded and remains OPEN.
 

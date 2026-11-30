@@ -1,8 +1,8 @@
 # Markets, EAP, and GCC/USD Peg — Canonical Specification
 
 > **Code Alignment Status:** `PARTIALLY IMPLEMENTED`  
-> *Last Audited:* 2026-11-01  
-> *Audit Summary:* Core marketplace logic is implemented: `Market::Marketplace.get_price`, `place_order`, `execute_trades`, `find_matching_orders`, and `Market::NpcPriceCalculator` for EAP enforcement. GCC/USD peg value (`GCC_TO_USD_INITIAL = 1.0`) and `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00` are documented constants. Unpeg mechanics, fee schedules, and EAP ceiling overrides remain design intent only.
+> *Last Audited:* 2026-11-29  
+> *Audit Summary:* Marketplace/order and NPC pricing components exist, and `Tier1PriceModeler` calculates a destination-specific EAP. The Earth-price source is not yet consistently blueprint-driven: the model checks blueprint/material pricing fields first, then legacy fields, centralized `EconomicConfig` values, and finally a rarity estimate. A general AI Manager EAP rejection ceiling, settlement-configurable import-fee policy, and GCC unpeg mechanics are not established as complete runtime behavior.
 
 > **Wiki section:** Logistics · **Status:** CANONICAL CONSOLIDATION — this page merges the market pair from `resource_and_market_logistics.md`, `market_and_ai_bootstrapping.md`, `financial_engine.md`, and `eap_and_ai_manager_escalation.md`. Each topic below grounds intent in verified code where present; TARGET DESIGN INTENT and OPEN markers are used explicitly.
 
@@ -20,12 +20,12 @@
 
 ### Design Intent
 
-Galaxy Game uses a two-currency system during the bootstrap phase:
+Galaxy Game initially uses USD and GCC during the bootstrap phase. The currency/accounting architecture must remain extensible so additional currencies can be introduced without redesigning accounts or transactions.
 
 | Currency | Scope |
 |----------|-------|
-| **USD** (United States Dollars) | Earth-side corporations, Earth-origin import invoicing and transport costs at the Luna/L1 interface only. Terrestrial entities do not hold or trade in GCC. |
-| **GCC** (Galactic Crypto Currency) | All off-world player accounts, colony budgets, courier contracts, market orders, and inter-settlement trade denominated in GCC. |
+| **USD** (United States Dollars) | Earth-side commerce, Earth-origin import invoicing, and Earth-connected NPC corporations. Some Earth-based NPCs that operate in space may also hold and accept GCC. |
+| **GCC** (Galactic Crypto Currency) | The central space-economy currency for off-world accounts, colony budgets, courier contracts, market orders, and inter-settlement trade. Earth-connected NPCs such as LDC and Astrolift may also hold and accept GCC. |
 
 ### Verified Code — Bootstrap Peg
 
@@ -39,14 +39,18 @@ INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00  # USD/kg for Earth import baseline
 **CONFIRMED in `EconomicConfig` (`app/services/economic_config.rb`):**
 
 - `EconomicConfig.usd_to_gcc_peg` reads from `currency.usd_to_gcc_peg` in `economic_parameters.yml`; defaults to 1.0.
-- This is the **single source of truth** for all peg conversions at runtime — no service may hardcode a numeric conversion rate.
+- This is the **single source of truth** for the initial peg value at runtime — no service may hardcode a numeric conversion rate.
 - All references must use `EconomicConfig.usd_to_gcc_peg` or its designated successor constant.
+- While the initial peg is 1:1, parties that accept both currencies may settle an obligation in either currency at the pegged value. No conversion is needed to establish equivalent value; the account/transaction must still record the currency actually transferred.
+- The peg supports equivalent-value settlement; it does not mean every NPC accepts both currencies or that USD becomes part of the GCC Virtual Ledger. Acceptance is a commercial counterparty policy.
 
 ### TARGET DESIGN INTENT — GCC Decoupling (Unpeg)
 
-> **[TARGET DESIGN INTENT ONLY]** The fixed peg is dropped when the off-world economy matures — specifically when GCC-side volume and trade value rival the USD/Earth channel. After unpeg, USD and GCC floating rates diverge and seeded blueprint prices drift with play rather than remaining frozen to the Earth catalog.
+> **[FUTURE RESEARCH — NOT A CURRENT IMPLEMENTATION REQUIREMENT]** The 1:1 peg is a bootstrap arrangement, not a permanent promise. As the space economy matures, GCC activity may eventually outgrow the Earth-side USD channel that supported the initial buildout. At that point the economy may be ready to support an independently valued GCC and the peg could be removed. The owner has not selected a trigger or threshold; economic volume alone may not establish currency strength or readiness. Research must later consider productive capacity, trade composition, liquidity, reserves, concentration, and the relationship between real economic activity and ledger/credit volume.
 >
-> **Code status:** `GCC_TO_USD_INITIAL = 1.0` enforces a permanent bootstrap peg in the current codebase. No decoupling trigger or volume threshold logic exists in source. This must be designed, documented, and implemented before the peg is expected to float.
+> After any future unpeg, USD and GCC may have independently determined values, and cross-currency settlement and EAP denomination rules will need to be defined. No exchange-rate model, price-drift rule, transition date, or automatic trigger is selected here.
+>
+> **Code status:** `GCC_TO_USD_INITIAL = 1.0` is the configured initial peg. No decoupling trigger or independent exchange-rate mechanism exists in the current design described here. Unpegging is deferred research, not a near-term implementation task.
 
 ### GCC as Cryptocurrency — Verified Mining Parameters
 
@@ -70,28 +74,78 @@ gcc_minimum_block_reward     => 1
 
 ## 2. Earth Anchor Price (EAP) — Pricing Ceiling
 
-### Verified Definition
+### Owner-confirmed pricing intent
 
-**CONFIRMED in code:** EAP is computed via `Tier1PriceModeler.calculate_eap` which combines:
-- `Earth USD reference cost` (from `EconomicConfig.earth_spot_price(material_id)` in `economic_parameters.yml`)
-- `+ refining factor where applicable` (from `EconomicConfig.refining_factor(process_type)`)
-- `+ transport cost to destination settlement` (via route modifiers and technology multiplier from config)
+The relevant material/catalog record or blueprint record is the source of the **estimated Earth spot price** for an item or material, depending on what is being shipped. That estimate is the Earth-side anchor input; EAP is then calculated for the destination location. The estimate is reference data, not a settlement import fee and not a precomputed destination price. EAP is an import-equivalent reference, not a mandatory valuation for goods produced locally.
+
+```
+EAP(destination) =
+  Earth spot price (USD, for the shipped material/product)
+  + transport cost to destination
+```
+
+The Earth spot price is the Earth-side reference value for the actual material or finished product being shipped. Transport cost is then added to produce the destination-specific EAP. Under the initial 1:1 USD/GCC peg, the Earth spot value has the same numeric value in either denomination, so no value conversion is needed to establish the EAP equivalent. The EAP/accounting record should still identify its currency. If the peg is later removed, the applicable exchange rate will be needed when expressing EAP in a different currency.
+
+The intended data coverage is broad: provide an estimated Earth spot price for most tradable materials and products, even where no directly quoted finished-product price is readily available. In those cases, the estimate may be derived from the raw materials in the item's bill of materials or another documented cost basis. The estimate should represent the shipped item's Earth-equivalent value, not add its raw-material value on top of a finished-product value.
+
+For a material commodity such as liquid oxygen (LOX), the material record itself should carry the estimated Earth spot price used when calculating EAP for LOX shipments. A blueprint for a manufactured item may carry a finished-product estimate, or a documented estimate derived from its constituent materials when a suitable finished-product reference is unavailable.
+
+The mass-based valuation is a fallback only when no Earth spot estimate can be obtained. It is not added when an Earth spot estimate exists. For goods produced locally, the AI Manager may instead use a local production-cost/value estimate; locally sourced materials do not need an EAP merely because they are tradable.
+
+### Blueprint price data — intended role and open schema questions
+
+- Store an estimated Earth spot price with the relevant material/catalog record or blueprint data, not in operational data and not as a destination-specific EAP.
+- Material commodities such as LOX should have their own estimated Earth spot price in the material record; that value is the Earth-price input when that material is shipped.
+- For manufactured items, use a finished-product Earth estimate where available. Where it is not available, derive an estimate from the item's raw-material bill of materials or another documented cost basis.
+- The estimate must describe the shipped material/product at the relevant unit and grade. Do not add raw-material value again when the finished-product estimate already includes it.
+- Preserve the price basis: currency, unit (for example per kg or per finished unit), material/product grade, and estimate method. A per-unit equipment estimate must not silently be treated as a per-kg commodity price.
+- Record provenance and price context where available (source or estimation method, effective date, and confidence/estimate status).
+- The precise field name, nesting, and exact bill-of-materials cost treatment remain OPEN. Do not silently impose a schema in this page.
+
+### Verified implementation — current mismatch
+
+`Tier1PriceModeler` accepts a material-data hash and destination. Its current lookup order is:
+1. `pricing.earth_usd.base_price_per_kg` (commented as the v1.4+ blueprint/material format);
+2. legacy `pricing.earth.base_price_per_kg`;
+3. legacy root field `earth_spot_price_usd_per_kg`;
+4. `EconomicConfig.earth_spot_price(id)` from centralized YAML;
+5. a rarity-based inferred fallback.
+
+Therefore, the code has a blueprint/material-data path, but it does **not** yet guarantee that every relevant material or product supplies the intended Earth spot estimate. The centralized YAML and rarity fallbacks can mask missing catalog data. The current refining-factor application conflicts with the owner-confirmed simple Earth-price-plus-transport model and must be removed from EAP calculation; do not apply it to an Earth estimate that already represents the shipped material or finished product.
 
 ```ruby
-# Simplified verified flow (matching Tier1PriceModeler.calculate_eap):
-EAP = (earth_spot_price_usd * refining_factor) * usd_to_gcc_peg + transport_cost_GCC
+# Intended EAP calculation
+EAP_GCC = earth_spot_price_usd * usd_to_gcc_peg
+          + transport_cost_GCC
 ```
+
+When no Earth spot estimate can be obtained, the model may use a mass-based valuation plus transport as a fallback. The mass valuation rate and exact fallback policy remain OPEN.
+
+### EAP and settlement import policy are separate
+
+EAP is the location-specific Earth-reference-plus-transport benchmark. A settlement's **import fee** is a separate local economic policy applied at the settlement/colony level; it is not a property of the imported blueprint or the unit's operational data, and it is not part of the underlying Earth spot estimate.
+
+The intended separation is:
+
+- **Blueprint/catalog:** estimated Earth spot price and its basis.
+- **EAP calculation:** Earth spot price for the shipped item, currency denomination conversion where needed, and transport to the destination.
+- **Settlement/colony policy:** whether an import fee applies and its configured rule/value.
+- **Authority:** the player, Admin, or AI Manager may configure the policy where their permissions and delegated authority allow. Exact authority boundaries remain OPEN.
+
+A settlement fee may affect the final amount charged to an importer, but it should remain separately identifiable from EAP so that two settlements can use the same blueprint and Earth reference while applying different local policies. Fee type (flat, percentage, category/origin-based), exemptions, who pays, and whether the fee is retained by the settlement remain OPEN.
 
 ### Verified Properties
 
-| Property | Detail | Code Source |
-|----------|--------|-------------|
-| World-dependent | Transport cost Earth→Luna ≠ Earth→Belt. Each destination has its own EAP per item. | `Tier1PriceModeler` takes `destination:` parameter |
-| Item-dependent | Earth market price varies by resource type (via `earth_spot_price()` lookup) | `EconomicConfig.earth_spot_price(material_id)` |
-| Dynamically calculated | Computed at pricing decision time — never stored as a static value. Snapshot via `ImportOrder.eap_at_order_time` for audit purposes. | `calculate_earth_import_cost()` → `Tier1PriceModeler.new(...).calculate_eap` |
-| AI Manager ceiling | AI Manager's absolute price ceiling for all market purchases. Never pays above EAP unless `emergency: true`. | EAP enforcement verified in `NpcPriceCalculator.cost_based_ask` / `calculate_eap_reference` |
+| Property | Detail | Code / intent status |
+|----------|--------|----------------------|
+| Location-dependent | Transport cost varies by route/destination; EAP is calculated for the requested destination. | `Tier1PriceModeler` accepts `destination:` |
+| Material/catalog-dependent | Earth spot estimate belongs with the material record or blueprint/catalog price data for the shipped item. | Owner-confirmed intent; current model has blueprint/material lookup plus legacy/config fallbacks |
+| Unit- and grade-aware | Price basis must retain its unit and product/processing grade. | Required design constraint; schema remains OPEN |
+| Dynamically destination-calculated | EAP is derived for the destination; an order-time snapshot may be retained for audit. | `Tier1PriceModeler`; verify snapshot persistence path |
+| Settlement import fee | Separate configurable settlement policy, not blueprint or operational data. | Owner-confirmed intent; policy implementation not established |
+| AI Manager ceiling | EAP is an intended procurement reference/ceiling, not a universal cap on every player listing or every market transaction. | General rejection/enforcement gate remains to be verified; see service status notes |
 
-### Emergency Override — Verified
+### Emergency Override — design intent, enforcement unverified
 
 ```ruby
 # Normal behavior (strictly enforced): cost <= eap  → proceed with purchase
@@ -103,6 +157,50 @@ The AI Manager dislikes emergency imports and adjusts future long-term planning 
 ### AstroLift Structural Enforcement
 
 AstroLift (the seeded NPC corporation owning the cycler network) enforces EAP structurally across the market: if any seller (player or NPC) prices above EAP, rational buyers will wait for the next AstroLift shipment instead, keeping the market honest regardless of individual seller pricing behavior.
+
+---
+
+## Local Production Valuation — AI Manager Decision Support
+
+**OWNER-CONFIRMED DESIGN DIRECTION**
+
+EAP is useful for evaluating Earth imports, but it should not be the universal pricing basis for locally sourced materials or locally manufactured products. The AI Manager needs a separate local valuation path so it can decide what to offer when buying and what sustainable price to ask when listing goods, including before a meaningful player market exists.
+
+For a locally manufactured product such as a 3D-printed lunar I-beam, a candidate cost basis is:
+
+```
+Unit local production cost =
+  (allocated equipment capital cost over useful life
+   + allocated lifetime maintenance and replacement costs
+   + feedstock and processing costs
+   + energy, consumables, labor/robot operations, and facility overhead)
+  / lifetime saleable output
+```
+
+The equipment investment is amortized across realistic saleable output over its useful production life, not simply divided by calendar years. Maintenance and replacement costs are allocated over the same output basis. Feedstock costs should use the local valuation of the inputs; if those inputs are themselves locally produced, their cost should not automatically be replaced by an Earth EAP.
+
+A local selling-price estimate may add a configured profit margin to unit production cost. Keep **markup** and **profit margin** distinct: for a target margin (m), price = cost / (1 - m); for a markup (u), price = cost × (1 + u). The intended margin policy and allocation details remain OPEN.
+
+### Pre-player market formation and location-specific prices
+
+Before players arrive, NPC settlements and corporations should establish market activity through their own production, purchases, listings, and inter-settlement trades. This creates an initial market and transaction history rather than relying indefinitely on static cost estimates.
+
+Market conditions are location-specific. Local resource availability, extraction and manufacturing capacity, stockpiles, and settlement needs shape supply, demand, and prices. NPC-to-NPC trade and scheduled cycler shipments connect these markets while preserving differences between locations.
+
+Cyclers are primarily intended to move finished products and materials that cannot be produced locally, or cannot be supplied locally in sufficient quantity or quality. They can also balance temporary shortages and help bootstrap a new location. They should not routinely import fuel or bulk materials that the destination can produce economically. Because fuel is a significant transport cost, local propellant production is preferred when it is viable; imports cover genuine capability or supply gaps.
+
+As players enter the economy, their trades add competition and demand. Actual local transactions should increasingly inform market references, while AI Manager cost estimates remain decision aids and do not dictate player listing prices.
+
+### How the AI Manager can use the estimates
+
+- **Listing locally produced goods:** use sustainable local production cost as a reference floor, then consider inventory surplus, demand, market history, competition, and the AI Manager's non-competitive mandate. The cost estimate is not a command to force buyers to pay that price.
+- **Buying locally available goods:** compare the asking price with the item's operational/use value, the cost and time of producing it internally, available inventory, alternative suppliers, and import-equivalent cost where EAP is meaningful. Do not buy solely because an offer is below EAP.
+- **Locally sourced raw materials:** estimate their local extraction/processing economics or useful replacement value. They may be tradable without an Earth reference price and without EAP.
+- **Market transition:** before sufficient transactions exist, use documented cost/value estimates as decision aids. As player activity creates reliable supply-and-demand history, observed local market prices should increasingly inform bids and asks.
+
+These estimates guide the AI Manager's own market decisions; they do not impose prices on player listings. Player participation can change local prices through supply, demand, competition, and actual transactions.
+
+**OPEN:** equipment lifetime/output assumptions, capital and maintenance allocation, feedstock valuation, overhead allocation, margin policy, minimum market-history sample/window, and how the AI Manager balances cost recovery against affordability and its survival mandate. This is design intent, not a claim that a complete local production valuation engine is implemented.
 
 ---
 

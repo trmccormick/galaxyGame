@@ -6,7 +6,7 @@
 
 **Status**: DIRECTION / OPEN (Sol bootstrap ESTABLISHED)  
 **Last Updated**: 2026-11-14  
-**Related**: [artificial_magnetosphere.md](../infrastructure/artificial_magnetosphere.md), [terraforming_options.md](../infrastructure/terraforming_options.md), [propulsion_and_heavy_tug_economy.md](../infrastructure/propulsion_and_heavy_tug_economy.md), [settlement_progression_and_footholds.md](../player/settlement_progression_and_footholds.md), [settlement_ownership_and_governance.md](../player/settlement_ownership_and_governance.md), surface habitat and power pages, AI Manager economic loops
+**Related**: [Venus Industrial Development Options](venus_industrial_development_options.md), [Orbital Body Conversion and Positioning Options](orbital_body_conversion_and_positioning_options.md), [artificial_magnetosphere.md](../infrastructure/artificial_magnetosphere.md), [terraforming_options.md](../infrastructure/terraforming_options.md), [propulsion_and_heavy_tug_economy.md](../infrastructure/propulsion_and_heavy_tug_economy.md), [settlement_progression_and_footholds.md](../player/settlement_progression_and_footholds.md), [settlement_ownership_and_governance.md](../player/settlement_ownership_and_governance.md), surface habitat and power pages, AI Manager economic loops
 
 This page is the wiki home for orbital station and depot construction options. The governing rule is that these are **options** the AI Manager evaluates against local mass, fuel, craft class, existing infrastructure, and timeline. Nothing is hard-scripted as the single required path beyond the required Sol bootstrap.
 
@@ -74,24 +74,46 @@ Outside the origin system the preferred pattern flips: start with orbital presen
 
 Mars follows the default **orbital-first** pattern (unlike Earth). Phobos and Deimos are available low-gravity orbital sources. **No single path is correct.** The AI Manager scores local mass, fuel, craft class, survey results, and timeline, then chooses (or mixes) options.
 
-### Settlement-script and testing baseline: apply the Luna pattern to both moons
+### Off-world fabrication as an interplanetary supply network
 
-For the Mars settlement script and initial development/testing, reuse the established Luna settlement pattern on **both Phobos and Deimos**. Treat them as two separate moon outposts using the same reusable settlement logic, rather than inventing a Mars-only settlement sequence. This is the implementation and test baseline, not a permanent rule that the live AI Manager must always develop both moons in the same way or at the same time.
+The lunar industrial pattern can inform Mars and later Venus without requiring either world to copy Luna's settlement sequence. The objective is to develop local capacity to turn available feedstocks into useful bulk construction goods—such as panels, I-beams, trusses, shielding, tanks, and other 3D-printed or assembled components—and export them where demand exists.
 
-- Instantiate the Luna-pattern settlement/outpost independently for Phobos and Deimos, with each moon's actual survey, resource inventory, environment, available sites, and local constraints supplied as inputs.
-- **Site selection must include an enclosure strategy**, not just a mining target. Survey for a suitable natural subsurface void (including a lava tube where one exists), or a surface feature such as a valley or crater that can be enclosed with constructed structures.
-- **Mining may create the settlement void over time.** Excavation associated with resource extraction may produce a usable cavity that can be progressively reinforced, stabilized, sealed, and fitted out for protected operations. The cavity is not automatically safe or habitable: geometry, structural integrity, regolith/rock behavior, radiation and thermal conditions, access, sealing, and life-support requirements must be assessed.
-- The AI Manager should compare adapting a natural enclosure, constructing an enclosure over/within a terrain feature, and developing an excavation-created void. A site may also use a combination, such as an initial surface-protected worksite followed by expansion into a mined cavity.
-- Exercise the same core settlement progression and reusable infrastructure logic on both bodies; do not assume their resources or operating conditions are identical.
-- The test harness may run both outposts to verify that the Luna pattern is reusable across two bodies. The live AI Manager remains free to choose one first, develop both concurrently, develop them sequentially, or defer one according to its scoring.
-- Keep orbital depots and stations as separate infrastructure choices. A moon outpost does not automatically become a depot or station, and early development does not require hollowing or relocation.
-- Cycler/HLT delivery, imported propellant seeding, and later local production remain logistics options to be tested against available craft, inventories, and infrastructure.
+- **Luna** is the early demonstrated-pattern candidate: local resources and industrial fabrication can support settlement growth and later orbital construction.
+- **Mars** can develop comparable fabrication using its own surface resources and/or orbital facilities. Phobos and Deimos may offer attractive production and export sites because their surface gravity is far lower than Luna's, potentially reducing the energy needed to export manufactured mass. The overall economics remain open: microgravity handling, anchoring, excavation, feedstock quality, processing, power, equipment deployment, and transport infrastructure may offset some of the gravity advantage.
+- **Venus** may supply its own orbital network and interplanetary customers through its atmospheric and materials industries, including CNT-based panels and composites where the feedstocks and processes support them. This complements rather than automatically replaces metal and other structural-material supply.
+- **Earth** remains the source for high-technology components and specialized systems that off-world industry cannot yet manufacture economically; it is not the intended source of bulk station mass.
 
-This baseline deliberately reuses the Luna pattern to reduce duplicated settlement logic and provide a consistent test case. It does not lock the Mars system to a one-moon bootstrap, nor does it make Atlas a prerequisite.
+This is a distributed industrial capability, not a fixed three-world supply contract. Each location's production mix, export capacity, and economic advantage should be evaluated independently.
 
-**Not required by the baseline:** hollowing either moon into a station/depot, relocating either moon, or installing moon-integrated propulsion. Those remain separate AI Manager options.
+### Mars-specific settlement design: reuse capabilities, not Luna's mission sequence
 
-**Dry moon:** structural feedstock may still be valid early; propellant stays imported (or from another known source) until a deliberate later path (e.g. fusion-tier industry + slag on a tug-class hollow program, or Mars surface volatiles) is chosen. Fusion itself has material needs; do not collapse “dry ⇒ slag drives” into one step.
+Mars is not a second Luna, and its settlement mission should not be a copy of the lunar precursor or lunar settlement sequence. Some capabilities and operating patterns may be reusable—robotic survey and site characterization, staged equipment deployment, power and communications, local resource assessment, excavation and protected-volume preparation, ISRU, maintenance, and logistics—but the mission sequence, equipment package, site choices, resource assumptions, and priorities must be designed around Mars.
+
+- **Survey Mars-specific opportunities first.** Phobos, Deimos, Mars orbit, and the Martian surface are distinct operating environments. Their resource inventories, useful sites, access costs, and strategic value must be assessed independently; do not assume both moons need the same outpost or role.
+- **Reuse capabilities selectively.** Lunar experience can inform robotic deployment, mapping, resource prospecting, power/comms setup, excavation, habitat sealing, and local fabrication where those capabilities fit the Martian objective. Reuse does not mean copying the lunar mission manifest or task order.
+- **Keep the settlement objective distinct from orbital infrastructure.** A moon outpost does not automatically become a depot or station. Orbital depots, transfer hubs, moon operations, and surface settlements are separate choices that may support one another.
+- **Choose the enclosure and worksite strategy from local evidence.** A natural void, a protected surface feature, or an excavation-created cavity may be considered where appropriate. The existence of a cavity does not prove it is structurally sound or habitable; geometry, stability, radiation and thermal conditions, access, sealing, and life support all require assessment.
+- **Do not prescribe two-moon development.** The AI Manager may prioritize Phobos, Deimos, Mars orbit, the surface, a combination, or defer a location. Any test baseline should exercise the selected Mars mission design rather than assume identical Luna-pattern outposts on both moons.
+- **Treat delivery and fuel as real constraints.** Cycler/HLT delivery, imported propellant seeding, local production, and later station construction are options to evaluate against craft capability, inventories, transfer windows, and existing infrastructure.
+- **Keep Atlas separate from initial settlement.** Atlas-led moon-integrated propulsion and whole-moon relocation are later, independent strategic/engineering options—not prerequisites for early Mars access or settlement.
+
+The reusable element is a library of capabilities and lessons, not a mandatory Luna-to-Mars script. Mars-specific mission design remains OPEN and should be informed by its own archived proposals, surveys, logistics analysis, and strategic objectives.
+
+**Historical Mars gateway proposals:** See [Mars Settlement Development Path](mars_settlement_development_path.md). The older Phobos/Deimos role assignments are retained source concepts; the moon strategy is under reconsideration.
+
+### Mars settlement development path — optional preferred vision
+
+The retained `mars_settlement` archive is the source for a complete long-term Mars development vision, not a loose collection of unrelated options. Its strategic intent is for Mars to grow into an industrial and logistics hub connecting the outer Solar System with the inner system. The wiki's maintained reference is [Mars Settlement Development Path](mars_settlement_development_path.md).
+
+That path includes a Mars orbital/logistics foundation, scientific assessment, a protected surface foothold, industrial ISRU and tank farms, advanced mining and stockpiling, CNT/composite manufacturing, planetary protection, the Valles Marineris Worldhouse, atmospheric enrichment, human settlement, and long-horizon warming/terraforming. These are related development strands in one optional vision; they are not a required scripted sequence or a guaranteed AI Manager outcome.
+
+**The Mars-moon strategy is the part currently being reconsidered.** The archive's Phobos hybrid manufacturing/resource-processing station, Deimos fuel depot/crew-staging hub, and dual-station network are retained as historical concepts for comparison, not approved fixed roles or prerequisites. Do not discard the broader Mars plan when revising the moon concepts.
+
+The archive also contains inconsistent legacy phase labels, profile coverage, filenames, and mission metadata. Preserve the concepts and intended relationships; do not infer the canonical design from old phase numbers or filenames. Its resource figures, production targets, and technology claims require validation. Venus/Titan long-range harvesting remains deferred until HLT Mk2/Mk3 and supporting logistics are available.
+
+This is documentation only. No `missions_v2` task or profile design is being built now. If the optional path is selected for future implementation, the Mars development page is the maintained design source.
+ 
+**Dry moon:** structural feedstock may still be valid early; propellant stays imported (or from another known source) until a deliberate later path is chosen. Do not assume that a dry body automatically implies a slag-drive or hollowing program; fusion and other propulsion systems have their own material and infrastructure requirements.
 
 ### Other options the AI Manager may score
 
@@ -114,7 +136,7 @@ This baseline deliberately reuses the Luna pattern to reduce duplicated settleme
    Atlas is the current working direction for relocating Phobos or Deimos. This is distinct from the Tug's smaller-object mission and is not a claim that the Tug's Mk1/Mk2/Mk3 progression can move either moon. Atlas and its moon-integrated propulsion infrastructure require substantial redesign and engineering validation.
 
 7. **One-moon versus two-moon development**  
-   Score developing Phobos first, Deimos first, both in parallel, or one after the other. The settlement-script test baseline exercises the Luna pattern on both moons, but the live AI Manager may choose a different order or leave one undeveloped when resource, transport, cost, risk, or strategic conditions favor that result. Additional cyclers are another capacity option, not an automatic requirement.
+   Score developing Phobos first, Deimos first, both in parallel, or one after the other. There is no fixed two-moon settlement-script baseline. The live AI Manager may choose Phobos first, Deimos first, both in parallel, one after the other, or neither initially when resource, transport, cost, risk, or strategic conditions favor another path. Additional cyclers are another capacity option, not an automatic requirement.
 
 8. **Surface-first**  
    Usually scores poorly against orbital-first default; only when orbital options are blocked or clearly worse.
@@ -126,25 +148,47 @@ Magnetosphere / L1 shield construction remains **independent** of moon relocatio
 
 ### Mars L1 infrastructure sub-options (DIRECTION / OPEN)
 
-**One valid logistics path among others.** A cycler + HLT can deliver equipment and support a lean mining outpost on either or both moons (survey first; hollowing not required), followed by a separate orbital depot and later station/surface development as resources and capacity allow. The settlement-script/testing baseline reuses the Luna pattern on both moons; the live AI Manager scores whether to develop one first, both in parallel, or sequentially. Ranking depends on technology, resource surveys, transport capacity, and the wider system state.
+**One valid logistics path among others.** A cycler + HLT can deliver equipment and support a lean mining outpost on either or both moons (survey first; hollowing not required), followed by a separate orbital depot and later station/surface development as resources and capacity allow. There is no assumed Luna-pattern script for either moon and no requirement to develop both. Ranking depends on Mars-specific objectives, technology, resource surveys, transport capacity, and the wider system state.
 
 * **Compact L1 magnetic shield station (~1–2 MW class).** Early / pre-settlement option: deploy a magnetic dipole station at Mars–Sun L1 before high-throughput atmospheric modification. Primary effect — deflects solar wind, creates protective magnetosheath over the planet, halts atmospheric stripping.
 * **Modular octagonal CNT panel array at the same L1 location** (mid-to-late phase). Later option that can serve dual roles: local power generation for station systems + light reflection / concentration toward the surface. The frame is a standard 100 m class octagonal CNT structure with interchangeable PV or reflector infill and optional embedded solar-wind H₂ capture mesh. Panel geometry, ratios, and specific design parameters are **DIRECTION / design candidate**, not locked.
 
 ---
 
+## Reusable orbital-body conversion reference
+
+The Mars options above are one application of a broader, cross-system design space. The maintained [Orbital Body Conversion and Positioning Options](orbital_body_conversion_and_positioning_options.md) page separates host-body selection, acquisition/positioning, physical conversion, and final facility role. It preserves the historical converted-rock station, propellant-depot, and larger staging-hub concepts without treating their original Tug assumptions, body counts, dimensions, performance figures, or scenario-specific settings as universal.
+
+Use that page when evaluating whether a body should be developed in place, relocated as a suitable smaller object, prepared through staged precursor work, or considered for a distinct Atlas-led whole-moon architecture. The conversion facility may remain a useful option even when its original relocation method is no longer suitable. These concepts may be adapted to other planets and systems, but each target requires its own survey and engineering assessment.
+
+---
+
 ## Venus Option Set
 
-Venus also follows the default **orbital-first** pattern. It has no useful native large moons in the Phobos/Deimos class, so options collapse to:
+Venus follows an orbital-first and atmospheric-industrial development pattern. It has no useful native large moon in the Phobos/Deimos class in the current design framing. Its industrial network is based on cloud cities / high-altitude platforms, orbital facilities, atmospheric processing, and imported asteroid material. The initial two stations are an establishment foothold, not a fixed final network size.
 
-1. **Local orbital / small-body relocation + hollow + fit-out**  
-   Bring a suitable small body (tug class required for relocation), convert it, and use it as structural core or platform for depot and station. The Mk1 tug's viable relocation scope includes suitable smaller asteroids; a Venus station shell is one example. This does not imply Mk1 can relocate a major moon.
+The Venus options are not limited to creating artificial moons:
 
-2. **Pure orbital assemble / module import**  
-   Build from delivered modules when no suitable body is available or tug capacity is lacking.
+1. **Conventional orbital assembly / module import**  
+   Assemble stations and depots from delivered modules. This avoids dependence on a suitable asteroid host body, at the cost of delivered structural mass and construction logistics.
 
-3. **Surface-to-orbit once local industry exists**  
-   Higher energy cost (gravity well); used after (or in support of) the orbital layer, not as the primary bootstrap.
+2. **Imported asteroid feedstock**  
+   Bring suitable asteroids into the Venusian industrial system for processing into useful materials and products. The asteroid is a material source; it does not have to become a permanent station shell.
+
+3. **Small-body relocation and conversion**  
+   A suitable smaller asteroid may be relocated by an Asteroid Relocation Tug operating within its actual capability, then assessed and converted into a station shell, depot, storage node, or industrial platform. This preserves a possible role for the Mk1 Tug without reviving the frozen Phobos/Deimos-sized target claims or treating historical performance figures as validated.
+
+4. **In-place development**  
+   If a suitable body is already in a useful orbit or can be accessed without major relocation, assess and develop it in place. No specific Venusian host body or orbit is established by this option.
+
+5. **Cloud-city and orbital network expansion**  
+   Add atmospheric platforms and conventional orbital facilities as production, storage, traffic, maintenance, and customer needs justify them. A fixed artificial-moon network is not a prerequisite for Venus's industrial role.
+
+The frozen Tug documents' **Venus Artificial Moon Network**—a first Phobos/Deimos-sized asteroid followed by a three-to-five-body network—is retained as a historical facility-network concept only. Its target masses, mission durations, fuel, costs, ROI, and depot capacities are not validated specifications or current Tug capabilities. The useful facility functions (processing, storage, crew support, logistics, research) may be provided by other facility types or distributed across the Venusian network.
+
+Atlas is not an automatic replacement for the old Venus Tug concept. Atlas is a separate exploratory whole-moon relocation architecture; Venus's current design does not identify a suitable large target body or require such a relocation.
+
+Venus industrial development does not depend on surface mines, surface factories, or routine surface access. Its atmospheric and orbital facilities, imported solid feedstock, and logistics links are the intended foundation. For the maintained overview and source caveats, see [Venus Industrial Development Options](venus_industrial_development_options.md).
 
 **Targets at Venus** are ordinary industrial infrastructure (orbital propellant/volatile depot, staging / manufacturing station, mass-driver support, etc.). These are **not** Artificial Wormhole Stations (AWS). AWS is a separate, later-gated system.
 
@@ -162,9 +206,9 @@ Venus also follows the default **orbital-first** pattern. It has no useful nativ
 
 ---
 
-### Enclosure and excavation choices within the Luna-pattern baseline
+### Enclosure and excavation choices (reusable principles, applied by site)
 
-The reusable Luna settlement pattern should treat the protected operating volume as a site-dependent choice:
+Where a Mars settlement requires a protected operating volume, the following enclosure approaches may be evaluated. These are reusable engineering principles, not a claim that Mars should copy the lunar mission:
 
 1. Adapt a suitable natural subsurface void, if survey identifies one.
 2. Enclose a suitable surface feature, such as a valley or crater, using engineered structures.
@@ -177,7 +221,7 @@ The AI Manager's site and method scoring should consider usable volume and geome
 
 The AI Manager should compare the following as selectable and combinable development options, not as mutually exclusive hard-coded plans:
 
-- **Luna-pattern outposts:** establish one or both moon settlements using the reusable Luna settlement pattern. Score Phobos and Deimos separately; the same pattern does not imply identical local resources or results.
+- **Mars-specific outposts:** assess Phobos, Deimos, Mars orbit, and surface footholds independently. Reuse suitable lunar capabilities where useful, but derive the mission, package, and sequence from Mars-specific objectives and survey results.
 - **Hollowed-moon facilities:** hollow a moon and install suitable equipment, storage, habitation, or industrial facilities within it. This may complement a surface/outpost operation rather than replace it.
 - **Moon-sourced orbital construction:** harvest local material and use it to construct separate orbital stations, depots, or other infrastructure.
 - **Hybrid moon and orbital development:** retain mining/outpost operations on a moon while also building separate orbital infrastructure from its output.
@@ -186,7 +230,7 @@ The AI Manager should compare the following as selectable and combinable develop
 
 Scoring should account for at least: expected accessible resource yield; survey confidence and resource uncertainty; settlement and industrial equipment mass; construction time and throughput; crew-support and safety requirements; transport capacity, launch/transfer costs, and propellant availability; power and maintenance; expected output to orbital construction; benefits of shared infrastructure versus duplicated infrastructure; opportunity cost of developing the second moon; strategic value of keeping a moon in its natural orbit; and the technology/engineering readiness of any relocation option.
 
-The AI Manager may select a mixed strategy—for example, a Luna-pattern mining outpost on each moon, hollowed facilities on only one, and a separate orbital depot built from whichever moon has the stronger industrial feedstock. A score is a decision aid based on current conditions and objectives, not a guarantee that one option is universally best. Exact weights, thresholds, uncertainty treatment, and scoring implementation remain OPEN.
+The AI Manager may select a mixed strategy—for example, a robotic survey and lean outpost at one selected location, a separate orbital depot, and later industrial or protected-volume development where the evidence supports it. A score is a decision aid based on current conditions and objectives, not a guarantee that one option is universally best. Exact weights, thresholds, uncertainty treatment, and scoring implementation remain OPEN.
 
 ---
 

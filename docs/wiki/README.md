@@ -54,6 +54,7 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [Eden disconnect & emergent history](player/eden_disconnect_and_emergent_history.md) | Snap event, post-isolation emergent states, system recovery protocols |
 | [Settlement ownership and governance](player/settlement_ownership_and_governance.md) | Distinction among Settlement, Colony, corporation, and player; ownership vs governance relationships |
 | [Optional discoveries & Easter eggs](player/easter_eggs_and_discoveries.md) | Optional mysteries, scientific milestones, historical artifacts, humorous events, and science-fiction-inspired discoveries |
+| [Martian Ascension — Optional Strategic Storyline](player/martian_ascension_storyline.md) | Optional Mars-focused strategic arc: terraforming, resource partnerships, economic self-sufficiency, and political autonomy |
 | [Space and Surface Operations](player/space_and_surface_operations.md) | Intended gameplay boundary between spacecraft-based space operations and planetary surface operations; craft autonomy, operational groups, routes, activities, and asynchronous execution |
 
 ---
@@ -109,6 +110,8 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [Surface habitat options](infrastructure/surface_habitat_options.md) | Surface habitat thought exercise: dome pressurization, oxygen setup, power gate |
 | [Life-support systems & waste recycling](infrastructure/life_support_systems_and_waste_recycling.md) | Unit-based habitat life support, waste and water recovery, existing processing units, integrated HVAC assumptions, and facility scaling |
 | [Station construction options](engineering/station_construction_options.md) | Options for station build pipelines |
+| [Mars Settlement Development Path](engineering/mars_settlement_development_path.md) | Optional preferred Mars vision: industrial/logistics hub linking inner and outer Sol; legacy concepts retained, moon strategy under reconsideration |
+| [Venus Settlement and Planetary Transformation Options](engineering/venus_settlement_options.md) | Optional orbital/cloud-city settlement concepts, Project Elysium alternatives, and separate WasteGate concept |
 | [Interstellar communications](engineering/interstellar_communications.md) | Light-speed EM plus store-and-forward relays and physical carriers; portals and wormholes shorten carrier routes, not signal travel time. **Resolved:** historical FTL-communications discrepancy documented. |
 | [Game time and simulation loop](engineering/game_time_and_simulation_loop.md) | Proposed shared game clock, simulation advancement flow, pause/speed behavior, and code gaps |
 | [Unit & Manufacturing blueprints](engineering/unit_and_manufacturing_blueprints.md) | Canonical wiki entry for crafted equipment JSON schemas, build pipelines, and operational data roles (design intent only) |
@@ -128,6 +131,7 @@ Agent and implementer reference for **continuing work** — status, conventions,
 | Page | Notes |
 |------|--------|
 | [Status and gaps](status_and_gaps.md) | In-repo documentation posture, known gaps, where to dig (no external status repo) |
+| [Needs Review](NEEDS_REVIEW.md) | Open cross-cutting architecture and implementation questions requiring investigation; not a task tracker |
 | [Migration log](migration_log.md) | Which legacy documents have been absorbed into the wiki |
 | [AI Manager logic](logistics/ai_manager_logic.md) | Canonical front door for AI priority loops, ACM boundaries, and system behavior |
 | [System commands](technical/system_commands.md) | Console / simulation command reference (re-verify names before relying on them) |
