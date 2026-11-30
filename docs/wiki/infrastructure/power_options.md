@@ -10,7 +10,7 @@
 
 This page is the wiki home for near-term and longer-term power options that unlock different scales of settlement and surface habitat. High continuous power density is the primary gate for comfortable, large-volume habitats (see the thought exercise in [Surface Habitat Options](surface_habitat_options.md)).
 
-Earlier architecture material contains a broader long-term energy progression that is not fully reconciled with this page's near-term options. The legacy fusion-era statement and the Exotic Matter material are recorded below separately. Fusion is a candidate local power technology. Exotic Matter (EM) is currently used by portal and Artificial Wormhole Station (AWS) technology; older design work also explored EM as an alternative energy source. That historical energy concept is retained as an option explored, not as a current settlement-power capability or a permanently rejected idea. Its mechanism, scope, and implementation remain OPEN.
+Exotic Matter (EM) is currently used by portal and Artificial Wormhole Station (AWS) technology. Other future uses may be possible, but they are not defined and are outside the scope of current power planning. This does not rule them out; revisit them if and when they become a focus. Fusion remains a separate candidate local power technology.
 
 ---
 
@@ -64,11 +64,11 @@ Nuclear sources remain valuable for baseload or for locations where orbital beam
 A frozen architecture document, `docs/architecture/systems/em_power_shield_tiers.md`, describes a broader technology progression:
 
 - **Fusion-era local power:** fusion is characterized as a reliable, understood source for colonization-scale local loads, including surface cities, factories, and skimmers. The same source explicitly identifies high maintenance and heat-dissipation demands.
-- **Exotic Matter (EM):** current design use is in portal and Artificial Wormhole Station (AWS) technology. Earlier architecture explored EM as an alternative energy source, potentially extending beyond portal/AWS resource use. That remains a historical proposal, not an established settlement or industrial power capability. Do not assume it can replace fusion, fission, solar, or other ordinary power systems without a defined mechanism and supporting design.
+- **Exotic Matter (EM):** current design use is in portal and Artificial Wormhole Station (AWS) technology. Other future applications may be possible, but they are undefined and outside the scope of current power planning. No broader energy-generation capability is established or ruled out.
 
-The frozen document's EM-energy framing is preserved as a historical alternative that was explored. It is not carried forward as a current general energy option because the mechanism and practical operating model have not been established. Current portal/AWS Exotic Matter requirements belong in the relevant wormhole and portal documentation; any future settlement-power application would need separate research and explicit design validation.
+Older sources also discuss broader EM applications. Those possibilities are not being discarded, but they are not part of the current power-planning scope. Current portal/AWS Exotic Matter requirements belong in the relevant wormhole and portal documentation; future applications can be considered when they become an active design question.
 
-**Unresolved source conflict:** this page currently treats fusion as a longer-term aspirational option, while the frozen energy-progression document calls fusion reliable and understood in its “early colonization” era. The intended technology-era boundary and availability across different settlements require review. The frozen document's broader use of EM as an energy era remains a historical option, not an accepted current settlement-power model.
+**Unresolved source conflict:** this page currently treats fusion as a longer-term aspirational option, while the frozen energy-progression document calls fusion reliable and understood in its “early colonization” era. The intended technology-era boundary and availability across different settlements require review. Broader EM applications remain possible future design space, not a current settlement-power model.
 
 ### Fusion implementation evidence — OPEN
 
