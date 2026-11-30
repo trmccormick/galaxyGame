@@ -16,6 +16,20 @@ Guiding principles:
 - GalaxyGame has no combat. Battlefield remnants are exploration and salvage content, not a combat mission.
 - Existing wormhole and AWS architecture remains the current transportation framework. Easter eggs must not silently redefine it.
 
+## Design intent: surprise, atmosphere, and optional research
+
+The Easter egg system exists to spice up exploration and give GalaxyGame personality. Its primary purpose is to create occasional moments of recognition, surprise, humor, mystery, or wonder—not to turn every reference into a technology reward or a required gameplay system.
+
+Easter eggs can serve different purposes:
+- **Pure flavor and humor:** brief sightings, strange transmissions, found footage, improbable events, or amusing sensor reports. The discovery itself is the reward; no research path or technology unlock is expected.
+- **Narrative mysteries:** unusual evidence or encounters that invite speculation but may remain unexplained. They do not need a definitive answer, connected storyline, or gameplay consequence.
+- **Research-capable discoveries:** artifacts, structures, data, or machinery that plausibly provide something scientists can investigate. These may open a research or reverse-engineering opportunity, but discovery does not grant the resulting technology.
+- **Hybrid discoveries:** primarily atmospheric or narrative events that may also offer a limited, optional avenue for investigation where the recovered evidence supports it.
+
+Examples of the intended range include humorous or fleeting sightings inspired by *The Hitchhiker's Guide to the Galaxy*, *Star Wars*, *Battlestar Galactica*, and *Foundation*, alongside more investigation-oriented concepts such as the Alpha Centauri jumpgate relic, Wolf 359 battlefield remnants, and the Protomolecule-like structure. These are inspiration labels for internal design; they do not import the source franchises' fictional rules into GalaxyGame.
+
+A research opportunity, when appropriate, follows a separate path: discovery may provide evidence or a hypothesis; investigation may establish whether it is meaningful; only later research and engineering work could lead to a reproducible capability. Some discoveries will never progress beyond an interesting log entry. Do not manufacture a research outcome merely because a reference contains recognizable technology.
+
 ## Discovery concepts
 
 ### B'Joran wormhole pair — Star Trek: Deep Space Nine
