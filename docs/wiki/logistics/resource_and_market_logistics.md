@@ -102,7 +102,7 @@ calculate_bid(settlement, resource, demand:)
 
 ### The NPC Refusal Threshold
 
-NPC buy bids are suppressed when the settlement's inventory for that resource exceeds **70% of the configured inventory threshold** (default 0.70).
+NPC buy bids are suppressed when the settlement's inventory level exceeds the configured threshold, which defaults to **0.70 (70% of warehouse capacity)**.
 
 ```
 EconomicConfig.npc('inventory_high_threshold') || 0.70
