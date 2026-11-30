@@ -49,6 +49,18 @@
 | Persistent cache / mirror / refresh policy | Cache storage design, mirror/fallback policy, and refresh cadence are OPEN. |
 | Normalization schema | Cross-provider field normalization is not yet defined. |
 
+## 2A. GalaxyGame API and dashboard boundary
+
+The existing Python/JavaScript dashboard is a separate application written by the owner's friend and connects to EVE Online's API. GalaxyGame is reusing selected JavaScript and interaction patterns from that application; it is not importing EVE Online's game model or treating the dashboard as a complete solution.
+
+- GalaxyGame's models and game rules remain authoritative.
+- The GalaxyGame API translates existing game data into payloads that the reusable JavaScript can consume.
+- The JavaScript may be changed or extended when its current assumptions or capabilities do not fit GalaxyGame's Galaxy View, System View, or Wormhole Network.
+- The API should adapt the data for the UI; the underlying game data should not be reshaped merely to imitate the source application's API.
+- Inspect the actual JavaScript inputs before defining endpoints or adding model fields. Reuse what works and implement only the missing behavior GalaxyGame needs.
+
+This is an adapter/integration boundary, not a requirement to preserve EVE-specific schemas or build a generalized mapping framework.
+
 ## 3. Failure Semantics
 
 | Scenario | Behavior |
