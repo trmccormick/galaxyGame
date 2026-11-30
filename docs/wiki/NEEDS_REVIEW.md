@@ -111,6 +111,26 @@ These are design and integration questions, not a request to settle exact layout
 - **Documentation/code cross-check:** `technical/system_commands.md` still describes Earth import transactions as posting at the 1320 USD/kg constant. Verify the actual command/service path and update that page to distinguish a deliberate bootstrap fallback from current dynamic route pricing. `MissionPlannerService` also uses the constant when no target location is available; verify that this is an intentional no-route fallback rather than the normal pricing path. Scenario/template pages such as `scenario_super_mars.md`, `atmospheric_harvesting.md`, and `celestial_systems.md` still use the constant as a fixed import baseline and should be reviewed for whether they are illustrative baselines or need dynamic landed-cost wording.
 - **Procurement priority — candidate, not locked:** Grok proposed trying player buy-order supply first, then offering player missions, then considering local production, followed by peer/Earth imports using landed cost, availability, and delivery time. Validate this sequence against the AI Manager's survival mandate, stockpile urgency, communications delay, player availability, liquid GCC, and the real cost of local production. Do not treat the proposal as implemented or owner-locked until reviewed.
 
+## 7. Settlement bootstrap, GCC funding, and player market opportunities
+
+**Established direction:** The initial NPC settlement must bootstrap and operate before players can use it. It needs baseline local production and maintenance capacity; player participation is an additional economic opportunity, not a prerequisite for settlement survival. Authorized Virtual Ledger funding may support initial bootstrap imports, but that is distinct from ordinary GCC available for ongoing market purchases and player payouts.
+
+**Established direction:** NPC buy orders and player missions/contracts must be funded. A settlement cannot post a buy order unless it can pay for the purchase, and cannot offer a mission unless it can fund the promised payout. The settlement needs ongoing GCC inflows from economic activity to support imports, operations, and player purchases. Debt and financial condition influence discretionary expansion and services, while essential survival and maintenance remain protected.
+
+**Established direction:** Local production capability, strategic reserves, other NPC suppliers, and imports provide alternatives to unreasonable player prices. NPCs retain their baseline production capacity after player arrival and may redirect it when player supply is attractive; they can resume production or use another fallback if player supply becomes too expensive, unavailable, or unreliable. Genuine emergencies may justify higher prices when alternatives cannot meet critical needs in time.
+
+**Review needed:**
+- Define the Virtual Ledger bootstrap authority, eligible import costs, limits, accounting treatment, and transition from bootstrap funding to ordinary settlement finances.
+- Establish the GCC funding and accounting model: sources of settlement income, operating expenses, import payments, reserves, player payouts, and debt/credit obligations.
+- Define the affordability check and reservation of funds for buy orders, missions, contracts, and other payable commitments; ensure funds cannot be promised more than once.
+- Determine how local production capacity is represented and compared with player supply, including inputs, equipment availability, maintenance, throughput, production time, and opportunity cost.
+- Determine reserve targets and how consumption, resupply delay, uncertainty, and criticality affect them.
+- Define when NPCs may use emergency purchasing and how emergency prices/shortages affect subsequent production, reserves, and supplier planning.
+- Determine how debt, available GCC, recurring income, repayment obligations, and operating costs influence discretionary expansion and services without compromising essential operations.
+- Keep the 80/90 EAP bands, procurement ordering, reserve formulas, emergency price rules, and debt thresholds as options until separately decided. Do not convert illustrative mechanisms into fixed rules.
+
+**Scope note:** These are connected design questions for the settlement economy and AI Manager, not independent market, mission, treasury, or expansion features. No implementation sequence or exact financial formula is selected here.
+
 ## Related canonical pages
 
 - [StarSim architecture](design/starsim_and_protection_classes.md)
