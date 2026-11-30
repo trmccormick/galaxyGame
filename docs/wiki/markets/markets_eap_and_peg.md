@@ -247,6 +247,30 @@ These estimates guide the AI Manager's own market decisions; they do not impose 
 
 ---
 
+### Settlement bootstrap, financial capacity, and player-facing market activity
+
+**OWNER-CONFIRMED DESIGN INTENT — connected economic system; detailed mechanisms remain open**
+
+The initial NPC settlement must bootstrap and become operational before players can use it. Its baseline production, workforce/automation, equipment, and management capacity must be sufficient for it to produce what it can locally, operate and maintain its facilities, and sustain essential settlement functions without relying on player participation. This capability is part of the settlement's initial design, not a temporary mode that is removed when players arrive.
+
+Bootstrap imports are a distinct case: an authorized **Virtual Ledger** facility may fund the goods, equipment, and resources required to establish a new settlement. This bootstrap support is not ordinary spendable GCC revenue and must not be interpreted as an unlimited source of funds for routine market activity.
+
+After bootstrap, normal player-facing financial commitments must be backed by available GCC:
+- An NPC settlement must not post a market buy order unless it has sufficient available GCC to honor the purchase.
+- It must not offer a player mission or contract unless it can fund the promised payout.
+- It must not create other payable obligations that exceed its available funds and applicable credit authority.
+- Import purchases outside the authorized bootstrap process must be represented in the settlement's ongoing financial position and funding model.
+
+The settlement must also have ways to earn and receive GCC. NPC production and services, exports, and trade can generate revenue; that revenue supports imports, operating expenses, reserves, and purchases from players. Player market purchases, missions, and contracts are intended to circulate GCC to players and create economic activity, but the AI Manager cannot manufacture unfunded demand simply to provide player income.
+
+**Local capability and alternatives protect the NPC economy.** If a settlement has the equipment, inputs, capacity, and time to produce a needed good locally, it should generally use or restore that capacity before accepting an unreasonable player price. Strategic reserves reduce the likelihood that an urgent shortage forces an expensive purchase. Other NPC suppliers and imports provide further alternatives where appropriate. These alternatives are economic choices, not an absolute rule that NPCs never pay high prices: in a genuine emergency, an NPC may accept a higher price when critical need, delivery time, and lack of alternatives justify it. Emergency buying should be exceptional and should inform future reserve, production, and supply planning.
+
+NPCs retain their baseline production and maintenance capability after players arrive. Player participation changes how the AI Manager allocates work and procurement: it may buy goods or services from players, issue funded missions, or redirect its own production capacity to other needs. If player supply becomes too expensive, unavailable, or unreliable, the NPC can return capacity to local production or use another fallback. The goal is not to make NPCs dependent on players, but to create genuine opportunities for players to earn GCC by performing useful work or supplying goods and services the NPC would otherwise provide itself.
+
+**Debt and financial condition influence discretionary decisions.** The settlement's debt load, available cash/GCC, income, operating costs, and repayment obligations should influence expansion priorities and the services it can offer. Greater financial strain should make discretionary expansion, imports, and services more selective; stronger finances can support additional capacity and opportunities. Essential life support, safety, and necessary maintenance remain protected. Exact debt thresholds, credit rules, reserve targets, income sources, and priority formulas are OPEN.
+
+**Design boundary:** The market, production, logistics, treasury, Virtual Ledger, mission funding, and debt/expansion decisions are connected parts of the same settlement economy. They should not be designed as independent systems with contradictory assumptions. The details discussed so far—including 80%/90% EAP bands, a specific procurement sequence, reserve quantities, emergency willingness-to-pay, debt thresholds, and local-versus-player allocation formulas—are candidate mechanisms to evaluate, not locked rules unless separately confirmed. This section records the intended outcomes and constraints, not a claim that the complete loop is implemented.
+
 ## 3. NPC Pricing Engine — Two Modes
 
 ### Verified Architecture
