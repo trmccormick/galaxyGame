@@ -1,7 +1,7 @@
 # 🤖 AI Manager Logic & High-Level Execution Rules
 
 > **Code Alignment Status:** `PARTIALLY IMPLEMENTED`  
-> *Last Audited:* 2026-11-01  
+> *Last Audited:* 2026-11-30  
 > *Audit Summary:* Core service `galaxy_game/app/services/ai_manager/task_execution_engine.rb` exists (~800 lines). Other referenced coordinators require verification (e.g., `logistics_coordinator.rb`, `market_stabilization_service.rb`, `emergency_mission_service.rb`). Priority scoring, safety gates, and tier logic represent target design intent — verify against source before assuming runtime behavior.
 
 ## STATUS: TARGET DESIGN INTENT & CANONICAL FRONT DOOR
@@ -172,11 +172,13 @@ The AI Manager evaluates all pending tasks through a three-tier priority loop:
 
 **ESTABLISHED DIRECTION (owner, 2026-11-23):** The AI Manager is a non-competitive survival and logistics actor, not a full-time market maker with a duty to defend tight spreads or guarantee player profit. Reconcile any older "liquidity guarantee / ~0.5% spread / guaranteed player profit" language to this section.
 
-1. **EAP ceiling** — EAP = Earth reference price + transport cost to this location (+ refining only where applicable). Under normal conditions the AI does not pay above EAP (anti-gouge). Earth reference prefers real processing, storage, and transport costs.
+1. **EAP reference** — EAP = Earth spot estimate for the shipped material/product + current route-specific transport cost to this location. Do not add a refining/processing multiplier when the Earth estimate already represents the shipped item. The legacy 1320 USD/kg transport constant is a bootstrap reference, not a permanent universal rate. Infrastructure and route availability can change landed cost.
 2. **Thin / no market history** — Use the bootstrap NPC band: buy at ~80% EAP, sell excess at ~90% EAP. This is a starting point and anti-gouge rule, not a permanent tight spread.
 3. **Demand-driven participation** — Post buy/sell orders from stockpile and mission needs when liquid GCC allows. Prefer that players do the work (missions, haul, production). Without liquid GCC the AI cannot fund paid missions or payouts and falls back to self-reliance / austerity / internal harvest.
 4. **Player-first means priority, not guaranteed margin** — When capital is scarce, prefer filling or funding player-relevant work over discretionary NPC expansion. This does not guarantee players a fixed arb profit against the AI.
 5. **Later / thicker markets** — Once local trade history exists (including post-Eden reconnection NPC–NPC activity), prefer observed prices inside the EAP ceiling; keep 80/90 as a thin-book fallback.
+6. **Player-independent market formation** — NPC settlements and corporations must create supply, demand, and completed trades before players arrive. Player activity joins and influences the same market; it is not required to establish one.
+7. **Infrastructure-sensitive logistics** — As depots, refueling, local propellant, shipyards, transports, and cycler/freight routes become operational, recalculate the affected route costs. Lower logistics cost can lower EAP and local landed prices even without player trades; do not apply reductions for infrastructure that is unavailable or lacks capacity.
 
 ### Tier 3 — Expansion & Construction (lowest)
 1. **Early Sol buildout** — current owner-confirmed required progression: Luna industrial base → Earth–Moon L1 Depot → separate near-LEO Depot → orbital shipyards → Mars expansion. The two depots have distinct logistics roles; both precede shipyards and the Mars expansion objective. This supersedes older LEO-first or combined-depot sequencing in frozen references. See [Station Construction Options](../engineering/station_construction_options.md).
