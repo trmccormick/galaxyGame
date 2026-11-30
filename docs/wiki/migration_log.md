@@ -1157,3 +1157,8 @@ Compared focused sections of `docs/architecture/logistics/wormhole_system.md` an
 ### 2026-11-29 — Scope clarification: possible future EM applications remain open
 
 Refined [Power Options](infrastructure/power_options.md) and [Natural Wormholes & EM](technical/natural_wormholes_and_em.md) to match the owner's scope clarification: EM's current use is portals and AWS. Other future uses may exist, but they are undefined, not the focus, and outside current scope. The wiki now preserves that possibility without cataloguing speculative applications as active research requirements or treating them as rejected. No mechanics, implementation requirements, or new research tasks were introduced.
+
+
+### 2026-11-29 — Historical EM application examples preserved as possible future paths
+
+Expanded [Power Options](infrastructure/power_options.md) and [Natural Wormholes & EM](technical/natural_wormholes_and_em.md) to record concrete examples from older design material as possible future applications of Exotic Matter: energy generation, advanced shields or atmospheric-retention systems (including the historical “EM-Core” concept), tug/vehicle applications, and warp-drive propulsion. These examples are retained for later consideration, not discarded, but are undefined and outside current scope. They are not current capabilities, selected designs, or implementation requirements. Current EM use remains in the natural-wormhole, AWS, and portal system. No mechanism, feasibility, cost, or research sequence for the future examples was established. Frozen source documents remain unchanged; no code, missions, tasks, profiles, or blueprints changed.
