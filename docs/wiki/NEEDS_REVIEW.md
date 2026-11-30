@@ -85,6 +85,9 @@ Live provider access should enrich the game, not prevent generation, loading, or
 - Clarify how direct destination/route instructions and full mission planning relate in the UI. The intended mission foundation is `missions_v2`, but its pieces are not yet connected; inspect the current implementation before defining a UI/API contract. Do not create a parallel mission engine or assume the existing JSON/task schema is final.
 - Preserve the remote-command lifecycle: player operating location, selected map location, craft location, command delivery/receipt/acceptance, execution, and acknowledgment are distinct. Existing authorized craft/AI Manager work may continue during communication gaps; new remote orders are not instantaneous.
 
+- Decide the player-facing mission-authoring experience independently of the internal `missions_v2` representation. The JSON currently serves as an example of structure/intent; players should not be assumed to author raw JSON. Evaluate whether mission instances are persisted in database JSONB or another representation; no persistence choice is made here.
+- Decide how reusable task definitions are stored and versioned. Keeping tasks as JSON remains an option, but is not yet a locked requirement. Keep player mission intent, persisted mission instance data, task definitions, and AI Manager execution responsibilities distinct.
+- Define the minimum player inputs for a useful mission (asset, destination/itinerary, objectives, constraints, completion conditions) and which details the AI Manager should determine. Avoid exposing internal task composition unless a deliberate advanced workflow requires it.
 These are design and integration questions, not a request to settle exact layouts, coordinate algorithms, color palette, API schemas, mission JSON fields, or route-selection rules in advance.
 
 ## Related canonical pages
