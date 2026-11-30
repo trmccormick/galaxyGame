@@ -1,3 +1,12 @@
+### 2026-11-30 — Settlement bootstrap, funded market activity, and debt-linked decisions clarified
+
+Updated [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md), [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md), [Needs Review](NEEDS_REVIEW.md), and [Status and Gaps](status_and_gaps.md) to capture the connected settlement-economy intent discussed on 2026-11-30. The initial settlement must bootstrap and operate before players arrive, with baseline local production and maintenance capacity. Authorized Virtual Ledger funding may support bootstrap imports, but is distinct from ordinary GCC available for ongoing purchases and player payouts.
+
+Recorded that NPC buy orders and player missions/contracts require sufficient available GCC to honor their obligations; ongoing settlement income and reserves support imports, operations, and player purchases. Local production, strategic reserves, other NPC suppliers, and imports provide alternatives to unreasonable player prices, while genuine emergencies may justify higher prices when critical needs cannot be met otherwise. NPCs retain local production capacity after player arrival and may redirect it to create player opportunities, then resume production if player supply becomes uneconomical or unreliable. Debt and financial condition influence discretionary expansion and services while essential survival and maintenance remain protected.
+
+Clarified that these are connected design constraints and that specific 80/90 EAP bands, procurement sequences, reserve formulas, emergency price rules, debt thresholds, and funding mechanics remain options rather than locked decisions. Added corresponding review questions. Documentation only; no application code, unit operational data, accounting behavior, market logic, missions, or runtime behavior changed.
+
+
 ### 2026-11-29 — Player wormhole wayfinding and alternative routes clarified
 
 Updated [Player View Architecture](ui/02_player_view_architecture.md) to record the intended player-facing role of the Wormhole Network: given the player's current/starting system and a destination, GalaxyGame navigation finds paths through the network and presents multiple alternatives where available. The original BFS pathfinder is the foundation to tune and extend. Clarified the separation between the connectivity map, route-finding service, GalaxyGame API adapter, and JavaScript presentation. Recorded that wormholes are bidirectional; the model's legacy `one_way` enum/handling is a discrepancy, not approved gameplay intent.
