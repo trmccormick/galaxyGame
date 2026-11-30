@@ -69,6 +69,24 @@ A complete coordinate transformation framework, detailed uncertainty model, and 
 
 Live provider access should enrich the game, not prevent generation, loading, or play when a service is unavailable. Bulk ingestion, elaborate normalization, long-term cache policy, and detailed provenance storage are not immediate prerequisites.
 
+## 5. Player navigation presentation and mission-planning integration
+
+**Question:** How should the coordinated Space navigation views present the same craft and destination state at different spatial scales, and how should player selections reach the existing mission/AI Manager design?
+
+**Established intent:** Galaxy View is physical astronomical geography; Wormhole Network is the independent inter-system connectivity graph; System View is a top-down star-system navigation map; and Planetary System View is a focused, top-down parent-centered orbital view. The same craft, reported position, destination, and itinerary should remain identifiable when the player changes scale. These are remote navigation/command views, not cockpit controls.
+
+**Review needed:**
+- Inspect the original EVE Dashboard Fleet View JavaScript against the current GalaxyGame adaptation and identify where the current implementation has drifted. Reuse useful source behavior (map scope, marker hierarchy, selective labels, pan/zoom, selection, and route presentation); add GalaxyGame-specific JavaScript where the source does not cover the required view. Do not treat EVE Dashboard as EVE Online or import its API/domain rules.
+- Determine a practical visible-neighborhood/range and label-density policy for Galaxy View. The map should remain readable and focused; zoom/scope should reveal more context without displaying every label and detail at once.
+- Reconcile the latest direction to visually distinguish wormhole-connected systems in Galaxy View with the existing stellar spectral-class node-fill rule. Decide whether connectivity uses a separate ring, halo, outline, marker, or another treatment; do not silently overload the same color channel.
+- Define the useful top-down System View and focused Planetary System View presentation. Keep parent-centered moon orbits, permit schematic display scaling for legibility, and avoid crowding the view with every system object. Identify which orbital/craft/location data already exists and what is missing.
+- Define how selected craft, current reported position, destination, active leg, and planned stops remain synchronized across Galaxy, Wormhole, System, and Planetary System views without conflating physical coordinates and network-layout coordinates.
+- Define destination drill-down from system to planet/moon to a specific settlement, station, depot, or facility. A body with multiple destinations must allow the player to choose the intended one.
+- Clarify how direct destination/route instructions and full mission planning relate in the UI. The intended mission foundation is `missions_v2`, but its pieces are not yet connected; inspect the current implementation before defining a UI/API contract. Do not create a parallel mission engine or assume the existing JSON/task schema is final.
+- Preserve the remote-command lifecycle: player operating location, selected map location, craft location, command delivery/receipt/acceptance, execution, and acknowledgment are distinct. Existing authorized craft/AI Manager work may continue during communication gaps; new remote orders are not instantaneous.
+
+These are design and integration questions, not a request to settle exact layouts, coordinate algorithms, color palette, API schemas, mission JSON fields, or route-selection rules in advance.
+
 ## Related canonical pages
 
 - [StarSim architecture](design/starsim_and_protection_classes.md)
