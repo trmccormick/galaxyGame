@@ -18,6 +18,10 @@
 
 ---
 
+## Early Luna supply (DIRECTION — owner, 2026-11-27)
+
+For the **initial Luna test profile**, early CH₄ and N₂ prefer **Earth imports**; local LOX from Luna ISRU. Venus and Titan atmospheric harvesting are **later scored options**, not required to bootstrap early Luna gas or Methalox. The Venusian + Sabatier material on this page remains valid as a longer-term / alternate industrial path. See [Skimmers & mixed volatiles](../logistics/skimmer_and_mixed_volatiles.md) and [Lunar ISRU and Remote Gas Operations](../technical/lunar_isru_and_remote_gas_operations.md).
+
 ## Design Philosophy
 
 Atmospheric harvesting is the long-game supply chain — the alternative to perpetual Earth imports at `INITIAL_TRANSPORTATION_COST_PER_KG = 1,320.00 USD/kg`. For nitrogen-poor colonies (Super-Mars, deep-belt outposts), establishing a **Venusian-analog** or **Mars-cycler-hub-terminated** harvesting pipeline is the primary path to economic independence and terraforming viability.
