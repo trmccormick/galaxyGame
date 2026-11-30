@@ -70,24 +70,19 @@ The API should expose the latest authoritative spatial positions and their coord
 
 ### Spatial data representation and current code boundary — PARTIALLY IMPLEMENTED / OPEN
 
-StarSim's spatial responsibilities connect system generation to the astronomy services, the active simulation, and every spatial UI view. Keep the data meanings separate:
+StarSim supplies the system and celestial-body information used by simulation and navigation. Keep the following meanings distinct because the game and its maps use them differently:
 
-- **System identity and membership** identify a star system and its galaxy or generated region.
-- **Reference position** locates the system within a galaxy-scale or other declared macro reference frame.
-- **Local system position** locates stars, planets, moons, and other objects within a system's declared frame.
-- **Parent-relative orbital state** describes a moon or satellite relative to its actual parent; it is not interchangeable with a system-level position.
-- **Surface/geographic position** belongs to a planetary or local surface frame and must not be mixed numerically with astronomical coordinates.
-- **Wormhole endpoints and network edges** describe local endpoint geometry and connectivity. They do not supply a system's physical galactic position.
+- **System identity and membership:** which system and galaxy/region an object belongs to. A generated system does not need a real astronomical counterpart.
+- **System map position:** an optional wider-space location used to place a system in Galaxy View. It may be unknown for generated or uncharted regions.
+- **Local system position:** the location of stars, planets, moons, craft, and other objects within a star system, used by System View and relevant simulation behavior.
+- **Parent-relative orbital data:** the orbital relationship of a moon or satellite to its actual parent body.
+- **Wormhole connectivity:** a connection between systems, represented by the network. It is not a physical map position.
 
-The active `spatial_locations` table currently stores X/Y/Z floats, a name, and polymorphic `spatial_context` / `locationable` associations. It does not persist a coordinate frame, origin, unit, epoch, validity state, uncertainty, or source/provenance. Older architecture notes describe context-dependent units (for example AU, kilometres, and metres), but those units are not stored with each record. A coordinate triple therefore cannot be interpreted safely without knowing its context from elsewhere.
+The active `spatial_locations` table stores X/Y/Z values and polymorphic `spatial_context` / `locationable` associations. It does not store units or a position-validity flag. Celestial-body initialization can create a `(0,0,0)` placeholder, so a consumer cannot assume that every existing coordinate record is a calculated position. The association semantics also need confirmation before extending the model: celestial-body locations currently use the `spatial_context` association, while `locationable` is a separate polymorphic relationship.
 
-The current `CelestialBodies::CelestialBody#ensure_spatial_location` callback creates a `SpatialLocation` at `(0,0,0)` when none exists. The model has no validity flag. A record at the origin may therefore be an initialization placeholder rather than a calculated position; the same numeric origin could also be a legitimate position in a declared frame. Consumers must not infer validity from record existence or from non-null numeric coordinates.
+**Practical direction:** define enough context for the game and API to tell a local-system position from a wider system-map position, interpret its units, and recognize when a position is unavailable or only a placeholder. Do not add a universal frame/transformation system, detailed uncertainty model, or generalized astronomy engine unless a specific gameplay or UI requirement calls for it.
 
-The associations also deserve explicit review before extending the schema: a celestial body's `spatial_location` is declared `as: :spatial_context`, while `SpatialLocation` separately supports a `locationable` polymorphic association. A solar system's spatial context and a body's own position are not automatically the same relationship. Preserve this distinction while determining the intended containment and coordinate ownership model.
-
-**Required direction, not a finalized schema:** positions need an explicit frame/context, origin, units, epoch or simulation-time basis, validity/source status, and suitable provenance/uncertainty where the data warrants it. Transformations between parent-relative, local-system, galaxy, and surface frames must be defined rather than inferred from coordinate magnitude. Generated systems without real astronomical anchors remain valid simulation locations even when their absolute real-space position is unknown.
-
-The existing `Mission::TransitEngine` orbital calculations are useful related work, but their current mean-anomaly/J2000 and circular-orbit approximations do not by themselves establish a general authoritative 3D ephemeris service or a galaxy-scale coordinate model. Keep transit planning, current-position propagation, and map projection as distinct responsibilities until their contracts are reconciled.
+The existing `Mission::TransitEngine` provides orbital calculations for transit planning, with current approximations. Review whether it or the existing orbital elements are sufficient for the local System View and gameplay needs before proposing a separate position service. Galaxy-scale placement, AWS targeting precision, and more advanced multi-star dynamics should be addressed only to the extent that an actual feature requires them.
 
 See [System Blueprints](../astronomy/system_blueprints.md), [Astronomy Shared Services](../astronomy/shared_services_integration_boundaries.md), [Player View Architecture](../ui/02_player_view_architecture.md), and [Needs Review](../NEEDS_REVIEW.md).
 
