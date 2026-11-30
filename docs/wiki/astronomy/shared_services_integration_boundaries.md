@@ -61,9 +61,9 @@
 
 ## 4. Observed vs Generated Separation
 
-- **Observed values** come from SIMBAD or NASA Exoplanet Archive via the shared TAP client and carry source identifiers, provenance, and measurement context.
+- **Intended observed values** come from SIMBAD or NASA Exoplanet Archive via the shared TAP client and should retain source identifiers, provenance, and measurement context. The current clients expose informal result metadata; a durable observation/provenance record is not implemented.
 - **Generated values** come from StarSim's procedural generation path (`system_generator_service.rb`) and represent simulated content.
-- Observed values stay distinguishable from generated ones; precedence between them is OPEN. Consumers must not conflate the two categories or silently overwrite one with the other.
+- Observed values must remain distinguishable from generated ones; precedence between them is OPEN. Consumers must not conflate the two categories or silently overwrite one with the other.
 
 ## 5. Current integration gaps to validate
 
@@ -81,9 +81,9 @@ The following are explicitly out of scope for this doc and for any integration w
 - Bulk ingestion pipelines (targeted lookups only)
 - Per-consumer provider clients (all providers share `BaseTapClient`)
 - Coupling to StarSim SPEC drafts
-- Provenance schema design
-- Cache / mirror / refresh policy design
-- Matching threshold configuration
+- Defining the full provenance schema in this document (it remains required before persistent integration)
+- Defining cache / mirror / refresh policy in this document (these remain integration decisions)
+- Setting matching thresholds in this document (they remain open)
 - Rewriting owner-confirmed sections of `system_blueprints.md`
 
 ## 7. Pointers to OPEN Items in system_blueprints.md
