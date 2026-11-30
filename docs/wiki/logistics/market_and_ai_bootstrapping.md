@@ -36,7 +36,7 @@
 
 The Sol system bootstrap phase enforces a strict financial boundary between Earth-side and off-world markets, grounded in `game_constants.rb`:
 
-**Earth entities do not trade in GCC.** Terrestrial corporations operating on Earth are compensated in USD. USD is used to finance Earth-side imports at the fixed transport rate of `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00 USD/kg`.
+**Earth entities do not trade in GCC.** Terrestrial corporations operating on Earth are compensated in USD. USD is used to finance Earth-side imports. The legacy `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00 USD/kg` value is a bootstrap reference, not a fixed rate for all cargo or routes. Delivered cost must use current route- and cargo-specific transport pricing; see [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md).
 
 **The GCC bootstrap peg** is enforced by `GCC_TO_USD_INITIAL = 1.0` — a direct 1:1 stable parity coupling:
 
