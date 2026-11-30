@@ -171,6 +171,8 @@ The UI does not need bulk catalog ingestion to support this model. A small, cura
 
 This is a data/presentation rule, not a commitment to a specific catalog provider, ingestion volume, matching algorithm, or main-app schema.
 
+**Current integration status — 2026-11-29:** Provider client classes for SIMBAD and the NASA Exoplanet Archive now exist in the main application, with isolated unit specifications, but live provider behavior has not yet been validated and the inspected clients are not yet wired into StarSim or the system-lookup path. The prototype's derived catalog/display data must therefore remain a separate presentation aid; it is not proof that a reusable, provenance-aware main-app astronomy catalog is available. See [Astronomy Shared Services](../astronomy/shared_services_integration_boundaries.md) and [Needs Review](../NEEDS_REVIEW.md).
+
 **ESTABLISHED NAVIGATION INTENT — 2026-11-24**
 
 Space View is for navigation. It helps the player understand where a selected craft is, where it is intended to go, and the route or itinerary it is following. Its maps provide spatial context for choosing destinations and reviewing planned or reported travel. Space View is not a general operations dashboard, a spacecraft-piloting interface, or a place to directly steer or maneuver craft. Do not expand its scope into unrelated space-system management without discussing that change with the owner.
