@@ -1,8 +1,8 @@
 # Markets, EAP, and GCC/USD Peg — Canonical Specification
 
 > **Code Alignment Status:** `PARTIALLY IMPLEMENTED`  
-> *Last Audited:* 2026-11-29  
-> *Audit Summary:* Marketplace/order and NPC pricing components exist, and `Tier1PriceModeler` calculates a destination-specific EAP. The Earth-price source is not yet consistently blueprint-driven: the model checks blueprint/material pricing fields first, then legacy fields, centralized `EconomicConfig` values, and finally a rarity estimate. A general AI Manager EAP rejection ceiling, settlement-configurable import-fee policy, and GCC unpeg mechanics are not established as complete runtime behavior.
+> *Last Audited:* 2026-11-30  
+> *Audit Summary:* Marketplace/order and NPC pricing components exist, and `Tier1PriceModeler` calculates a destination-specific EAP. The Earth-price source is not yet consistently blueprint-driven: the model checks blueprint/material pricing fields first, then legacy fields, centralized `EconomicConfig` values, and finally a rarity estimate. The transport service contains route/category pricing logic, but its infrastructure checks are partly placeholder and its integration into EAP needs verification. Autonomous NPC-to-NPC market formation and complete buy-side matching are not established as complete runtime behavior. A general AI Manager EAP rejection ceiling, settlement-configurable import-fee policy, and GCC unpeg mechanics also remain incomplete or unverified.
 
 > **Wiki section:** Logistics · **Status:** CANONICAL CONSOLIDATION — this page merges the market pair from `resource_and_market_logistics.md`, `market_and_ai_bootstrapping.md`, `financial_engine.md`, and `eap_and_ai_manager_escalation.md`. Each topic below grounds intent in verified code where present; TARGET DESIGN INTENT and OPEN markers are used explicitly.
 
@@ -81,10 +81,35 @@ The relevant material/catalog record or blueprint record is the source of the **
 ```
 EAP(destination) =
   Earth spot price (USD, for the shipped material/product)
-  + transport cost to destination
+  + current transport cost for the selected route and shipped cargo
 ```
 
-The Earth spot price is the Earth-side reference value for the actual material or finished product being shipped. Transport cost is then added to produce the destination-specific EAP. Under the initial 1:1 USD/GCC peg, the Earth spot value has the same numeric value in either denomination, so no value conversion is needed to establish the EAP equivalent. The EAP/accounting record should still identify its currency. If the peg is later removed, the applicable exchange rate will be needed when expressing EAP in a different currency.
+The Earth spot price is the Earth-side reference value for the actual material or finished product being shipped. Transport cost is then added to produce the destination-specific EAP.
+
+### Dynamic transport cost — not a fixed surcharge
+
+Transport cost is a changing input to EAP and to local landed-cost comparisons. The value must be calculated for the relevant route, cargo, and current logistics network; it must not be treated as a permanent universal USD/kg surcharge.
+
+The legacy `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00` constant is a bootstrap-era reference/baseline, not the permanent cost of every Earth import or every route. A route-aware calculation may account for:
+
+- Cargo category and mass, including differences between bulk materials, manufactured goods, and high-tech cargo.
+- Route distance, gravity-well/launch requirements, delta-v or other route-specific movement costs, and available transit options.
+- Operational logistics providers and their current rates/capacity.
+- Available depots, propellant, refueling, transfer facilities, ships, cyclers, and route throughput.
+- Whether a shipment can use an established network leg rather than requiring a dedicated or expensive direct movement.
+
+As the AI Manager builds and operates infrastructure, transport costs should generally fall where that infrastructure provides a real logistics benefit. Examples include launch staging, LEO and L1 depots, locally produced propellant, orbital shipyards, locally built transports, and regular cycler/freight routes. Greater capacity and recurring cargo volume can reduce the allocated cost per unit. This is an economic consequence of infrastructure and logistics capacity, not an arbitrary discount applied merely because a structure has been planned or constructed.
+
+Infrastructure only affects costs when it is operational, connected to the route, supplied, and has usable capacity. Its capital, maintenance, fuel, and operating costs still belong in the relevant economic calculation. Route costs can differ between destinations and can change as the network grows, contracts, or becomes unavailable.
+
+Therefore:
+- Recalculate the destination EAP when the relevant route or logistics conditions change; do not assume an item's EAP remains fixed for the life of the blueprint.
+- Keep any order-time or transaction-time price snapshot for audit/history, while allowing later quotes to use current transport conditions.
+- Include transport on imported inputs when estimating local production costs where those inputs actually travel.
+- Allow cheaper local or inter-settlement logistics to reduce local landed costs and NPC pricing even before players participate.
+- Do not add transport twice when a supplier price or finished-product reference already includes delivery.
+
+**Code alignment:** `Logistics::TransportCostService` contains cargo-category base-rate selection, configured route modifiers, and a physics-based fallback. It also contains an infrastructure-aware cislunar branch. However, the inspected `in_situ_refueling_available?` method is a placeholder that always returns false, and the route/infrastructure calculation is not yet demonstrated to be fully driven by live infrastructure state or consistently consumed by EAP. The legacy 1320 USD/kg constant remains in the codebase. Treat dynamic infrastructure-sensitive transport as intended direction with partial service scaffolding, not a completed end-to-end feature. Under the initial 1:1 USD/GCC peg, the Earth spot value has the same numeric value in either denomination, so no value conversion is needed to establish the EAP equivalent. The EAP/accounting record should still identify its currency. If the peg is later removed, the applicable exchange rate will be needed when expressing EAP in a different currency.
 
 The intended data coverage is broad: provide an estimated Earth spot price for most tradable materials and products, even where no directly quoted finished-product price is readily available. In those cases, the estimate may be derived from the raw materials in the item's bill of materials or another documented cost basis. The estimate should represent the shipped item's Earth-equivalent value, not add its raw-material value on top of a finished-product value.
 
@@ -180,6 +205,24 @@ Unit local production cost =
 The equipment investment is amortized across realistic saleable output over its useful production life, not simply divided by calendar years. Maintenance and replacement costs are allocated over the same output basis. Feedstock costs should use the local valuation of the inputs; if those inputs are themselves locally produced, their cost should not automatically be replaced by an Earth EAP.
 
 A local selling-price estimate may add a configured profit margin to unit production cost. Keep **markup** and **profit margin** distinct: for a target margin (m), price = cost / (1 - m); for a markup (u), price = cost × (1 + u). The intended margin policy and allocation details remain OPEN.
+
+### Autonomous pre-player market formation
+
+A market must exist and function before any player visits or trades at a settlement. Player activity is not the event that creates the economy; it is an additional source of supply, demand, competition, and price information.
+
+Before player participation, NPC settlements and corporations should use information already available to the simulation to establish market activity:
+- Earth spot estimates and current route-specific EAP for goods that could be imported.
+- Blueprint/material BOM information and local production-cost estimates where available.
+- Known local resources, extraction and manufacturing capability, inventories, consumption, maintenance, construction plans, and stockpile targets.
+- Known transport providers, route availability, depot/refueling capacity, and the current landed cost from peer settlements or Earth.
+
+NPC buyers and sellers should generate real demand and supply from those operating needs and capabilities. Their purchases, sales, production, and inter-settlement shipments should change inventories and financial accounts through the normal transaction/logistics paths. Do not create price history merely by generating a quote or listing; completed trades are the price-discovery evidence.
+
+The 80% EAP NPC buy / 90% EAP NPC surplus-sell bands are an initial thin-history policy, not a requirement to keep using Earth-anchored prices after the local market develops. They seed activity where local transaction evidence is insufficient. NPC-to-NPC activity should be able to create that evidence before players arrive. As reliable local completed transactions accumulate, NPC bids and asks should increasingly respond to the observed local market, local supply/demand, and current landed alternatives. EAP remains a reference for the Earth import alternative, not a permanent local price floor or ceiling on every local trade.
+
+Players then participate in the same market. Their completed trades can influence local price discovery just as NPC trades do; player listings alone do not establish a clearing price. A cheaper player supplier can displace an NPC/import alternative, while a shortage or higher demand can move prices upward. The market should not privilege NPC or player transactions when calculating observed local prices.
+
+**Current implementation gap:** The current market code has marketplace/order models, NPC bid/ask calculation, trade execution, and price-history recording. However, the documented matching path does not provide complete buy-side matching, and autonomous NPC-to-NPC market formation plus the full AI Manager procurement/production/import loop are not established as complete. This section records target behavior, not a claim that autonomous pre-player markets already run end-to-end.
 
 ### Pre-player market formation and location-specific prices
 
