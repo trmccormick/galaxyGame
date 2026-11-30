@@ -1,8 +1,8 @@
 # Astronomy Shared Services — Integration Boundaries
 
-> **Code Alignment Status:** `DESIGN INTENT`  
-> *Last Audited:* 2026-11-27  
-> *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
+> **Code Alignment Status:** `PARTIALLY IMPLEMENTED — PROVIDER VALIDATION OPEN`  
+> *Last Audited:* 2026-11-29  
+> *Audit Summary:* Shared TAP transport and provider-specific clients now exist in code, with isolated RSpec unit specifications. The provider requests and response contracts have not yet been validated against live SIMBAD or NASA Exoplanet Archive endpoints, and neither consumer integration is established.
 
 > **Wiki section:** Development · **Status:** current  
 > **Created:** 2026-11-26  
@@ -10,19 +10,18 @@
 
 ## 1. Service Inventory
 
-### Implemented
+### Implemented in source; external behavior not yet validated
 
-| Service | Class / File | Status |
+| Service | Class / File | Current status |
 |---|---|---|
-| Base TAP client | `Astronomy::BaseTapClient` (`galaxy_game/app/services/astronomy/base_tap_client.rb`) | Implemented — shared HTTP base for all TAP providers. Returns `Astronomy::Result`. |
-| Result value object | `Astronomy::Result` (`galaxy_game/app/services/astronomy/result.rb`) | Implemented — structured success/failure outcome with `error_kind` classification. |
+| Base TAP client | `Astronomy::BaseTapClient` (`galaxy_game/app/services/astronomy/base_tap_client.rb`) | Implemented. Shared HTTP GET/TAP transport and transport-failure classification; returns `Astronomy::Result`. |
+| Result value object | `Astronomy::Result` (`galaxy_game/app/services/astronomy/result.rb`) | Implemented. Carries transport success/failure, status, raw body, error kind, and informal metadata. It is not a catalog provenance model. |
+| SIMBAD client | `Astronomy::SimbadClient` (`galaxy_game/app/services/astronomy/simbad_client.rb`) | Implemented. Builds a targeted ADQL query and parses selected identity/astrometry fields. Live query and response compatibility unverified. |
+| NASA Exoplanet Archive client | `Astronomy::NasaExoplanetArchiveClient` (`galaxy_game/app/services/astronomy/nasa_exoplanet_archive_client.rb`) | Implemented. Queries confirmed-planet data and composes informal planet/host metadata. Live query and response compatibility unverified. |
 
-### Planned (will use the shared base client)
+**Test posture:** RSpec unit specifications exist for the base client and both provider clients. The provider specs use injected/doubled base clients and fixture JSON; they exercise query construction and parsing logic without proving that the live providers accept the queries or return the assumed schema. This documentation review did not execute the specs or make live provider requests. Do not describe the clients as tested integrations.
 
-| Service | Planned class / file | Status |
-|---|---|---|
-| SIMBAD TAP client | `Astronomy::SimbadTapClient` (to be created) | Planned — will use `BaseTapClient`; no file yet. |
-| NASA Exoplanet Archive TAP client | `Astronomy::NasaEaTapClient` (to be created) | Planned — will use `BaseTapClient`; no file yet. |
+**Not yet implemented:** provider-backed validation, consumer integration, durable normalized records, formal provenance/uncertainty storage, cache/refresh policy, and matching/reconciliation policy.
 
 ### Intended consumers
 
@@ -33,11 +32,13 @@
 
 ## 2. Safe Now vs Must Wait
 
-### Safe now (optional enrichment, full failure tolerance)
+### Current implementation boundary
 
-- The shared `BaseTapClient` already classifies transport failures (`:timeout`, `:unavailable`, `:unsuccessful`) and never raises for network errors — it returns a failed `Result`.
-- Consumers may safely call the base client today as an optional enrichment layer: on timeout or unavailable, generation continues; an empty result set from a provider means unknown, not absence.
-- No provenance schema, cache design, or matching thresholds are required to begin using the base client for targeted lookups.
+- The transport wrapper classifies the network and HTTP outcomes described below, and the provider clients preserve those outcomes when parsing successful responses.
+- The existing code is an implementation starting point, not yet a validated enrichment dependency. Do not wire it into StarSim generation or mapping as trusted data until live requests, provider response formats, and failure cases have been checked.
+- A successful TAP response with zero rows is a no-match for that query, not proof that an astronomical object or planet does not exist.
+- A malformed or unexpected successful response must be distinguishable from a genuine zero-row result. The current provider parsers appear to map malformed JSON or missing `data` to the same empty/no-match metadata; this needs review before consumers rely on it.
+- No provenance schema, cache design, or matching thresholds are required to validate the clients in isolation, but those decisions are required before persistent cross-consumer integration.
 
 ### Must wait (OPEN decisions)
 
@@ -64,7 +65,16 @@
 - **Generated values** come from StarSim's procedural generation path (`system_generator_service.rb`) and represent simulated content.
 - Observed values stay distinguishable from generated ones; precedence between them is OPEN. Consumers must not conflate the two categories or silently overwrite one with the other.
 
-## 5. Non-goals
+## 5. Current integration gaps to validate
+
+- The clients are not referenced by the inspected StarSim generation or system-lookup consumer paths; their intended consumers remain future integration points.
+- The SIMBAD query selects `mainid`, `alias`, and other columns, while the parser also attempts to read an `identifier` column. Confirm the provider's actual TAP response column names and whether the query needs to select a matching identifier field.
+- Confirm that every selected SIMBAD field and the assumed JSON response structure are valid for the current TAP endpoint. In particular, validate coordinate frame/epoch semantics rather than treating hard-coded metadata as authoritative without checking provider definitions.
+- The SIMBAD query currently requests RA/Dec and proper-motion-related values but does not establish a complete 3D galactic position. Galaxy-scale placement needs usable distance/parallax (and uncertainty), a documented transformation, and a common spatial reference.
+- The NASA client returns selected host/planet parameters, but the completeness, units, uncertainties, aliases/host-name matching, and table semantics need validation against current archive responses.
+- A provider timeout, HTTP error, malformed response, successful empty result, and a genuine matching result must remain distinguishable to callers.
+
+## 6. Non-goals
 
 The following are explicitly out of scope for this doc and for any integration work that follows:
 
@@ -76,7 +86,7 @@ The following are explicitly out of scope for this doc and for any integration w
 - Matching threshold configuration
 - Rewriting owner-confirmed sections of `system_blueprints.md`
 
-## 6. Pointers to OPEN Items in system_blueprints.md
+## 7. Pointers to OPEN Items in system_blueprints.md
 
 | OPEN item | Location in system_blueprints.md |
 |---|---|
