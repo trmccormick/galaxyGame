@@ -10,7 +10,9 @@ This page is the wiki home for the state of the Eden system after the Snap / dis
 - Portal technology is derived from later AWS research. At the time of the Snap, portals do not exist.
 - EM harvesting / redirection technology is also a product of AWS research. Eden does **not** possess it during the isolation period.
 
-The state of Eden when players first reach it is **not pre-scripted**. It emerges from the same AI Manager survival loops that run everywhere else, applied under the physical conditions created by the Snap.
+Eden's state is **not pre-scripted**, and the time at which Sol reconnects to it is also **OPEN**. The earlier design exploration considered multiple possible regional and settlement outcomes rather than one canonical post-Snap condition. During the disconnection, the AI Manager's survival, economic, infrastructure, and settlement decisions shape what remains and how different locations fare under isolation. The reconnection date determines how long those processes have had to operate, but it is not a fixed narrative timer.
+
+The system does not become static when the artificial connection opens. The portal/AWS connection can be established and expansion can proceed; the AI Manager may continue making decisions that develop, support, reorganize, or otherwise change Eden after reconnection as well. The state encountered at any particular point is therefore the result of the system's history and the AI Manager's actions up to that point, not a preselected archetype or a permanently frozen snapshot. The archetypes below are outcome patterns from the prior exploration, not mutually exclusive system-wide states or a closed list.
 
 **Eden system selection (owner-confirmed, 2026-11-19):** Eden is the system selected for the expansion/terraforming opportunity, not a permanent commitment to one particular generated-system file. Its essential requirement is that it offer better terraforming targets than Sol. The currently used generated candidate (`AOL-732356`) may be adjusted or replaced by another dynamically generated system if a better candidate is needed. Sol remains the primary map whose existing data has special preservation importance; other generated systems are replaceable. See [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md).
 
@@ -98,11 +100,13 @@ Mixed outcomes within a single system are expected and desirable.
 
 ## Post-Snap research, reconnection, and player arrival
 
-**ESTABLISHED DESIGN INTENT — owner, 2026-11-14**
+**ESTABLISHED TECHNOLOGY LINEAGE; RECONNECTION AND PLAYER-ENTRY TIMING OPEN**
 
-The Snap is the catalyst for more aggressive wormhole research by Sol corporations and the AI Manager. The research develops artificial wormhole technology, which opens an artificial connection from Sol to Eden and reconnects the already-established settlements. The Wormhole Transit Consortium (WTC) develops this technology and manages the inter-system wormhole network. Miniaturization of the artificial wormhole technology produces intra-system portals as an offshoot; portals provide rapid movement between equipped bases within a solar system. See [Portals & AWS](../technical/portals_and_aws.md).
+The Snap is the catalyst for more aggressive wormhole research by Sol corporations and the AI Manager. The research develops full-scale artificial wormhole technology, which can be used to open an artificial connection from Sol to Eden and reconnect the settlements already established there. The Wormhole Transit Consortium (WTC) develops this technology and manages the inter-system wormhole network. Miniaturization of the artificial wormhole technology produces intra-system portals as a later offshoot; portals provide rapid movement between equipped bases within a solar system. See [Portals & AWS](../technical/portals_and_aws.md).
 
-Players enter only after the artificial wormhole connection to Eden has been opened and the required network and portal technology are established. Player arrival is therefore later than both the Snap and the beginning of post-Snap research. The exact research duration and operational readiness criteria remain OPEN.
+The original story concept associated reopening the Sol–Eden connection with player arrival, but the exact reconnection time and its relationship to player entry were explored as open questions, not fixed dates or locked prerequisites. Do not infer that the portal must open at the instant players enter, that player entry must wait for a particular Eden outcome, or that delaying player entry automatically delays reconnection by the same interval. The portal can be opened and expansion into Eden can proceed on the timeline selected by the simulation and broader game design.
+
+Eden's condition at reconnection is also open and emergent. The disconnection-period outcomes described on this page are shaped by the AI Manager's actions and the conditions in the system. After reconnection, the AI Manager may continue operating and expanding in Eden, changing the system further before or after player arrival. What players encounter depends on that accumulated history and the AI Manager's decisions, not on a single pre-authored Eden state. Exact research duration, operational readiness criteria, reconnection timing, and player-entry relationship remain OPEN.
 
 ## Reconnection Sequence
 
