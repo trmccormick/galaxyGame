@@ -5,8 +5,8 @@
 > *Last Audited:* 2026-11-01  
 > *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
 
-> **STATUS: CANONICAL MARKET BOOTSTRAPPING INTENT**
-> This page, alongside `resource_and_market_logistics.md`, forms the canonical wiki pair for AI seed liquidity, market lifecycle phases, and initial economy setup. Verify runtime flags against implementation before code changes.
+> **STATUS: SUPPORTING MARKET IMPLEMENTATION NOTES**
+> The canonical authority for market pricing, EAP, autonomous NPC market formation, and price discovery is [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md). This page retains older implementation details and lifecycle notes; reconcile any conflicting pricing assumptions against that canonical specification. Verify runtime flags against implementation before code changes.
 
 > **SCOPE:** Verified specification for Galaxy Game's market layer and autonomous pre-player construction system. All class names, method signatures, field names, and associations are sourced directly from `marketplace.rb`, `condition.rb`, `order.rb`, and `autonomous_construction_manager.rb`. Fields or models not confirmed in source are explicitly marked `[PENDING]`.
 
@@ -354,7 +354,7 @@ The bootstrapping economy progresses through distinct phases. Each phase changes
 
 ### Phase A — Earth Import Dependent (Bootstrap)
 
-**State:** No local production facilities online. All settlement resources are sourced from Earth at `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00 USD/kg`.
+**State:** No local production facilities online. Settlement resources are sourced from Earth using the current route- and cargo-specific delivered cost (Earth spot estimate + transport). `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00 USD/kg` is a legacy bootstrap reference, not a permanent universal rate.
 
 **Pricing engine behavior:**
 - `NpcPriceCalculator.calculate_ask` returns the **Earth Anchor Price (EAP)** as the ceiling for all resources, converted via the GCC peg. Canonical EAP definition: see `docs/wiki/logistics/resource_and_market_logistics.md` (single source of truth).
