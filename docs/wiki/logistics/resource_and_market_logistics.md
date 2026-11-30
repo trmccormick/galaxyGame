@@ -39,7 +39,7 @@ GCC_TO_USD_INITIAL = 1.0
 
 The peg is a **calibration mechanism**: it anchors GCC to present-day real-world pricing during bootstrap so that blueprints, material costs, and Earth-sourced data remain grounded without requiring fantasy economic scaling. No service may hardcode a numeric conversion rate — all references must use this constant or its designated successor.
 
-**Earth Anchor Price (EAP) — Canonical Definition:** EAP is the single source of truth for resource price ceilings across the market pair. Formula:
+**Legacy EAP note:** This page retains earlier EAP wording for historical context. The current canonical definition and policy are in [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md). Formula:
 
 ```
 EAP = Earth USD reference cost (+ refining factor where applicable) + transport cost to destination settlement
@@ -92,29 +92,29 @@ calculate_ask(settlement, resource, supply:)
 calculate_bid(settlement, resource, demand:)
   1. Check for local production facility → use local cost model if present
   2. Apply abundance discount if settlement supply is high
-  3. Apply warehouse cap check → return 0 if settlement inventory exceeds 0.80 threshold
+  3. Apply warehouse excess check → no NPC buy bid when settlement inventory is above the 0.70 threshold
   4. Return final bid price in GCC, or 0 if NPC refuses to buy
 ```
 
 ---
 
-## 3. Warehouse Constraints & the 0.80 Inventory Cap
+## 3. Warehouse Constraints & the 0.70 Inventory Excess Threshold
 
 ### The NPC Refusal Threshold
 
-NPCs will not purchase a resource from a player if the settlement's current inventory of that resource already exceeds **80% of warehouse capacity** for that resource type.
+NPC buy bids are suppressed when the settlement's inventory for that resource exceeds **70% of the configured inventory threshold** (default 0.70).
 
 ```
-NPC_INVENTORY_EXCESS_CAP = 0.80
+EconomicConfig.npc('inventory_high_threshold') || 0.70
 ```
 
-When `current_inventory / warehouse_capacity >= 0.80`, `NpcPriceCalculator.calculate_bid` returns `0`. A bid price of `0` causes `Market::Marketplace#find_matching_orders` to return an empty array, and no trade executes.
+When the inventory level is above the configured `inventory_high_threshold` (default 0.70), `NpcPriceCalculator` suppresses the NPC buy bid (returns `nil` in the inspected implementation). Without a positive NPC bid, the player sell order does not match.
 
-`[VERIFY AGAINST SOURCE — confirm the 0.80 threshold constant name and that calculate_bid returns 0 rather than raising]`
+**Verified against current code:** `inventory_high_threshold` defaults to 0.70 through `EconomicConfig`; the calculator's inventory-excess check uses `level > threshold` and the bid path returns `nil` when excess inventory is detected.
 
 **Gameplay implication:** Players attempting to sell into a saturated market receive no NPC buy offer. The order is placed but finds no match and remains open until it expires (24 hours after creation, per `Market::Order#expires_at`). Players should monitor settlement inventory levels before committing large sell orders.
 
-**AI Manager implication:** The `AutonomousConstructionManager` must check warehouse capacity before posting resource procurement orders through the market. Procurement orders for resources already at the 0.80 cap will silently fail to match. `[PENDING — AI Manager ↔ Market integration not yet implemented; this check must be added when that integration is built]`
+**AI Manager implication:** The `AutonomousConstructionManager` must check warehouse capacity before posting resource procurement orders through the market. Procurement orders for resources already above the 0.70 inventory-excess threshold will silently fail to match. `[PENDING — AI Manager ↔ Market integration not yet implemented; this check must be added when that integration is built]`
 
 ### Warehouse Capacity Reference
 
@@ -131,7 +131,7 @@ Effective storage capacity for a settlement with population N:
 ```
 storage_workers = N * STORAGE_WORKERS_RATIO
 max_capacity_kg = storage_workers * STORAGE_CAPACITY_PER_WORKER
-npc_refuses_to_buy_at = max_capacity_kg * 0.80
+npc_refuses_to_buy_at = configured_inventory_threshold # default 0.70
 ```
 
 Example — 1,000-person colony:
@@ -195,7 +195,7 @@ All orders expire 24 hours after creation (`Market::Order#expires_at = created_a
 |---|---|---|
 | Settlement has local production facility | Local cost model | Local cost model |
 | No local facility; Earth import required | Earth import ceiling (1320.00 GCC/kg at peg) | Earth import ceiling |
-| Settlement inventory ≥ 80% warehouse capacity | 0 (NPC refuses to buy) | Normal (NPC still sells) |
+| Settlement inventory > 70% configured threshold | No NPC buy bid | Normal (NPC still sells) |
 | NPC bid returns 0 or nil | No match; order unfilled | N/A |
 | NPC bid returns positive; volume > 0 | Synthetic NPC order created | N/A |
 
@@ -315,7 +315,7 @@ Until step 4 is implemented, AI Manager procurement operates outside the market 
 
 ## 10. StarSim Zero-Cheat Enforcement
 
-- [ ] **`NpcPriceCalculator` source not yet reviewed:** The pricing formula structure, local facility detection logic, scarcity scaling, and 0.80 warehouse cap implementation are documented from design intent only. All `[VERIFY AGAINST SOURCE]` flags in this page must be resolved once the source file is available.
+- [x] **NPC inventory threshold verified:** `NpcPriceCalculator` uses `EconomicConfig.npc('inventory_high_threshold') || 0.70`; the bid path suppresses buying when inventory is above that threshold. Other pricing and local-facility details in this legacy page remain subject to the specific VERIFY markers below.
 - [ ] **Buy-side NPC matching not implemented:** `Market::Marketplace#find_matching_orders` returns `[]` for all buy orders. NPC sell-to-player matching is a confirmed open gap.
 - [ ] **NPC buy capacity hardcoded at 1000:** `npc_capacity = 1000` in `find_matching_orders`. Must be driven by settlement state or a configurable market parameter.
 - [ ] **Order expiry sweep job not confirmed:** Orders expire after 24 hours but no cleanup job has been identified. Expired orders may accumulate in `market_orders` table.
