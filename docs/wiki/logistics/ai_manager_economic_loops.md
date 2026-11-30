@@ -1,7 +1,7 @@
 # AI Manager Economic Loops
 
 > **Code Alignment Status:** `DESIGN INTENT`  
-> *Last Audited:* 2026-11-16 
+> *Last Audited:* 2026-11-30 
 > *Audit Summary:* DRAFT from an owner and Gemini brainstorm (2026-11-04), written up by Grok and Qwen. Not yet verified against code or frozen docs. Only points marked ESTABLISHED INTENT were stated by the owner.
 
 **Status**: DIRECTION (with some ESTABLISHED anchors)  
@@ -18,7 +18,7 @@ Where older material is still valid it is brought forward. Where the new brainst
 
 1. The AI Manager is **non-competitive** with players. It does not attempt to undercut or dominate local markets for profit.
 2. Its primary mandate is to **keep the base alive** (life support, structural integrity, basic services).
-3. Player capital (taxes, docking fees, portal tolls) is the preferred fuel for discretionary activity. In the absence of player activity the AI Manager falls back to self-reliance.
+3. The NPC economy and its markets must operate without player activity. Player capital (taxes, docking fees, portal tolls) can support additional discretionary activity, but player absence must not prevent NPC production, purchasing, selling, transport, or local price discovery.
 4. The same loops run in the pre-player phase and during isolation (e.g. Eden disconnect). There is no special “player-present” code path required for basic survival.
 5. **Local production preferred over importing finished bulk.** Prefer importing equipment/tech and producing locally over long-transit import of consumables and feedstock when local production is viable. EAP is an import-equivalent reference for Earth-sourced goods; it is not the required pricing basis for locally sourced materials or locally manufactured products.
 
@@ -88,6 +88,24 @@ For locally sourced raw materials, use an estimate of extraction and processing 
 - **As players participate:** let actual local transactions, supply, demand, and competition increasingly determine local prices. These estimates do not control player listing prices.
 
 Equipment lifetime/output, capital and maintenance allocation, input valuation, overhead, margin policy, and market-history sufficiency remain OPEN. This is intended decision support, not a claim that a complete local valuation engine exists in code.
+
+### Autonomous market activity before players arrive
+
+The initial economy is built from known information and NPC behavior, not from waiting for player trades. NPC settlements and corporations should create demand from consumption, maintenance, construction, and stockpile requirements, and create supply from available inventory, extraction, processing, and manufacturing capacity. They should trade with one another and use the available transport network to move genuine surplus to places with demand.
+
+Earth spot estimates and EAP provide an initial delivered alternative for Earth-sourced goods. BOM/material costs and local production estimates provide additional reference information. The 80% NPC buy / 90% NPC surplus-sell bands are a thin-history bootstrap policy. They should not remain fixed once actual local trade history becomes informative.
+
+Completed NPC and player transactions both contribute to local price discovery. Quotes, unfilled orders, and hypothetical cost estimates are not completed market prices. Local inventory, production capability, demand, supply, competing routes, and current landed transport cost should continue to influence NPC decisions even after a market-history threshold is met.
+
+### Transport cost changes as infrastructure develops
+
+Transport is not a fixed surcharge. EAP and landed-cost comparisons must use current route and cargo costs. The legacy 1320 USD/kg constant is a bootstrap reference, not a universal permanent rate.
+
+As the AI Manager establishes operational launch staging, LEO/L1 depots, refueling, propellant production, orbital shipyards, locally built transports, and regular cycler/freight routes, the cost of moving goods along supported routes should generally decline. Increased throughput and recurring shipments can spread fixed logistics costs over more cargo. The infrastructure must actually be operational, supplied, connected, and have available capacity; planned facilities do not reduce prices, and capital, maintenance, fuel, and operating costs must not disappear from the economic model.
+
+This creates an additional price-development mechanism independent of player trades: NPC market prices and local production decisions can change because the network becomes cheaper and more capable. A destination's EAP should be recalculated when route conditions change, while completed transactions retain their historical price snapshot.
+
+**Implementation status:** `Logistics::TransportCostService` has category rates, route modifiers, and a physics-based fallback, but the infrastructure/refueling hook inspected for cislunar pricing is a stub that always reports unavailable. Full live-infrastructure integration and end-to-end EAP consumption remain OPEN.
 
 ---
 
