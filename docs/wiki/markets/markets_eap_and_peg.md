@@ -298,7 +298,7 @@ bid_price = (market_avg * adjusted_discount).round(2)
 | Inventory normal | base discount (no adjustment) | — | 1.0 |
 
 **CONFIRMED in code:** inventory excess threshold is `EconomicConfig.npc('inventory_high_threshold') || 0.70`.
-> **⚠ CONFLICT with legacy wiki (`resource_and_market_logistics.md`):** The legacy wiki page states the NPC refuses to buy at **0.80** (80%) warehouse capacity. Code verifies the threshold at **0.70** (70%). Code is authoritative — update `resource_and_market_logistics.md` accordingly.
+> **RESOLVED documentation conflict (2026-11-30):** The legacy `resource_and_market_logistics.md` threshold has been reconciled to the current code default of **0.70**. The calculator suppresses NPC buy bids when inventory is above the configured threshold.
 
 ### VERIFIED — Settlement Capability Detection
 
