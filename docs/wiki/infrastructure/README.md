@@ -91,7 +91,7 @@ Shared technology family for Venus solar-shade functions (optional / progressive
 
 → [`artificial_magnetosphere.md`](./artificial_magnetosphere.md)
 
-L1 magnetic dipole shield design intent for Mars atmospheric retention. Covers the preferred L1 dipole concept, construction materials, staging, power-source questions, and open quantitative gaps. Exotic Matter is not a magnetosphere power source; the historical “EM-Core” tier remains unresolved terminology. Prerequisite for high-throughput Venus→Mars mass-driver injection.
+L1 magnetic dipole shield design intent for Mars atmospheric retention. Covers the preferred L1 dipole concept, construction materials, staging, power-source questions, and open quantitative gaps. Exotic Matter is not part of the current magnetosphere power design. Historical work explored EM as an alternative energy source; the “EM-Core” tier and its mechanism remain unresolved. Prerequisite for high-throughput Venus→Mars mass-driver injection.
 
 ---
 
