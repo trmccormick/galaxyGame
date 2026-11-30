@@ -304,7 +304,7 @@ The `AutonomousConstructionManager` does not currently interact with `Market::Ma
 **Intended integration path (not yet implemented):**
 
 1. AI Manager assesses resource shortfall for a construction phase.
-2. AI Manager checks settlement warehouse inventory against the 0.80 cap before posting.
+2. AI Manager checks settlement warehouse inventory against the configured inventory-excess threshold (default 0.70) before posting.
 3. AI Manager posts a buy order via `Market::Marketplace#place_order` for the shortfall quantity.
 4. NPC sell matching (currently unimplemented) fulfils the order.
 5. AI Manager confirms resource receipt and proceeds with construction phase.
