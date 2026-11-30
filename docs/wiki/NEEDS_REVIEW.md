@@ -19,6 +19,19 @@ The dashboard is a separate application written by the owner's friend. It connec
 
 **Scope guardrail:** Reuse working JavaScript where it helps. Do not preserve EVE-specific assumptions merely for compatibility, and do not build a generalized mapping framework before a concrete view needs it.
 
+### Player route finding and alternative paths
+
+**Established intent:** The player should be able to request a route from their current/starting system to a selected destination. GalaxyGame's navigation service searches the wormhole network and can return multiple alternative paths; the player is not restricted to the single shortest path. The original BFS implementation is the foundation to tune and extend.
+
+**Review needed:**
+- Reconcile `WormholeNavigator` with the current `Wormhole` model. The inspected navigator queries `origin_system_id`, `destination_system_id`, and `status`; the model instead uses `solar_system_a_id`, `solar_system_b_id`, and the `stability` enum.
+- Implement network traversal as bidirectional. The current model's `one_way` enum and traversal handling conflict with the owner's confirmed design that wormholes are not one-way; do not carry that legacy behavior into the API or player UI.
+- Decide which connection states should appear on the network map and which should qualify as currently viable for a specific route. Keep network visibility distinct from traversal eligibility.
+- Determine how route alternatives should be found, ranked, and presented. Shortest path is useful, but the player should be able to compare other viable paths; the number of alternatives and comparison criteria are not yet fixed.
+- Inspect the actual `fleet_map.js` / `chain.js` inputs and interactions before finalizing the API contract. The API adapts GalaxyGame's authoritative data; the JavaScript may be changed as needed.
+
+The network map is a connectivity graph, not an astronomical map. Physical distance, plotted map position, constellation, and galaxy membership do not define wormhole adjacency. Do not prescribe a more elaborate routing algorithm or fixed ranking policy before the real use cases and current code are reviewed.
+
 ## 2. Generated systems and real astronomical identities
 
 **Question:** How should a generated GalaxyGame system be associated with a real astronomical system or star when a useful match exists?
