@@ -8,7 +8,7 @@
 > **STATUS: SUPPORTING MARKET IMPLEMENTATION NOTES**
 > The canonical authority for market pricing, EAP, autonomous NPC market formation, and price discovery is [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md). This page retains older implementation details and lifecycle notes; reconcile any conflicting pricing assumptions against that canonical specification. Verify runtime flags against implementation before code changes.
 
-> **SCOPE:** Verified specification for Galaxy Game's market layer and autonomous pre-player construction system. All class names, method signatures, field names, and associations are sourced directly from `marketplace.rb`, `condition.rb`, `order.rb`, and `autonomous_construction_manager.rb`. Fields or models not confirmed in source are explicitly marked `[PENDING]`.
+> **SCOPE:** Supporting implementation notes and historical lifecycle mapping. The current canonical market intent is in `markets_eap_and_peg.md`; class names, method signatures, field names, and runtime behavior on this page must be re-verified against current code. Fields or models not confirmed in source remain `[PENDING]`.
 
 **Cross-link:** For the authoritative pre-player-era logistics routing (Mars cycler hub network, MK1/MK2/MK3 HLT gating, Venus-Luna chemical loop), see **[Station Construction Options](../engineering/station_construction_options.md)**. This page covers market bootstrapping and player-facing pricing only.
 
@@ -357,8 +357,8 @@ The bootstrapping economy progresses through distinct phases. Each phase changes
 **State:** No local production facilities online. Settlement resources are sourced from Earth using the current route- and cargo-specific delivered cost (Earth spot estimate + transport). `INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00 USD/kg` is a legacy bootstrap reference, not a permanent universal rate.
 
 **Pricing engine behavior:**
-- `NpcPriceCalculator.calculate_ask` returns the **Earth Anchor Price (EAP)** as the ceiling for all resources, converted via the GCC peg. Canonical EAP definition: see `docs/wiki/logistics/resource_and_market_logistics.md` (single source of truth).
-- Warehouse cap (`0.80` threshold) applies from day one but is irrelevant — there is nothing to sell back because no local production exists yet.
+- `NpcPriceCalculator.calculate_ask` uses the Earth-delivered alternative as a reference for Earth-import-dependent goods. EAP is not the universal valuation for locally produced goods. Canonical EAP and dynamic transport definition: see [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md).
+- Warehouse excess threshold is 0.70 in the inspected current `NpcPriceCalculator` default; the older 0.80 value on this page is stale. It is irrelevant in this no-local-production example.
 - **GCC ↔ USD peg**: Fixed at `1.0`, quoted 1:1 in GCC. `[PENDING — TARGET DESIGN INTENT]`
 
 **Bootstrapping mechanic:** The EAP ceiling is the economic incentive that makes Luna Pattern facility construction profitable — once local production drops below this cost, the market becomes viable for off-world sourcing.
