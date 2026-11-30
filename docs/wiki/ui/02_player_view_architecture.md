@@ -96,6 +96,27 @@ Space remains one Player navigation context, with three coordinated but independ
 
 These are coordinated navigation maps, not three separate game worlds or a hierarchy of physical containment. Selecting a craft synchronizes its reported current-system context across the maps, while each map retains its own spatial meaning and data. Galaxy View must not filter or remove remote Wormhole Network endpoints.
 
+### Coordinated map scales, remote destination selection, and mission planning
+
+**OWNER-CONFIRMED NAVIGATION INTENT — 2026-11-29**
+
+The three Space maps represent the same game universe and the same underlying system, craft, location, and mission state at different spatial scales. They are coordinated views, not independent simulations and not cockpit/piloting interfaces. The player is an off-asset remote operator: selecting or inspecting a remote location does not move the player there or imply that the player is aboard the selected craft.
+
+- **Galaxy View** retains astronomical geography. The selected/active system is identifiable at this scale, and systems with wormhole connectivity may receive a distinct visual treatment without moving them from their astronomical positions. This map must remain legible by limiting the displayed neighborhood/scope and using restrained markers and selective labels; it should not attempt to label and describe every plotted system simultaneously.
+- **Wormhole Network** remains a separate connectivity view. It shows the network topology and route options independently of physical astronomical distance. Galaxy View may indicate that a system participates in the wormhole network, but it does not become a second network graph.
+- **System View** is a top-down view of the selected star system for following craft and navigating among its local destinations. It should show relevant orbital relationships and the craft's reported position, planned stops, and movement at a useful schematic scale. It need not display every celestial body at once or preserve literal relative-size scale when that makes the view unreadable.
+- **Planetary System View** is a closer top-down view centered on the selected planet or moon and its local orbital context. For example, a Saturn-focused view can show Saturn's moons, a station, and a craft departing Titan without also showing the Sun. Parent-centered orbital relationships matter: moons orbit their parent planet, not the system star. A craft moving between Titan and a Saturn-orbit station should remain the same tracked craft in the broader System View.
+
+The maps should carry the selected craft, its reported current location, destination, and mission/itinerary context between scales. Each view changes the amount and kind of spatial detail, not the identity or state of the underlying objects. A displayed route connector is an itinerary representation, not a calculated physical trajectory unless trajectory data is supplied.
+
+**Remote destination selection:** The player may inspect a remote system and select a destination without being physically present there. Destination selection can drill down through Galaxy/System → planet or moon → a specific settlement, station, depot, or other supported facility. If a celestial body has multiple possible destinations, the player must be able to choose the intended one rather than treating the body itself as an unambiguous final destination. Selecting a map object is not, by itself, a command to move an asset.
+
+**Mission-planning relationship:** The player may issue a direct destination/route instruction or prepare a larger journey and operational plan in the mission-planning UI. The intended mission system is `missions_v2`; the UI is to provide the missing player-facing authoring and inspection experience, not create a parallel mission engine or duplicate mission semantics. The owner-confirmed intent of `missions_v2` is present, but its pieces are not yet fully connected; the current JSON/task structure and UI contract must be verified as integration proceeds. The AI Manager is intended to interpret and execute the authorized plan, subject to craft capability, route feasibility, resources, autonomy, and communications. This does not make remote commands instantaneous.
+
+**Visual-reference boundary:** EVE Dashboard's Fleet View is a reference for useful map presentation and interaction behavior (scope, marker hierarchy, selective labels, pan/zoom, selection, and route display). Its source JavaScript is not the current GalaxyGame implementation and is not the EVE Online client. The task is to adapt the original dashboard JavaScript to GalaxyGame and add GalaxyGame-specific JavaScript where needed. The current GalaxyGame UI has drifted from the original source in places; neither the current rough UI nor the reference dashboard is a finished specification. The dashboard does not supply GalaxyGame's planetary/orbital navigation view, which must be developed for GalaxyGame.
+
+**Still open:** exact map density/range rules, zoom-dependent label policy, node color/overlay encoding, orbital layout scaling, and the final interaction between direct orders and mission authoring. See [Needs Review](../NEEDS_REVIEW.md).
+
 ### Stellar classification in system-node colors
 
 **OWNER-CONFIRMED UI DIRECTION — 2026-11-24**
