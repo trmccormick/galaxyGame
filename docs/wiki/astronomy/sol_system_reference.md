@@ -165,7 +165,7 @@ The artificial magnetosphere is the primary long-term solution for retaining a r
 - **Position:** Mars–Sun L1 (approximately 1 million miles ahead of Mars)
 - **Core hardware:** Superconducting magnet coils, nuclear/fusion power cores, heavy structural alloys
 - **Material sourcing:** Superconducting material mined from Ceres/Belt, delivered to Mars L1 depot for assembly
-- **Historical shield tiers:** Legacy Tier 1/2/3 retention claims are unverified; the “EM-Core” mechanism and wormhole-stabilized tier remain unresolved. Exotic Matter is not a magnetosphere power source.
+- **Historical shield tiers:** Legacy Tier 1/2/3 retention claims are unverified; the “EM-Core” mechanism and wormhole-stabilized tier remain unresolved. Exotic Matter is not part of the current magnetosphere power design; historical EM-as-energy proposals remain preserved as explored options, with no validated mechanism.
 - **Prerequisite relationship:** High-throughput atmospheric injection requires the magnetosphere to be active before gas injection begins
 
 The historical tier labels are retained for reference only, not as an approved progression or implementation plan. See **[Artificial Magnetosphere](../infrastructure/artificial_magnetosphere.md)** for the current treatment and open questions.
