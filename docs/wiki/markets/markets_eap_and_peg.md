@@ -197,7 +197,7 @@ The AI Manager dislikes emergency imports and adjusts future long-term planning 
 
 ### AstroLift Structural Enforcement
 
-AstroLift (the seeded NPC corporation owning the cycler network) enforces EAP structurally across the market: if any seller (player or NPC) prices above EAP, rational buyers will wait for the next AstroLift shipment instead, keeping the market honest regardless of individual seller pricing behavior.
+AstroLift (the seeded NPC corporation owning the cycler network) can provide a structural alternative to sellers pricing above EAP: under normal conditions, buyers may wait for the next AstroLift shipment rather than pay more than the delivered import-equivalent reference. This is not an absolute market price cap or a guarantee that waiting is viable in every situation. If a critical need cannot wait for the next shipment and local production, reserves, and other suppliers cannot meet it, the AI Manager's documented emergency override may justify a higher purchase price. The timing and authority for that exception remain to be reconciled with AstroLift's shipment schedule and the settlement's funding constraints.
 
 ---
 
@@ -234,7 +234,7 @@ Before player participation, NPC settlements and corporations should use informa
 
 NPC buyers and sellers should generate real demand and supply from those operating needs and capabilities. Their purchases, sales, production, and inter-settlement shipments should change inventories and financial accounts through the normal transaction/logistics paths. Do not create price history merely by generating a quote or listing; completed trades are the price-discovery evidence.
 
-The 80% EAP NPC buy / 90% EAP NPC surplus-sell bands are an initial thin-history policy, not a requirement to keep using Earth-anchored prices after the local market develops. They seed activity where local transaction evidence is insufficient. NPC-to-NPC activity should be able to create that evidence before players arrive. As reliable local completed transactions accumulate, NPC bids and asks should increasingly respond to the observed local market, local supply/demand, and current landed alternatives. EAP remains a reference for the Earth import alternative, not a permanent local price floor or ceiling on every local trade.
+The 80% EAP NPC buy / 90% EAP NPC surplus-sell figures are a candidate thin-history mechanism, not a locked policy. If adopted, they would seed activity where local transaction evidence is insufficient. NPC-to-NPC activity should be able to create that evidence before players arrive. As reliable local completed transactions accumulate, NPC bids and asks should increasingly respond to the observed local market, local supply/demand, and current landed alternatives. EAP remains a reference for the Earth import alternative, not a permanent local price floor or ceiling on every local trade.
 
 Players then participate in the same market. Their completed trades can influence local price discovery just as NPC trades do; player listings alone do not establish a clearing price. A cheaper player supplier can displace an NPC/import alternative, while a shortage or higher demand can move prices upward. The market should not privilege NPC or player transactions when calculating observed local prices.
 
