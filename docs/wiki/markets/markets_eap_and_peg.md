@@ -72,7 +72,7 @@ gcc_minimum_block_reward     => 1
 
 ---
 
-## 2. Earth Anchor Price (EAP) — Pricing Ceiling
+## 2. Earth Anchor Price (EAP) — Earth-Import Reference and Procurement Ceiling
 
 ### Owner-confirmed pricing intent
 
