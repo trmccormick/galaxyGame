@@ -24,38 +24,6 @@ Where older material is still valid it is brought forward. Where the new brainst
 
 ---
 
-## Settlement Bootstrap, Funding, and Player Economic Opportunities
-
-**OWNER-CONFIRMED DESIGN INTENT — connected settlement-economy behavior; mechanisms remain open**
-
-The initial settlement must bootstrap itself before players can use it. The settlement is designed with the production and operational capacity to sustain essential functions, produce locally available goods, and maintain its facilities without requiring players. This is its normal baseline capability, not a fallback capability that only exists before player arrival.
-
-A new settlement may use authorized **Virtual Ledger** funding to import initial equipment, goods, and resources needed for bootstrap. That is distinct from ordinary GCC available for market purchases and player payouts. The Virtual Ledger bootstrap facility must not be treated as unlimited routine operating revenue.
-
-Once operating, the settlement must fund its normal financial commitments:
-- It cannot post a buy order unless it has sufficient available GCC to pay for the purchase.
-- It cannot offer a player mission or contract unless it can fund the promised payout.
-- It cannot create payable market or mission obligations beyond its available funds and applicable credit authority.
-- Imports outside the authorized bootstrap process must be reflected in its ongoing finances.
-
-The settlement also needs continuing GCC inflows. NPC production, exports, services, and trade can generate revenue; GCC reserves fund imports, operating expenses, and purchases from players. Player purchases and funded missions/contracts are intended to circulate GCC to players and encourage market activity. They must not be created as unfunded demand.
-
-### NPC self-supply, reserves, and player procurement
-
-NPCs retain their baseline local production and maintenance capacity after players arrive. Where the settlement has the equipment, inputs, capacity, and time to produce a needed good, it should generally use that capability rather than accept an unreasonable player price. Strategic reserves reduce the chance that shortages force emergency purchases. Other NPC suppliers and imports are additional fallbacks when local production is unavailable or insufficient.
-
-This is not an absolute prohibition on high prices. A genuine emergency may justify paying more when a critical need cannot be met through local production, reserves, other NPC suppliers, or timely imports. Emergency purchases should be exceptional and should influence future reserve and supply planning.
-
-When players are available, the AI Manager may buy their goods or services, offer funded work, or redirect its own production capacity to other priorities. If player supply becomes too expensive, unavailable, or unreliable, the settlement can resume that production or use another fallback. NPC self-sufficiency is the foundation that makes player participation an opportunity rather than a dependency.
-
-### GCC, debt, and expansion decisions
-
-Debt load is an input to the AI Manager's decisions, not merely an accounting statistic. Available GCC, income, operating costs, debt and repayment obligations, and reserves should influence how much discretionary expansion the settlement undertakes and which optional services it can provide. Financial strain should make expansion, imports, and services more selective; stronger finances may support additional capacity and player opportunities. Essential life support, safety, and necessary maintenance remain protected.
-
-The connected loop is: production and services support revenue; revenue and authorized bootstrap funding support imports and operations; GCC reserves constrain buy orders and player payouts; debt and financial condition shape discretionary investment and services; and production, procurement, and player activity change the settlement's future supply, revenue, and obligations.
-
-**OPEN:** funding origins and accounting boundaries; Virtual Ledger authorization and limits; reserve targets; treatment of credit and debt; revenue and operating-cost models; emergency purchase criteria; and the decision logic for allocating work between NPC production and player procurement. The 80/90 EAP bands and any particular procurement order remain candidate mechanisms, not locked policy. Do not interpret this page as evidence that the full loop is implemented.
-
 ## Earth Anchor Price (EAP)
 
 **ESTABLISHED INTENT** (harvested and restated)
@@ -88,7 +56,7 @@ When the settlement has excess inventory it is willing to sell, and when it has 
 | NPC **sells** excess to players | **90 % of EAP**        | Discount vs full import cost |
 | Hard ceiling                    | **100 % of EAP**       | Above this the AI imports or self-supplies under normal conditions |
 
-This 80/90 band is the accepted bootstrap seed (Luna and similar early hubs). It creates a 10% spread for player/NPC arbitrage while keeping the AI Manager's hard ceiling at full EAP.
+The 80/90 band is a candidate thin-market bootstrap mechanism for Luna and similar early hubs, not a locked pricing policy. Any spread, threshold, or arbitrage behavior remains subject to review.
 
 **Clarifications (owner, 2026-11-23):**
 - EAP is the local import-equivalent reference (Earth spot estimate + destination transport). Any processing already represented in the shipped item's Earth estimate must not be applied again as a refining/processing multiplier. Earth-side references should reflect the condition of the shipped material (e.g. atmospheric N₂/O₂ are not free at the point of industrial use).
@@ -206,7 +174,7 @@ This example is an external Earth-funded service contract, not a claim that NASA
 ### Normal GCC payment and Virtual Ledger credit
 
 - NPC corporations and settlements should receive **GCC when it is available** and using it does not compromise critical operating reserves.
-- When immediate GCC payment is unavailable or the transaction is permitted to use the Virtual Ledger, the transaction is recorded against the participating organizations' account balances without requiring an immediate movement of liquid GCC.
+- When immediate GCC payment is unavailable or the transaction is permitted to use the Virtual Ledger, an eligible NPC-to-NPC transaction is recorded against the participating organizations' account balances without requiring an immediate movement of liquid GCC. This running-account treatment does not authorize an unfunded player-facing market buy order or mission/contract payout: those commitments require sufficient available liquid GCC to honor the promised payment.
 - The goods or service still changes hands through the normal inventory and logistics systems. The ledger does not move physical goods or create transport capacity.
 - The transaction retains its agreed value. Deferring GCC settlement does not make the goods or service free, and should not change the transaction price.
 - Virtual Ledger balances accumulate until the organization settles or reduces its outstanding balance through the defined financial process. The ledger is not a new spendable currency and must not mint GCC.
@@ -223,7 +191,7 @@ AstroLift needs LOX from the Luna settlement, while Luna needs AstroLift to tran
 5. The transport service is separately valued and recorded in the same way.
 6. Each organization continues to operate with its accumulated balance. When funds become available, an accepted currency may settle the obligation at the initial peg; the ledger/account records the actual payment currency and reduces the outstanding balance.
 
-The Virtual Ledger therefore supports continuing NPC commerce and deferred financial settlement. It does not require every trade to be represented as a separately managed bilateral loan, invoice, or barter agreement.
+The Virtual Ledger therefore supports continuing NPC commerce and deferred financial settlement. It does not require every trade to be represented as a separately managed bilateral loan, invoice, or barter agreement. Authorized bootstrap imports for a new settlement are a distinct use of this development-credit facility; they are not ordinary spendable GCC, unlimited operating revenue, or authority to make unfunded player-facing commitments.
 
 ### Grants and non-repayable development support
 
@@ -325,15 +293,15 @@ The AI Manager prioritizes stockpiles and spare parts for items that cannot yet 
 ## Operating Modes
 
 ### Standard / Solvent Mode
-- Full services maintained.
-- Player buy orders posted for deficits at ≤ 80 % EAP.
-- Discretionary missions and standing rewards available when liquid GCC is present.
+- Full essential services maintained, with discretionary services and expansion conditioned on the settlement's financial position.
+- Player-facing buy orders are posted only when sufficient available liquid GCC is reserved to pay for the full order; the 80% EAP figure remains a candidate thin-market mechanism, not a locked threshold.
+- Player missions/contracts and standing rewards with cash payouts are offered only when sufficient available liquid GCC is reserved to honor the promised payout.
 - Expansion and civic upgrades proceed according to the settlement’s planned blueprint.
 
 ### Austerity / High-Debt or Zero-Capital Mode
 **DIRECTION** (owner, 2026-11-04: with high debt the AI Manager runs its harvesters, does not buy, does not offer missions, and may raise taxes or take other steps to get out of debt; it can still export. Everything beyond that is a Gemini suggestion, not confirmed.)
 
-Triggered when Virtual Ledger balance falls below a warning threshold or liquid GCC reaches zero.
+Triggered when the organization's financial condition or liquid GCC position requires austerity; exact thresholds remain OPEN. A negative Virtual Ledger balance is an economic-health signal, not by itself an automatic shutdown trigger.
 
 Actions (in priority order):
 
@@ -362,8 +330,8 @@ When liquid GCC is literally zero:
 
 The exact same loops run when no players are present.
 
-- New footholds start with zero liquid GCC.
-- They extract via internal assets, build stockpiles, and export surplus via the Virtual Ledger to establish baseline credit.
+- New footholds may start with zero liquid GCC. Authorized Virtual Ledger/development-credit funding can support necessary initial imports for bootstrap; this is distinct from liquid GCC used to fund player-facing buy orders and mission payouts, and is not an unlimited routine operating budget.
+- They establish and operate baseline local production and maintenance capacity, build stockpiles, and export genuine surplus. Eligible NPC-to-NPC transactions can build their running ledger position, while ordinary market and player commitments remain subject to their own funding rules.
 - Once stockpiles and planned civic capacity are reached, the settlement opens for human immigration (mini-portals powered, public services online).
 - Luna and other early hubs follow this path under LDC direction before players arrive.
 
@@ -420,7 +388,7 @@ Earlier design notes described LDC as the GCC mint and proposed tying issuance t
 | Condition                          | AI Manager Behavior                                      | Player Opportunity                          |
 |------------------------------------|----------------------------------------------------------|---------------------------------------------|
 | Solvent + player supply ≤ 80 % EAP | Buys from players, suppresses own harvest                | Reliable local sales, standing gains        |
-| Player price > EAP                 | Rejects local offers, imports or harvests itself         | Must undercut or find other markets         |
+| Player price above normal EAP reference | Normally uses local production, reserves, other NPC suppliers, or imports; emergency exceptions remain possible | Compete on price, availability, or service |
 | High debt / austerity              | No buy orders, no missions, exports product, raises fees | OPEN: what players can do for a broke base (owner has not confirmed) |
 | Zero players                       | Full autonomous harvest + export loop                    | Arrive into an already-functioning economy  |
 
