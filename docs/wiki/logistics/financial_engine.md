@@ -8,11 +8,9 @@ Currency, ledgers, and market friction for off-world play.
 > *Last Audited:* 2026-11-01  
 > *Audit Summary:* Ledger structure exists: `Financial::Account` and `Financial::LedgerManager` are present. However, `LedgerManager.settle_with_usd` body is empty (stubbed). GCC/USD peg value (`GCC_TO_USD_INITIAL = 1.0`) and EAP concept are documented constants but unpeg mechanics and fee schedules remain design intent only.
 
-**Canonical authority:** For pricing logic, GCC/USD peg unpeg model, EAP enforcement, and all bootstrapping mechanics, refer to:
-- **[Resource & Market Logistics](../markets/markets_eap_and_peg.md)** — ECC canonical spec (NPC pricing, EAP ceilings, warehouse caps, order lifecycle)
-- **[Market and AI Bootstrapping](./market_and_ai_bootstrapping.md)** — ECC canonical spec (bootstrap peg, market models, AutonomousConstructionManager)
+**Canonical authority:** [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md) is the single current wiki authority for market formation, Earth-price inputs, destination EAP, transport costs, NPC pricing, and GCC/USD peg intent. Older market and bootstrapping documents are historical harvest sources, not parallel specifications.
 
-**Related:** For how the AI Manager actually lives with these numbers (debt-driven austerity, Virtual Ledger clearing, NPC 80/90 bands, stockpile buffer targets), see **[AI Manager Economic Loops](./ai_manager_economic_loops.md)**.
+**Related:** For AI Manager operating decisions, funding questions, and provisional NPC pricing options, see **[AI Manager Economic Loops](./ai_manager_economic_loops.md)**.
 
 ---
 
@@ -35,7 +33,7 @@ Currency, ledgers, and market friction for off-world play.
 
 1. **Two-currency bootstrap** — Earth-side activity uses USD; off-world player/colony activity is denominated in **GCC**. Bootstrap peg starts at **1:1** (`GCC_TO_USD_INITIAL = 1.0`) so blueprints and material data can embed present-day real-world values without fantasy pricing scales.
 2. **GCC/USD peg, then unpeg** — During bootstrap GCC trades 1:1 to USD; off-world volume and trade value eventually rival the Earth channel at which point GCC is allowed to float freely. Peg/unpeg trigger remains a `[TARGET DESIGN INTENT]` — no runtime enforcement yet.
-3. **EAP reference** — EAP is the destination-specific Earth-reference benchmark: blueprint/catalog estimated Earth spot price, an applicable processing adjustment, USD→GCC conversion, and transport to the destination. It is an intended AI procurement ceiling/reference, not a universal cap on player listing prices. A settlement's import fee is a separate local policy and is not embedded in the blueprint or EAP.
+3. **EAP reference** — EAP is the destination-specific Earth-reference benchmark: the estimated Earth spot price for the shipped material/product plus current transport cost for the selected route and cargo. The estimate is not a destination price. Under the initial 1:1 peg, USD/GCC denomination does not change equivalent value; record the transaction currency. EAP is an AI procurement reference, not a universal cap on player listing prices. Settlement import fees are separate local policy and are not embedded in the blueprint or EAP.
 4. **Local production comparison** — Local production cost is a separate sourcing alternative compared with the delivered Earth-import benchmark; it does not rewrite the blueprint's Earth estimate or change the definition of EAP.
 5. **Friction on markets** — Fees/taxes keep automated or high-volume order spam from being free. Exact schedules should be confirmed against code, not copied from old notes alone.
 
@@ -43,7 +41,7 @@ Currency, ledgers, and market friction for off-world play.
 
 ### Blueprint Earth estimate and settlement import policy
 
-The estimated Earth spot price is stored with the relevant blueprint/catalog data and supplies the common Earth-side input for EAP calculations at different destinations. The estimate must retain its currency, unit, grade/processing basis, and provenance where available. EAP adds only applicable processing/refining and destination transport costs, with currency conversion handled separately.
+The estimated Earth spot price is stored with the relevant material/catalog record or blueprint data and supplies the common Earth-side input for EAP calculations at different destinations. The estimate must retain its currency, unit, shipped-item grade, and provenance or estimation basis where available. EAP adds destination transport for the selected route and cargo. Do not apply a refining/processing multiplier to an Earth estimate for the shipped item, add raw-material value on top of a finished-product estimate, or include settlement import fees in EAP. The mass-based valuation is a fallback only when no Earth spot estimate is available. Currency conversion is denomination-only under the initial 1:1 peg; a future unpeg would require an exchange-rate rule.
 
 Import fees are settlement/colony policy, not blueprint purchase data or unit operational data. A settlement may define a fee rule that is applied separately to an import transaction. The player, Admin, or AI Manager may configure it only within their respective authority. Fee type, scope, exemptions, payer, and revenue treatment remain OPEN. See [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md) for the canonical breakdown.
 
