@@ -26,6 +26,8 @@ For the **initial Luna test profile**, early CH₄ and N₂ prefer **Earth impor
 
 Atmospheric harvesting is the long-game supply chain — the alternative to perpetual Earth imports at `INITIAL_TRANSPORTATION_COST_PER_KG = 1,320.00 USD/kg`. For nitrogen-poor colonies (Super-Mars, deep-belt outposts), establishing a **Venusian-analog** or **Mars-cycler-hub-terminated** harvesting pipeline is the primary path to economic independence and terraforming viability.
 
+For the initial Luna test profile, early CH₄ and N₂ prefer Earth imports (see Early Luna supply above); Venus and Titan atmospheric paths are later scored options, not required to bootstrap early Luna gas or Methalox.
+
 The goal is always to drive the effective cost-per-kg of atmospheric gas below the Earth import ceiling while maintaining breathability targets relative to `EARTH_ATMOSPHERE` baselines.
 
 ---
