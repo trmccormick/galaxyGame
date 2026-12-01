@@ -240,15 +240,11 @@ Players then participate in the same market. Their completed trades can influenc
 
 **Current implementation gap:** The current market code has marketplace/order models, NPC bid/ask calculation, trade execution, and price-history recording. However, the documented matching path does not provide complete buy-side matching, and autonomous NPC-to-NPC market formation plus the full AI Manager procurement/production/import loop are not established as complete. This section records target behavior, not a claim that autonomous pre-player markets already run end-to-end.
 
-### Pre-player market formation and location-specific prices
-
-Before players arrive, NPC settlements and corporations should establish market activity through their own production, purchases, listings, and inter-settlement trades. This creates an initial market and transaction history rather than relying indefinitely on static cost estimates.
+### Location-specific markets and cycler trade
 
 Market conditions are location-specific. Local resource availability, extraction and manufacturing capacity, stockpiles, and settlement needs shape supply, demand, and prices. NPC-to-NPC trade and scheduled cycler shipments connect these markets while preserving differences between locations.
 
 Cyclers are primarily intended to move finished products and materials that cannot be produced locally, or cannot be supplied locally in sufficient quantity or quality. They can also balance temporary shortages and help bootstrap a new location. They should not routinely import fuel or bulk materials that the destination can produce economically. Because fuel is a significant transport cost, local propellant production is preferred when it is viable; imports cover genuine capability or supply gaps.
-
-As players enter the economy, their trades add competition and demand. Actual local transactions should increasingly inform market references, while AI Manager cost estimates remain decision aids and do not dictate player listing prices.
 
 ### How the AI Manager can use the estimates
 
