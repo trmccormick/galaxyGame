@@ -46,7 +46,7 @@ EAP(destination) = Earth spot price for the shipped material/product + transport
 The AI Manager's intended procurement ceiling is EAP before any separately identified settlement import fee. The exact enforcement path remains subject to code verification.
 - If local player offers exceed EAP, the AI Manager falls back to internal harvest or import rather than accepting the gouge.
 
-### Local NPC trading band (DIRECTION — accepted seed)
+### Local NPC trading band (CANDIDATE — thin-market option)
 
 When the settlement has excess inventory it is willing to sell, and when it has a deficit it is willing to buy from players:
 
@@ -54,14 +54,14 @@ When the settlement has excess inventory it is willing to sell, and when it has 
 |---------------------------------|------------------------|--------|
 | NPC **buys** from players       | **80 % of EAP**        | Thin-market default buy price. Puts some GCC in player hands without paying full import-equivalent or risking settlement bankruptcy. Not a permanent guaranteed floor. |
 | NPC **sells** excess to players | **90 % of EAP**        | Discount vs full import cost |
-| Hard ceiling                    | **100 % of EAP**       | Above this the AI imports or self-supplies under normal conditions |
+| Normal procurement reference    | **100 % of EAP**       | Above this the AI normally prefers alternatives; emergency exceptions remain possible |
 
 The 80/90 band is a candidate thin-market bootstrap mechanism for Luna and similar early hubs, not a locked pricing policy. Any spread, threshold, or arbitrage behavior remains subject to review.
 
 **Clarifications (owner, 2026-11-23):**
 - EAP is the local import-equivalent reference (Earth spot estimate + destination transport). Any processing already represented in the shipped item's Earth estimate must not be applied again as a refining/processing multiplier. Earth-side references should reflect the condition of the shipped material (e.g. atmospheric N₂/O₂ are not free at the point of industrial use).
 - The 80/90 band is for thin or missing market history and to prevent player gouging of NPCs. It is not a permanent market-making spread and not a guaranteed player arb.
-- The AI may post affordable, demand-driven buy orders and thereby inject GCC to players; it prefers players to do the work. Paid missions require liquid GCC — without it, no payout missions.
+- The AI may post affordable, demand-driven buy orders and thereby inject GCC to players; it prefers players to do the work when the price and supply are reasonable. A player-facing buy order must be fully funded, and paid missions/contracts require sufficient liquid GCC reserved for the promised payout.
 - After markets have real history (including post-Eden reconnection), prefer observed prices inside EAP; retain 80/90 as a thin-book fallback.
 
 The AI Manager will **not** pay above EAP under normal conditions. Emergency override remains the only exception (see markets EAP page and escalation ladder).
@@ -387,7 +387,7 @@ Earlier design notes described LDC as the GCC mint and proposed tying issuance t
 
 | Condition                          | AI Manager Behavior                                      | Player Opportunity                          |
 |------------------------------------|----------------------------------------------------------|---------------------------------------------|
-| Solvent + player supply ≤ 80 % EAP | Buys from players, suppresses own harvest                | Reliable local sales, standing gains        |
+| Solvent + affordable player supply | May buy from players when price and supply are reasonable; the 80% EAP figure is only a candidate thin-market reference | Funded local sales and services |
 | Player price above normal EAP reference | Normally uses local production, reserves, other NPC suppliers, or imports; emergency exceptions remain possible | Compete on price, availability, or service |
 | High debt / austerity              | No buy orders, no missions, exports product, raises fees | OPEN: what players can do for a broke base (owner has not confirmed) |
 | Zero players                       | Full autonomous harvest + export loop                    | Arrive into an already-functioning economy  |
