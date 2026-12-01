@@ -1,3 +1,11 @@
+### 2026-11-30 — EAP exception and thin-market candidate wording audit
+
+A follow-up consistency audit found two residual statements in [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md) that still described EAP as an unconditional price ceiling and the 80/90 figures as an adopted thin-history policy. Clarified that EAP is the normal procurement ceiling/reference for Earth-sourced goods, with the documented emergency override as an explicit exception, and that the 80/90 figures remain candidate options only. Updated the page's Last Updated metadata to match its 2026-11-30 audit.
+
+Updated [Status and Gaps](status_and_gaps.md) so its current market summary also describes 80/90 as candidate-only. Preserved the November 7 historical status note while clarifying that its then-recorded acceptance was superseded by the November 23 owner clarification. The canonical Markets page and Needs Review already expressed the current candidate-only position and did not require changes.
+
+Documentation only. No application code, market behavior, pricing enforcement, or runtime behavior changed.
+
 ### 2026-11-30 — Consolidate settlement-economy intent and record implementation gaps
 
 Removed the duplicated top-level settlement-bootstrap/funding section from [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md) and folded its distinct details into the existing Virtual Ledger payment rules, operating modes, and pre-player bootstrap section. The canonical [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md) and [Needs Review](NEEDS_REVIEW.md) remain the cross-cutting references for settlement funding, player-facing commitments, local production alternatives, emergency procurement, and debt-sensitive discretionary decisions. No parallel economic specification was added.
