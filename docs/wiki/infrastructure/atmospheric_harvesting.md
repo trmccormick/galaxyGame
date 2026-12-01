@@ -111,7 +111,7 @@ Volatile deliveries to the Mars cycler hub (Phobos/Deimos relay stations) from o
 
 ---
 
-### Venusian-Analog Source (N₂ + CO₂ Mix — Self-Sufficiency Baseline)
+### Venusian-Analog Source (N₂ + CO₂ Mix — later industrial option)
 
 Venusian-analog bodies have dense, hot atmospheres with high CO₂ fractions. Harvesting is more complex but provides the **critical carbon and nitrogen** feeds that Luna cannot produce on its own. Under the self-sufficiency baseline, Venus operations serve three integrated pathways:
 
