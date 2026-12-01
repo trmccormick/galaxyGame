@@ -1,3 +1,15 @@
+### 2026-11-30 — Consolidate settlement-economy intent and record implementation gaps
+
+Removed the duplicated top-level settlement-bootstrap/funding section from [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md) and folded its distinct details into the existing Virtual Ledger payment rules, operating modes, and pre-player bootstrap section. The canonical [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md) and [Needs Review](NEEDS_REVIEW.md) remain the cross-cutting references for settlement funding, player-facing commitments, local production alternatives, emergency procurement, and debt-sensitive discretionary decisions. No parallel economic specification was added.
+
+Corrected the AI Manager page and [Status and Gaps](status_and_gaps.md) so the 80/90 EAP figures are consistently described as candidate thin-market mechanisms, not accepted or locked policy. Also distinguished authorized Virtual Ledger/development-credit bootstrap imports and eligible NPC-to-NPC running-account transactions from liquid GCC required to fund player-facing buy orders and mission/contract payouts.
+
+Expanded [Needs Review](NEEDS_REVIEW.md) with code-backed observations about buy-side market matching, the fixed NPC synthetic buy capacity, the partial nature of current settlement purchase checks, NPC overdraft limits, mission-contract funding, reward routing, and the placeholder handlers in `AIManager::TaskExecutionEngineV2`. These are recorded for later review, not tonight's implementation work. Updated the status summary to reflect the autonomous task-execution gap.
+
+Reviewed the existing Needs Review entries for closure. No listed issue was demonstrably fully resolved by the work reviewed, so none was removed; implemented foundations (such as astronomy clients or partial market/finance components) remain listed only with their outstanding integration or validation gaps. Future reviews should remove an entry once its underlying question or implementation gap is actually resolved, rather than retaining it indefinitely.
+
+Documentation only. No application code, financial behavior, market matching, mission funding, AI Manager task execution, or runtime behavior changed.
+
 ### 2026-11-30 — Settlement bootstrap, funded market activity, and debt-linked decisions clarified
 
 Updated [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md), [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md), [Needs Review](NEEDS_REVIEW.md), and [Status and Gaps](status_and_gaps.md) to capture the connected settlement-economy intent discussed on 2026-11-30. The initial settlement must bootstrap and operate before players arrive, with baseline local production and maintenance capacity. Authorized Virtual Ledger funding may support bootstrap imports, but is distinct from ordinary GCC available for ongoing purchases and player payouts.
