@@ -127,6 +127,22 @@ The mass-based valuation is a fallback only when no Earth spot estimate can be o
 - Record provenance and price context where available (source or estimation method, effective date, and confidence/estimate status).
 - The precise field name, nesting, and exact bill-of-materials cost treatment remain OPEN. Do not silently impose a schema in this page.
 
+### Earth price source chain (DIRECTION — owner, 2026-11-30)
+
+Pricing order for an item's Earth-side value before transport:
+
+1. **Researched catalog / blueprint Earth price** when a real source exists (material or finished product as shipped). Do not invent placeholder GCC or USD amounts in data files.
+2. **BOM rollup** of the item's required materials at each material's Earth price, plus an optional finishing / conversion fee (fee formula remains OPEN; legacy refining factors must not be stacked on top of an Earth estimate that already represents the finished shipped item).
+3. **Mass-based last resort** only when neither a catalog price nor a usable BOM path exists (rate OPEN).
+
+Then: **EAP(destination) = that Earth value + route transport to destination.**
+
+**Blank / zero rule:** Missing or 0 purchase cost means "no researched Earth price — compute." Prefer leaving fields blank or explicit 0 over agent-invented numbers. Widespread template defaults (e.g. 2.0 USD/kg) and rarity fallbacks are **not** researched Earth spots and must not be treated as authoritative until materials data are cleaned.
+
+**Free-at-source materials (DIRECTION):** Some materials (e.g. atmospheric N₂ / O₂ on Earth) may intentionally have Earth spot = 0. EAP is still 0 + transport by mass; zero Earth value does not make delivery free.
+
+**Code alignment note (OPEN):** Material v1.6 template stores Earth baseline at `cost_data.purchase_cost` (USD). `Tier1PriceModeler` currently prefers `pricing.earth_usd.base_price_per_kg` then legacy / config / rarity paths and may ignore the template field. Align readers to one canonical path; until then, template prices may not drive EAP. Transport inputs on the template (`import_config.mass_per_unit_kg`, etc.) remain relevant for mass-based costing once consumed by the correct service.
+
 ### Verified implementation — current mismatch
 
 `Tier1PriceModeler` accepts a material-data hash and destination. Its current lookup order is:
