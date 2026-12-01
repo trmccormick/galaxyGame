@@ -1,6 +1,6 @@
 ### 2026-11-30 — Consolidate AI Manager market guidance around canonical Markets page
 
-Audited overlap between [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md) and the canonical [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md). The detailed local production valuation method, autonomous market-formation/price-discovery rules, and dynamic transport model belong on the Markets page. Condensed the AI Manager page to retain its operational decision responsibilities and link to the canonical methodology rather than restating it.
+Audited overlap between [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md) and the canonical [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md). The detailed local production valuation method, autonomous market-formation/price-discovery rules, and dynamic transport model belong on the Markets page. Condensed the AI Manager page to retain its operational decision responsibilities and link to the canonical methodology rather than restating it. Also removed a second pre-player market-formation subsection that repeated the opening market-formation explanation; its distinct location-specific and cycler-trade detail was retained under a more precise heading.
 
 Also annotated older migration-log records that described the 80/90 EAP figures as accepted or adopted, preserving what those historical entries recorded at the time while making clear that the 2026-11-23 owner clarification superseded that status. No historical source documents were changed.
 
