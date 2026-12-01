@@ -74,38 +74,25 @@ Buy orders remain **demand-driven**. The AI Manager only posts a buy order for t
 
 **OWNER-CONFIRMED DESIGN DIRECTION**
 
-The AI Manager needs valuation options for both buying and listing goods so its operations remain economically viable. EAP remains useful for Earth-import comparisons, but locally sourced materials and locally manufactured products may have no meaningful Earth spot price and should not be forced through EAP.
+The market valuation method is maintained in [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md) under **Local Production Valuation — AI Manager Decision Support**. That page is the canonical reference for local extraction/production cost, equipment and maintenance allocation, feedstock valuation, margin versus markup, and the transition from cost estimates to observed market prices. Do not duplicate or redefine that methodology here.
 
-For a locally manufactured item such as a 3D-printed lunar I-beam, estimate unit production cost by allocating equipment investment across its useful lifetime saleable output, then including maintenance and replacement costs, feedstock, energy, consumables, labor/robot operations, and appropriate facility overhead. A local selling-price estimate may include a profit margin. Keep margin distinct from markup: target margin (m) implies price = cost / (1 - (m)); markup (u) implies price = cost × (1 + (u)).
-
-For locally sourced raw materials, use an estimate of extraction and processing cost or a defensible local replacement/use value. A locally produced input should carry its local cost basis into downstream manufacturing rather than automatically inheriting an Earth EAP. Avoid double-counting feedstock when calculating a finished product.
-
-### AI Manager use
-
-- **When listing:** use local unit cost as a sustainability reference, then account for stockpile needs, surplus, demand, competition, market history, and the AI Manager's non-competitive role. Cost is a reference, not a guaranteed market-clearing price.
+The AI Manager applies those estimates as decision aids:
+- **When listing:** consider local unit cost alongside stockpile needs, surplus, demand, competition, market history, and the AI Manager's non-competitive role. Cost is not a guaranteed market-clearing price.
 - **When buying:** compare the asking price with operational value, internal production cost and delay, available inventory, alternative suppliers, and EAP where an Earth import is a realistic alternative.
-- **When no market history exists:** use documented cost/value estimates as initial decision aids.
-- **As players participate:** let actual local transactions, supply, demand, and competition increasingly determine local prices. These estimates do not control player listing prices.
-
-Equipment lifetime/output, capital and maintenance allocation, input valuation, overhead, margin policy, and market-history sufficiency remain OPEN. This is intended decision support, not a claim that a complete local valuation engine exists in code.
+- **When history is thin:** use documented cost/value estimates as initial decision aids, not fixed player-facing prices.
+- **As players participate:** completed local transactions increasingly inform market decisions; estimates do not control player listing prices.
 
 ### Autonomous market activity before players arrive
 
-The initial economy is built from known information and NPC behavior, not from waiting for player trades. NPC settlements and corporations should create demand from consumption, maintenance, construction, and stockpile requirements, and create supply from available inventory, extraction, processing, and manufacturing capacity. They should trade with one another and use the available transport network to move genuine surplus to places with demand.
+The AI Manager must help establish functioning NPC supply and demand before player participation. It derives demand from consumption, maintenance, construction, and stockpile needs, and supply from genuine inventory, extraction, processing, and manufacturing capacity. NPCs should trade with one another and use available logistics to move real surplus to locations with demand.
 
-Earth spot estimates and EAP provide an initial delivered alternative for Earth-sourced goods. BOM/material costs and local production estimates provide additional reference information. The 80% NPC buy / 90% NPC surplus-sell bands remain candidate thin-history options only; no band or fallback policy has been adopted. If a thin-market mechanism is later selected, it should not remain fixed once actual local trade history becomes informative.
+The canonical market page records the market-formation and price-discovery rules. The 80% NPC buy / 90% NPC surplus-sell figures remain candidate thin-history options only; no band or fallback policy has been adopted. Completed transactions—not quotes, unfilled orders, or hypothetical cost estimates—provide market-price evidence.
 
-Completed NPC and player transactions both contribute to local price discovery. Quotes, unfilled orders, and hypothetical cost estimates are not completed market prices. Local inventory, production capability, demand, supply, competing routes, and current landed transport cost should continue to influence NPC decisions even after a market-history threshold is met.
+### Transport cost in AI Manager decisions
 
-### Transport cost changes as infrastructure develops
+The AI Manager must use current route- and cargo-specific transport costs for EAP and landed-cost comparisons. The legacy 1320 USD/kg value is a bootstrap reference, not a universal permanent rate. Infrastructure should affect costs only when it is operational, supplied, connected, and has available capacity; its capital, maintenance, fuel, and operating costs remain part of the economic model.
 
-Transport is not a fixed surcharge. EAP and landed-cost comparisons must use current route and cargo costs. The legacy 1320 USD/kg constant is a bootstrap reference, not a universal permanent rate.
-
-As the AI Manager establishes operational launch staging, LEO/L1 depots, refueling, propellant production, orbital shipyards, locally built transports, and regular cycler/freight routes, the cost of moving goods along supported routes should generally decline. Increased throughput and recurring shipments can spread fixed logistics costs over more cargo. The infrastructure must actually be operational, supplied, connected, and have available capacity; planned facilities do not reduce prices, and capital, maintenance, fuel, and operating costs must not disappear from the economic model.
-
-This creates an additional price-development mechanism independent of player trades: NPC market prices and local production decisions can change because the network becomes cheaper and more capable. A destination's EAP should be recalculated when route conditions change, while completed transactions retain their historical price snapshot.
-
-**Implementation status:** `Logistics::TransportCostService` has category rates, route modifiers, and a physics-based fallback, but the infrastructure/refueling hook inspected for cislunar pricing is a stub that always reports unavailable. Full live-infrastructure integration and end-to-end EAP consumption remain OPEN.
+See the canonical Markets page for the dynamic transport model and its intended effects. **Implementation status:** `Logistics::TransportCostService` has category rates, route modifiers, and a physics-based fallback, but the inspected cislunar in-situ-refueling hook always reports unavailable. Full live-infrastructure integration and end-to-end EAP consumption remain OPEN.
 
 ---
 
