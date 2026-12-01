@@ -52,17 +52,17 @@ When the settlement has excess inventory it is willing to sell, and when it has 
 
 | Action                          | Price relative to EAP | Notes |
 |---------------------------------|------------------------|--------|
-| NPC **buys** from players       | **80 % of EAP**        | Thin-market default buy price. Puts some GCC in player hands without paying full import-equivalent or risking settlement bankruptcy. Not a permanent guaranteed floor. |
-| NPC **sells** excess to players | **90 % of EAP**        | Discount vs full import cost |
+| NPC **buys** from players       | **80 % of EAP**        | Illustrative candidate only if a thin-market fallback is adopted; not a guaranteed floor. |
+| NPC **sells** excess to players | **90 % of EAP**        | Illustrative candidate only if a thin-market fallback is adopted. |
 | Normal procurement reference    | **100 % of EAP**       | Above this the AI normally prefers alternatives; emergency exceptions remain possible |
 
 The 80/90 band is a candidate thin-market bootstrap mechanism for Luna and similar early hubs, not a locked pricing policy. Any spread, threshold, or arbitrage behavior remains subject to review.
 
 **Clarifications (owner, 2026-11-23):**
 - EAP is the local import-equivalent reference (Earth spot estimate + destination transport). Any processing already represented in the shipped item's Earth estimate must not be applied again as a refining/processing multiplier. Earth-side references should reflect the condition of the shipped material (e.g. atmospheric N₂/O₂ are not free at the point of industrial use).
-- The 80/90 band is for thin or missing market history and to prevent player gouging of NPCs. It is not a permanent market-making spread and not a guaranteed player arb.
+- If adopted, the 80/90 band would be an option for thin or missing market history and to reduce the risk of player gouging; it is not a permanent market-making spread or a guaranteed player arbitrage.
 - The AI may post affordable, demand-driven buy orders and thereby inject GCC to players; it prefers players to do the work when the price and supply are reasonable. A player-facing buy order must be fully funded, and paid missions/contracts require sufficient liquid GCC reserved for the promised payout.
-- After markets have real history (including post-Eden reconnection), prefer observed prices inside EAP; retain 80/90 as a thin-book fallback.
+- After markets have real history (including post-Eden reconnection), prefer observed prices inside EAP; whether to retain any 80/90 fallback remains open.
 
 The AI Manager will **not** pay above EAP under normal conditions. Emergency override remains the only exception (see markets EAP page and escalation ladder).
 
