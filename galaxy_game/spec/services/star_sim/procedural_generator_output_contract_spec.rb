@@ -53,4 +53,27 @@ RSpec.describe StarSim::ProceduralGenerator, 'output contract', type: :service d
       expect(key_collisions(system)).to eq([])
     end
   end
+
+  describe 'template path' do
+    let(:templates) do
+      [{ 'type' => 'terrestrial', 'name' => 'Test Template', 'mass' => 5.97e24, 'radius' => 6.371e6, 'albedo' => 0.3,
+         'atmosphere' => { 'composition' => { 'N2' => { 'percentage' => 94.0 } }, 'pressure' => 1.0,
+                           'total_atmospheric_mass' => 4.9e18 } }]
+    end
+
+    before do
+      allow(generator).to receive(:rand) { |*args| args.empty? ? 0.0 : Kernel.rand(*args) }
+    end
+
+    it 'produces at least one template planet' do
+      planets = generator.send(:generate_terrestrial_planets, 3, 'TEST-SYS')
+      expect(planets.select { |p| p['from_template'] }).not_to be_empty
+    end
+
+    it 'has no key collisions on template planets' do
+      planets = generator.send(:generate_terrestrial_planets, 3, 'TEST-SYS')
+      template_planets = planets.select { |p| p['from_template'] }
+      expect(template_planets.flat_map { |p| key_collisions(p) }).to eq([])
+    end
+  end
 end
