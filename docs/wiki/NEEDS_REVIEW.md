@@ -1,9 +1,9 @@
 # Needs Review
 
 > **Wiki section:** Technical · **Status:** focused open questions, not an implementation task list  
-> **Last reviewed:** 2026-11-29
+> **Last reviewed:** 2026-11-30
 
-This page tracks concrete questions that affect GalaxyGame's system data, API, and navigation UI. It is deliberately limited to issues that can affect gameplay or prevent the intended UI from working. It is not a request to build a comprehensive astronomy or mapping platform. Do not duplicate or redirect work already being handled separately in the external `agent-tasks` repository.
+This page tracks concrete unresolved questions and verified implementation gaps that affect GalaxyGame gameplay, simulation behavior, system data, APIs, and player-facing systems. It is a review register, not an implementation task list or a request to build comprehensive infrastructure without a gameplay need. Do not duplicate or redirect work already being handled separately in the external `agent-tasks` repository.
 
 ## 1. GalaxyGame API and dashboard integration
 
@@ -106,7 +106,7 @@ These are design and integration questions, not a request to settle exact layout
 - Define the local price-history method and confidence rules: transaction weighting, sample/volume sufficiency, recency/staleness, market location and resource/grade identity, and handling of thin or disrupted markets.
 - Decide whether local production cost remains a soft NPC ask consideration after local history becomes reliable, and how it interacts with the observed market price and current import alternative.
 
-**Current implementation observations:** market order/trade/price-history components and NPC bid/ask calculation exist. The current code records price history on trade execution and checks a configurable history threshold, but complete NPC-only market formation and end-to-end AI Manager integration are not established. Treat this as a design/implementation gap, not a claim that autonomous market bootstrapping is complete.
+**Current implementation observations:** market order/trade/price-history components and NPC bid/ask calculation exist. The current code records price history on trade execution and checks a configurable history threshold, but complete NPC-only market formation and end-to-end AI Manager integration are not established. `Market::Marketplace#find_matching_orders` returns no matches for buy orders (the current matching path is sell-side only); the NPC synthetic buy offer also has a fixed 1,000-unit capacity. Treat this as a design/implementation gap, not a claim that autonomous market bootstrapping is complete.
 
 - **Documentation/code cross-check:** `technical/system_commands.md` still describes Earth import transactions as posting at the 1320 USD/kg constant. Verify the actual command/service path and update that page to distinguish a deliberate bootstrap fallback from current dynamic route pricing. `MissionPlannerService` also uses the constant when no target location is available; verify that this is an intentional no-route fallback rather than the normal pricing path. Scenario/template pages such as `scenario_super_mars.md`, `atmospheric_harvesting.md`, and `celestial_systems.md` still use the constant as a fixed import baseline and should be reviewed for whether they are illustrative baselines or need dynamic landed-cost wording.
 - **Procurement priority — candidate, not locked:** Grok proposed trying player buy-order supply first, then offering player missions, then considering local production, followed by peer/Earth imports using landed cost, availability, and delivery time. Validate this sequence against the AI Manager's survival mandate, stockpile urgency, communications delay, player availability, liquid GCC, and the real cost of local production. Do not treat the proposal as implemented or owner-locked until reviewed.
@@ -129,7 +129,28 @@ These are design and integration questions, not a request to settle exact layout
 - Determine how debt, available GCC, recurring income, repayment obligations, and operating costs influence discretionary expansion and services without compromising essential operations.
 - Keep the 80/90 EAP bands, procurement ordering, reserve formulas, emergency price rules, and debt thresholds as options until separately decided. Do not convert illustrative mechanisms into fixed rules.
 
-**Scope note:** These are connected design questions for the settlement economy and AI Manager, not independent market, mission, treasury, or expansion features. No implementation sequence or exact financial formula is selected here.
+**Current funding/code observations:** `GuaranteedMarketSale` checks the settlement account balance for its guaranteed-purchase path, but this is not a general reservation/funding system for market commitments. The inspected NPC/colony overdraft permission has no explicit credit limit in `Financial::Account#can_overdraft?`. `MissionContractService` can create reward-bearing contracts without verifying settlement affordability, while `RewardService` currently routes payouts through a system reward account rather than a settlement-specific mission budget. `Financial::VirtualLedgerService` records ledger entries; it does not itself implement the complete payment policy or execute physical inventory transfers. These are partial foundations, not proof that the intended funding safeguards are in place.
+
+**Scope note:** These are connected design and implementation questions for the settlement economy and AI Manager, not independent market, mission, treasury, or expansion features. No implementation sequence or exact financial formula is selected here.
+
+## 8. AI Manager task execution and autonomous settlement operation
+
+**Established direction:** The initial settlement must be able to operate its essential facilities, maintain assets, produce locally available goods, and establish its bootstrap economy before players arrive. AI Manager task execution therefore needs to produce real, verifiable state changes; logging that an action happened is not equivalent to executing it.
+
+**Observed code gaps:** The inspected `AIManager::TaskExecutionEngineV2` contains placeholder handlers that log and return success without performing the represented operation:
+- `construct_structure` does not construct a structure.
+- `transfer_resource` does not move inventory.
+- `manufacture` does not produce goods.
+- `check_unit_state` does not check the unit state.
+- Unknown actions may be skipped while returning success, and some handlers also return success when the settlement is missing.
+
+**Review needed:**
+- Trace the actual task definitions and execution path used for settlement bootstrap; identify which actions are real, which are placeholders, and which are not wired to `missions_v2/tasks`.
+- Ensure a task reports success only after its required state change or validation has actually occurred. Missing settlements, unsupported actions, insufficient inputs, unavailable equipment, and failed transfers must produce meaningful failure or blocked outcomes.
+- Verify that construction, inventory transfer, manufacturing, maintenance, and state-check operations update the authoritative game state and preserve their resource, capacity, and funding constraints.
+- Determine the smallest end-to-end bootstrap scenario that demonstrates essential facilities operating before players arrive; do not treat a logging-only task run as evidence of autonomous operation.
+
+This is a critical implementation gap for the intended pre-player settlement, but it is not an instruction to implement or test the work tonight. Keep the broader task-execution architecture and exact action contracts open until the current task definitions and code paths are reconciled.
 
 ## Related canonical pages
 
