@@ -1,3 +1,9 @@
+### 2026-11-30 — Reconcile Financial Engine with canonical EAP definition
+
+A recent-work-first review found that `logistics/financial_engine.md` still described an applicable processing/refining adjustment in EAP, despite the later owner clarification recorded on 2026-11-29 and the canonical Markets page defining EAP as the shipped-item Earth spot estimate plus destination transport. Updated the Financial Engine page to match the current canonical definition and to point to the consolidated Markets page as its sole pricing authority. Updated the status summary so processing/refining is no longer presented as an unresolved design choice; code review remains open for the price-data schema, route-cost inputs, fee policy/authority, and EAP enforcement. The older wording is superseded, not a new design conflict.
+
+Documentation only. No code, blueprint data, material data, or runtime behavior changed.
+
 ### 2026-11-30 — Consolidate AI Manager market guidance around canonical Markets page
 
 Audited overlap between [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md) and the canonical [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md). The detailed local production valuation method, autonomous market-formation/price-discovery rules, and dynamic transport model belong on the Markets page. Condensed the AI Manager page to retain its operational decision responsibilities and link to the canonical methodology rather than restating it. Also removed a second pre-player market-formation subsection that repeated the opening market-formation explanation; its distinct location-specific and cycler-trade detail was retained under a more precise heading.
