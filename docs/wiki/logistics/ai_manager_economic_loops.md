@@ -5,7 +5,7 @@
 > *Audit Summary:* Design-intent page with owner-confirmed economic direction. Market/EAP pricing and selected NPC calculator behavior were rechecked against current code on 2026-11-30; the autonomous NPC market loop, complete buy-side matching, end-to-end AI Manager integration, and full local production valuation remain incomplete or unverified. Virtual Ledger details include owner clarifications from 2026-11-29.
 
 **Status**: DIRECTION (with some ESTABLISHED anchors)  
-**Last Updated**: 2026-11-16 
+**Last Updated**: 2026-11-30 
 **Related**: [Operational and Economic Feedback Loop](../design/operational_and_economic_feedback_loop.md), [markets_eap_and_peg.md](../markets/markets_eap_and_peg.md), [eap_and_ai_manager_escalation.md](eap_and_ai_manager_escalation.md), [resource_and_market_logistics.md](resource_and_market_logistics.md), [financial_engine.md](financial_engine.md)
 
 This page is the wiki home for how the AI Manager interacts with markets, players, debt, inter-entity transfers, and survival priorities. It harvests and consolidates intent from older design notes while adding the austerity, settlement funding, and market-participation options.
@@ -28,7 +28,7 @@ Where older material is still valid it is brought forward. Where the new brainst
 
 **ESTABLISHED INTENT** (harvested and restated)
 
-EAP is the price ceiling the AI Manager will pay for a resource at a given location.
+EAP is the AI Manager's normal procurement ceiling/reference for an Earth-sourced resource at a given location. The documented emergency override may exceed EAP when critical supply cannot be secured in time through local production, reserves, or other suppliers.
 
 **ESTABLISHED INTENT:** the AI Manager owner confirmed that EAP is:
 
@@ -43,7 +43,7 @@ EAP(destination) = Earth spot price for the shipped material/product + transport
 - Add destination transport costs to calculate EAP. During the initial 1:1 USD/GCC peg, the same value may be expressed or settled in either currency without a value conversion; record the currency actually used. Do not apply a refining/processing multiplier to the Earth estimate.
 - Use mass-based valuation plus transport only as a fallback when no Earth spot estimate is available. The fallback rate and method remain OPEN.
 
-The AI Manager's intended procurement ceiling is EAP before any separately identified settlement import fee. The exact enforcement path remains subject to code verification.
+Under normal conditions, the AI Manager's intended procurement ceiling is EAP before any separately identified settlement import fee. A documented emergency override may exceed EAP when critical supply cannot be secured in time through alternatives. The exact enforcement path remains subject to code verification.
 - If local player offers exceed EAP, the AI Manager falls back to internal harvest or import rather than accepting the gouge.
 
 ### Local NPC trading band (CANDIDATE — thin-market option)
@@ -93,7 +93,7 @@ Equipment lifetime/output, capital and maintenance allocation, input valuation, 
 
 The initial economy is built from known information and NPC behavior, not from waiting for player trades. NPC settlements and corporations should create demand from consumption, maintenance, construction, and stockpile requirements, and create supply from available inventory, extraction, processing, and manufacturing capacity. They should trade with one another and use the available transport network to move genuine surplus to places with demand.
 
-Earth spot estimates and EAP provide an initial delivered alternative for Earth-sourced goods. BOM/material costs and local production estimates provide additional reference information. The 80% NPC buy / 90% NPC surplus-sell bands are a thin-history bootstrap policy. They should not remain fixed once actual local trade history becomes informative.
+Earth spot estimates and EAP provide an initial delivered alternative for Earth-sourced goods. BOM/material costs and local production estimates provide additional reference information. The 80% NPC buy / 90% NPC surplus-sell bands remain candidate thin-history options only; no band or fallback policy has been adopted. If a thin-market mechanism is later selected, it should not remain fixed once actual local trade history becomes informative.
 
 Completed NPC and player transactions both contribute to local price discovery. Quotes, unfilled orders, and hypothetical cost estimates are not completed market prices. Local inventory, production capability, demand, supply, competing routes, and current landed transport cost should continue to influence NPC decisions even after a market-history threshold is met.
 
