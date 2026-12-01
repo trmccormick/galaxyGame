@@ -92,7 +92,7 @@ These are design and integration questions, not a request to settle exact layout
 
 ## 6. Autonomous NPC markets, price discovery, and dynamic transport
 
-**Established direction:** GalaxyGame markets must function before player participation. NPC settlements and corporations create supply and demand from known inventories, consumption, construction/maintenance needs, production capability, and transport availability. Earth spot estimates, BOM/material costs, local production estimates, and current delivered transport costs provide initial pricing information. Completed NPC and player trades progressively inform local prices. The 80% NPC buy / 90% NPC surplus-sell EAP bands are thin-history bootstrap behavior, not permanent local pricing rules.
+**Established direction:** GalaxyGame markets must function before player participation. NPC settlements and corporations create supply and demand from known inventories, consumption, construction/maintenance needs, production capability, and transport availability. Earth spot estimates, BOM/material costs, local production estimates, and current delivered transport costs provide initial pricing information. Completed NPC and player trades progressively inform local prices. The 80% NPC buy / 90% NPC surplus-sell EAP figures are candidate thin-history mechanisms, not locked policy.
 
 **Established direction:** transport costs are not fixed. As the AI Manager builds and operates logistics infrastructure—launch staging, LEO/L1 depots, refueling, local propellant supply, orbital shipyards, transports, and cycler/freight routes—effective costs should generally decline on routes that gain usable capacity. Infrastructure must be operational, supplied, connected, and available; its capital, maintenance, fuel, and operating costs remain part of the economy. The legacy 1320 USD/kg constant is a bootstrap reference, not a universal permanent rate.
 
@@ -125,7 +125,7 @@ These are design and integration questions, not a request to settle exact layout
 - Define the affordability check and reservation of funds for buy orders, missions, contracts, and other payable commitments; ensure funds cannot be promised more than once.
 - Determine how local production capacity is represented and compared with player supply, including inputs, equipment availability, maintenance, throughput, production time, and opportunity cost.
 - Determine reserve targets and how consumption, resupply delay, uncertainty, and criticality affect them.
-- Define when NPCs may use emergency purchasing and how emergency prices/shortages affect subsequent production, reserves, and supplier planning.
+- Define when NPCs may use emergency purchasing and how emergency prices/shortages affect subsequent production, reserves, and supplier planning. Reconcile the emergency override with the AstroLift structural-enforcement assumption that buyers can wait for the next shipment; waiting may not be viable for a time-critical need.
 - Determine how debt, available GCC, recurring income, repayment obligations, and operating costs influence discretionary expansion and services without compromising essential operations.
 - Keep the 80/90 EAP bands, procurement ordering, reserve formulas, emergency price rules, and debt thresholds as options until separately decided. Do not convert illustrative mechanisms into fixed rules.
 
