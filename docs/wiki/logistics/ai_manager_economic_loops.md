@@ -56,13 +56,15 @@ When the settlement has excess inventory it is willing to sell, and when it has 
 | NPC **sells** excess to players | **90 % of EAP**        | Illustrative candidate only if a thin-market fallback is adopted. |
 | Normal procurement reference    | **100 % of EAP**       | Above this the AI normally prefers alternatives; emergency exceptions remain possible |
 
-The 80/90 band is a candidate thin-market bootstrap mechanism for Luna and similar early hubs, not a locked pricing policy. Any spread, threshold, or arbitrage behavior remains subject to review.
+**DIRECTION (owner, 2026-12-01):** The 80/90 band is a thin-market / no-history seed for locations with little or no reliable local trade history — not a locked permanent pricing policy and not Luna-exclusive. Any settlement without usable local price history may use this seed mechanism.
 
-**Clarifications (owner, 2026-11-23):**
-- EAP is the local import-equivalent reference (Earth spot estimate + destination transport). Any processing already represented in the shipped item's Earth estimate must not be applied again as a refining/processing multiplier. Earth-side references should reflect the condition of the shipped material (e.g. atmospheric N₂/O₂ are not free at the point of industrial use).
-- If adopted, the 80/90 band would be an option for thin or missing market history and to reduce the risk of player gouging; it is not a permanent market-making spread or a guaranteed player arbitrage.
-- The AI may post affordable, demand-driven buy orders and thereby inject GCC to players; it prefers players to do the work when the price and supply are reasonable. A player-facing buy order must be fully funded, and paid missions/contracts require sufficient liquid GCC reserved for the promised payout.
-- After markets have real history (including post-Eden reconnection), prefer observed prices inside EAP; whether to retain any 80/90 fallback remains open.
+Purpose:
+- Enable **NPC↔NPC** market formation and initial price discovery when no usable local price history exists (also allows NPC posts that players can later hit).
+- Limit player gouging when the local book is empty.
+
+The seed price is derived from the **best available import-equivalent reference**, not blindly Earth spot + transport (see [Markets, EAP, and GCC/USD Peg](../markets/markets_eap_and_peg.md) for reference-path selection). Early Luna: Earth spot + EAP_Luna transport. Later worlds (e.g. Mars): prefer real hub paths when they exist (Luna local print or cost + Luna→Mars transport; L1/depot + leg; local production when viable). Earth spot + Earth→destination remains the Earth-import reference / ceiling for Earth-referenced goods.
+
+When **local history is good enough**, local prints guide pricing and the band is fallback only. Exact band percentages, "history enough" rules, per-good overrides, and emergency above-ceiling buys remain **OPEN** (see notes below).
 
 The AI Manager will **not** pay above EAP under normal conditions. Emergency override remains the only exception (see markets EAP page and escalation ladder).
 

@@ -86,6 +86,19 @@ EAP(destination) =
 
 The Earth spot price is the Earth-side reference value for the actual material or finished product being shipped. Transport cost is then added to produce the destination-specific EAP.
 
+**EAP remains the Earth-import reference / ceiling.** However, thin-market NPC seeding may use the **best available landed import path** once non-Earth hubs have real prices (e.g., Luna local print or cost + Luna→Mars transport; L1/depot + leg; local production when viable). Earth spot + Earth→destination remains the Earth-import reference / ceiling for Earth-referenced goods. See [AI Manager Economic Loops](../logistics/ai_manager_economic_loops.md) for the thin-market seed-band behavior and how NPC↔NPC price discovery uses this seed when no reliable local history exists.
+
+### Reference-path selection for thin-market seeding (DIRECTION — owner, 2026-12-01)
+
+When multiple import routes are plausibly available, choose the **cheapest landed cost** among verified paths:
+1. Compute landed cost for each candidate route: supplier-price-at-origin + transport-to-destination.
+2. Select the minimum-landed-cost route that is operationally viable (infrastructure exists and has capacity).
+3. Use that selected route's landed price as the import-equivalent reference for NPC seeding / thin-market bids.
+
+**NPC seeding example:** If a Mars outpost has no local completed transactions, but real Luna→Mars transport data exists, the NPC seed band (80/90 of the *Luna-landed* price) can start an inter-settlement market before players participate. When that settlement later accumulates enough local transaction history, those local prints guide pricing and the band becomes fallback only.
+
+**Per-good overrides:** Some goods may have special sourcing rules (e.g., locally produced items preferred over imports where viable). These per-good decisions remain **OPEN** until owner confirmation.
+
 ### Dynamic transport cost — not a fixed surcharge
 
 Transport cost is a changing input to EAP and to local landed-cost comparisons. The value must be calculated for the relevant route, cargo, and current logistics network; it must not be treated as a permanent universal USD/kg surcharge.
