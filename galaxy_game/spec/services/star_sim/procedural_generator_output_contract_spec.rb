@@ -1,4 +1,5 @@
 require 'rails_helper'
+require 'tmpdir'
 
 RSpec.describe StarSim::ProceduralGenerator, 'output contract', type: :service do
   # Paths of hashes that hold two keys equal after to_s (for example :atmosphere and
@@ -74,6 +75,71 @@ RSpec.describe StarSim::ProceduralGenerator, 'output contract', type: :service d
       planets = generator.send(:generate_terrestrial_planets, 3, 'TEST-SYS')
       template_planets = planets.select { |p| p['from_template'] }
       expect(template_planets.flat_map { |p| key_collisions(p) }).to eq([])
+    end
+  end
+
+  describe 'hybrid completion (generic): identifiers' do
+    let(:templates) do
+      [{ 'type' => 'terrestrial', 'name' => 'Test Template', 'mass' => 5.97e24, 'radius' => 6.371e6, 'albedo' => 0.3,
+         'atmosphere' => { 'composition' => { 'N2' => { 'percentage' => 94.0 } }, 'pressure' => 1.0,
+                           'total_atmospheric_mass' => 4.9e18 } }]
+    end
+
+    let(:seed) do
+      {
+        'galaxy' => { 'name' => 'Milky Way', 'identifier' => 'MILKYWAY-01' },
+        'id' => 'Alpha Centauri', 'name' => 'Alpha Centauri', 'identifier' => 'AC-01',
+        'stars' => [
+          { 'name' => 'Alpha Centauri A', 'identifier' => 'ALPHA-CENT-A', 'r_ecosphere' => 1.232, 'mass' => 2.188e30 },
+          { 'name' => 'Alpha Centauri B', 'identifier' => 'ALPHA-CENT-B', 'r_ecosphere' => 0.707, 'mass' => 1.7901e30 },
+          { 'name' => 'Proxima Centauri', 'identifier' => 'PROXIMA-CENT', 'r_ecosphere' => 0.041, 'mass' => 2.44e29 }
+        ],
+        'celestial_bodies' => [
+          { 'name' => 'Proxima Centauri b', 'parent_star' => 'PROXIMA-CENT', 'type' => 'Terrestrial',
+            'distance_au' => 0.0485, 'mass_earth_relative' => 1.07, 'atmosphere' => { 'N2' => 0.9, 'CO2' => 0.1 },
+            'notable_traits' => ['Tidally Locked', 'Habitable Zone', 'Ancient Jumpgate Relic'] },
+          { 'name' => 'Proxima Centauri c', 'parent_star' => 'PROXIMA-CENT', 'type' => 'Super-Earth',
+            'distance_au' => 1.489, 'mass_earth_relative' => 7.0 }
+        ]
+      }
+    end
+
+    # Alpha Centauri A and B have no planets in the seed, so the per-star fill adds one generated
+    # planet to each (two in total). The generic method reads the seed from a file path.
+    let(:system) do
+      Dir.mktmpdir do |dir|
+        path = File.join(dir, 'seed.json')
+        File.write(path, JSON.generate(seed))
+        generator.generate_hybrid_system_from_seed_generic(path)
+      end
+    end
+
+    # Identifier scope: stars, every body in every category, and nested moons.
+    def all_identifiers(system)
+      ids = system['stars'].map { |s| s['identifier'] }
+      system['celestial_bodies'].each_value do |bodies|
+        bodies.each do |b|
+          ids << b['identifier']
+          (b['moons'] || []).each { |m| ids << m['identifier'] }
+        end
+      end
+      ids
+    end
+
+    it 'adds at least two generated planets' do
+      planets = system['celestial_bodies']['terrestrial_planets']
+      expect(planets.reject { |b| b['from_seed'] }.size).to be >= 2
+    end
+
+    it 'gives every terrestrial planet a non-empty identifier' do
+      planets = system['celestial_bodies']['terrestrial_planets']
+      missing = planets.select { |b| b['identifier'].to_s.empty? }.map { |b| b['name'] }
+      expect(missing).to eq([])
+    end
+
+    it 'has unique identifiers across stars, bodies and moons' do
+      ids = all_identifiers(system).reject { |i| i.to_s.empty? }
+      expect(ids.tally.select { |_, n| n > 1 }.keys).to eq([])
     end
   end
 end
