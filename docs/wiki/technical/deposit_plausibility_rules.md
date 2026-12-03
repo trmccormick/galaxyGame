@@ -38,4 +38,6 @@ Detailed probability matrices, temperature/atmosphere/latitude constraints, pref
 - Scientific uncertainty should be flagged in the config where real data is contested.
 - Exact numerical ranges remain OPEN for balance tuning after the geological constraints are locked.
 
+**Non-volatile mass sizing (DIRECTION):** Deposits that are not drawn from `stored_volatiles` (rare metals/ores, silicates/basalt, helium-3, geothermal) use body/feature volumetric or concentration methods instead: ore grade × host volume, crustal layer thickness × density, He-3 as ppb in a shallow regolith layer, geothermal as steady-state thermal power capacity (MWth). Luna is treated as geothermally dead for accessible high-gradient heat. Exact ranges remain OPEN.
+
 All numerical values and the full rule schema remain **OPEN** until reviewed against code and owner confirmation.
