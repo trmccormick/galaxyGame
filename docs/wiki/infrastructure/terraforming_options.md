@@ -187,6 +187,8 @@ The AI Manager evaluates pathways as capital projects against EAP, timeline pres
 
 Sol is the training ground. Once the AI Manager can balance these loops inside Sol, the same first-principles scoring (volatile inventory, delta-V, insolation, bootstrap potential) is applied to extrasolar candidates.
 
+**Player role in terraforming (DIRECTION):** Planetary terraforming programs are long-running and may outlive individual players. The AI Manager (via Development Corps and related NPC logistics) owns program state and issues demand as market buy orders / contracts for materials and components. Players may fulfill those for GCC and contribution credit. If the market does not supply, the AI Manager falls back to internal production and logistics using the same bootstrap capability used for footholds. Players are contractors and suppliers, not sole operators of the planetary program.
+
 ---
 
 ## Open Questions / Future Work
