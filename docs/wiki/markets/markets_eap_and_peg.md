@@ -90,14 +90,18 @@ The Earth spot price is the Earth-side reference value for the actual material o
 
 ### Reference-path selection for thin-market seeding (DIRECTION — owner, 2026-12-01)
 
-When multiple import routes are plausibly available, choose the **cheapest landed cost** among verified paths:
-1. Compute landed cost for each candidate route: supplier-price-at-origin + transport-to-destination.
-2. Select the minimum-landed-cost route that is operationally viable (infrastructure exists and has capacity).
-3. Use that selected route's landed price as the import-equivalent reference for NPC seeding / thin-market bids.
+**EAP is the Earth-import reference / ceiling:** Earth spot + transport for that specific Earth→destination path. It remains available as the Earth-import alternative/ceiling for Earth-referenced goods.
 
-**NPC seeding example:** If a Mars outpost has no local completed transactions, but real Luna→Mars transport data exists, the NPC seed band (80/90 of the *Luna-landed* price) can start an inter-settlement market before players participate. When that settlement later accumulates enough local transaction history, those local prints guide pricing and the band becomes fallback only.
+When a market is thin or has no local price history, NPC seeding uses the **best available landed import-equivalent** (not only Earth→here). The rule set:
 
-**Per-good overrides:** Some goods may have special sourcing rules (e.g., locally produced items preferred over imports where viable). These per-good decisions remain **OPEN** until owner confirmation.
+- **Compute landed cost** for each candidate route: supplier-price-at-origin + transport-to-destination.
+- **Prefer credible inbound paths** once non-Earth hubs have real prices/costs — e.g., Luna local print or cost + Luna→Mars transport; L1/depot stock + leg; local production where viable. Only fall back to the Earth-import ceiling when no better path exists.
+- **Select minimum landed cost** among routes that are operationally viable (infrastructure exists and has capacity).
+- Use the selected route's landed price as the import-equivalent reference for NPC seeding / thin-market bids.
+
+**NPC seeding example:** A Mars outpost with no local transactions but real Luna→Mars transport data seeds its NPC band from the *Luna-landed* price (80/90 of that value). Once enough local history accumulates, local prints drive pricing and the import band becomes fallback only.
+
+Exact band percentages, "enough history" thresholds, and per-good overrides remain **OPEN**. See [AI Manager Economic Loops](../logistics/ai_manager_economic_loops.md) for the seed-band mechanism and NPC↔NPC price discovery when no reliable local history exists.
 
 ### Dynamic transport cost — not a fixed surcharge
 

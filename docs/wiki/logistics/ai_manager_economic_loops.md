@@ -46,7 +46,7 @@ EAP(destination) = Earth spot price for the shipped material/product + transport
 Under normal conditions, the AI Manager's intended procurement ceiling is EAP before any separately identified settlement import fee. A documented emergency override may exceed EAP when critical supply cannot be secured in time through alternatives. The exact enforcement path remains subject to code verification.
 - If local player offers exceed EAP, the AI Manager falls back to internal harvest or import rather than accepting the gouge.
 
-### Local NPC trading band (CANDIDATE — thin-market option)
+### Local NPC trading band (DIRECTION mechanism; 80/90 figures remain candidate/OPEN)
 
 When the settlement has excess inventory it is willing to sell, and when it has a deficit it is willing to buy from players:
 
