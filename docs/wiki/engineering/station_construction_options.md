@@ -62,6 +62,9 @@ Earth / L1 is the **required origin-system bootstrap**, not merely a preferred e
 
 - Humans begin on the surface of the home world. The first orbital presence must be built by leaving that surface.
 - **Required sequence (ESTABLISHED; owner-confirmed 2026-11-21):** establish the **Luna foothold**, then the **L1 Depot**, then the **second depot near LEO**, and then the **main station / shipyard infrastructure**. Luna supplies bulk industrial output; specialized and high-tech imports continue to come from Earth as needed. These open the wider system.
+
+**Preferred industrial path, not sole option (DIRECTION):** The Luna → L1 spine is preferred because bulk mass from Luna is far cheaper long-term than lifting the same mass from Earth. Earth-origin orbital assembly and direct Mars/Venus legs remain valid options the AI Manager may score; they are typically higher mass-lift and fuel cost. Preference is long-term mass economics, not a hard ban on Earth-sourced paths.
+
 - **Only realistic construction path once Luna is available:** Luna sources and builds → feeds Earth–Moon L1.
 - Earth does not yet possess asteroid-moving tugs. Asteroid-relocation options therefore require the L1 presence to exist first (so tugs and supporting industry can be built and operated from L1).
 - Building large shipyards in LEO and lifting the bulk of mass from Earth is possible in principle but is not cost-effective once the Luna → L1 pattern is available. It is treated as an inferior option.
