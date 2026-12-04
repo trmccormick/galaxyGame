@@ -250,7 +250,7 @@ The Asteroid Relocation Tug supports two distinct operational modes:
 
 | Aspect | Heavy Tugs | Cyclers |
 |--------|-----------|---------|
-| **Role** | Build infrastructure, capture/relocate bodies, shuttle cargo | Permanent interplanetary transit backbone |
+| **Role** | Build infrastructure, capture/relocate suitable smaller bodies, shuttle cargo | Reusable vehicles operating recurring interplanetary transport routes; may provide temporary staging but are not permanent stations |
 | **Timeline** | Phase 2 (build) → Phase 3 (deploy) → Phase 4 (belt ops) | Phase 3+ (regular routes operational) |
 | **Ownership** | AstroLift (NPC fleet); eventually player-owned | AstroLift (owned and operated all cyclers) |
 | **Interaction** | Skimmer craft match vectors with cyclers for orbital insertion/extraction at terminal hubs | Tugs act as shuttle craft to cycler meetup points |
