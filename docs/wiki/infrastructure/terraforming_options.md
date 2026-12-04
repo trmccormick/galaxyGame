@@ -118,10 +118,12 @@ Venus cannot easily produce the heavy metals and structural materials needed for
 
 ### Early Luna Involvement
 
-- Luna manufactures and dispatches the first automated skimmers.
-- Luna needs CO₂ and N₂ for its own growth.
-- Luna has PSR water ice and can synthesize methane, closing an early fuel loop.
-- Once volume scales, **cyclers** take over the heavy Venus–Luna leg; direct skimmer runs to Luna stop.
+- Early Luna precursor missions import N₂ and CH₄ from Earth and prepare the base for the first human mission.
+- PSR ice mining begins with the first human mission. Water processing/electrolysis supplies H₂/O₂ as the required equipment and production capacity become operational.
+- HLT Mk2 is the later Venus-harvesting program: it delivers CO₂ for lunar methane synthesis and some supplemental N₂ after Luna is established and operating.
+- HLT Mk3 is the still-later Titan-harvesting program: it delivers hydrocarbons and N₂.
+- Do not treat Venus or Titan harvesting as an early Luna requirement or assume the initial HLT Mk1 performs either role.
+- Later cycler capacity may support higher-volume Venus–Luna and other interplanetary resource flows as the logistics network matures.
 
 ### Bidirectional Trade
 
