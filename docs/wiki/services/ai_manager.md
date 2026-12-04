@@ -872,3 +872,30 @@ The follow-on AI Manager work is tracked in `agent-tasks/projects/galaxyGame/tas
 
 This audit is limited to the inspected Rake and V2 executor paths. It does not claim that no other game services already implement the missing operations; the implementation task must locate and reuse those services before adding new logic.
 
+
+
+## Owner-confirmed Sol foundation and adaptive system development (2026-12-04)
+
+### Constrained human-exodus foundation
+
+The early human-exodus buildout has a relatively constrained set of essential capabilities. Luna must become inhabited and industrially productive; the L1 Depot must be established first, an identical depot near LEO second, and L1 shipyards third. This is the intended Sol foundation, not an optional strategy-selection exercise. The detailed implementation and delivery plan remains subject to engineering review, and Luna's buildup continues throughout these milestones.
+
+The first human mission begins PSR ice mining. After habitation and the start of PSR mining, HLT Mk2 and Venus harvesting arrive while Luna development continues. Venus CO₂ supports scaling lunar methane production from PSR-derived hydrogen. This capability is needed before full-scale methane production and should be available before or during L1 Depot construction so HLT craft can refuel using Luna-produced methane. The depots and local methane production are intended to reduce Earth-export and cislunar logistics costs. Earth exports remain available to cover resource deficits, but imported shortfalls carry procurement and transport costs.
+
+After both depots are operational and methane production is ramping up, Luna's primary infrastructure focus shifts to the L1 shipyards. Earth develops HLT Mk3 and a scalable Titan remote-harvesting program in parallel. Multiple remote harvesters are intended; fleet size and throughput must be derived from projected nitrogen and hydrocarbon demand for Luna expansion, L1 shipyards, and new ships. Titan is a cheaper additional N₂ source and another hydrocarbon source, not an assumption that Earth exports disappear.
+
+After the shipyards are complete, production focus shifts toward cyclers and tugs. Cyclers are reusable transport vehicles, never permanent stations. They can provide early equipment delivery and temporary staging/footholds, including near Phobos or Deimos while mining operations are established. Tugs can move smaller asteroids within a still-to-be-defined size limit, but cannot move Phobos or Deimos. Atlas is the much larger Moon Mover, intended to move bodies beyond tug capability; Phobos and Deimos are intended applications, while Atlas remains under design.
+
+### Sol as a strategy testbed; generated systems as adaptive planning
+
+Sol is the deliberately developed reference environment where development strategies can be tested, compared, and refined. The early exodus foundation is constrained, but later planetary and system buildouts are more flexible. Mars options include developing existing moons or suitable smaller asteroids and bringing asteroids in for conversion. Venus options include importing stations, moving asteroids for conversion, or temporarily using a cycler as a foothold/staging platform to begin CNT production and construct stations. The cycler is not permanent infrastructure, and the CNT path is limited by locally extractable and processable materials. These are alternatives to test, not a universal sequence.
+
+The AI Manager must not rely on a bespoke scripted buildout for every generated system. It should evaluate reusable capabilities and feasible strategies against each location's resources, environment, infrastructure, manufacturing, logistics, costs, risk, and development goals; score the alternatives; select and adapt an approach; and revise it as conditions change. Hybrid and procedurally generated systems may not resemble Sol. Existing missions, task definitions, blueprints, and tested Sol approaches provide reusable capabilities and evidence, not exhaustive system-specific scripts. The strategic planner selects the objective and approach; execution tasks describe how selected activities are carried out.
+
+### Cyclers, tugs, and Atlas are distinct capabilities
+
+- Cyclers provide recurring transportation. They may temporarily support early operations as a staging/carrier platform, but are not permanent stations.
+- Tugs handle orbital work and relocation of smaller asteroids within their capability limit. The exact limit remains open; Phobos and Deimos are beyond conventional tug capability.
+- Atlas is the much larger Moon Mover, intended for bodies beyond tug capability, including possible Phobos and Deimos repositioning. Its design, performance, and mission schedule remain open.
+
+This is design intent, not a claim that the AI Manager already implements a complete option-scoring framework or that the listed strategies are all available in code.
