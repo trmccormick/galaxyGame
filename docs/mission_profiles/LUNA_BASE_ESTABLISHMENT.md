@@ -1,8 +1,8 @@
 # Luna Base Establishment
 **Created**: 2026-05-02
-**Last Updated**: 2026-05-02
+**Last Updated**: 2026-12-04
 **Location**: docs/mission_profiles/LUNA_BASE_ESTABLISHMENT.md
-**Status**: Active — Phase 1 MVP target
+**Status**: Active reference — mission sequence under reconciliation against current wiki
 
 ---
 
