@@ -18,14 +18,14 @@ The initial Luna precursor and first-human-mission profile imports **N₂ and CH
 
 Vehicle assignments are now explicit:
 - **HLT Mk1:** early precursor and Luna logistics; not the Venus or Titan harvesting vehicle.
-- **HLT Mk2:** later Venus harvesting, after the Luna settlement is established and operating. Venus delivers CO₂ for lunar Sabatier methane production and some N₂ as a supplement; do not assume Venus supplies the full nitrogen requirement.
-- **HLT Mk3:** still-later Titan harvesting, delivering hydrocarbons and N₂.
+- **HLT Mk2:** Venus harvesting arrives sometime after the Luna base is inhabited and PSR ice mining has begun. Luna buildup continues in parallel. Venus delivers CO₂ for lunar Sabatier methane production and some N₂ as a supplement; do not assume Venus supplies the full nitrogen requirement. This capability is needed before full-scale lunar methane production and should be available before or during L1 Depot construction so HLT craft can refuel from Luna-produced methane.
+- **HLT Mk3:** later Earth-led Titan harvesting, pursued in parallel with Luna's shift to L1 shipyard construction after both depots are operational and lunar methane production is ramping up. Multiple remote harvesters are intended to deliver N₂ and hydrocarbons for Luna, shipyards, and new ships; no deployment window or fleet count is fixed.
 
 Earlier passages on this page that assign early Venus harvesting to Mk1 or make Venus/Titan cargo a Luna bootstrap dependency are superseded by this direction. The current atmospheric-composition, raw-mixture, onboard processing, exhaust, and mass-accounting principles remain relevant to the later Mk2/Mk3 design, subject to vehicle-specific review.
 
 ## HLT Mk2 Venus and HLT Mk3 Titan Harvesting — Later Vehicle Programs
 
-These harvesting programs begin only after the Luna settlement is established and operating. HLT Mk1 supports early precursor and Luna logistics; it does not perform Venus or Titan harvesting. HLT Mk2 is the Venus harvester program, and HLT Mk3 is the Titan harvester program.
+HLT Mk2 Venus harvesting begins after the Luna base is inhabited and PSR mining has started, while Luna buildup continues; it should be available before or during L1 Depot construction to enable full-scale lunar methane production and HLT refuelling. HLT Mk3 Titan harvesting is a later Earth-led program that benefits from the depots and methane ramp-up. HLT Mk1 supports early precursor and Luna logistics only; it does not perform Venus or Titan harvesting.
 
 ### 1. HLT Mk2 — Venus atmospheric harvesting
 
