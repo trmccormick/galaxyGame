@@ -60,11 +60,18 @@ This option lets a settlement reach useful protective pressure thresholds withou
 
 ---
 
-## Separate Skimmer and Industrial CO₂ Processing Roles
+## Separate HLT Mk2 Mission-Fuel and Industrial CO₂ Processing Roles
 
-**Owner clarification (2026-11-21):** these are two different processes serving different operational goals. The skimmer's limited onboard CO₂ processing exists to fill its LOX tank for its own mission. Industrial CO₂ processing exists to make solid carbon/CNT feedstock. Do not merge these into one skimmer process or describe the skimmer as manufacturing CNTs.
+**Current vehicle assignment:** HLT Mk2 is the later Venus-harvesting program. HLT Mk1 does not perform Venus harvesting. Older Mk1 skimmer drafts described a limited onboard CO₂ split for the craft's own LOX support; that historical configuration is not an HLT Mk2 specification.
 
-The skimmer's `2CO₂ → 2CO + O₂` reaction produces oxygen that is liquefied and retained as LOX; CO is handled according to the craft's storage/venting configuration. Venus HLT skimmers perform this reaction onboard during atmospheric harvesting and continue processing during the return leg to produce the LOX required for their own missions. The resulting CO is a process coproduct of skimmer fuel production, distinct from CO captured in the raw atmospheric mixture. Repeated skimmer missions can therefore generate a substantial CO stream; recovery depends on actual processing throughput and the skimmer's storage/venting configuration. No fixed production rate is assumed. The industrial route converts CO₂ into solid carbon for CNT production and produces oxygen as a co-product. Industrial processing takes place in dedicated industrial equipment, downstream of feedstock acquisition and transport. **It is not specific to Venus:** CNT production can be established wherever suitable carbon feedstock and industrial capability are available. For example, Luna can manufacture CNTs using imported CO₂. The viable location and economics depend on resource availability, imports, energy, equipment, and logistics—not on a Venus-only production rule. **Owner clarification (2026-11-21): Venus is expected to become a major atmospheric-gas and materials industrial powerhouse**, not merely a CNT production site. Its atmospheric composition provides abundant CO₂ and N₂ feedstocks and supports O₂ and CO processing/recovery, while strong solar-energy availability can power substantial industrial capacity. Expected outputs and activities include CNT/solid-carbon manufacture, O₂ production and handling, N₂ separation and supply, and CO₂ harvesting, processing, storage, and export. Other locations remain capable of selected production where supplied with suitable feedstock and industrial capacity; Luna is an example, not an assertion that every location has Venus's natural advantages.
+If HLT Mk2 includes onboard CO₂ processing for its own LOX/fuel support, that processing is distinct from Luna's industrial methane-production process:
+- The onboard reaction, if adopted, is CO₂ splitting to produce O₂ for the craft's LOX tank, with CO as a coproduct.
+- The Mk2 mission must retain and deliver sufficient unprocessed CO₂ cargo for Luna's Sabatier methane production. Any CO₂ consumed onboard is subtracted from delivered feedstock.
+- The HLT does not manufacture methane onboard. Delivered CO₂ is processed at Luna with H₂ derived from PSR water.
+- Exact onboard equipment, processing rate, CO handling, storage, and the balance between mission LOX and delivered CO₂ remain open until the Mk2 fit is designed.
+
+**Industrial CO₂ processing** is a separate plant or depot capability. It may process CO₂ feedstock into solid carbon for CNT/structural-carbon manufacture, with useful gas products. This is not performed by the harvesting craft's mission-fuel system and is not exclusive to Venus; Luna can use imported CO₂ where the industrial equipment and economics support it.
+
 
 
 ## Venus Industrial Geography and Development Pattern (DIRECTION)
