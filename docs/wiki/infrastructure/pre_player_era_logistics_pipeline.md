@@ -44,9 +44,10 @@ The required orbital infrastructure milestone order is **L1 Depot first → an i
 ### Required Sol Bootstrap: Luna Foothold and L1 Depot
 * **Heavy Lift Transports (HLTs):** Early starship-type craft handle initial lifts from Earth to Low Earth Orbit (LEO) and Luna.
 * **Luna Surface Industry:** Primary mining and refining of structural materials and PSR water ice.
-* **Venus Skimmers:** Later/optional for the initial test profile — HLT skimmer variants may harvest atmospheric $\text{CO}_2$ and $\text{N}_2$ when infrastructure and craft support exist; not required for early Luna bootstrap.
-* **Fuel & Life Support Production:** Early/test profile may use Earth-imported CH4/N2 and local LOX. Lunar processing of Venusian volatiles and PSR ice into Methalox and life-support gases remains a later scored option.
-* **Depot sequence (owner-confirmed 2026-11-21):** First establish the L1 Depot using Luna-sourced bulk industrial output and Earth-sourced specialized/high-tech imports as needed; then establish the second depot near LEO to support Earth-side launch, refueling, and staging.
+* **HLT Mk2 Venus harvesting:** A later vehicle program after Luna is established and operating; delivers CO₂ for lunar methane synthesis and some supplemental N₂. Not part of early Luna bootstrap.
+* **HLT Mk3 Titan harvesting:** A still-later vehicle program after Luna is established and operating; delivers hydrocarbons and N₂. Not part of early Luna bootstrap.
+* **Fuel & Life Support Production:** Import early N₂ and CH₄ from Earth. PSR ice mining begins with the first human mission; water processing/electrolysis supplies H₂/O₂ and supports later hydrolox production for Luna-built transport working with mass-driver infrastructure. Local methane production comes later, using Venus CO₂ delivered by HLT Mk2 and H₂ derived from PSR water. Titan hydrocarbons/N₂ from HLT Mk3 are a later resource expansion.
+* **Depot sequence (owner-confirmed):** First establish the L1 Depot using Luna-sourced bulk industrial output and Earth-sourced specialized/high-tech imports as needed; then build an identical depot near LEO to support Earth-side launch, refueling, and staging; then establish the L1 shipyards.
 
 ### Required Sol Bootstrap: Near-LEO Depot, Main Station / Shipyard, and Fleet Scaling
 * **Main Station / Shipyard Construction:** Built as orbital installations using Luna-sourced bulk materials and specialized/high-tech imports from Earth as needed; the L1 Depot and near-LEO Depot provide the required fuel and staging support.
