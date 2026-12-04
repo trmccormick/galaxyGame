@@ -23,105 +23,38 @@ Vehicle assignments are now explicit:
 
 Earlier passages on this page that assign early Venus harvesting to Mk1 or make Venus/Titan cargo a Luna bootstrap dependency are superseded by this direction. The current atmospheric-composition, raw-mixture, onboard processing, exhaust, and mass-accounting principles remain relevant to the later Mk2/Mk3 design, subject to vehicle-specific review.
 
-## Venus HLT Harvesting and Return (DIRECTION)
+## HLT Mk2 Venus and HLT Mk3 Titan Harvesting — Later Vehicle Programs
 
-### 1. Bulk atmospheric intake
+These harvesting programs begin only after the Luna settlement is established and operating. HLT Mk1 supports early precursor and Luna logistics; it does not perform Venus or Titan harvesting. HLT Mk2 is the Venus harvester program, and HLT Mk3 is the Titan harvester program.
 
-The HLT pulls in the **actual atmospheric mixture of the planet**. It does not select only CO₂ and N₂ at the intake. The composition of each captured batch follows the source body's current atmospheric gas composition at the time of extraction.
+### 1. HLT Mk2 — Venus atmospheric harvesting
 
-Use the current gas masses / proportions represented by the source atmosphere. Do not substitute a fixed Venus recipe or invent a separate assumed intake mixture. As harvesting and emissions change the source atmosphere, later intake uses the atmosphere's then-current composition.
+The Venus mission's Luna-bound resource purpose is to deliver **CO₂ for methane production** and some **N₂ as a supplemental supply**. Do not assume the Venusian N₂ fraction is sufficient to meet Luna's full atmosphere requirement.
 
-This includes trace constituents, not only the dominant CO₂ and N₂. The Mk1 skimmer captures the mixture; it does not selectively separate or purify individual gases from its cargo. Trace species may have useful industrial, chemical, or specialty-material applications, but recovering them requires suitable downstream separation equipment. Do not assume a trace gas is unavailable simply because it is a small fraction, but do not assume every trace constituent is present in the game model or worth extracting. Actual species and masses come from the current source-atmosphere inventory.
+- **Bulk intake:** Capture the actual current Venus atmospheric mixture in proportion to the source atmosphere and the craft's extraction throughput. Do not assume selective capture of only CO₂ and N₂ or hardcode a fixed mixture.
+- **Delivered cargo:** Preserve constituent masses so Luna can recover and process CO₂ as Sabatier feedstock. The delivered N₂ is supplemental. The useful cargo mass must account for extraction throughput, storage, mission duration, onboard processing, exhaust, leaks, boiloff, and transit losses.
+- **Onboard processing:** The Mk2 fuel-support configuration is a vehicle-design question. Do not assume the craft makes methane. If captured CO₂ is split onboard to produce O₂/LOX for mission support, track the CO coproduct and subtract the processed CO₂ from the amount available for Luna delivery. The mission must retain enough CO₂ cargo for the intended lunar methane-production role.
+- **Luna processing:** Delivered CO₂ combines with H₂ derived from PSR water through the Sabatier reaction to produce CH₄ and water. Methane is produced at Luna, not onboard the Venus harvester. Track the water coproduct and recycling.
+- **Turnaround:** The craft returns to Luna for offload, inspection, maintenance, repair, refueling, and turnaround as its actual configuration requires. Model mission methane and oxidizer needs separately from delivered atmospheric cargo.
 
-The amount captured is bounded by the craft's extraction throughput, time spent harvesting, available source gas, and available craft storage. Track the captured constituents by mass.
+### 2. HLT Mk3 — Titan atmospheric harvesting
+
+HLT Mk3 is the later Titan-specific harvesting program. Its intended Luna-bound resource role is to deliver hydrocarbons and N₂.
+
+- Capture and track the actual Titan atmospheric mixture and constituent masses. Do not assume methane-only cargo or a fixed hydrocarbon/N₂ ratio.
+- Review the long-duration mission's thermal protection, cryogenic storage, insulation, boiloff management, propulsion, endurance, and return logistics against the Mk3 design.
+- Determine downstream separation, storage, and processing at the destination from actual cargo composition and installed equipment. Do not assume every hydrocarbon species is directly usable as methane or that Titan supplies oxidizer.
+- Titan harvesting is not part of the Mk1 prototype, robotic precursor missions, or first-human-mission readiness.
+
+### 3. Shared mixed-volatiles handling principles
+
+- Keep each constituent's mass distinct through extraction, onboard processing, storage, transit, and offload. A generic mixed-gas mass without composition is insufficient for downstream production planning.
+- Account for all changes to the source atmosphere, including extraction and craft emissions/exhaust returned to the source.
+- Separate mission propellant carried/consumed by the craft from raw atmospheric cargo delivered to Luna.
+- Do not treat an atmospheric composition percentage as a guaranteed delivery amount. Actual delivered masses depend on the current atmosphere, throughput, tank capacity, mission time, and losses.
+- The exact Mk2/Mk3 hardware fits, payloads, tank capacities, processing rates, transit profiles, and economics remain open until reconciled with blueprints, operational data, code, and mission profiles.
 
 
-### Venus industrial geography (DIRECTION)
-
-Venus's industrial role is determined by its location and planetary makeup, not by access to the planetary surface. Routine surface access and surface-based industry are not assumed to be practical. The intended pattern is to develop facilities in suitable atmospheric layers (including cloud cities / high-altitude platforms) and in orbit. Imported asteroids are brought into the Venusian industrial system for conversion into useful materials. The initial two stations are only the starting foothold, not a cap on the eventual network: additional cloud-city and orbital facilities can expand as industrial capacity and logistics grow. Exact counts, locations, asteroid sources, and conversion chains remain OPEN. See [Terraforming Options](../infrastructure/terraforming_options.md).
-
-
-### 2. Onboard CO₂ processing (Mk1)
-
-**HLT is a class of ships designed to be fitted and configured for different operational roles.** The initial Venus atmospheric harvesters are Earth-produced HLT Mk1 ships fitted/configured for that role; “harvester” is the assigned role and fit, not a separate ship class. HLT marks are successive versions within the HLT ship class. The exact Mk1 vehicle is an early-game example, not a permanent requirement for Venus harvesting. The HLT class is also expected to continue serving cargo-transport needs: later marks (Mk5 or beyond, as the fleet develops) are expected to move cargo from Earth to Luna and L1. A later HLT mark may or may not be used for Venus harvesting, and its equipment and configuration must be determined by the role for which it is fitted. The continuity is the HLT ship class, whose ships can be fitted for different roles—not a single fixed airframe, mark, or universal configuration. These adapted craft are not onboard gas-separation plants. They capture bulk atmospheric mixture without selectively filtering, fractionating, or purifying the individual gases in their cargo. Their limited onboard CO₂ processing is a separate fuel-support function: it produces the LOX required for the skimmer's own mission. The mixed cargo is delivered for downstream processing at Luna. More capable gas-separation and recovery equipment is a likely addition to future craft purpose-built in space; do not assume it is fitted to the current Mk1 fleet or that it will necessarily appear in a particular Mk tier.
-
-The HLT Mk1 craft configured for Venus harvesting processes captured CO₂ using its installed limited fuel-support capability:
-
-`2CO₂ → 2CO + O₂`
-
-- O₂ is liquefied and retained as LOX for the craft's mission fuel requirements.
-- **CO handling at Venus (DIRECTION, owner, 2026-11-18; under review 2026-11-26).** The draft Venus harvesting fit lists two CO₂ splitters and no gas separators, so the Mk1's onboard processing as drafted splits CO₂ to O₂ for the craft's LOX tank. The CO from that split can be vented back to the Venus atmosphere (a slight mass-ledger change to the source atmosphere over time), stored in a dedicated CO tank (see the optional CO storage configuration below), or left in the mixed gases and tracked in the mixed-volatiles inventory item. The draft Titan harvesting fit uses gas separators and no CO₂ splitters (see [Propulsion Classes & Heavy-Tug Economy](../infrastructure/propulsion_and_heavy_tug_economy.md)). Whether one Mk1 fit can carry both splitters and separators, and what that would cost in LOX production rate, is OPEN: the harvester fits are local concept data that are still evolving and have not been checked against the blueprint port counts. Other gas separation is done at settlements and depots (owner). The Mk2 is expected to process better; its design is still at draft stage (OPEN).
-- If the craft has **no dedicated CO tank**, further CO₂ processing during the return leg to Luna pushes the CO byproduct into the mixed-volatiles inventory item (a tank only provides capacity).
-- This is CO₂ splitting for the craft's **LOX/fuel requirement**, **not CNT manufacture** and **not methane production**. Venus HLT skimmers perform this processing onboard during atmospheric harvesting and continue processing during the return leg, producing the LOX needed for their own mission. The corresponding CO is a process coproduct of the skimmer's own fuel production, distinct from CO captured in the raw atmospheric mixture. Across repeated skimmer missions this can become a substantial CO stream; its recoverable quantity depends on actual onboard CO₂ processing, storage/venting configuration, and mission throughput, not a fixed assumed rate. CNT/structural-carbon production is a separate industrial CO₂-processing route using dedicated industrial equipment; it is not Venus-exclusive. Venus is expected to be a major atmospheric-gas and materials industrial powerhouse: its atmospheric composition provides CO₂ and N₂ feedstocks and supports O₂ and CO processing/recovery, while strong solar-energy availability supports substantial industry. CNT/solid-carbon manufacture is one important part of that broader industrial base, alongside O₂ production and handling, N₂ separation and supply, and CO₂ harvesting, processing, storage, and export. It can also be established elsewhere wherever suitable carbon feedstock and industrial capability are available, including Luna using imported CO₂; see [Terraforming Options](../infrastructure/terraforming_options.md).
-- The HLT Mk1 craft must carry sufficient methane for its mission; methane production from Venusian CO₂ is a separate Luna industrial process using lunar-derived hydrogen.
-
-Tanks track capacity only. Actual gas identity, masses, and composition live in the inventory system (already established). The Mk1 craft's cargo tanks hold mixed atmospheric material; they are not evidence of onboard selective gas separation.
-
-**Cryogenic boil-off (DIRECTION):** Mk1 methane and LOX storage tanks that declare `requires_cooling: true` suppress boil-off only while connected to active power and cooling. Without power, standard cryogenic boil-off applies and mass is lost over time. This is the intended operating rule; exact daily loss rates and a live runtime boil-off calculation remain OPEN (the code audit did not locate one).
-
-- **Optional CO storage configuration (OPEN, owner, 2026-11-22):** preserve two distinct capacity-allocation options:
-  1. **Add a dedicated CO tank:** retain all four Mk2 multi-purpose cryogenic tanks for mixed-volatiles cargo and add another tank/storage unit, subject to available attachment/storage ports and the HLT Mk1 fit.
-  2. **Reassign an existing tank:** designate one of the four existing tanks for CO-only capacity instead of mixed-volatiles capacity. This avoids adding a tank/port but reduces the aggregate capacity available to the mixed batch.
-
-  **Inventory representation is unchanged in either option.** CO remains a constituent tracked by mass in the single `mixed_volatiles` Inventory Item's `metadata['composition']`; the metadata records each constituent's amount (and, where useful, percentage/share). Tanks do not hold separate gas Item records and do not determine chemical identity. They provide physical capacity constraints: mixed-volatiles tanks contribute their capacities to the mixed batch, while a CO-designated tank contributes capacity reserved for the CO constituent. The inventory remains the mass/composition record; tank allocation constrains how much of that inventory can physically be aboard. No additional per-tank gas inventory or separate CO Item is implied.
-- **Code alignment (verified against galaxyGame `8fd62da`, 2026-11-18):** the CO₂ split and the return of CO to the source atmosphere match `TerraSim::AtmosphericTransferService` (`remove_gas` on CO₂, then `add_gas('CO', …)` on the source). No tracked Ruby code reads a `gas_handling_policy` block (VERIFIED at galaxyGame `ec9949a`, 2026-11-23). The block appears in the owner's local draft operational data for every HLT variant (empty on the base, cargo, lunar and landing variants); those files are not in the repo and are still evolving. Per-tank gas logic in `Units::Storage` is stubbed; capacity is checked through `Inventory`.
-
-Goal arrival state at Luna for a successful Mk1 run: full LOX tank + mixed gas cargo (composition tracked in inventory). Selling the mix against standing buy orders and buying return methane is a valid commercial loop; pure inventory transfer remains allowed.
-
-The quantity processed is determined by available captured CO₂, processing throughput, energy, and the LOX required for the mission. Do not assume all captured CO₂ is processed.
-
-### Docking, rendezvous, and proximity-control propulsion (DIRECTION)
-
-Craft designed and equipped for docking with stations, depots, cyclers, or other spacecraft are expected to have a dedicated low-thrust control-propulsion capability. This is an ordinary part of a docking-capable spacecraft's operational equipment, even where the main propulsion system is used for interplanetary or major orbital maneuvers.
-
-The control-thruster system supports attitude control and fine translational maneuvers for rendezvous, approach, alignment, station-keeping, and final docking. It is distinct from the craft's main propulsion system. Do not assume the current HLT Mk1 fit already includes a separately identified control-thruster package; its exact hardware, propellant feed, and performance remain to be reconciled with the craft blueprint and operational data.
-
-Compressed gases retained from onboard processing may be useful reaction mass for compatible control thrusters. CO produced by the HLT's CO₂ processing is therefore not automatically waste: depending on the installed thruster system and mission policy, it may be retained for proximity operations, mixed into the cargo batch for Luna processing, stored in a dedicated allocation, or vented when there is no operational reason to keep it. CO use is conditional on thruster/propellant compatibility and available pressure, storage, and feed arrangements; it is not a claim that every HLT engine can consume CO.
-
-### 3. Exhaust returned to the source atmosphere
-
-Propellant consumed by the craft produces exhaust gases. Those emissions are added back to the atmosphere of the body where the craft is operating. The gas species and masses follow the propellant actually consumed and its exhaust chemistry.
-
-The code already has propellant-specific exhaust composition and an atmosphere-emission method on `Craft::Harvester`. Its current consumption estimate is a rough proxy based on extraction rate; review should determine how to use actual fuel consumption rather than duplicate the exhaust mechanism.
-
-### 4. Calculate the return manifest
-
-The return quantity is a mass balance, not a fixed delivery percentage or assumed daily output.
-
-For each constituent, calculate what remains aboard after:
-- bulk intake using the source atmosphere's current composition;
-- CO₂ consumed by onboard splitting;
-- CO vented from the craft;
-- propellant consumed during outbound travel, harvesting, and return;
-- cryogenic boiloff during storage and transit;
-- any other explicitly modeled handling or transfer losses; and
-- craft tank, cargo, and payload capacity limits.
-
-The return manifest is the actual remaining mass of each stored gas at Luna arrival. LOX retained for the craft's mission fuel cycle is tracked separately from raw mixed atmospheric cargo. The craft's methane requirement is also tracked separately; it is provisioned for the whole mission and is not manufactured onboard.
-
-Boiloff should be calculated from the applicable stored substance, tank/cooling configuration, and elapsed time. Do not apply an arbitrary universal loss percentage if the code has a tank-specific model. If no applicable runtime calculation exists, identify that as a missing integration point rather than inventing a rate.
-
-### 5. Luna delivery and turnaround
-
-On arrival, transfer returned gases and retained propellant into Luna/base inventory or compatible storage, subject to storage compatibility and capacity. Transfers between the craft and base are inventory movements, not forced market sales and repurchases.
-
-**Unloading useful cargo is not an atmospheric transfer.** Returned atmospheric constituents belong in craft/base inventories and storage, then in the downstream mixed-volatiles / gas-separation pipeline where compatible. Do not routinely add delivered cargo to Luna's planetary atmosphere. Existing raw/processed transfer code that writes to a target body's atmosphere may be an early test or prototype path; its provenance and actual callers must be checked rather than treating that behavior as accepted cargo-delivery design.
-
-This does not imply a perfectly sealed vehicle or zero emissions. Account for ordinary operational losses and emissions wherever they apply: seal and connection leaks, cryogenic boiloff, pressure management, and venting associated with launch, landing, docking, servicing, or other operations. Model these as losses/emissions from the relevant tank or inventory at the relevant time, with the receiving environment determined by where the operation occurs. They reduce the mass available for delivery; they are not a deliberate bulk dump of useful cargo into Luna's atmosphere. Venting CO from onboard CO₂ processing and propellant exhaust are separate, expected emissions and must not be confused with cargo unloading.
-
-These emissions are **real additions to the atmosphere** at the location and time they are released. Repeated leaks, boiloff, processing vents, propellant exhaust, and launch/landing/docking/pressure-management releases can cumulatively change atmospheric gas masses and composition over long periods. This is distinct from deliberately unloading useful cargo into the atmosphere. The atmosphere model should account for both additions and losses through the same environmental simulation, not a separate artificial pollution mechanic. Apply emissions to the local atmospheric environment or volume where they occur; do not assume they are instantly and uniformly mixed across an entire moon or planet unless that is how the current atmosphere model represents it. Where supported by the existing simulation, account for mixing/dispersion, replenishment, and atmospheric escape over time.
-
-The craft can unload, transfer fuel, be inspected and serviced, and prepare for its next launch window. A full LOX tank that remains available for the next mission does not need to be sold and repurchased; only an actual shortfall needs replenishing.
-
-### 6. AI Manager responsibility
-
-The AI Manager calculates the expected and actual Luna return manifest from current atmospheric composition, extraction amount and duration, installed processing throughput, mission fuel consumption, exhaust, storage capacity, elapsed transit time, and applicable boiloff/transfer losses.
-
-It compares the resulting inventory with Luna's habitat, life-support, industrial, reserve, and next-mission needs. If returned nitrogen or other gases are insufficient, it can select another harvesting run, Earth imports, or another available supply route. These are alternatives; the required outcome is adequate supply, not a fixed mission script.
-
-**Early test profile scoring note:** For the initial test / bootstrap profile (see above), Earth import is the preferred CH₄/N₂ path. Venus and Titan atmospheric harvesting as well as full skimmer turnaround at Luna are later alternatives the AI Manager may score when missions/tasks and supporting infrastructure allow. Do not present Venus runs as required for early Luna N₂/CH₄.
-
----
 
 ## Existing Code — Partial Building Blocks
 
