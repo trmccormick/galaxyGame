@@ -6,6 +6,10 @@
 
 ---
 
+> **Owner-confirmed revision notice — 2026-12-04:** This May 2026 profile contains superseded assumptions about when PSR mining begins and when Venus/Titan harvesting supplies Luna. Use the current wiki pages [Lunar ISRU and Remote Gas Operations](../wiki/technical/lunar_isru_and_remote_gas_operations.md), [Pre-Player Era Logistics Pipeline](../wiki/infrastructure/pre_player_era_logistics_pipeline.md), and [Skimmers & Mixed Volatiles](../wiki/logistics/skimmer_and_mixed_volatiles.md) for the current direction. The current plan imports early N₂ and CH₄ from Earth; starts PSR ice mining with the first human mission; uses PSR water for H₂/O₂ and later hydrolox; assigns Venus harvesting to HLT Mk2 and Titan harvesting to HLT Mk3 after Luna is operating. Treat older tier, import, and harvesting sequence statements below as historical source material pending full profile reconciliation.
+
+---
+
 ## Overview
 
 Luna base establishment is the first and most critical mission
