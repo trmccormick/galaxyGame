@@ -120,10 +120,10 @@ This is documentation only. No `missions_v2` task or profile design is being bui
    Requires an asteroid relocation tug. The Mk1 tug can relocate suitable smaller asteroids; for example, a suitable belt asteroid may be moved to Venus and converted into a station shell or structural foundation. The slag-engine / hollowing loop belongs to the tug's own relocation operations. Do not infer that Mk1 can relocate Phobos or Deimos.
 
 5. **Atlas large-body movement**  
-   Use Atlas as a seed/construction platform to prepare the target moon and build propulsion engines directly into and integrate them with the moon. The moon becomes the long-duration propulsion platform; Atlas establishes and commissions the infrastructure rather than carrying the complete moon-moving engine. Engine layout, power, reaction mass, thrust, and construction details remain OPEN.
+   Atlas is the much larger Moon Mover intended to move bodies beyond conventional tug capability, with Phobos and Deimos as intended applications. The craft and its propulsion/target interface remain under design. Earlier concepts in which Atlas establishes propulsion engines integrated into the target moon are exploratory engineering options, not a finalized architecture.
 
 6. **Atlas whole-moon relocation mission**  
-   Atlas is the current working direction for relocating Phobos or Deimos. This is distinct from the Tug's smaller-object mission and is not a claim that the Tug's Mk1/Mk2/Mk3 progression can move either moon. Atlas and its moon-integrated propulsion infrastructure require substantial redesign and engineering validation.
+   Atlas is the intended large-body movement capability for targets beyond conventional tug limits, with Phobos and Deimos as intended applications. This is distinct from the Tug's smaller-asteroid mission. Atlas remains under design; neither its propulsion architecture nor a Phobos/Deimos deployment schedule is finalized.
 
 7. **One-moon versus two-moon development**  
    Score developing Phobos first, Deimos first, both in parallel, or one after the other. There is no fixed two-moon settlement-script baseline. The live AI Manager may choose Phobos first, Deimos first, both in parallel, one after the other, or neither initially when resource, transport, cost, risk, or strategic conditions favor another path. Additional cyclers are another capacity option, not an automatic requirement.
@@ -216,7 +216,7 @@ The AI Manager should compare the following as selectable and combinable develop
 - **Moon-sourced orbital construction:** harvest local material and use it to construct separate orbital stations, depots, or other infrastructure.
 - **Hybrid moon and orbital development:** retain mining/outpost operations on a moon while also building separate orbital infrastructure from its output.
 - **Tug-supported small-body infrastructure:** relocate only asteroids within the Tug's actual validated capability envelope for station shells, depots, or other infrastructure. Do not use Phobos or Deimos as size analogies for Tug targets.
-- **Atlas-led whole-moon relocation:** retain as a later strategic option if relocating a moon has sufficient value and Atlas plus moon-integrated propulsion can be engineered and supported. This is not needed to establish either initial moon outpost.
+- **Atlas large-body movement:** retain as a later strategic option if relocating a body has sufficient value and Atlas can be engineered and supported. This is not needed to establish either initial moon outpost; target-installed propulsion is only one exploratory design approach.
 
 Scoring should account for at least: expected accessible resource yield; survey confidence and resource uncertainty; settlement and industrial equipment mass; construction time and throughput; crew-support and safety requirements; transport capacity, launch/transfer costs, and propellant availability; power and maintenance; expected output to orbital construction; benefits of shared infrastructure versus duplicated infrastructure; opportunity cost of developing the second moon; strategic value of keeping a moon in its natural orbit; and the technology/engineering readiness of any relocation option.
 
