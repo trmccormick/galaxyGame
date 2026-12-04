@@ -152,6 +152,28 @@ These are design and integration questions, not a request to settle exact layout
 
 This is a critical implementation gap for the intended pre-player settlement, but it is not an instruction to implement or test the work tonight. Keep the broader task-execution architecture and exact action contracts open until the current task definitions and code paths are reconciled.
 
+## 9. Luna precursor, fuel production, and cislunar logistics reconciliation
+
+**Owner-confirmed direction (2026-12-04):** Robotic precursor missions prepare Luna for the first crew. Initial N₂ and CH₄ are imported from Earth. PSR ice mining begins with the first human mission, which initiates the water-to-H₂/O₂ production pathway. HLT Mk2 later harvests Venus CO₂ and some supplemental N₂ for lunar methane synthesis; HLT Mk3 later harvests Titan hydrocarbons and N₂. Hydrolox and mass-driver infrastructure support Luna-built material transport toward L1. The orbital milestone order is L1 Depot, an identical near-LEO Depot, then L1 shipyards. Workstreams are concurrent where dependencies permit.
+
+**Verified documentation/data conflicts requiring reconciliation:**
+- `docs/mission_profiles/LUNA_BASE_ESTABLISHMENT.md` still contains older Tier/import assumptions that put PSR mining later and Venus/Titan deliveries into early Luna supply.
+- `galaxy_game/data/json-data/missions_v2/profiles/precursor_mission_profile_v1.json` still describes a concurrent Venus harvesting launch and makes the Venus arrival a habitat-pressurization gate.
+- `galaxy_game/data/json-data/missions_v2/tasks/task_venus_harvest_arrival_v2.json` and `task_titan_harvest_arrival_v2.json` contain early payload assumptions that must be reassessed against Mk2/Mk3 timing and the revised supply plan.
+- `galaxy_game/lib/tasks/lunar_precursor_mission_validation.rake` still groups Titan/Venus deliveries before Luna ISRU and L1/LEO supply validation. Its sequence and assumptions need review; do not treat its current order as authoritative mission design.
+- The existing `luna_mission.rake` uses manifest `required_hardware` and `consumables` to seed inventory. Preserve this evidence when reviewing equipment provisioning rather than inventing a new manifest resources section.
+- Older ISRU Rake files contain duplicated/stubbed production logic and hardcoded yields. Inventory and classify them before reusing them as validation evidence.
+
+**Review questions (no quantities or vehicle specifications are selected here):**
+1. Which precursor deliveries prepare power, storage, landing access, comms, construction, and the first crew's PSR mining operation?
+2. Which mining, water-processing, electrolysis, gas-conditioning, liquefaction, cryogenic storage, and transfer components must arrive from Earth, and which structures/components can be manufactured from lunar materials?
+3. What production and reserve capacities are required for crew support, hydrolox transport, and later methane synthesis?
+4. How do mass drivers and hydrolox-powered lunar transports divide the surface-to-L1 logistics work, and what receiving/handling capability is required at L1?
+5. Which existing Rake tasks are reliable integrated tests, which are component-level checks, and which contain stubs or stale hardcoded mission order?
+6. How should the second depot reproduce the L1 Depot design near LEO, and what additional capabilities gate L1 shipyard construction?
+
+Do not edit application JSON, blueprints, operational data, or Rake implementation as part of this documentation reconciliation. Record verified code behavior separately from intended design, and keep unresolved quantities, yields, and engineering choices open until supported by the relevant data and code.
+
 ## Related canonical pages
 
 - [StarSim architecture](design/starsim_and_protection_classes.md)
