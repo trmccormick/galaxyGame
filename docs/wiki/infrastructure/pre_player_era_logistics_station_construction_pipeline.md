@@ -67,7 +67,7 @@ Station construction at Mars is option-driven. See **[Station Construction Optio
 
 Technology available at the time (cycler-only vs tug class, fusion, etc.) changes which path scores best. Do not treat tug + dual-moon hollow + slag as the only Phase 3 outcome.
 
-### Phase 4: Belt Expansion & Asteroid Repositioning
+### Belt Expansion & Asteroid Repositioning Options
 * **Belt Operations:** Heavy tugs move into the Asteroid Belt to capture raw asteroids.
 * **No-Moon Anchoring:** Asteroids are repositioned into orbit around moonless bodies (such as Venus, Eden, or System B) to act as physical structural anchors for AWS/WS stations, preventing structural instability and avoiding catastrophes like the Eden Snap Event.
 * **System-Wide Cyclers:** Regular cycler routes lock into place, finalizing the pre-player baseline infrastructure before Act 2 begins.
