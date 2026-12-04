@@ -12,15 +12,16 @@ This page records the intended Venus HLT harvesting and return setup, plus the s
 
 ---
 
-## Early Luna volatile supply — initial test profile (DIRECTION — owner, 2026-11-27)
+## Early Luna volatile supply — current owner direction (2026-12-04)
 
-For the **initial test / bootstrap profile**, early Luna CH₄ and N₂ are supplied by **Earth imports**. Luna continues to supply **local LOX** from ISRU where available.
+The initial Luna precursor and first-human-mission profile imports **N₂ and CH₄ from Earth**. Early Luna must not depend on Venus or Titan harvesting. Local lunar oxygen production develops through the available ISRU pathways; PSR water mining begins with the first human mission and provides the planned water-derived H₂/O₂ pathway.
 
-**Venus HLT Mk1 and Titan atmospheric harvesting are not on the early critical path.** They are deferred until local infrastructure and craft support exist. A later HLT Mk2+ (or equivalent) fit with updated units/equipment may make a Venus→Luna offload / process / refuel loop viable again; that remains a scored option, not the opening requirement.
+Vehicle assignments are now explicit:
+- **HLT Mk1:** early precursor and Luna logistics; not the Venus or Titan harvesting vehicle.
+- **HLT Mk2:** later Venus harvesting, after the Luna settlement is established and operating. Venus delivers CO₂ for lunar Sabatier methane production and some N₂ as a supplement; do not assume Venus supplies the full nitrogen requirement.
+- **HLT Mk3:** still-later Titan harvesting, delivering hydrocarbons and N₂.
 
-Early Luna does **not** require a full Venus-skimmer receive → process → complete-refuel plant on the critical path. That capability is a later option.
-
----
+Earlier passages on this page that assign early Venus harvesting to Mk1 or make Venus/Titan cargo a Luna bootstrap dependency are superseded by this direction. The current atmospheric-composition, raw-mixture, onboard processing, exhaust, and mass-accounting principles remain relevant to the later Mk2/Mk3 design, subject to vehicle-specific review.
 
 ## Venus HLT Harvesting and Return (DIRECTION)
 
