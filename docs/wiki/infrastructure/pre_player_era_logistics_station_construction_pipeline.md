@@ -80,3 +80,15 @@ Technology available at the time (cycler-only vs tug class, fusion, etc.) change
 * **Basic vs. Anchored Classification:**
   * **Pure Orbital Builds (e.g., LEO/L1 Depots):** Assembled directly in vacuum from Luna-sourced components and fuel networks without planetary body alteration.
   * **Planetary/Asteroid-Anchored Conversions:** Require heavy tug capture, laser hollowing, and slag reinforcement to establish permanent structural foundations.
+
+## Owner-confirmed economic purpose and post-depot transition (2026-12-04)
+
+The L1 Depot, identical near-LEO Depot, and lunar methane-production program are intended to reduce the cost of Earth exports and the wider cislunar logistics chain. They do not eliminate Earth exports: Earth continues to fill deficits in materials, components, and resources that Luna or remote harvesting cannot yet supply, with the associated procurement and transportation cost. Local production and remote harvesting become valuable by reducing the quantity and cost of those imports.
+
+The first human mission begins PSR ice mining. After the Luna base is inhabited and PSR mining has started, HLT Mk2 and Venus harvesting arrive while Luna's buildup continues. Venus CO₂ combined with PSR-derived hydrogen enables full-scale lunar methane production and local HLT refuelling. This capability is needed before full-scale methane production and should be available before or during L1 Depot construction; it is not a prerequisite for beginning the inhabited base or PSR mining. The near-LEO Depot follows the L1 Depot. Once both depots are operational and lunar methane production is ramping up, Luna's primary infrastructure focus shifts to completing the L1 shipyards.
+
+After shipyards are complete, production focus shifts toward cyclers and tugs. Cyclers are reusable transportation assets, not permanent infrastructure. They can deliver equipment and temporarily stage early operations (for example, near Phobos or Deimos during mining setup). Tugs can relocate suitable smaller asteroids up to a capability limit that remains to be established, but cannot move Phobos or Deimos. Atlas is the much larger Moon Mover, intended for bodies beyond tug capability; its design and performance remain open.
+
+Earth develops HLT Mk3 and multiple Titan remote harvesters in parallel with Luna's L1 shipyard focus. Titan supply is intended to provide cheaper additional N₂ and another hydrocarbon source for expanding Luna, the shipyards, and new ships. Harvester count and throughput must be derived from demand. Earth exports continue to cover deficits at a cost.
+
+The early exodus foundation is deliberately constrained. After that foothold and the large-craft/shipbuilding capability exist, Mars, Venus, and other system buildouts become more strategy-dependent. Sol is the environment for testing alternatives; the AI Manager should eventually score reusable strategies for each location rather than rely on a bespoke plan for every hybrid or procedurally generated system.
