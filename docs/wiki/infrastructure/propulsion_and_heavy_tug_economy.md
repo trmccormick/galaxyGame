@@ -15,7 +15,7 @@ The current general-purpose spacecraft families defined for the early design bas
 |---|---|---|
 | **HLT (Heavy Lift Transport)** | Surface-capable transport design originating in Earth cargo-lift requirements. Its design retains atmospheric entry and landing capability, including in later Mk versions. | Earth-to-orbit cargo lift and surface logistics, with adaptations for other transport and mission roles. The design is also useful for Mars surface operations. It may be manufactured away from Earth without changing its underlying design heritage. |
 | **Cycler** | Space-only craft; does not need atmospheric entry or landing capability. | Long-range/interplanetary transportation on established routes. It can temporarily provide carrier services by transporting equipment and smaller craft. Initial cyclers are constructed in orbit at the Earth–Moon L1 shipyard. |
-| **Tug** | Space-only craft; designed for orbital work rather than surface landing. | Heavy-duty orbital construction, body capture, station-keeping, and relocation of suitable smaller objects within the Tug's capability; whole-moon relocation is the Atlas seed-platform mission. Initial tugs are constructed in orbit at the Earth–Moon L1 shipyard. |
+| **Tug** | Space-only craft; designed for orbital work rather than surface landing. | Heavy-duty orbital construction, body capture, station-keeping, and relocation of suitable smaller objects within the Tug's capability; large-body movement beyond tug capability is the intended role of Atlas, which remains under design. Initial tugs are constructed in orbit at the Earth–Moon L1 shipyard. |
 
 **Design heritage is not the same as manufacturing location.** An HLT built at an orbital or planetary shipyard remains an HLT whose architecture retains atmospheric-entry and landing requirements. Conversely, space-built craft that never land can omit those systems and devote their mass, volume, structure, and equipment to space operations. The tug and cycler are examples of this space-only design approach.
 
@@ -45,11 +45,11 @@ Unlocks should reflect the capabilities and industrial prerequisites needed to d
 
 ---
 
-## Atlas Moon-Relocation Architecture — WORKING DIRECTION (2026-11-28)
+## Atlas Moon Mover — DESIGN EXPLORATION (2026-12-04)
 
 An earlier Atlas concept treated it as a seed/construction craft that establishes propulsion engines integrated directly into the target moon, with the moon functioning as the long-duration propulsion platform. This remains an exploratory engineering approach only. The owner-confirmed defining intent is that Atlas is a much larger Moon Mover intended to move bodies beyond conventional tug capability, with Phobos and Deimos as intended applications. Atlas remains under design; its architecture and performance are not finalized.
 
-This unifies the earlier moon-mounted propulsion discussions with the recovered Atlas operational concept: Atlas's industrial equipment and interfaces support on-site construction. The propulsion system is part of the moon's engineered structure rather than a Tug fit or a set of independent Tug-deployed surface modules. The exact relationship between embedded engines, structural mounts, distributed power plants, reaction-mass processing, thermal systems, and control infrastructure is not yet selected.
+Target-integrated propulsion is one candidate approach retained from earlier design work. It is not selected over a propulsion system carried by Atlas or another architecture. Atlas's defining intent is the much larger vehicle's ability to move bodies beyond tug capability; its propulsion, target interface, and operating method remain open.
 
 Reference masses:
 - **Phobos:** 1.0659 × 10¹⁶ kg
@@ -166,14 +166,14 @@ The progression does not establish exact Mk1/Mk2/Mk3 equipment fits or a one-to-
 
 ### 2.1 Core Missions
 
-Heavy tugs (specifically the **Asteroid Relocation Tug** class) are manufactured at L1 shipyards in Phase 2 and deploy to the Martian system in Phase 3. Their roles span:
+Heavy tugs (specifically the **Asteroid Relocation Tug** class) are intended to be manufactured at L1 shipyards once that industrial capability is established. Their roles span:
 
 | Mission | Description | Phase |
 |---------|-------------|-------|
 | **Smaller-asteroid relocation** | Capture and relocate suitable smaller asteroids within the tug's capability; the Mk1 can support this scale of relocation, including a possible belt-asteroid shell/foundation for Venus stations | Phase 3–4 |
-| **Atlas moon-relocation seed mission** | Atlas prepares the target and establishes engines and supporting infrastructure integrated directly into the moon; the moon performs the long-duration relocation burn | Long-term option; engineering OPEN |
-| **Belt Capture** | Move into the Asteroid Belt to capture raw asteroids (Ceres, 16 Psyche-class bodies) | Phase 4 |
-| **No-Moon Anchoring** | Reposition asteroids into orbit around moonless bodies (Venus, Eden, System B) as physical structural anchors for AWS/WS stations | Phase 4 |
+| **Atlas large-body movement** | Atlas is the much larger Moon Mover intended to move bodies beyond tug capability, with Phobos and Deimos as intended applications; design and performance remain open | Long-term option; engineering OPEN |
+| **Belt Capture** | Move into the Asteroid Belt to capture suitable raw asteroids within the tug's capability | Later option; size and target limits OPEN |
+| **No-Moon Anchoring** | Reposition suitable smaller asteroids into orbit around moonless bodies (Venus, Eden, System B) as possible structural anchors for AWS/WS stations | Later option; capability and economics OPEN |
 | **Post-Snap Recovery** | Transit through stabilized portals to Eden's legacy anchor site; haul EM-loaded legacy WS to exit coordinates | Post-Snap |
 
 ### 2.2 Slag Propulsion Economy
