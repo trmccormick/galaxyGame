@@ -13,7 +13,7 @@
 
 ## Scope
 
-This document defines the **mandatory deployment sequence** for all precursor missions — any world where human settlement begins. The sequence is strictly ordered, world-invariant, and gate-locked: each step must complete before the next can begin. It governs the transition from landed robotic deployment to powered surface operations to first 3D-printed structure.
+This document defines a baseline set of deployment prerequisites for a common robotic precursor pattern. The listed local operations have real dependencies (for example, power and qualified feedstock are required before the first major printed structure), but this is not a global schedule for every mission or settlement workstream. Other missions, production, construction, and logistics may proceed concurrently when their own prerequisites are satisfied. World-specific adaptations and optional settlement paths remain possible.
 
 **Authority:** This document promulgates requirements from `docs/architecture/isru/README.md`. The sequence is canonical for all worlds, regardless of equipment naming updates. Mismatches between this design and implementation are logged as architectural gaps for human review.
 
