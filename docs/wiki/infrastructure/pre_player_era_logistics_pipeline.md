@@ -44,9 +44,9 @@ The required orbital infrastructure milestone order is **L1 Depot first → an i
 ### Required Sol Bootstrap: Luna Foothold and L1 Depot
 * **Heavy Lift Transports (HLTs):** Early starship-type craft handle initial lifts from Earth to Low Earth Orbit (LEO) and Luna.
 * **Luna Surface Industry:** Primary mining and refining of structural materials and PSR water ice.
-* **HLT Mk2 Venus harvesting:** A later vehicle program after Luna is established and operating; delivers CO₂ for lunar methane synthesis and some supplemental N₂. Not part of early Luna bootstrap.
-* **HLT Mk3 Titan harvesting:** A still-later vehicle program after Luna is established and operating; delivers hydrocarbons and N₂. Not part of early Luna bootstrap.
-* **Fuel & Life Support Production:** Import early N₂ and CH₄ from Earth. PSR ice mining begins with the first human mission; water processing/electrolysis supplies H₂/O₂ and supports later hydrolox production for Luna-built transport working with mass-driver infrastructure. Local methane production comes later, using Venus CO₂ delivered by HLT Mk2 and H₂ derived from PSR water. Titan hydrocarbons/N₂ from HLT Mk3 are a later resource expansion.
+* **HLT Mk2 Venus harvesting:** Arrives sometime after the Luna base is inhabited and PSR mining has begun, while Luna buildup continues. Delivers CO₂ for full-scale lunar methane synthesis and some supplemental N₂. It should be available before or during L1 Depot construction so HLT craft can refuel from Luna-produced methane.
+* **HLT Mk3 Titan harvesting:** A later Earth-led program, developed in parallel with Luna's shift to L1 shipyards after both depots are operational and methane production is ramping up. Multiple remote harvesters are intended to supply N₂ and hydrocarbons for Luna, shipyards, and new ships; no deployment window or fleet size is fixed.
+* **Fuel & Life Support Production:** Import early N₂ and CH₄ from Earth. PSR ice mining begins with the first human mission; water processing/electrolysis supplies H₂/O₂ and supports later hydrolox production for Luna-built transport working with mass-driver infrastructure. After habitation and the start of PSR mining, HLT Mk2 delivers Venus CO₂ for full-scale lunar methane production and local HLT refuelling; this capability should be available before or during L1 Depot construction. Titan hydrocarbons/N₂ from the later HLT Mk3 multi-harvester program expand supply for Luna and shipbuilding. Earth exports continue to fill deficits at a cost.
 * **Depot sequence (owner-confirmed):** First establish the L1 Depot using Luna-sourced bulk industrial output and Earth-sourced specialized/high-tech imports as needed; then build an identical depot near LEO to support Earth-side launch, refueling, and staging; then establish the L1 shipyards.
 
 ### Required Sol Bootstrap: Near-LEO Depot, Main Station / Shipyard, and Fleet Scaling
@@ -243,3 +243,7 @@ If this condition is not met (e.g., insufficient depot fill state for propellant
 ---
 
 *Last updated: 2026-11-03 — pipeline expanded with trade corridors (Section 3), bootstrapping mechanics (Section 4), transit decay / delta-v equations (Section 5)*
+
+## Owner-confirmed depot economics and parallel vehicle development (2026-12-04)
+
+The L1 Depot, identical near-LEO Depot, and lunar methane-production program are intended to reduce the cost of Earth exports and cislunar logistics; they do not eliminate Earth imports. Earth remains the paid fallback for resources and components that local/remote supply cannot provide. Luna's primary infrastructure focus shifts to L1 shipyards after both depots are operational and methane production is ramping up, while Earth develops HLT Mk3 and multiple Titan remote harvesters in parallel. Once shipyards are complete, production focus shifts to cyclers and tugs. Cyclers are reusable transport, not permanent infrastructure, though temporary equipment delivery/staging is a valid early foothold use.
