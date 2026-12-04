@@ -1334,3 +1334,10 @@ A second consistency pass corrected older active-wiki passages that still assign
 The Venus infrastructure options now explicitly compare imported stations, tug-delivered asteroid conversion, and a cycler used temporarily as a bootstrap foothold for CNT production and station construction, with local-material limitations. Mars options retain in-place development and asteroid conversion alternatives. Sol is the test environment; the AI Manager's intended generalization is to score reusable strategies against local conditions in hybrid/procedural systems, not to replay a bespoke plan for each system. Updated status and open-question registers accordingly.
 
 Documentation only. No application code, mission JSON, blueprints, operational data, or runtime behavior changed. The older frozen/legacy documents remain untouched; their statements are historical source material, not current active-wiki authority.
+
+
+### 2026-12-04 — Final propulsion and station-option consistency pass
+
+Reconciled remaining Atlas and cycler wording in [Propulsion Classes & Heavy-Tug Economy](infrastructure/propulsion_and_heavy_tug_economy.md) and [Station Construction Options](engineering/station_construction_options.md). Atlas is consistently described as the much larger Moon Mover intended to move bodies beyond conventional tug capability, with Phobos and Deimos as intended applications. Target-integrated propulsion remains one exploratory architecture, not a finalized specification. Conventional tugs remain limited to smaller suitable asteroids within an undefined size/mass envelope. Cyclers remain reusable transport with temporary staging uses, not permanent stations. The Sol reference, atmospheric-harvesting page, and skimmer page now carry the corrected HLT Prototype/Mk1/Mk2/Mk3 distinction and timing.
+
+Documentation only; no code, JSON, blueprints, operational data, mission definitions, or runtime behavior changed. Frozen/legacy source files were not edited.
