@@ -1,3 +1,11 @@
+### 2026-12-04 — Align related AI Manager, Sol reference, and station-construction guidance
+
+Extended the Luna resource-plan reconciliation into [AI Manager](services/ai_manager.md), [Sol System Reference](astronomy/sol_system_reference.md), [Pre-Player Era Logistics & Station Construction Pipeline](infrastructure/pre_player_era_logistics_station_construction_pipeline.md), [Propulsion & Heavy-Tug Economy](infrastructure/propulsion_and_heavy_tug_economy.md), [Venus Industrial Development Options](engineering/venus_industrial_development_options.md), and [Terraforming Options](infrastructure/terraforming_options.md).
+
+These pages now distinguish Earth-imported initial N₂/CH₄, first-crew PSR mining and water-derived H₂/O₂, hydrolox/mass-driver lunar material transport, later HLT Mk2 Venus CO₂ plus supplemental N₂, and later HLT Mk3 Titan hydrocarbons plus N₂. The station-construction outline now represents the L1 Depot → identical near-LEO Depot → L1 shipyards as major dependency milestones, with the Luna industrial workstream continuing concurrently. Old Mk1 Venus onboard-processing language is retained only as historical concept where relevant; it is not the Mk2 specification.
+
+Documentation only. No runtime code, mission JSON, blueprints, operational data, or Rake implementation changed.
+
 ### 2026-12-04 — Classify existing Luna and cislunar Rake entry points
 
 Extended the Luna validation review recorded in [Needs Review](NEEDS_REVIEW.md). The current Rake files have distinct roles: luna_mission:execute invokes the V2 task engine and seeds manifest hardware/consumables; luna:simulate_operations runs the separate daily LunaOperationsSimulationService; lunar_base:pipeline is an older manifest-driven path; infrastructure:cislunar_setup provisions organizations/accounts and records a contract rather than constructing a depot; structures:validate_assembly uses mocked lookup data rather than proving live depot assembly. The existing lunar_precursor_mission_validation.rake includes L1/LEO supply checks but its Phase 2 order still assumes early Titan/Venus deliveries.
