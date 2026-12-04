@@ -192,3 +192,21 @@ Do not edit application JSON, blueprints, operational data, or Rake implementati
 - [Game Time and Simulation Loop](engineering/game_time_and_simulation_loop.md)
 - [Portals & AWS](technical/portals_and_aws.md)
 - [Status and Gaps](status_and_gaps.md)
+
+
+## Sol buildout and large-craft planning — remaining engineering questions (2026-12-04)
+
+The owner-confirmed strategic direction is documented in the AI Manager, pre-player logistics, propulsion, Mars, and Venus pages. The following details remain open and should be resolved through capability-definition and engineering review rather than assumed in roadmap drafts:
+
+- **HLT Mk2 / Venus:** Exact deployment window after Luna habitation and the start of PSR mining; required harvesting payload, captured-mixture handling, CO₂ delivery rate, mission fuel, and refuelling arrangements. It must enable full-scale lunar methane production before or during L1 Depot construction; it is not an early precursor or Mk1 role.
+- **Lunar methane and depot economics:** Required production ramp, HLT refuelling demand, storage/transfer losses, depot inventory, and the cost reduction versus Earth-exported methane and other imports.
+- **HLT Mk3 / Titan:** Deployment window, remote-harvester architecture, number of harvesters, throughput, N₂/hydrocarbon composition and processing, delivery routes, and demand model for Luna, L1 shipyards, and new ships.
+- **Earth-export fallback:** How procurement and landed transport costs are represented when local/remote supply leaves a deficit; imports remain available rather than automatically blocking development.
+- **Cyclers:** Route/trajectory, duration, docking and temporary staging requirements for early footholds (including Phobos/Deimos mining setup). Cyclers are reusable transport and are not permanent stations.
+- **Tugs:** Maximum asteroid size/mass and relocation envelope; which smaller belt bodies are practical; distinguish tug asteroid relocation from Phobos/Deimos movement.
+- **Atlas:** Vehicle architecture, propulsion, target interface, achievable body-mass range, power/reaction-mass/thermal requirements, construction and operating costs, and feasibility/timing for Phobos and Deimos. Atlas remains under design; prior target-installed propulsion is an exploratory concept, not a finalized specification.
+- **Mars options:** Feasibility and relative costs of in-place moon development, tug-delivered asteroid conversion, imported facilities, and eventual Atlas-scale work.
+- **Venus options:** Compare imported stations, tug-delivered asteroid conversion, and a cycler as a temporary foothold for CNT production and station construction. Validate extractable feedstocks, CNT yields, complete station BOM coverage, and the limits of local manufacture.
+- **AI Manager option scoring:** Define reusable capability/strategy interfaces and evaluation inputs (resources, environment, infrastructure, logistics, economics, risks, and goals). Sol should supply test cases, not a bespoke script for every procedural or hybrid system. No complete scoring framework is claimed implemented by this documentation.
+
+These are review questions, not a new implementation task list. Do not invent numerical thresholds, fleet counts, deployment dates, or guaranteed economics.
