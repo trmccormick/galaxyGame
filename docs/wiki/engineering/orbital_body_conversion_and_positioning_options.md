@@ -83,11 +83,11 @@ The old Tug material contains conflicting or obsolete claims, including a mass t
 
 A small-body relocation option may still be useful where the target is within the actual craft's capability and the destination offers a clear benefit. A belt asteroid used as a station shell is one historical example; the suitability of any specific body and destination remains to be evaluated.
 
-### C. Atlas-led whole-moon relocation
+### C. Atlas Moon Mover — large-body movement (DESIGN OPEN)
 
-Atlas is a separate working direction for a much larger problem. It is a seed/construction platform that prepares a target moon and establishes construction, processing, power, and propulsion infrastructure integrated directly into the moon. The moon itself performs the long-duration relocation burn.
+Atlas is the much larger Moon Mover intended to move bodies beyond conventional tug capability. Phobos and Deimos are intended applications, but neither a deployment schedule nor a decision to move either or both is established. Atlas is not a Tug operating mode and is not simply a larger Tug; it is a distinct large-body movement vehicle that remains under design.
 
-This is not a Tug operating mode and not simply a larger Tug. Engine arrangement, anchoring, power, reaction-mass processing and feed, thermal management, thrust vectoring, construction time, and orbital objective remain open engineering work. Phobos and Deimos must be assessed independently; neither one nor both are committed to relocation.
+Earlier concepts in which Atlas prepares a target and establishes propulsion infrastructure integrated directly into the moon remain exploratory engineering approaches. They are not a finalized Atlas architecture or a settled requirement. Vehicle architecture, propulsion, target interface, anchoring, power, reaction-mass processing/feed, thermal management, thrust vectoring, construction/commissioning, relocation objective, and economics remain open.
 
 ### D. Staged mining and reaction-mass preparation
 
