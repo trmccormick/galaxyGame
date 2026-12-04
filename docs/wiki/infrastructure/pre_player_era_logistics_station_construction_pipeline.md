@@ -2,7 +2,7 @@
 title: Pre-Player Era Logistics & Station Construction Pipeline
 category: Infrastructure & Engineering
 status: Approved Ground Truth
-last_updated: 2026-10-27
+last_updated: 2026-12-04
 related_docs:
   - docs/architecture/stations
   - docs/architecture/asteroid_conversion_logic.md
