@@ -296,3 +296,14 @@ The following items appear in the frozen references but are not carried forward 
 ---
 
 **Source reconciliation:** Harvested from the frozen references `docs/architecture/systems/LUNA_ISRU_GAS_PROCESSING_AND_SKIMMER_OPERATIONS.md`, `docs/architecture/patterns/planetary_patterns/lunar_isru_flow.md`, `docs/mission_profiles/LUNA_BASE_ESTABLISHMENT.md`, and `docs/architecture/operations/precursor_industrial_loop.md`. These historical files were not modified. Contradictions and unverified proposals are identified above rather than silently promoted into current requirements.
+
+
+## Owner-confirmed later harvesting timing and industrial economics (2026-12-04)
+
+HLT Mk2 Venus harvesting arrives sometime after the Luna base is inhabited and PSR ice mining has begun. Luna buildup, robotic lava-tube development, manufacturing, and other operations continue in parallel; the arrival of Mk2 does not end or pause lunar development. Venus CO₂ is needed to scale full lunar Sabatier methane production from PSR-derived hydrogen and enable HLT craft to refuel from Luna-produced methane. The Mk2/Venus capability should be available before or during L1 Depot construction. Do not gate its deployment on completion of both depots.
+
+The orbital milestones remain L1 Depot first, identical near-LEO Depot second, and L1 shipyards third. The depots and lunar methane production are intended to lower Earth-export and cislunar logistics costs. Earth exports continue to fill material/resource deficits at a cost while local and remote supply scale.
+
+After both depots are operational and lunar methane production is ramping up, Luna's primary infrastructure focus shifts to L1 shipyard construction. Earth develops HLT Mk3 and multiple Titan remote harvesters in parallel. Titan is intended to provide cheaper additional N₂ and another hydrocarbon source for expanding Luna, the L1 shipyards, and new ships. Harvester count and throughput must be derived from projected demand; no deployment window is fixed.
+
+After shipyard construction is complete, production focus shifts toward cyclers and tugs. Cyclers are reusable transportation vehicles, never permanent stations, but can deliver equipment and temporarily stage early operations (for example, near Phobos or Deimos during mining setup). Conventional tugs move smaller asteroids within a size limit that remains to be defined and cannot move Phobos or Deimos. Atlas is the much larger Moon Mover intended to move bodies beyond tug capability, with Phobos and Deimos as intended applications; Atlas remains under design.
