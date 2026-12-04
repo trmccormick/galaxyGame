@@ -19,6 +19,16 @@ This document defines the **mandatory deployment sequence** for all precursor mi
 
 ---
 
+## Luna mission progression and concurrent workstreams — 2026-12-04
+
+The deployment steps below describe local prerequisites for a specific robotic deployment pattern. They are **not** a global, strictly sequential schedule for the Luna buildout or for all feature development.
+
+For Luna, robotic precursor missions progressively deliver the equipment and infrastructure needed to make the base human-habitable. Initial N₂ and CH₄ come from Earth. The first human mission begins PSR ice mining; the water-to-H₂/O₂ processing chain and the supporting equipment must be planned into the earlier deliveries and first crew mission. PSR mining itself does not start during the robotic precursor period.
+
+After crew arrival, robotic lava-tube sealing and development continue alongside mining, production, local manufacturing, and transport-system development. Workstreams may proceed concurrently whenever their actual equipment, power, material, safety, and operational dependencies are satisfied.
+
+The broader orbital logistics milestones remain L1 Depot first, an identical near-LEO Depot second, and L1 shipyards third. Those are strategic capability dependencies, not a requirement to serialize every task that contributes to them. See [Lunar ISRU and Remote Gas Operations](lunar_isru_and_remote_gas_operations.md) for the fuel and resource progression.
+
 ## 1. Canonical Precursor Deployment Sequence
 
 Every precursor mission follows this exact four-step order:
