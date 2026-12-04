@@ -47,7 +47,7 @@ The first major development and validation target is the **core settlement simul
 
 - **Lunar base construction and management:** coordinate deployment, infrastructure, power, life support, production, storage, maintenance, and ongoing operations.
 - **Earth-side resupply:** forecast needs, manage procurement and shipment timing, and account for transport capacity, delivery delays, and available funds.
-- **Venus atmospheric gas harvesting:** operate the remote harvesting and processing supply chain and make its outputs available to the wider operation.
+- **Later atmospheric-resource harvesting:** after Luna is established and operating, develop HLT Mk2 for Venus CO₂ and supplemental N₂, and HLT Mk3 for Titan hydrocarbons and N₂. These are later resource-expansion programs, not prerequisites for the initial base or first human mission.
 - **Fuel loops:** coordinate the resources, processing, storage, and transport needed to keep fuel production and consumption operating.
 - **Human population survival:** keep the crew alive through reliable life support and the supplies, equipment, and maintenance on which it depends.
 - **Financial sustainability:** balance the base's operational and development needs against USD income, cash on hand, expenses, and purchasing commitments. The AI Manager cannot assume unlimited funds or buy supplies it cannot afford. It must weigh immediate survival and continuity against revenue-generating activity, resupply, maintenance, and expansion.
@@ -217,27 +217,27 @@ Mission profiles are **in-game experimental strategies for pursuing shared strat
 
 The current Sol infrastructure objectives remain established: develop the Luna industrial and habitation foundation, build the Earth–Moon L1 Depot first, build the separate near-LEO Depot second, and proceed to the main station and shipyards afterward. The objectives and their required order do not become optional because the development team is testing different ways to achieve them. The profiles vary the implementation, supply chain, transport architecture, investment timing, and operational plan.
 
-Luna is the first shared benchmark for comparing those approaches. Candidate profiles can include, but are not limited to:
+Luna is the first shared benchmark for comparing approaches to the same settlement and logistics objectives. Candidate profiles can compare early Earth imports, local production, investment timing, and later remote harvesting without changing the owner-confirmed milestones:
 
-- **Earth-supported Luna:** use available HLT Mk1 transport to establish the base, importing resources and equipment that Luna cannot yet produce; omit remote harvesting for this baseline.
-- **Venus-supported Luna:** establish the base and operate reusable Venus atmospheric harvesting. The returning craft delivers the actual current atmospheric mixture for local separation and use.
-- **Hybrid supply:** import immediate or economical requirements while developing local production and remote harvesting as demand and capability justify them.
-- **Mk1-first, remote harvesting later:** use Mk1 HLT and Earth imports to establish Luna before committing to remote harvesting operations.
-- **Earth orbital shipyard first:** establish orbital manufacturing infrastructure and build a dedicated harvesting craft before or alongside the Luna expansion. This is a valid architecture to test, not an established preferred build order.
-- **More capable HLT before remote harvesting:** investigate whether designing and building a later HLT mark before remote operations improves mission economics or expands practical destinations. A Mk2 HLT is a proposed option only; its design, specifications, capabilities, development cost, and operating cost have not been established.
-- **Multi-destination harvesting:** evaluate Venus, Titan, or combined remote operations when the actual craft, propulsion, cryogenic retention, fuel, transit, and servicing capabilities make them feasible. Titan was an early option, but the initial Mk1 harvesting configuration could not support the long-duration Titan return mission because of its cryogenic-retention/boiloff limitation. That historical constraint is not a permanent judgment about Titan or later-generation craft.
+- **Earth-supported Luna:** use HLT Mk1 and Earth imports to establish the human-habitable base. Import initial N₂ and CH₄; PSR ice mining begins with the first human mission.
+- **Luna with later Venus resources:** after Luna is established and operating, use HLT Mk2 to deliver Venus CO₂ for lunar methane production and some supplemental N₂. Venus is not the initial nitrogen source or a first-crew gate.
+- **Luna with later Titan resources:** after Luna is established and operating, use HLT Mk3 to deliver hydrocarbons and N₂. Actual mixture, processing, and destination use depend on verified capability.
+- **Hybrid supply:** import immediate requirements while developing local production and later harvesting as equipment and infrastructure become available.
+- **Orbital infrastructure alternatives:** compare investment timing and concurrent development of depots, transports, and shipyards, preserving the required L1 → identical near-LEO → L1 shipyard milestone order.
 
-These are examples for profile design, not an exhaustive list or a commitment to implement every variant immediately. A profile may be added, changed, combined with another, or retired as in-game capabilities and evidence develop. Initial spacecraft and infrastructure designs are likewise evolutionary starting points, not permanent specifications.
+These are comparison profiles, not a requirement to run every activity sequentially. A profile may combine workstreams where dependencies allow. HLT Mk1 does not perform Venus or Titan harvesting. HLT Mk2 and Mk3 are separate later vehicle programs.
 
 #### Supply alternatives and the preferred Luna resource pathway
 
-Earth imports remain a legitimate supply option. A profile may import any required item that Luna cannot produce locally, including nitrogen for habitat pressurization. Venus harvesting is therefore **not a mandatory source of lunar nitrogen**. An Earth-supported profile can omit the Venus harvester entirely and should be measured as a real alternative, including the recurring launch and delivery burden.
+The initial precursor and first-human-mission profile imports N₂ and CH₄ from Earth. Venus harvesting is not a prerequisite for habitat pressurization or the first crew. Venusian N₂ is a later supplemental supply and must not be assumed to meet Luna's full nitrogen requirement.
 
-The owner's preferred strategic pathway is to use reusable Venus harvesting as part of a longer-term Luna resource economy. The harvester is serviced and repaired at Luna between missions, repeats its collection mission, and produces most of its own LOX through its onboard CO₂ processing. Methane and repairs remain important replenishment requirements; actual consumption, losses, servicing demand, and production must be measured rather than assumed away. Venus intake is the source atmosphere's actual current mixture, not a selective N₂/CO₂-only collection. Its value therefore includes multiple gas constituents and downstream industrial opportunities, not only the immediate nitrogen requirement.
+The first human mission begins PSR water-ice mining. The mission must bring the mining equipment and support needed to start extraction; precursor missions prepare the base, power, access, storage, and other enabling infrastructure but do not begin PSR mining. Water processing and electrolysis provide the planned H₂/O₂ pathway.
 
-For this preferred pathway, Venus-derived N₂ supports completion of the intended habitat pressurization, while CO₂ becomes a feedstock for later lunar methane production. PSR water-ice mining supplies the water-derived hydrogen needed for that methane chain. PSR mining is intended to begin with the first human crew on Luna, after the Venus harvester has returned and habitat pressurization has been completed. This timing is specific to the preferred Venus-supported sequence; it must not be imposed on an Earth-import profile that supplies nitrogen by another route. See [Lunar ISRU and Remote Gas Operations](../technical/lunar_isru_and_remote_gas_operations.md).
+As production and cryogenic handling capacity become available, PSR-derived H₂/O₂ supports hydrolox for Luna-built transport working with mass-driver infrastructure to move lunar-produced materials toward L1. This reduces the methane needed for lunar bulk-material transport.
 
-The longer-term rationale is that Luna can progressively reduce Earth fuel imports, supply fuel to L1 and then LEO, and reduce the amount of propellant that must be lifted from Earth's surface for onward logistics. This is the preferred strategic hypothesis, not a measured economic result or a predeclared winner. Its advantage must be established through in-game outcomes.
+HLT Mk2 is developed specifically for later Venus harvesting after Luna is established and operating. It delivers CO₂ for Sabatier methane production using PSR-derived H₂, plus some supplemental N₂. HLT Mk3 is a still-later Titan harvesting program delivering hydrocarbons and N₂. Neither remote program is an early precursor or first-human-mission dependency. The exact cargo composition, processing, throughput, costs, and timing must be evaluated from actual vehicle, atmosphere, storage, and operational data.
+
+The longer-term rationale is that Luna can progressively reduce Earth fuel imports, supply fuel to L1 and then LEO, and reduce the amount of propellant that must be lifted from Earth's surface for onward logistics. This is a strategic hypothesis to evaluate through comparable in-game outcomes, not a fixed schedule or measured economic result.
 
 #### Comparing profile outcomes
 
