@@ -18,9 +18,16 @@
 
 ---
 
-## Early Luna supply (DIRECTION — owner, 2026-11-27)
+## Early Luna supply and later HLT vehicle roles (OWNER-CONFIRMED — 2026-12-04)
 
-For the **initial Luna test profile**, early CH₄ and N₂ prefer **Earth imports**; local LOX from Luna ISRU. Venus and Titan atmospheric harvesting are **later scored options**, not required to bootstrap early Luna gas or Methalox. The Venusian + Sabatier material on this page remains valid as a longer-term / alternate industrial path. See [Skimmers & mixed volatiles](../logistics/skimmer_and_mixed_volatiles.md) and [Lunar ISRU and Remote Gas Operations](../technical/lunar_isru_and_remote_gas_operations.md).
+The initial Luna precursor and first-human-mission profile imports N₂ and CH₄ from Earth. Neither Venus nor Titan harvesting is an early Luna prerequisite.
+
+- **First human mission:** begins PSR ice mining. Water processing and electrolysis provide the planned H₂/O₂ pathway. The resulting H₂ supports hydrolox production for lunar-built transport and mass-driver logistics as the equipment and infrastructure become available.
+- **HLT Mk2 — Venus:** later vehicle program after Luna is established and operating. Delivers CO₂ for lunar methane production and some N₂ as a supplement. Do not assume Venusian N₂ supplies the full Luna requirement.
+- **HLT Mk3 — Titan:** still-later vehicle program after Luna is established and operating. Delivers hydrocarbons and N₂. Use actual atmospheric composition and processing yields; do not assume a methane-only payload or fixed nitrogen fraction.
+- **HLT Mk1:** early precursor and Luna logistics only; it does not perform Venus or Titan harvesting.
+
+Venus CO₂ delivered to Luna combines with H₂ derived from PSR water through the Sabatier reaction. Atmospheric extraction must use the source body's actual current composition, and delivered constituent masses must account for throughput, storage, onboard processing, exhaust, transit, and losses. These later programs do not change the initial Earth-import plan.
 
 ## Design Philosophy
 
