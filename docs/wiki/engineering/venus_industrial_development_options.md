@@ -123,3 +123,14 @@ The following frozen sources were reviewed and remain unchanged:
 The frozen documents contain broad Tug capability claims, a (10^{10}) kg threshold labelled Phobos-sized, old propulsion progressions, and detailed mission cost/ROI/duration values. Those statements are retained as historical source content, not current capability authority. Current craft-role guidance is in [Station Construction Options](station_construction_options.md) and [Propulsion Classes & Heavy-Tug Economy](../infrastructure/propulsion_and_heavy_tug_economy.md).
 
 This page is a maintained design reference only. It does not create or authorize mission tasks, mission profiles, blueprints, vehicle specifications, application code, or runtime behavior.
+
+
+## Owner-confirmed Venus bootstrap alternatives (2026-12-04)
+
+Venus has no natural moons in the current Sol design, so its orbital foothold has several candidate approaches. These are alternatives to test—not a required three-step sequence—and the AI Manager may eventually compare, combine, defer, or reject them according to local conditions and economics:
+
+1. **Import stations:** Deliver completed or modular stations from another industrial center. This is direct but carries the cost of transporting structural mass and specialized components.
+2. **Move asteroids:** Use conventional tugs to bring suitable smaller asteroids into Venus orbit for mining, conversion, or station/industrial construction. The body must remain within the tug's actual capability; Phobos/Deimos-scale relocation is not a tug capability.
+3. **Cycler as temporary foothold:** Bring a cycler into a suitable temporary operating/staging arrangement, deliver equipment, and use it as a temporary platform while beginning CNT production and constructing stations from available material. Cyclers are transportation vehicles, not permanent stations. This path is limited by the quantity and variety of materials that can actually be extracted, processed, and manufactured locally; CNT alone does not satisfy every station BOM.
+
+The intended development approach is to test one path and later test alternatives in Sol, then expose the reusable capabilities and evidence to AI Manager strategy evaluation. Do not encode any one Venus approach as the universal buildout for other systems. No path, station count, cycler residence time, CNT yield, local material sufficiency, or cost model is finalized here.
