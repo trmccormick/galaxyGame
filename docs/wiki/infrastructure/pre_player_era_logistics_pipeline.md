@@ -29,6 +29,18 @@ Note: for the initial Luna test profile, early CH4 and N2 prefer Earth imports; 
 
 ## 2. Sol Bootstrap Dependencies and Expansion Options
 
+### Owner-confirmed Luna fuel and infrastructure corrections — 2026-12-04
+
+The initial Luna precursor and first-human-mission profile uses Earth imports for N₂ and CH₄. Venus and Titan harvesting are later programs, not early Luna supply assumptions:
+
+- The first human mission begins PSR ice mining. Water extracted from the ice is processed and electrolyzed to produce H₂ and O₂.
+- Lunar H₂/O₂ production supports hydrolox production for the planned Luna-built transport system. That transport capability works with mass-driver infrastructure to move lunar-produced materials toward L1, reducing methane consumption for bulk lunar export.
+- Local methane production comes later: HLT Mk2 is developed for Venus harvesting, bringing CO₂ and some N₂ to Luna. Venusian N₂ is supplemental; the base must not assume it supplies the full nitrogen requirement. CO₂ combines with PSR-derived H₂ through the Sabatier reaction to produce CH₄ and water.
+- HLT Mk3 is developed later for Titan harvesting, bringing hydrocarbons and N₂. Titan supply is not a precursor or first-human-mission prerequisite.
+- The crew's arrival begins PSR mining; robotic lava-tube sealing, manufacturing, and other industrial work continue alongside crew operations where dependencies permit.
+
+The required orbital infrastructure milestone order is **L1 Depot first → an identical near-LEO Depot second → L1 shipyards third**. This is a dependency order among major capabilities, not a rule that all contributing construction, production, transport, and harvesting work must run sequentially.
+
 ### Required Sol Bootstrap: Luna Foothold and L1 Depot
 * **Heavy Lift Transports (HLTs):** Early starship-type craft handle initial lifts from Earth to Low Earth Orbit (LEO) and Luna.
 * **Luna Surface Industry:** Primary mining and refining of structural materials and PSR water ice.
