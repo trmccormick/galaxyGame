@@ -12,6 +12,34 @@
 
 ---
 
+## Owner-confirmed Luna mission, fuel, and logistics progression — 2026-12-04
+
+This section records the current owner-confirmed direction and supersedes earlier statements on this page that place PSR mining in a pre-crew period, make Venus/Titan harvesting an early Luna prerequisite, or leave the lunar transport propellant choice wholly open.
+
+### Precursor missions and first human mission
+
+- Robotic precursor missions progressively deliver and deploy the equipment, structures, supplies, and infrastructure needed to make the initial Luna base human-habitable. They do **not** begin PSR ice mining.
+- Initial nitrogen (N₂) and methane (CH₄) are imported from Earth. The early settlement must not depend on Venus or Titan deliveries.
+- The first human mission marks the beginning of PSR ice mining. Mining equipment and the necessary support systems must be included in the mission-readiness plan so the crew can start the operation on arrival.
+- Water extracted from PSR ice is processed and electrolyzed to produce hydrogen (H₂) and oxygen (O₂). This water-derived hydrogen is the planned basis for lunar hydrolox production; do not substitute regolith/solar-wind hydrogen for the PSR-water pathway without an explicit separate design decision.
+- The crew's arrival does not stop robotic work. Robots continue sealing and developing the Luna lava tube while human operations, resource production, and industrial construction proceed in parallel.
+
+### Fuel and chemical-production progression
+
+- **Initial propellants and atmosphere gases:** Earth imports provide early CH₄ and N₂. Luna's available local oxygen-production pathways support oxygen/LOX as equipment and production capacity come online.
+- **Hydrolox:** PSR water processing and electrolysis provide H₂ and O₂. As the supporting equipment, cryogenic storage/handling, and production capacity become available, Luna can produce LH₂/LOX for suitable lunar-built transport.
+- **Lunar transport:** The planned Luna-built material-transport system uses hydrolox and mass-driver infrastructure to move locally produced materials toward L1. These reduce the need to consume imported methane for lunar bulk-material movement. The precise division of work between mass drivers and hydrolox-powered vehicles, vehicle design, payload, throughput, and refueling arrangements remain to be engineered.
+- **Methane:** Local methane production is a later capability. HLT Mk2 Venus harvesting supplies CO₂ and some N₂; the Venusian N₂ is supplemental and must not be assumed to meet the settlement's full nitrogen requirement. CO₂ delivered to Luna combines with H₂ derived from PSR water through the Sabatier reaction:
+  `CO₂ + 4H₂ → CH₄ + 2H₂O`.
+  The water coproduct can be returned to the water-processing loop.
+- **Titan:** HLT Mk3 later supplies hydrocarbons and N₂. Do not make Titan harvesting or Titan-derived supplies a precursor or first-human-mission dependency. The processing route and allocation of Titan hydrocarbon species remain to be defined.
+
+### Concurrent industrial and orbital development
+
+After Luna is operating with its first crew and H₂ production, human operations, robotic lava-tube development, local manufacturing, and transport development can continue concurrently wherever their actual resource and equipment dependencies permit. The strategic orbital infrastructure milestones remain ordered: first the L1 Depot, then an identical depot near LEO, then the L1 shipyards. This milestone order does not require every contributing workstream to run sequentially.
+
+The mission audit must determine, for each delivery, which equipment and parts arrive from Earth, which components can be made from lunar materials, when each production capability can be commissioned, and which resource reserves are needed. Exact payload quantities, production rates, equipment counts, vehicle performance, and schedules are not established by this direction and must be derived from verified blueprints, operational data, code, and mission constraints.
+
 ## 1. Operational Context
 
 Luna is the first complete operational benchmark for the settlement simulation and AI Manager. The objective is not just to deploy equipment or demonstrate isolated ISRU output. The operation must coordinate:
@@ -63,39 +91,35 @@ The initial Earth-to-Luna cargo system and the later export of Luna-produced mat
 
 This is a planned capability and transport requirement, not an existing blueprint or finalized specification. Vehicle architecture, payload, propulsion, lunar launch/landing interface, loading equipment, turnaround, and economics remain OPEN for mission-driven design. Do not silently assign this role to the HLT Mk1 or the Asteroid Relocation Tug.
 
-#### Propulsion and propellant option — locally produced hydrogen/LOX (PROPOSAL — 2026-11-28)
+#### Propulsion and propellant — hydrolox for lunar-built material transport (OWNER-CONFIRMED DIRECTION — 2026-12-04)
 
-A possible propulsion direction for the future Luna-built orbital transport fleet is **liquid hydrogen/liquid oxygen (LH₂/LOX)**, using hydrogen and oxygen recovered from locally mined PSR water ice. One potential application is transporting Luna-produced materials and propellant from the lunar surface to the **Earth–Moon L1 Depot**. Locally sourced propellant could reduce the amount of fuel that must first be imported from Earth to support those lunar export deliveries, addressing part of the logistics fuel burden without implying that the entire transport or depot fuel requirement is solved.
+The planned Luna-built material-transport system uses hydrolox (LH₂/LOX) together with mass-driver infrastructure to deliver Luna-produced materials toward the L1 Depot. This local transport capability reduces the need to consume imported methane for lunar bulk-material movement; methane remains relevant to other craft and later resource loops.
 
-- Treat hydrogen/LOX as a **candidate fuel system for suitable Luna-developed transports**, especially the surface-to-orbit/L1 export role, not a universal fuel requirement for every spacecraft.
-- The same lunar water resource can provide both hydrogen and oxygen; LOX may also be produced through other established lunar oxygen-production pathways where suitable.
-- Vehicle design must account for hydrogen's low density, cryogenic storage requirements, insulation, boil-off management, tank volume, and depot/refueling interfaces.
-- The useful fuel balance depends on the actual route, payload, propulsion performance, ascent and transfer requirements, return/turnaround plan, and how much propellant must be retained or replenished at L1 and Luna.
-- Later transport marks could improve or replace propulsion units and/or tank systems as lunar manufacturing and technology advance. A modular upgrade path is a design possibility, not an established Mk1/Mk2/Mk3 specification.
-- Methane/LOX and other propulsion systems remain valid for craft whose mission, storage, performance, or infrastructure requirements favor them.
+PSR water is the planned hydrogen source: extract and process water ice, then electrolyze it to recover H₂ and O₂. The oxygen side may also be supplemented by established lunar oxygen-production pathways where suitable. Hydrolox production is not available merely because water exists in the ground: the mission and industrial plan must account for mining and water processing, electrolysis, gas conditioning, liquefaction, cryogenic storage, transfer, power, thermal management, and maintenance.
 
-This is an exploratory owner proposal only. It does not select a final engine, tank architecture, vehicle mark, or fleet-wide standard, and it does not establish that lunar hydrogen production or cryogenic distribution is implemented. Evaluate the option against mission duration, payload, delta-v, storage losses, production capacity, round-trip logistics, and operating economics before committing to a blueprint.
+Mass drivers and hydrolox-powered transport are both part of the planned lunar-to-orbit logistics capability. Their exact division of roles, vehicle architecture, payload, throughput, launch interface, capture/receiving systems, tank design, propellant reserves, turnaround, and economics remain to be engineered. Do not assume the HLT Mk1 performs this role, and do not treat hydrolox as a universal replacement for methane across all craft.
 
+The mission audit must identify which early missions deliver the enabling equipment, which supporting structures or components can be manufactured locally, and what capacity is needed before regular L1 deliveries are practical.
 
 ### Initial crew-supported settlement and robotic lava-tube development
 
-**OWNER-CONFIRMED INITIAL DEPLOYMENT INTENT — 2026-11-26**
+**OWNER-CONFIRMED INITIAL DEPLOYMENT INTENT — revised 2026-12-04**
 
-The initial Luna deployment is planned to establish enough occupied surface capability to support an ISS-scale crew, using multiple inflatable habitation modules and the necessary surface equipment. This is a bootstrap settlement package, not a requirement to finish and pressurize the entire lava tube before people arrive.
+The precursor missions establish enough surface capability, imported supplies, equipment, and infrastructure for the first human mission. They do not need to finish and pressurize the entire lava tube before people arrive, and they do not begin PSR ice mining.
 
-The crew is one possible way to support the planned initial permanently shadowed region (PSR) water-ice mining activity. Under this operating plan, the crew establishes and supports the mining operation at the lunar site; PSR mining can alternatively be pursued by robotic means once infrastructure permits — crew vs robotic for PSR mining remains OPEN.
+The first human mission begins PSR water-ice mining. The mission plan must include the mining equipment and supporting power, handling, processing, storage, and safety systems required to start that operation. Water processing and electrolysis then provide the planned H₂ and O₂ production pathway. Earlier precursor deliveries may prepare supporting infrastructure and power, but the mining operation itself begins with the crew's arrival.
 
-In parallel, robotic construction continues work on the lava-tube Worldhouse: sealing and progressively developing the larger protected geological volume while the crew occupies the initial habitat modules and conducts the planned surface operations. The inflatable modules and their life-support capability provide the initial occupied settlement; the developing lava tube is the larger environmental structure. These are related but distinct deployment and completion milestones.
+Robotic construction continues work on the Luna lava tube in parallel with crew occupancy and PSR mining. Robots progressively seal and develop the larger protected geological volume while the crew operates from the initial occupied habitat modules. The crew's arrival does not imply that the whole tube is complete, pressurized, or composition-conditioned.
 
-The crew's initial occupancy therefore does not depend on completion of the whole Worldhouse. Conversely, the existence of an occupied habitat does not mean the tube has been fully sealed, brought to its target pressure, or composition-conditioned. Robotic construction/sealing and PSR mining proceed as parallel workstreams, subject to their actual logistical and safety dependencies; PSR mining is not a prerequisite for initial occupancy.
+Human operations, robotic construction, water extraction, electrolysis, local manufacturing, and logistics expansion are concurrent workstreams where their actual dependencies allow. The mission sequence must distinguish required prerequisites from work that can proceed alongside other activities.
 
 ### Luna buildout as a multi-profile experiment
 
-Luna is a required strategic infrastructure objective and the first integrated settlement benchmark, but its initial design, supply chain, and buildout profile are not fixed. Multiple in-game profiles should pursue the same Luna outcome using different viable combinations of Earth imports, local ISRU, remote harvesting, spacecraft, manufacturing locations, and investment timing. Those profiles are experimental approaches—not competing definitions of the strategic objective and not a closed list of what the AI Manager may do.
+Luna is a required strategic infrastructure objective and the first integrated settlement benchmark. In-game profiles may compare viable combinations of Earth imports, local ISRU, manufacturing, and investment timing, but they must preserve the current owner-confirmed milestones and resource-source constraints.
 
-The owner's preferred long-term pathway is a Luna-first industrial and fuel economy that reduces dependence on lifting fuel and other mass from Earth. It is a strategic preference and a hypothesis to evaluate, not a result already established by simulation. Earth-supported and hybrid profiles remain valid comparisons. An Earth-supported profile may import any requirement Luna cannot yet produce, including N₂, and omit the Venus harvester. Its cost must include recurring Earth launch and delivery requirements, not just the initial base construction.
+The initial Luna profile imports N₂ and CH₄ from Earth. HLT Mk1 supports the early precursor and Luna logistics work; it does not perform the later Venus or Titan harvesting missions. HLT Mk2 is developed specifically for Venus harvesting after the settlement is established and operating. It delivers CO₂ for lunar methane synthesis and some N₂ as a supplemental source, not an assumed complete nitrogen supply. HLT Mk3 is developed specifically for later Titan harvesting, delivering hydrocarbons and N₂. These later harvesting programs are not prerequisites for the first human mission.
 
-Other candidate in-game approaches include using Mk1 HLT and imports to establish Luna before remote harvesting; investing in an Earth-orbital shipyard and building a dedicated harvesting craft before heading to Luna; or investigating a more capable HLT before remote operations. The Mk2 HLT is only a proposed design direction at this point—there is no established Mk2 specification, capability set, or cost estimate. Titan was an early harvesting option, but the initial Mk1 harvester could not support the long-duration mission and cryogenic retention requirements. This is a limitation of that early craft/configuration, not a permanent exclusion of Titan from later strategies.
+The first human mission starts PSR ice mining and the water-to-H₂/O₂ production pathway. Mission profiles may compare how early precursor deliveries prepare the site and which equipment is delivered with the crew, but they must not move the start of PSR mining into the robotic precursor period.
 
 ### Initial test profile — Earth-supported volatiles (DIRECTION — owner, 2026-11-27)
 
