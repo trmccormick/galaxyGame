@@ -70,7 +70,7 @@ Technology available at the time (cycler-only vs tug class, fusion, etc.) change
 ### Belt Expansion & Asteroid Repositioning Options
 * **Belt Operations:** Heavy tugs move into the Asteroid Belt to capture raw asteroids.
 * **No-Moon Anchoring:** Asteroids are repositioned into orbit around moonless bodies (such as Venus, Eden, or System B) to act as physical structural anchors for AWS/WS stations, preventing structural instability and avoiding catastrophes like the Eden Snap Event.
-* **System-Wide Cyclers:** Regular cycler routes lock into place, finalizing the pre-player baseline infrastructure before Act 2 begins.
+* **System-Wide Cycler Routes:** Reusable cyclers provide recurring transportation services as routes become viable. The route network may become a durable logistics capability, but individual cyclers remain transport vehicles, not permanent stations or infrastructure nodes.
 
 ---
 
