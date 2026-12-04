@@ -46,7 +46,7 @@ Luna is the first complete operational benchmark for the settlement simulation a
 
 - Surface construction, power, life support, storage, maintenance, and production.
 - Earth-side procurement and resupply, including shipment timing and available USD.
-- Remote atmospheric harvesting and delivery (Venus/Titan-derived gas) as a **later scored option** for the initial test profile; early CH₄/N₂ prefer Earth imports (see Initial test profile below and [Skimmers & mixed volatiles](../logistics/skimmer_and_mixed_volatiles.md)).
+- Remote atmospheric harvesting is a later resource-expansion path: HLT Mk2 is assigned to Venus and HLT Mk3 to Titan after Luna is established and operating. Early CH₄/N₂ prefer Earth imports (see the current vehicle and supply roles below and [Skimmers & mixed volatiles](../logistics/skimmer_and_mixed_volatiles.md)).
 - Fuel production, storage, consumption, and transport loops.
 - Crew survival and continuity during delays, equipment failures, and shortages.
 - Revenue and available cash sufficient to pay for purchases; the AI Manager must not assume unlimited funds.
@@ -121,37 +121,42 @@ The initial Luna profile imports N₂ and CH₄ from Earth. HLT Mk1 supports the
 
 The first human mission starts PSR ice mining and the water-to-H₂/O₂ production pathway. Mission profiles may compare how early precursor deliveries prepare the site and which equipment is delivered with the crew, but they must not move the start of PSR mining into the robotic precursor period.
 
-### Initial test profile — Earth-supported volatiles (DIRECTION — owner, 2026-11-27)
+### Initial test profile — Earth-supported volatiles (revised owner direction — 2026-12-04)
 
-- **Strategic objective unchanged:** build Luna industrial capacity to establish and supply the depots (Earth–Moon L1, then near-LEO) and support onward expansion. How volatiles and storage are supplied is scored from available options and missions/tasks.
-- **Early CH₄ and N₂:** Earth imports (e.g. cargo landers delivering tank loads into the lava-tube internal tank farm; later bulk via tanker-class craft when that option exists).
-- **Early LOX:** Luna local ISRU preferred.
-- **Local methane generators:** optional secondary — e.g. nighttime emergency power; products (CO₂, water) may feed greenhouse/storage; limited daytime methane make may support a thin loop but does **not** replace Earth CH₄ for the initial profile.
-- **Venus HLT Mk1 / Titan harvesters:** deferred for the initial profile. HLT Mk2+ (updated units/equipment) may restore a viable Venus→Luna skimmer loop later; AI Manager may score that when infrastructure and missions allow.
-- **PSR water-ice mining:** not required on the early critical path solely to feed methane synthesis if CH₄ is imported. Retain as a later option for local water/H₂/fuel independence. Crew vs robotic division remains OPEN.
-- **Tank farms (options, not a mandated layout):**
-  - Lava-tube **internal** tank farm expands as lander (and later tanker) N₂/CH₄ are moved inside.
-  - **Surface** tank farm accepts tanker offload; holds LOX for refueling and typically methane as well.
-  - Storage hardware options include multi-purpose cryogenic tanks (Mk1–Mk3; Mk1 suited to Earth-built shipping and internal farm; higher marks for longer-haul/lower boil-off), inflatable cryo tanks with 3D-printed regolith shells, inflatable pressure tanks with shells, and inflatable gas storage buffers. Exact mix is chosen by plan/mission scoring, not fixed by this page.
+The initial Luna precursor and first-human-mission profile is Earth-supported for imported nitrogen and methane. It does not rely on Venus or Titan harvesting.
 
-### Alternate / later profile — Venus–Luna resource sequence (owner-confirmed direction)
+- **Earth imports:** Supply N₂ for the initial habitat atmosphere and CH₄ for early craft/operational requirements. Import timing and reserve quantities must be calculated against the mission manifests and consumption model.
+- **Local oxygen:** Develop the available lunar oxygen-production pathways from regolith/oxide processing and, after the first crew begins PSR mining, from water processing/electrolysis. Keep the distinct feedstocks and outputs visible in the inventory and production model.
+- **PSR water mining:** Begins with the first human mission. The first crew mission includes the mining equipment and support needed to start extraction. Robotic precursor missions may prepare access, power, storage, handling, and construction infrastructure, but do not begin mining.
+- **Hydrolox:** As PSR water processing and electrolysis equipment, conditioning, liquefaction, cryogenic storage, and transfer capacity come online, Luna can produce LH₂/LOX for the planned lunar-built transport and mass-driver logistics.
+- **Methane:** Local methane production is later, after Venus CO₂ deliveries become available from HLT Mk2. Until then, early methane requirements remain Earth-supplied.
+- **Titan:** No Titan-derived supply is required for the initial Luna profile or first human mission. HLT Mk3 is a later harvesting program.
 
-When testing the preferred Venus-supported pathway, preserve these dependencies without turning the whole operation into an unnecessarily serial script:
+Storage options and mission quantities must be selected from actual blueprints, operational data, payload constraints, consumption, and production capacity. This profile is the baseline for mission planning, not a claim that all production or storage pathways are implemented.
 
-1. Establish dependable initial RTG power and communications.
-2. Prepare landing pads and tank-farm/storage infrastructure while early lunar ISRU proceeds; these workstreams can overlap where their actual dependencies permit.
-3. Begin regolith processing early. It accumulates O₂ for habitat reserves and begins I-beam production. I-beams support elevated solar-panel mounting arrays so panels are raised off the lunar surface. The Solar Expansion Rig is a separate HLT-mounted component; do not conflate it with the I-beam-supported elevated arrays.
-4. Scout and prepare the lava-tube site before the Venus harvester arrives. Habitat placement may begin before the Venus return, but completion of the intended pressurized habitat requires an adequate N₂ supply.
-5. Return the Venus harvester with its actual captured atmospheric mixture. Separate N₂ for habitat pressurization and retain CO₂ for further processing and industrial use. Venus harvesting is not a targeted N₂/CO₂ intake; the returned composition follows the source atmosphere at the time of collection.
-6. Complete habitat pressurization and establish the first human crew. Begin PSR water-ice mining with that first crew, after the Venus return and habitat pressurization.
-7. Use hydrogen recovered from PSR-derived water together with Venus-derived CO₂ as feedstocks for lunar methane production. Regolith/PVE and other suitable local processes supply O₂/LOX as supported by their actual equipment and yields.
+### Later atmospheric-resource programs — Venus Mk2 and Titan Mk3
 
-The exact task graph, concurrency, quantities, production rates, and operational timing must be determined and validated through the simulation. The sequence above records dependencies and intended timing; it is not a mandate to serialize independent work into rigid phases.
+These programs expand an already operating Luna settlement. They are not prerequisites for the robotic precursor missions or the first human mission.
 
-The reusable Venus harvester is an operating asset: it returns to Luna for unloading, inspection, repair, and turnaround before repeating its mission. Its onboard CO₂ processing produces most of its own LOX; methane replenishment and repairs remain requirements. The economics must include the initial craft and deployment investment, mission methane, actual LOX balance, maintenance/repair parts, turnaround time, useful delivered gas mass, and Earth imports avoided over repeated missions.
+#### HLT Mk2 — Venus CO₂ and supplemental N₂
 
-Luna's intended downstream role is larger than supplying its own settlement. Local methane and LOX production can support the harvester fleet and provide fuel to the L1 Depot first, then the near-LEO Depot, reducing the propellant that must be launched from Earth's surface for onward transport. The L1 and LEO depots are fixed strategic objectives in that order; the profile experiments compare ways to establish and supply them, not whether to build them.
+- HLT Mk2 is developed specifically for Venus harvesting after Luna is established and operating.
+- The craft harvests the actual Venus atmospheric mixture rather than assuming a selectively captured fixed CO₂/N₂ recipe. Delivered constituent masses must be calculated from the atmosphere at the time of harvest and the craft's actual extraction, storage, processing, transit, and loss behavior.
+- The Luna-bound resource objective includes CO₂ for methane synthesis and some N₂. Venusian N₂ is supplemental; the plan must not assume that it supplies the full nitrogen requirement.
+- On Luna, delivered CO₂ combines with H₂ derived from PSR water through the Sabatier reaction to produce CH₄ and water. The water coproduct can be recycled through the water-processing system.
+- The Mk2's onboard processing and fuel-support fit must preserve the required delivered CO₂ feedstock. Do not assume that the craft manufactures methane or that all captured CO₂ is consumed onboard. Any onboard CO₂ conversion, LOX production, exhaust, and retained cargo must be mass-balanced.
 
+#### HLT Mk3 — Titan hydrocarbons and N₂
+
+- HLT Mk3 is developed specifically for later Titan harvesting, after Luna is established and operating.
+- Its intended delivery includes hydrocarbons and N₂. Use the actual captured atmospheric composition and retained constituent masses; do not assume a fixed methane-only cargo or a guaranteed nitrogen fraction.
+- Downstream separation, processing, storage, and destination use of the hydrocarbon mixture must be determined from the actual cargo and available equipment. No specific Titan-derived lunar fuel recipe is established here.
+
+#### Concurrency and logistics
+
+Venus Mk2 and Titan Mk3 are separate later vehicle programs. Their work may overlap with ongoing Luna production, lava-tube development, transport, and depot construction when actual dependencies and available resources permit. Their existence does not delay or gate the first human mission.
+
+The fixed strategic orbital milestones remain L1 Depot first, an identical near-LEO Depot second, and L1 shipyards third. The exact mission dates, harvest rates, payloads, storage capacities, and economics remain open for code- and data-grounded analysis.
 
 ## 2. Surface ISRU: Extraction, Buffering, and Separation
 
@@ -176,13 +181,20 @@ The exact tank types, pressure limits, capacities, thermal behavior, transfer ra
 
 The older lunar flow identifies depleted or oxide-rich regolith as a potential feedstock for printed shells, beams, panels, construction fill, and other structural products. This is consistent with the current ISRU design direction that depleted regolith is a useful material stream rather than automatically waste. Actual acceptance depends on composition, processing, and the target fabrication blueprint.
 
-### PSR water-ice mining for lunar hydrogen supply (DIRECTION)
+### PSR water-ice mining and water-derived hydrogen supply (OWNER-CONFIRMED DIRECTION — 2026-12-04)
 
-The initial Luna buildout was pivoted toward **permanently shadowed region (PSR) water-ice mining** after the early Titan atmospheric-harvesting plan proved unsuitable for the HLT Mk1. Mk1's cryogenic boiloff over the long Titan-to-inner-System mission made that return route impractical with the initial craft. Rather than make early Luna operations depend on that mission, the near-term plan is to establish a local PSR ice-mining path to supply Luna's **H₂ needs**.
+PSR ice mining begins with the first human mission to Luna. It is not a robotic precursor activity and is not deferred until after a Venus return. The first crew mission must include the mining equipment and supporting systems needed to begin extraction on arrival. Precursor missions can deliver and commission enabling infrastructure such as power, access, communications, landing/handling equipment, storage, and construction capability.
 
-This water-ice resource path is distinct from the TEU/PVE regolith-processing chain described above; it is not another name for that chain and should not be forced into its unresolved processing order. The intended resource is PSR water ice, with hydrogen recovered for Luna's industrial and fuel requirements. The detailed mining equipment, water handling and separation steps, production rates, storage, transport from PSR sites, and exact integration with the lunar fuel loop remain OPEN pending reconciliation with current unit data and blueprints.
+The extracted water is processed and electrolyzed to provide the planned H₂ and O₂ supply. This water-derived H₂ is the basis for later lunar hydrolox production and for Sabatier methane synthesis after Venus CO₂ deliveries from HLT Mk2 become available. Local oxygen from regolith/oxide processing remains a separate complementary pathway; do not merge the two sources or double-count their outputs.
 
-The fuel-loop rationale is specifically to combine this water-derived H₂ with CO₂ available to Luna, enabling local methane production for HLT engine propellant. This lunar production path is distinct from the Titan mission's proposed simple onboard gas separator, which would recover methane/ethane from Titan's atmosphere; the Titan craft would carry additional O₂ because the separator does not supply the matching oxidizer. When CH₄ is Earth-imported for the initial test profile, PSR water-ice mining is not on the early critical path solely to feed methane synthesis; it remains a later option for local water/H₂/fuel independence and possible methane synthesis from local components. This should be evaluated through simulation rather than treated as an established production requirement.
+The mission and implementation review must establish:
+- PSR site access, mining equipment, power, thermal conditions, transport from the mining site, and safe handling.
+- Water extraction, purification/processing, electrolysis, gas conditioning, and H₂/O₂ storage.
+- Cryogenic liquefaction, insulation, boil-off/loss management, transfer, and reserve capacity for hydrolox.
+- The actual water, hydrogen, and oxygen mass balances, including water consumption and recycling.
+- Which equipment must be imported and which supporting structures or components can be manufactured from local lunar materials.
+
+The older proposal to defer PSR mining until after a Venus harvester return is superseded. Exact production rates, equipment counts, reserve targets, and commissioning schedules remain open until verified against current blueprints, operational data, materials, and code.
 
 ## 3. Planetary Umbilical Hub: Routing Concept
 
@@ -243,9 +255,17 @@ These decisions are part of the Luna Rake benchmark and the subsequent AI Manage
 
 ## 6. Luna-to-Orbit Dependency
 
-The established Sol bootstrap begins with the Luna foothold and then builds the Earth–Moon L1 depot. Luna's industrial output and Earth-imported high-tech components support the L1 build. The next planned logistics node is a separate near-LEO depot, followed by the larger station and shipyard infrastructure as their dependencies are satisfied.
+Luna's industrial and orbital logistics buildout has a fixed major-milestone order:
 
-The older Luna base profile contains a more prescriptive sequence in which an L1 shipyard follows immediately after the L1 depot and HLT craft are used for particular construction and skimmer roles. That sequence is not adopted as a current requirement. The active bootstrap ordering and current craft roles take precedence.
+1. **Earth–Moon L1 Depot:** first depot, built using Luna-produced bulk materials and propellant together with specialized/high-technology components imported from Earth.
+2. **Near-LEO Depot:** second depot, built to an identical design to the L1 Depot and serving the Earth-side launch/refueling/staging role.
+3. **L1 shipyards:** built after both depot milestones and supported by the established logistics network.
+
+The L1 Depot is not followed immediately by shipyards; the identical near-LEO Depot is the second required milestone. This order does not require all contributing activities to run serially. Lunar production, lava-tube development, transport construction, depot component manufacture, Earth resupply, and other workstreams may proceed concurrently whenever their real dependencies permit.
+
+The planned Luna-built transport uses hydrolox and mass-driver infrastructure to deliver Luna-produced materials toward L1. This reduces imported methane consumption for lunar bulk-material movement. The exact division of roles between mass drivers and hydrolox-powered vehicles, along with payload, throughput, receiving, storage, and turnaround, remains an engineering task. Do not assign this role to HLT Mk1.
+
+
 
 ## 7. Historical Claims Not Adopted as Current Requirements
 
