@@ -250,3 +250,14 @@ If this optional path is selected for future implementation, this page—not the
 That future translation must preserve the strategic intent while allowing the AI Manager to choose among viable options. It must not turn this preferred Mars vision into a mandatory outcome for every system or every NPC development run.
 
 Until that work is explicitly started, this remains a maintained design reference only. No `missions_v2` tasks, mission profiles, blueprints, application code, or runtime behavior are created or implied by this document.
+
+
+## Owner-confirmed Mars transport and buildout options (2026-12-04)
+
+Conventional tugs can move suitable smaller asteroids from the belt up to a size/mass limit that remains to be defined. They cannot move Phobos or Deimos. Their Mars uses may include assisting with moon/orbital infrastructure buildout or bringing suitable asteroids into the system for conversion. These are candidate strategies, not mandatory steps for every Mars development path.
+
+Cyclers are reusable transportation vehicles, not permanent stations. They can deliver mining and construction equipment and temporarily stage near Phobos or Deimos while mining operations are established. A temporary cycler foothold may support the transition to dedicated facilities, but it does not replace permanent infrastructure.
+
+Atlas is the much larger Moon Mover, intended to reposition bodies beyond conventional tug capability, with Phobos and Deimos as intended applications. Atlas remains under design; its final architecture, performance, body-mass limits, mission plan, and whether either moon should actually be repositioned remain open. Existing Atlas target-installed propulsion concepts are exploratory engineering options, not a finalized vehicle specification.
+
+The AI Manager should eventually compare Mars options—including in-place moon development, tug-delivered asteroid conversion, imported stations, and Atlas-enabled large-body work—against local conditions, resource availability, costs, logistics, and development goals. Sol Mars is a test environment for strategies, not a fixed template to apply to every procedurally generated world.
