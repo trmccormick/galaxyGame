@@ -199,3 +199,17 @@ Transport is explicitly dynamic: operational depots, refueling, local propellant
 **Implementation gaps:** `TransportCostService` has route/category pricing scaffolding, but its inspected in-situ refueling check is a stub and full live-infrastructure integration into EAP is unverified. Market models, NPC price calculation, trade execution, and price history exist, but autonomous NPC-to-NPC trading, complete buy-side matching, and end-to-end AI Manager market/procurement integration remain incomplete or unverified. See [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md), [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md), and [Needs Review](NEEDS_REVIEW.md).
 
 **Settlement economy intent (2026-11-30):** The initial settlement must bootstrap and operate without players, using authorized Virtual Ledger funding for bootstrap imports only. Ongoing buy orders and player missions/contracts require available GCC to honor payouts; the settlement needs economic inflows to fund imports and player purchases. Local production, reserves, NPC suppliers, and imports protect against unreasonable player pricing, while emergency purchases remain possible when critical needs cannot wait. Debt and financial condition shape discretionary expansion and services, not essential survival or maintenance. These are connected design constraints; reserve levels, debt thresholds, funding details, and pricing/procurement formulas remain open options. See [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md), [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md), and [Needs Review](NEEDS_REVIEW.md).
+
+
+## 2026-12-04 — Luna mission and fuel progression
+
+The current owner-confirmed direction is recorded in [Lunar ISRU and Remote Gas Operations](technical/lunar_isru_and_remote_gas_operations.md) and linked logistics/precursor pages:
+
+- Robotic precursors prepare Luna for human habitation; PSR ice mining begins with the first human mission.
+- Early N₂ and CH₄ are imported from Earth. PSR water processing/electrolysis is the planned H₂/O₂ source for later hydrolox production.
+- Hydrolox and mass-driver infrastructure support Luna-built material transport toward L1; the exact vehicle/mass-driver split and production capacities remain open.
+- HLT Mk2 later harvests Venus CO₂ and some supplemental N₂ for lunar methane production. HLT Mk3 later harvests Titan hydrocarbons and N₂.
+- Robotic lava-tube work and other industrial/settlement work continue concurrently where dependencies permit.
+- Orbital milestone order: L1 Depot, an identical near-LEO Depot, then L1 shipyards.
+
+**Current reconciliation gap:** missions_v2 profile/task JSON and the existing precursor Rake validation still encode early Venus/Titan deliveries. The existing Rake inventory also includes older stubbed/hardcoded ISRU simulations. These are documented in [Needs Review](NEEDS_REVIEW.md); application JSON and Rake code have not been changed.
