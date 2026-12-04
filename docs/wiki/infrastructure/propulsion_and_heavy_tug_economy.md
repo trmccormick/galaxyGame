@@ -3,7 +3,7 @@
 > **Code Alignment Status:** `DESIGN INTENT`  
 > *Last Audited:* 2026-11-12  
 > *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
-> *Owner clarification updated:* 2026-11-28. The Asteroid Relocation Tug remains the smaller-object relocation craft; the surviving design does not substantiate whole-moon relocation of Phobos or Deimos, although that was part of its original mission intent. Atlas is the working whole-moon relocation seed platform. Atlas establishes construction capability to build propulsion engines directly into and integrate them with the target moon; the moon itself becomes the long-duration propulsion platform. This is not a Tug surface-propulsion mode. Engine architecture and performance remain OPEN. Code implementation remains pending or unverified as of the audit baseline.
+> *Owner clarification updated:* 2026-12-04. Conventional tugs move suitable smaller asteroids within a still-undefined size limit and cannot move Phobos or Deimos. Atlas is the much larger Moon Mover, intended to move bodies beyond tug capability, with Phobos and Deimos as intended applications. Atlas remains under design; target-installed propulsion is an exploratory concept, not a finalized architecture. Code implementation remains pending or unverified as of the audit baseline.
 
 This page consolidates all still-valid material about propulsion classes (HLT tiers, tug technology progression) and the heavy-tug economy that operates across the pre-player pipeline, station construction pipeline, Sol system reference, and related pages. It covers what is stated in live wiki sources; gaps are marked **OPEN**.
 
@@ -123,7 +123,7 @@ This is an **exploration and design path**, not a finalized Mk specification or 
 
 ### Depot-first refueling and the initial Mk2 deployment (PROPOSAL — 2026-11-28)
 
-The later Venus and Titan harvesting missions depend on the orbital depot network being operational and stocked before their deployment. The depots are intended to refuel spacecraft launched from Earth so that craft do not need to carry their entire departure propellant load from Earth's surface. In particular, lunar-produced LOX can be transferred through the depot network and loaded into outbound craft before they begin their interplanetary departure.
+The Titan harvesting program is a later deployment that benefits from the orbital depot network being operational and stocked. HLT Mk2 Venus harvesting is different: it arrives sometime after habitation and the start of PSR mining, while Luna buildup continues, and should be available before or during L1 Depot construction to enable full-scale lunar methane production and local HLT refuelling. The depot network supports later refuelling and logistics; its complete construction is not a prerequisite for beginning Venus harvesting.
 
 The HLT is built and initially fueled on Earth. On its outbound trip, the initial HLT Mk2 Venus deployment may use otherwise mostly empty **multi-use tank capacity to carry additional methane cargo from Earth to the LEO Depot**. At LEO, it transfers that methane cargo into depot storage; it does **not** load that cargo from the depot. The craft then takes on **Luna-supplied LOX** from the depot network before departing for Venus. The methane cargo is separate from the Mk2's own initially loaded mission propellant. This is a way to use spare capacity on an already-required Earth launch, not a replacement for the early dedicated Mk1 tanker operation.
 
@@ -342,3 +342,25 @@ Phase 4: Belt Expansion & Asteroid Repositioning
 ---
 
 *Created 2026-11-11 as a dedicated home for propulsion classes and heavy-tug economy. Harvested from live wiki pages and one frozen architecture doc. No numbers invented — all gaps marked OPEN.*
+
+
+## Owner-confirmed vehicle roles and industrial sequence (2026-12-04)
+
+### HLT marks and harvesting sequence
+
+- **HLT Prototype:** Experimental demonstration vehicle for the prototype launch; it is not HLT Mk1.
+- **HLT Mk1:** Operational vehicle used during the Luna buildup precursor missions. It is not the Venus or Titan harvesting rework.
+- **HLT Mk2:** Later Venus-harvesting capability, introduced sometime after the Luna base is inhabited and PSR ice mining has begun. Luna buildup continues in parallel. Venus CO₂ is delivered to Luna for Sabatier methane production using PSR-derived hydrogen; this enables full-scale lunar methane production and local HLT refuelling. It should be available before or during L1 Depot construction, before full-scale methane production.
+- **HLT Mk3:** Later Earth-led Titan-harvesting program. Its intended supply chain uses multiple remote harvesters to provide N₂ and hydrocarbons for Luna expansion, L1 shipyards, and new ships. It proceeds in parallel with Luna's shift to L1 shipyard construction after the depots are operational and methane production is ramping up. Exact deployment timing, harvester count, and throughput remain open.
+
+The L1 Depot is built first, the identical near-LEO Depot second, and L1 shipyards third. The depots and lunar methane production are intended to reduce Earth-export costs. Earth exports continue to fill deficits at a cost; local production and remote harvesting reduce dependence rather than making imports impossible.
+
+### Cycler, Tug, and Atlas distinctions
+
+Cyclers are reusable transportation vehicles for recurring routes. They are never intended as permanent infrastructure. Early in a buildout, a cycler can deliver equipment and sometimes provide temporary staging or a foothold—for example, parking near Phobos or Deimos while mining operations are established. A temporary staging use does not reclassify a cycler as a station.
+
+Conventional tugs can relocate suitable smaller asteroids, including asteroid-belt bodies, up to a size/mass limit that has not yet been established. They cannot move Phobos or Deimos. For Mars, tugs may assist moon/infrastructure buildout or bring suitable asteroids in for conversion.
+
+Atlas is the vehicle's name; Moon Mover describes its intended role. It is much larger than cyclers and conventional tugs and is intended to move large bodies beyond tug capability, with Phobos and Deimos as planned example applications. Atlas remains in design; do not treat its propulsion architecture, performance, limits, build requirements, or deployment window as finalized. Earlier Atlas target-installed propulsion concepts remain candidate engineering approaches, not a settled specification.
+
+After both depots are operational and methane production is ramping up, Luna's primary focus shifts to L1 shipyards while Earth develops HLT Mk3/Titan harvesting. After shipyards are complete, the production focus shifts to cyclers and tugs, with Atlas as a later large-body capability.
