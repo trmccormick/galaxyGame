@@ -58,11 +58,11 @@ Earth's gravity well creates the primary launch bottleneck. Early outbound craft
 | Attribute | Value |
 |---|---|
 | **Type** | Natural satellite of Earth |
-| **Role in logistics loop** | Primary ISRU hub: structural silicates, metals, PSR water ice; early manufacturing and refining; Venus-Luna chemical feedback loop partner |
+| **Role in logistics loop** | Primary ISRU hub: structural silicates, metals, PSR water ice; early manufacturing and refining; later Venus-Luna methane-production partner |
 | **Key assets** | Permanently Shadowed Regions (PSRs) with water ice; regolith oxygen production; lava tube habitat sites |
-| **Deficits** | Lacks carbon and nitrogen — requires Venusian skimming to close the Sabatier fuel loop |
+| **Deficits** | Limited local carbon and nitrogen; early N₂ and CH₄ are imported from Earth. Later Venus Mk2 harvesting supplies CO₂ and some supplemental N₂; Titan Mk3 later supplies hydrocarbons and N₂ |
 
-Luna is the first foothold location. The Venus-Luna chemical feedback loop is foundational: Luna provides structural silicates, metals, and H₂O from PSRs; Venusian atmospheric skimming provides CO₂ and N₂; the Sabatier reaction (CO₂ + 4H₂ → CH₄ + 2H₂O) synthesizes Methalox propellant for the HLT fleet.
+Luna is the first foothold location. Robotic precursor missions prepare a human-habitable base using Earth-imported initial N₂ and CH₄. PSR ice mining begins with the first human mission and supplies water for H₂/O₂ production. Later HLT Mk2 Venus harvesting delivers CO₂ for Sabatier methane production using PSR-derived H₂ and some supplemental N₂; later HLT Mk3 Titan harvesting delivers hydrocarbons and N₂. These later harvesting programs do not gate the first crew.
 
 ### Venus
 
