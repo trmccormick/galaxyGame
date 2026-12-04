@@ -6,7 +6,7 @@
 
 > **Code Alignment Status:** `DESIGN INTENT`  
 > *Last Audited:* 2026-11-11  
-> *Audit Summary:* Corrected Venus methane production claim (Venus provides CO₂ feedstock; CH₄ synthesized on Luna via Sabatier). Updated the Phobos/Deimos relocation direction on 2026-11-28: Atlas is the working seed/construction platform that builds propulsion engines directly into and integrates them with the target moon; the moon becomes the long-duration propulsion platform. The surviving Tug design does not substantiate whole-moon relocation. Fixed three broken wiki links to resolve to docs/ paths. Preserved all other content as consistent with established design intent.
+> *Audit Summary:* Corrected Venus methane production claim (Venus provides CO₂ feedstock; CH₄ synthesized on Luna via Sabatier). Updated 2026-12-04 vehicle roles: HLT Mk1 supports Luna precursor missions; HLT Mk2 is the later Venus harvesting rework; HLT Mk3 is the later Titan program. Conventional tugs move smaller asteroids but not Phobos/Deimos; Atlas is the larger Moon Mover and remains under design. Fixed three broken wiki links to resolve to docs/ paths.
 
 This page is a concrete reference for the **Sol system** as it exists in Galaxy Game — bodies, roles, infrastructure milestones, and wormhole context. It is **not** the procedural template (that lives on [Celestial Systems Template](celestial_systems.md)); use that page to create per-system docs for procedurally generated systems.
 
@@ -94,7 +94,7 @@ One optional, owner-preferred long-term Mars path is for the actual Sol planet t
 | **Role in logistics loop** | Raw material extraction: Ceres for water-ice and hydration-salts; 16 Psyche for nickel-iron ore; broader belt for structural materials |
 | **Key infrastructure** | Belt capture barges; heavy tug operations (Phase 4); asteroid relocation tugs |
 
-The Main Belt is the system's raw material source. Heavy tugs manufactured at L1 deploy to the belt for asteroid capture and relocation within their class capabilities; the Mk1 can move suitable smaller asteroids, including a potential belt-asteroid station shell for Venus, but cannot relocate Phobos or Deimos as whole moons. Whole-moon relocation is assigned to the Atlas seed/construction concept: Atlas prepares the target and establishes propulsion engines and supporting infrastructure integrated directly into the moon, which then performs the long-duration relocation burn. The Asteroid Relocation Tug and Atlas are distinct platforms with distinct mission scales; the Tug's later marks are not assumed to inherit Atlas's moon-relocation role. The Atlas engine architecture and performance remain OPEN.
+The Main Belt is the system's raw material source. Heavy tugs manufactured at L1 deploy to the belt for asteroid capture and relocation within their class capabilities; conventional tugs can move suitable smaller asteroids up to a size limit still to be defined, including potential feedstock for Venus orbital construction, but cannot relocate Phobos or Deimos. Atlas is the much larger Moon Mover intended to move bodies beyond tug capability, with Phobos and Deimos as intended applications. Atlas remains under design; its final architecture and performance are open.
 
 ### Titan (moon of Saturn)
 
@@ -284,3 +284,10 @@ Where a valid current position is not available, use the best available orbital 
 Known Sol data always takes precedence over random initialization. Every derived or generated fallback records its method, source inputs, epoch, and random seed so the starting snapshot can be reproduced. The common StarSim policy and provenance requirements are defined in [StarSim architecture](../design/starsim_and_protection_classes.md).
 
 This is initialization intent, not a claim that the current StarSim importer computes ephemerides or that runtime position advancement is implemented.
+
+
+## Owner-confirmed Sol industrial and vehicle progression (2026-12-04)
+
+The early human-exodus foundation is constrained: Luna habitation and industrial buildup, the L1 Depot, an identical near-LEO Depot, and then L1 shipyards. PSR mining begins with the first human mission. After habitation and the start of PSR mining, HLT Mk2 Venus harvesting arrives while Luna buildup continues; Venus CO₂ supports full-scale lunar methane production and HLT refuelling before or during L1 Depot construction. The depots and lunar methane production reduce Earth-export and cislunar logistics costs, while Earth exports continue to fill deficits at a cost.
+
+After both depots are operational and methane production is ramping up, Luna's primary infrastructure focus shifts to L1 shipyards while Earth develops HLT Mk3 and multiple Titan remote harvesters in parallel. After the shipyards are complete, production focus shifts to cyclers and tugs. Cyclers are reusable transport, not permanent stations, but may temporarily stage early operations. Tugs move smaller asteroids within an open size limit; Atlas is the much larger Moon Mover intended for bodies beyond tug capability, including possible Phobos and Deimos repositioning. Atlas remains under design.
