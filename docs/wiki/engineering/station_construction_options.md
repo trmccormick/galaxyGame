@@ -188,10 +188,10 @@ Venus industrial development does not depend on surface mines, surface factories
 
 | Craft | Role in construction options |
 |-------|------------------------------|
-| **Cycler** | Interplanetary delivery; mobile construction base; various drives (not slag-only). Configs (e.g. Mars Constructor) carry mining/construction gear and can transfer units to depot/station. |
+| **Cycler** | Reusable interplanetary delivery vehicle; may temporarily carry/stage mining or construction gear and transfer units to a depot/station. It is not a permanent station. |
 | **HLT / Mk-I support craft** | Move equipment from cycler to surface or small body; **in-place work only** — does not reposition Phobos/Deimos-class bodies. |
 | **Asteroid relocation tug** | Capture and relocate suitable bodies within its class limits; Mk1 can move smaller asteroids but not Phobos/Deimos. Its own slag engines can use hollowing waste as reaction mass; hybrid propulsion is possible. Later marks may expand relocation capability. |
-| **Atlas Moon Mover** | Prepares the target moon and establishes engines and supporting infrastructure built directly into/integrated with the moon; the moon performs the long-duration relocation burn. |
+| **Atlas Moon Mover** | Much larger vehicle intended to move bodies beyond tug capability, with Phobos and Deimos as intended applications; architecture remains under design. |
 | **Depot / station** | Permanent nodes; receive transferred gear; depot especially important for cycler refueling once seeded. |
 
 ---
