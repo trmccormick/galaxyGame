@@ -64,6 +64,16 @@ The industrial expansion loop is a central gameplay purpose: extract resources, 
 
 For equipment generations such as Mk1 and Mk2, use the same underlying data model while changing relevant values and capabilities. Improvements may include efficiency, throughput, mass, reliability, maintenance, or manufacturing cost. Do not assume every metric improves automatically; research and justify the differences.
 
+### 1.3 Inventory items, capacity, and aggregate assemblies
+
+Prefer the existing inventory and lookup services over special-purpose storage or component systems. Materials, gases, fuels, parts, and finished products are inventory items. A tank or other container is equipment that defines capacity and any relevant compatibility/operating limits; the contents are still ordinary inventory items. Capacity checks determine whether an item/quantity can be stored. Do not build a separate inventory simulation for each tank type or stored substance.
+
+Use individual item records where the game's economy, ownership, manufacturing, purchase, transport, or installation requires an actual item. Use aggregate quantities where repeated elements only matter collectively. For example, a solar-shade swarm may record `CNT Panel Mk1: 1,000`; panel metadata plus quantity determines aggregate shading. A worldhouse may use estimated panel and I-beam counts for construction, then track aggregate damaged and replacement quantities. The model need not identify which particular panel or beam failed. Calculate collective performance, material requirements, repair inventory, and estimated repair time from type metadata, counts, condition, labor, and available supplies.
+
+The aggregate entity (such as the swarm or worldhouse) owns the relevant counts and state. Do not create thousands of individual live units or bespoke per-element simulations unless a specific gameplay feature requires individual identity. Keep the estimate credible and internally consistent, but do not mistake it for a detailed structural or physical engineering model.
+
+Variant operational data may provide a recommended NPC or player starting fit. This is a configuration recommendation, not free equipment and not a fixed loadout. Each component remains an inventory item that must be purchased or manufactured, transported to the assembly location, and installed through the existing build/assembly path. Reuse existing blueprint, variant, operational-data, and lookup-service conventions rather than introducing a parallel craft configuration architecture.
+
 ---
 
 ## 2. Unit Hierarchy & Model Contract
