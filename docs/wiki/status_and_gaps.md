@@ -13,6 +13,9 @@ This page is not a complete bug list. Prefer code, specs, and the topic pages li
 | Area | Posture |
 |------|---------|
 | [Unit & Manufacturing blueprints](engineering/unit_and_manufacturing_blueprints.md) | DESIGN INTENT ONLY — canonical entry for crafted equipment JSON schemas, build pipelines, and operational data roles |
+| [Material Data and Reference Pricing](engineering/material_data_and_pricing.md) | DESIGN INTENT — canonical material template, provenance, and reference-price conventions; current material records still need content review |
+| [HLT Prototype Demonstration](engineering/hlt_prototype_demonstration.md) | DESIGN INTENT — prototype-only scope and data-first preparation; no implementation validation claimed |
+| [Small Satellite Platforms](engineering/small_satellite_platforms.md) | DESIGN INTENT — new reusable small Mk1 platform role; specifications and runtime capabilities remain to be reviewed |
 | [AI Manager Logic](logistics/ai_manager_logic.md) | CANONICAL FRONT DOOR — single entry for AI priority loops, ACM boundaries, and system behavior; deep specs linked out to `docs/architecture/ai_manager/` (frozen docs) |
 | [Wiki Home](README.md) | Live front door (Player / Development / Technical); navigation by category table added 2026-10-28 |
 | Topic pages under `docs/wiki/` | Intent and options; many still need verify-against-code |
