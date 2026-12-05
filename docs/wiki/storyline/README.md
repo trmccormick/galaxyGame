@@ -24,7 +24,7 @@ The older `docs/storyline/` directory is a frozen source archive. It contains us
 
 ## Frozen source archive
 
-The source material remains under `docs/storyline/`. Its useful themes include the pre-player Sol buildup, AI Manager learning, Eden's development, the Snap, Consortium formation, TerraGen's terraforming role, and the longer-term wormhole network. Old implementation phase mappings, exact maturity thresholds, Brown Dwarf hub assumptions, forced controlled-Snap sequences, and fixed multi-wormhole outcomes are not adopted as current canon merely because they appear in those files.
+The source material remains under `docs/storyline/`. Its useful themes include the pre-player Sol buildup, AI Manager learning, Eden's development, the Snap, Consortium formation, TerraGen's terraforming role, and the longer-term wormhole network. Old implementation phase mappings, exact maturity thresholds, Brown Dwarf hub assumptions, forced controlled-Snap sequences, fixed multi-wormhole outcomes, and specific System B candidate rankings/identifiers are not adopted as current canon merely because they appear in those files. The old Mars deployment pattern also assumes Phobos/Deimos-scale asteroid capture by ordinary tugs; current tug/Atlas guidance supersedes that premise.
 
 Related live technical and player pages:
 - [Eden disconnect and emergent history](../player/eden_disconnect_and_emergent_history.md)
