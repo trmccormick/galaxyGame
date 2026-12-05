@@ -29,6 +29,19 @@ This page is the canonical wiki entry for unit composition, facility manufacturi
 
 **Rule:** Anything that produces matter, energy flow, or build state - *not* celestial/planetary initialization - lives under this engineering scope. If it describes an item that appears in the crafting catalog (materials, intermediate parts, finished units), it is a blueprint data role and belongs here.
 
+### 1.1 From game intent to a defensible equipment-data design
+
+Use the following evidence layers when turning a mission or game requirement into equipment data:
+
+- **Rake tasks and mission descriptions** express the intended game outcome and the behavior a test should validate. They are requirements to investigate, not automatically settled hardware specifications, JSON field requirements, or implementation contracts. A Rake test can show what the current code does; its description alone does not prove that the desired capability exists.
+- **Current code** establishes what is implemented and what behavior the application actually consumes. It may be incomplete or inconsistent with owner intent; report that gap rather than treating current behavior as the desired design.
+- **JSON templates** establish the data structure, field conventions, and expected shape. They do not supply the engineering design or justify invented values.
+- **Existing JSON records and examples** show current practice, not guaranteed correctness. Check them against templates, consuming code, related records, and tests; preserve and report inconsistencies.
+- **The active wiki** records established design intent, architecture, and open options. When it conflicts with code, distinguish a stale implementation note from a possible design change and record the discrepancy for owner review.
+- **Blueprints** describe the proposed or selected equipment/platform design, its composition, and build requirements. **Operational data** describes the operating characteristics and configuration that the application consumes. Neither should be filled in merely to make a task appear complete.
+
+Recommended workflow: interpret the mission/task intent; locate the relevant Rake task and test path; inspect the actual code path; inspect the applicable templates and existing JSON examples; map existing, incomplete, missing, and conflicting capabilities; research or calculate engineering values with traceable sources; then propose the blueprint and operational-data changes. Label findings as verified, owner-reported, proposed, or unresolved. Do not invent numbers, silently convert a proposal into an established design, or edit runtime code/data during a planning-only review.
+
 ---
 
 ## 2. Unit Hierarchy & Model Contract
