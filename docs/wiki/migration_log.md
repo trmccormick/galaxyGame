@@ -1,3 +1,11 @@
+### 2026-12-04 — Inventory reuse, aggregate assemblies, and prototype mission validation clarified
+
+Expanded [Unit & Manufacturing Blueprints](engineering/unit_and_manufacturing_blueprints.md) with the owner-confirmed simplification rules: fuels, gases, materials, parts, and finished products remain ordinary inventory items resolved through existing lookup services; tanks and other containers provide capacity/compatibility checks rather than separate per-substance storage simulations; repeated components in structures and swarms use aggregate type/count metadata rather than one live object per panel or beam. Added the recommended-fit distinction: variant operational data may provide an NPC/player starting configuration, but each component must still be purchased or manufactured, transported, and installed.
+
+Reinforced the same rules in the GalaxyGame draft-task guidance and the HLT Prototype task folder. Clarified that the prototype's existing equipment concepts should be tuned through current blueprints and operational data, then exercised by an integrated Rake mission harness that creates and tracks real persisted game entities through existing lookup/build/deployment and operating paths. The harness may run outside the normal player loop, but must use the same real records and state the running game uses. Its report demonstrates current behavior and exposes gaps; it does not certify that the design or implementation is correct.
+
+Documentation and draft-planning guidance only. No application code, Rake implementation, mission JSON, blueprints, operational data, or runtime behavior changed. Drafts remain unapproved for dispatch.
+
 ### 2026-12-04 — Align related AI Manager, Sol reference, and station-construction guidance
 
 Extended the Luna resource-plan reconciliation into [AI Manager](services/ai_manager.md), [Sol System Reference](astronomy/sol_system_reference.md), [Pre-Player Era Logistics & Station Construction Pipeline](infrastructure/pre_player_era_logistics_station_construction_pipeline.md), [Propulsion & Heavy-Tug Economy](infrastructure/propulsion_and_heavy_tug_economy.md), [Venus Industrial Development Options](engineering/venus_industrial_development_options.md), and [Terraforming Options](infrastructure/terraforming_options.md).
