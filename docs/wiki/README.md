@@ -115,6 +115,9 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [Interstellar communications](engineering/interstellar_communications.md) | Light-speed EM plus store-and-forward relays and physical carriers; portals and wormholes shorten carrier routes, not signal travel time. **Resolved:** historical FTL-communications discrepancy documented. |
 | [Game time and simulation loop](engineering/game_time_and_simulation_loop.md) | Proposed shared game clock, simulation advancement flow, pause/speed behavior, and code gaps |
 | [Unit & Manufacturing blueprints](engineering/unit_and_manufacturing_blueprints.md) | Canonical wiki entry for crafted equipment JSON schemas, build pipelines, and operational data roles (design intent only) |
+| [Material data and reference pricing](engineering/material_data_and_pricing.md) | Material template direction, provenance, reference-price hierarchy, and BOM mass consistency |
+| [HLT Prototype demonstration](engineering/hlt_prototype_demonstration.md) | Experimental HLT Prototype scope, data-first preparation, reuse, and mission-validation boundary |
+| [Small satellite platforms](engineering/small_satellite_platforms.md) | New reusable small Mk1 GCC-mining/communications platform and alternate fits |
 | [System B expansion protocol](engineering/02_system_b_expansion_protocol.md) | System B expansion protocol design |
 | [Terraforming options](infrastructure/terraforming_options.md) | Pressure-first protection path, refined Venus→Mars mass-driver pipeline, softer longer-horizon options |
 | [Propulsion classes & heavy-tug economy](infrastructure/propulsion_and_heavy_tug_economy.md) | HLT Mk tiers, tug propulsion progression (nuclear → fusion → continuous fusion), slag propellant economy, L1 staging, tug ↔ cycler/mass-driver relationships; OPEN gap list |
