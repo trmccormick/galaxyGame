@@ -219,6 +219,16 @@ This proposed pattern uses natural wormholes as temporary discovery and construc
 
 The AI Manager may still choose to harvest, stabilize, or continue using a natural connection rather than immediately integrate every discovered system. This is a strategic expansion pattern, not a rule that every shift reveals a prize system or every survey results in AWS construction. Do not conflate a deliberate Hammer Protocol shift with an uncontrolled snap.
 
+**POST-SNAP PARALLEL TEST PROGRAM — OWNER-CONFIRMED DIRECTION, 2026-12-05**
+
+Hammer Protocol research proceeds in parallel with the early AWS research and expansion program. System B is a useful first experimental environment because the displaced natural wormhole already provides an active connection and observers on the far side can report what happens during and after a controlled shift.
+
+The experiment should establish a monitored baseline for both natural apertures, including counterbalance, instability, mass throughput, EM ejection, captured/returned EM, and stabilization state. Researchers then test whether the Kinetic Hammer can deliberately shift the natural connection and compare observations from Sol and System B. This is intended to learn how to control a shift; it is not the same event as the uncontrolled historical Snap.
+
+A deliberate shift can change System B's connection and infrastructure requirements. After a shift, System B may need a new AWS connection to maintain its route to Sol, or its existing AWS may need to be moved/reassigned to a suitable natural-wormhole position. The appropriate response depends on the resulting aperture location, counterbalance geometry, and desired network topology. These are alternative operational possibilities, not a settled construction rule.
+
+The early post-Snap research also investigates EM capture and reinjection, rift surveying, and stabilization. Observations that stabilization satellites reduce EM expulsion at both the Sol and System B natural apertures are evidence to compare against the counterbalance hypothesis; they do not alone prove that counterbalance is the sole cause of Sol's relative stability. System B's greater EM generation and poorer counterbalance are working observations for this storyline; exact values and physical relationships remain OPEN.
+
 ## 6. Known and unknown systems
 
 A system discovered through an open natural wormhole and surveyed under the Hammer Protocol is known to the operators and has a harvestable EM field under the current design.
