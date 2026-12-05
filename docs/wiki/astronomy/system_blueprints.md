@@ -94,6 +94,20 @@ These routes are options, not mandatory categories or a fixed progression. A sys
 Compare the quality and implications of these alternatives rather than forcing a match or deciding in advance that the seed must remain unchanged. If no defensible correspondence exists, retain Eden / Aki Gaia as a valid generated system without a real-world anchor. This is a future validation and design exercise, not a requirement for the current API client tasks.
 
 
+### Eden real-star identification — bounded AI Manager search
+
+**OWNER-CONFIRMED STORYLINE / API USE — 2026-12-05; MATCHING IMPLEMENTATION OPEN**
+
+After the Snap, Eden's natural-wormhole aperture is gone; the displaced connection is in System B. Sol must identify Eden's real stellar location from historical observations and surviving system constraints before an independent AWS target can be selected. Knowing that Eden is in the Milky Way is not sufficient to determine its precise real-space location.
+
+The astronomy integrations support this investigation by comparing Eden's available stellar/system characteristics with real catalog records. Candidate quality and the number of usable candidates depend on the actual data available from the providers. Do not assume every candidate has complete stellar or planetary data, and do not treat missing catalog data as evidence that a star or planet does not exist.
+
+The AI Manager should keep the search deliberately bounded: select no more than **10 plausible real-star candidates** for a given Eden identification effort. The actual pool may be smaller when the available evidence is strong or sparse. Candidate selection and survey priority may be randomized within the evidence-supported pool, with match quality and data confidence used as weights. Randomization must not turn unsupported stars into plausible matches or exclude the eventual Eden match.
+
+The AI Manager catalogs candidates, ranks and dispatches survey missions, records observations, eliminates candidates that conflict with the evidence, and updates the remaining candidate confidence. Early surveys may fail to identify Eden; their results still refine the search. The game should guarantee eventual identification once the required research/survey milestones are met. The uncertainty is which candidate is confirmed and how the investigation unfolds, not whether the main storyline can reconnect Eden.
+
+Preserve observed catalog values, source identifiers, coordinate frame/epoch, uncertainties, and provenance separately from generated or simulated system content. A real-star association is a targeting/identity decision; it does not make procedurally generated planets or architecture observed facts. Exact candidate scoring, confidence thresholds, survey count, and guaranteed-progress mechanics remain OPEN. The candidate cap is a game-level search constraint, not a claim that only 10 real stars in the Milky Way could physically match.
+
 ### Main-game astronomical data integrations: SIMBAD and NASA Exoplanet Archive
 
 **OWNER-CONFIRMED DIRECTION — 2026-11-24**
