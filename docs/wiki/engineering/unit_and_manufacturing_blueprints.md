@@ -508,6 +508,12 @@ This is an owner-confirmed design principle, not a claim that every proposed com
 
 | Page | Relationship |
 |------|--------------|
+| [Material data and reference pricing](material_data_and_pricing.md) | Material definition provenance, reference pricing, and BOM mass consistency |
+| [HLT Prototype demonstration](hlt_prototype_demonstration.md) | Prototype-specific use of shared equipment, fit, inventory, and build conventions |
+| [Small satellite platforms](small_satellite_platforms.md) | Reusable satellite platform and installed-configuration direction |
+
+| Page | Relationship |
+|------|--------------|
 | [Station construction options](./station_construction_options.md) | Station-level assembly pipeline; consumes blueprints as input modules |
 | [System blueprints (astronomy)](../astronomy/system_blueprints.md) | StarSim initialization - distinct from constructible-unit schemas documented here |
 | [AI Manager logic](../logistics/ai_manager_logic.md) | AI scheduling consumes blueprint yields and dependency DAGs to drive production decisions |
