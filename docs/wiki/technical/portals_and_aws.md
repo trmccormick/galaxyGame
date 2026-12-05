@@ -11,72 +11,30 @@ This page is the wiki home for **intra-system portals**, **Wormhole Stations (WS
 
 ## Technology lineage, portal timing, and player-entry options
 
-**ESTABLISHED TECHNOLOGY LINEAGE — owner-confirmed design intent**
+**OWNER-CONFIRMED TECHNOLOGY LINEAGE — updated 2026-12-05**
 
 The historical Snap is caused by accumulated mass transfer through a natural wormhole without the required stabilization technology. It is an emergent event shaped by the AI Manager's system-development decisions and the wormhole model, not a planned research milestone. The Snap drives Sol corporations and the AI Manager to pursue wormhole research more aggressively.
 
-That post-Snap research develops full-scale artificial wormhole technology. It is used to open an artificial wormhole connection from Sol to the Eden system, reconnecting Sol with Eden's already-established settlements. In the original technology progression, intra-system portal technology was a later, miniaturized offshoot of full-scale artificial wormhole research. Portals are therefore derived from artificial wormhole technology, not an unrelated invention or a technology that predates the Snap.
+That research first develops full-scale artificial-wormhole technology. The initial work includes EM capture and reinjection, rift surveying, stabilization, and small experimental artificial openings. Full-scale AWS capability is then matured through the System B and Alpha Centauri projects before the final Sol AWS is dedicated to Eden reconnection. The WTC develops this technology and coordinates the inter-system artificial-wormhole network.
 
-The **Wormhole Transit Consortium (WTC)** develops the artificial wormhole technology and manages the inter-system wormhole network. Intra-system portals provide rapid movement within a solar system between bases equipped with portal endpoints; they do not replace the inter-system network's role. The Consortium's precise legal structure, ownership, and operating rules remain OPEN unless separately established.
+**Portal technology is a later, lower-powered offshoot.** Intra-system portals are derived from mature artificial-wormhole research through miniaturization and reduced operating requirements. They are not an independent invention and are deliberately delayed in the revised post-Snap storyline. Do not bring portal availability forward merely to solve early player mobility; any gameplay accommodation for player travel must be considered separately and must not rewrite the technology chronology.
 
-**PLAYER-GAMEPLAY ADJUSTMENT — portal availability moved earlier**
+**POST-SNAP AWS AND DESTINATION PROGRESSION — OWNER-CONFIRMED DIRECTION, 2026-12-05**
 
-The portal technology's player-facing availability was brought forward from its original later position for a gameplay reason, not because the owner preferred a different scientific or technological lineage. A practical issue emerged: once players establish multiple bases across a large universe, how can they travel between those bases quickly enough for the wider game to remain convenient and playable? Earlier portal access was identified as one possible solution. This is a gameplay accommodation to a mobility requirement; it does not rewrite the underlying research lineage or establish that portals would naturally be developed at that earlier point.
+1. **System B research and first full-scale AWS pair:** Sol studies the active natural Sol–System B connection, develops EM capture/reinjection and rift-survey technology, and deploys stabilization satellites at both natural apertures. A converted asteroid in Sol demonstrates a small, short-lived artificial rift toward System B. The first large-scale Sol AWS is then planned opposite Saturn, with a corresponding AWS installation in System B. The natural connection remains alongside the artificial connection.
+2. **Alpha Centauri:** The next major Sol AWS is planned opposite Neptune or Uranus to target Alpha Centauri, whose real stellar identity and location are known. An initial temporary rift carries stabilization satellites and survey craft. EM imported from Sol sustains it during survey. The team selects a better permanent destination, closes the initial rift, and reopens it with more precise targeting. A tug repositions a suitable asteroid at the destination and the asteroid is converted into the Alpha Centauri AWS.
+3. **Eden:** Historical observations and astronomy API/catalog matching are used to identify Eden's real stellar location. The AI Manager manages a bounded search of up to 10 plausible candidates, adjusted to the real data available, with survey results progressively narrowing the set. The final planned Sol AWS in this initial sequence is dedicated to Eden. The existing Eden reconnection sequence remains authoritative and is not replaced by the earlier System B or Alpha Centauri experiments.
+4. **Later fourth Sol AWS:** A fourth Sol AWS may be justified by a system discovered through survey missions or Hammer Protocol. This is an emergent AI Manager investment decision, not a predetermined destination. In the resulting scenario Sol has one natural connection and four artificial connections (five total).
 
-**PLAYER ENTRY, EDEN RECONNECTION, AND EDEN'S STATE — ALL TIMING/OUTCOME QUESTIONS OPEN**
+The three initial Sol AWS installations have distinct strategic purposes: System B research/connection (opposite Saturn), Alpha Centauri (opposite Neptune or Uranus), and Eden (final installation in this initial sequence). Destination-side AWS installations are separate from the Sol-side installation count. Exact construction designs, orbital placements, target tolerances, commissioning requirements, and dates remain OPEN.
 
-The original story concept connected the reopening of the Sol–Eden connection with the players' arrival. That remains an important narrative option, but the exact timing of reconnection relative to player entry was an open question in the prior design exploration; it is not a fixed event date or a locked prerequisite. The timing of the reconnection itself is also open.
+**PARALLEL KINETIC HAMMER / HAMMER PROTOCOL RESEARCH**
 
-Eden's condition at reconnection is likewise not a predetermined single outcome. The earlier exploration documented a range of possible regional and settlement outcomes (see [Eden Disconnect and Emergent History](../player/eden_disconnect_and_emergent_history.md)). What players encounter depends on the simulated history of the system and the AI Manager's decisions and actions there. The AI Manager's work does not have to leave Eden frozen in one assumed condition until the portal opens. Reconnection and subsequent expansion can change the system further; the AI Manager may continue to develop, support, reorganize, or otherwise act on Eden according to its priorities and the circumstances there. The resulting state is therefore emergent, not a fixed “unknown Eden” template.
+Hammer Protocol testing proceeds in parallel while System B has an active natural connection. System B monitoring can report the effects of a deliberate natural-wormhole shift from the far side. If the natural connection shifts, System B may need a new AWS connection, or its existing AWS may need to be moved/reassigned to a suitable natural-wormhole position. The choice depends on the resulting geometry and network requirements and is not yet an engineering specification. A controlled Hammer shift is distinct from the uncontrolled historical Snap.
 
-The portal can still be opened and expansion into Eden can still proceed. The unresolved questions are when that happens, how it relates to player entry, and what condition Eden has reached through the AI Manager's actions by then. Do not assume that delaying player entry necessarily delays reconnection by the same amount, or that Eden must remain unchanged until players arrive.
+**PLAYER ENTRY AND EDEN'S STATE — TIMING OPEN**
 
-**PLAYER MOBILITY IS A SEPARATE GAMEPLAY PRESSURE**
-
-The original portal technology progression placed intra-system portals later, as a miniaturized offshoot of full-scale artificial wormhole research. Their player-facing availability was brought forward because a separate gameplay issue emerged: once players establish multiple bases across a large universe, they need a practical way to travel quickly between them. That adjustment addresses mobility; it was not the reason for the Eden reconnection or a change to the intended scientific lineage.
-
-**OPEN DESIGN QUESTION — HOW SHOULD PLAYER ENTRY, RECONNECTION, AND SYSTEM DEVELOPMENT ALIGN?**
-
-Keep the previously explored alternatives available without treating them as a closed list or selecting one prematurely:
-
-- Players may arrive in connection with the Sol–Eden reopening, with the timing and Eden's then-current state emerging from the chosen simulation and AI Manager history.
-- Sol and other systems may develop further before player entry; Eden's reconnection need not be assumed to follow an identical delay.
-- Reconnection and player entry may be separated in time, allowing the AI Manager to continue operating and expanding within Eden before or after players arrive.
-- An intermediate or gradual entry model may be considered if it preserves the intended narrative role of Eden while addressing universe scale and mobility.
-
-No option is selected. The reconnection date, player-entry relationship, and Eden's condition at reconnection remain open. Portal availability is a related but distinct gameplay decision: it may be adjusted to solve player mobility regardless of which timing model is chosen. The AI Manager's actions in Eden are a major determinant of the system players eventually encounter. Keep the narrative, simulation, technology-lineage, and gameplay rationales distinct.
-
-
-## Candidate AWS destination-acquisition and network-expansion direction
-
-**CANDIDATE STORYLINE / RESEARCH DIRECTION — 2026-11-29; NOT A LOCKED SEQUENCE**
-
-The post-Snap breakthrough remains the development of full-scale artificial wormhole technology. The additional challenge is that being able to create and maintain an artificial connection does not automatically provide the information needed to select and independently target any desired destination. AWS development therefore has two related but distinct problems:
-
-- **Connection engineering:** create, open, stabilize, and maintain an artificial wormhole.
-- **Destination acquisition:** determine a target's real-space location with sufficient accuracy and confidence to establish an independent connection.
-
-A possible research and expansion progression is:
-
-1. **System B — first experimental AWS connection.** Use the known System B endpoint associated with the existing natural-wormhole topology to prove the artificial connection technology and its operating procedures. This demonstrates connection engineering without requiring Sol to solve arbitrary destination acquisition at the same time.
-2. **Alpha Centauri — independent nearby target.** A second connection to Alpha Centauri could test whether Sol can identify and target a separately known real stellar system rather than relying on an endpoint inherited from the natural-wormhole topology. The existing StarSim real-star identity and astrometry work provides a plausible data foundation.
-3. **Local Bubble and nearby-system expansion.** Additional nearby connections could validate and improve astronomical position resolution, system identification, destination selection, and the practical limits of AWS targeting.
-4. **Eden — eventual independent reconnection.** Existing data establishes that Eden is in the Milky Way. The natural Sol–System B connection also gives Sol a route to survey the Eden side and improve its positional knowledge. However, survey access and accumulated observations may still be insufficient for an independent Eden destination lock. A later, sufficiently accurate real-space solution could allow Sol to target Eden with AWS and reconnect to the established settlements.
-
-This is a candidate progression, not a required order of named destinations, a fixed set of intermediate systems, or a selected technology-tree unlock schedule. System B and Alpha Centauri are useful examples of different targeting problems; other suitable systems may serve the same research purpose. The Local Bubble is a nearby expansion context, not a boundary on the wider game universe.
-
-**Galaxy-scale scope:** StarSim, navigation, and AWS destination acquisition must not assume that all possible destinations are within the Milky Way. Milky Way systems are expected to provide the more familiar and common early destination pool. Other galaxies remain valid spatial and network destinations; Andromeda (M31), the nearest large neighboring galaxy, is an important example for future expansion. A system's galaxy membership and astronomical position are distinct from whether an AWS connection to it is technically achievable.
-
-**Natural access as a survey reference:** the open natural Sol–System B connection provides access to the far side and can support observation, surveying, and improved positional estimates. It does not guarantee that Sol possesses the precise coordinates, reference data, or targeting solution required to reproduce an independent connection to Eden. The degree to which natural-wormhole access improves the Eden lock, and what residual uncertainty remains, are OPEN.
-
-**Technology-tree implications:** retain full-scale AWS as the intended major breakthrough. Destination identification, astronomical mapping, target-solution quality, and operational connection capability may become separate research concerns or supporting capabilities. The additional targeting work can extend the post-Snap research and expansion history, while portal miniaturization remains a later offshoot of mature full-scale AWS technology. Do not copy the old frozen EM tree's numbered levels or treat this candidate progression as a finalized unlock chain.
-
-This direction also connects the storyline to [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md) and the [Player View Architecture](../ui/02_player_view_architecture.md): StarSim supplies sourced and generated spatial knowledge; AWS consumes an adequate destination solution; navigation presents physical geography separately from the wormhole network. The exact data contract, targeting tolerances, research dependencies, and timeline remain OPEN.
-
-Portals and AWS do not replace cyclers, freighters, or mass-driver bulk pipelines.
-
-> **Correction note:** An older frozen architecture document (`docs/architecture/logistics/navigation/INTRA_SYSTEM_PORTALS.md`, cited as plain text) says a portal pair needs a continuous supply of EM, and that its EM cost for a given mass must always exceed the cost of running a cycler. That is not the owner's model and is not carried here. The energy model below is the intent.
----
+The original story concept associated Eden reopening with player arrival, but reconnection timing and player-entry timing remain separate decisions. Do not infer that portals must open at the instant players enter, that player entry must wait for a particular Eden outcome, or that delaying player entry automatically delays reconnection. Eden's condition at reconnection remains emergent from the AI Manager's isolation-period and later actions. See [Eden Disconnect and Emergent History](../player/eden_disconnect_and_emergent_history.md).
 
 ## Two Distinct Technologies
 
