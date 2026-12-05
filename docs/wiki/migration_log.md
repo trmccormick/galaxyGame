@@ -1,3 +1,17 @@
+### 2026-12-05 — Material data, HLT Prototype, and small Mk1 satellite design guidance
+
+Created three focused canonical engineering pages:
+
+- [Material Data and Reference Pricing](engineering/material_data_and_pricing.md) records the v1.7 template direction, price provenance, 2024 baseline where possible, reference-price hierarchy, BOM mass checks, and the distinction between material reference cost and market/EAP price. It explicitly separates reported structural cleanup from unverified material content.
+- [HLT Prototype Demonstration](engineering/hlt_prototype_demonstration.md) records the experimental prototype's narrow demonstration scope, the data/fittings-first order, subsequent code review, reuse/tuning preference, and separation from operational HLT Mk1 and the full Luna precursor program.
+- [Small Satellite Platforms](engineering/small_satellite_platforms.md) records the new small Mk1 GCC-mining/communications platform, relay capability when deployed appropriately, reusable alternate fits, and the oversized generic satellite's deferral to Mk2. Unsupported platform specifications remain unset.
+
+Added navigation and cross-links from the engineering index, wiki home, and Unit & Manufacturing Blueprints page. The existing thermal-management page remains the authority for general thermal intent; asset-specific computer/radiator review remains in the focused work items, with no duplicate thermal review entry created.
+
+Documentation only. No code, Rake tasks, JSON materials, blueprints, operational data, or runtime behavior changed. Agent-task drafts remain unapproved and were not dispatched.
+
+---
+
 ### 2026-12-04 — Inventory reuse, aggregate assemblies, and prototype mission validation clarified
 
 Expanded [Unit & Manufacturing Blueprints](engineering/unit_and_manufacturing_blueprints.md) with the owner-confirmed simplification rules: fuels, gases, materials, parts, and finished products remain ordinary inventory items resolved through existing lookup services; tanks and other containers provide capacity/compatibility checks rather than separate per-substance storage simulations; repeated components in structures and swarms use aggregate type/count metadata rather than one live object per panel or beam. Added the recommended-fit distinction: variant operational data may provide an NPC/player starting configuration, but each component must still be purchased or manufactured, transported, and installed.
