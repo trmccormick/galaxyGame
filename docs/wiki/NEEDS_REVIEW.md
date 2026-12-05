@@ -210,3 +210,17 @@ The owner-confirmed strategic direction is documented in the AI Manager, pre-pla
 - **AI Manager option scoring:** Define reusable capability/strategy interfaces and evaluation inputs (resources, environment, infrastructure, logistics, economics, risks, and goals). Sol should supply test cases, not a bespoke script for every procedural or hybrid system. No complete scoring framework is claimed implemented by this documentation.
 
 These are review questions, not a new implementation task list. Do not invent numerical thresholds, fleet counts, deployment dates, or guaranteed economics.
+
+## Engineering data review — computer, radiator, and material references (2026-12-05)
+
+The recent Claude session produced proposed advanced-computer operational-data corrections and preliminary radiator sizing. These are **draft findings**, not approved data or specifications. The working JSON files have not yet been reconciled against the current local source files and adopted templates.
+
+- The proposed advanced-computer correction treats electrical power draw as heat generation (35 kW active), and proposes revised mass, volume, and hash-rate values based on a terrestrial mining-hardware reference. Validate the source inputs, calculations, field names, and current template before accepting any values.
+- The earlier source data reportedly listed 35 kW electrical draw but only 12 kW heat generation. This discrepancy needs correction or explanation; do not treat either value as approved solely from the transcript.
+- The Mk1 fit excludes the optional EVE-inspired coprocessor modification. Do not include its proposed power/heat values in the Mk1 radiator load. The broader terminology and role of rigs versus mounting frames is covered by the engineering data review and related task drafts; the wormhole-anchor item remains unreviewed.
+- Radiator sizing estimates are preliminary calculations from reported thermal assumptions and a cited surface-performance estimate. They are not a selected radiator specification. Confirm the actual heat load, radiator operating temperature, emissivity/area assumptions, mass basis, and operational-data conventions before adopting a design.
+- The advanced-computer blueprint may reference `gold_wire`, `circuit_boards`, and `assembly_hardware`. Their existence and definitions have not yet been verified. This is a follow-up check for the later blueprint/material review, **not a blocker for the current draft planning work**. Do not create substitute materials or change IDs merely to satisfy the proposed draft.
+- Keep the distinction between reported source-file contents, Claude's proposed corrections, owner-approved design intent, and values verified against the current code/data. No implementation or JSON update is authorized by this review entry.
+
+The detailed inspection and approval steps belong in the corresponding draft tasks in `agent-tasks`; this entry records only the cross-cutting open questions and prevents preliminary values from being mistaken for approved specifications.
+
