@@ -1,3 +1,5 @@
+# Migration Log
+
 ### 2026-12-05 — Material data, HLT Prototype, and small Mk1 satellite design guidance
 
 Created three focused canonical engineering pages:
