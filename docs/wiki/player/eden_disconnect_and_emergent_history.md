@@ -1,7 +1,9 @@
 # Eden Disconnect and Emergent History
 
 **Status**: OPEN  
-**Last Updated**: 2026-11-29  
+**Last Updated**: 2026-12-05  
+**Storyline:** [Narrative arc](../storyline/01_narrative_arc.md) · [The Snap and Eden's isolation](../storyline/02_snap_and_eden_isolation.md) · [Post-Snap research and expansion](../storyline/03_post_snap_research_and_expansion.md) · [Institutions and factions](../storyline/04_institutions_and_factions.md)
+
 **Related**: [settlement_progression_and_footholds.md](settlement_progression_and_footholds.md), [ai_manager_economic_loops.md](../logistics/ai_manager_economic_loops.md), [portals_and_aws.md](../technical/portals_and_aws.md), [natural_wormholes_and_em.md](../technical/natural_wormholes_and_em.md), existing snap-event and post-snap reconnection material
 
 This page is the wiki home for the state of the Eden system after the Snap / disconnect event. Prior documentation covers the Snap itself and reconnection protocols. This page records the emergent post-isolation outcome space and ties it to the actual wormhole physics that caused the Snap.
