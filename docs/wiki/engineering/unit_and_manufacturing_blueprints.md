@@ -42,6 +42,28 @@ Use the following evidence layers when turning a mission or game requirement int
 
 Recommended workflow: interpret the mission/task intent; locate the relevant Rake task and test path; inspect the actual code path; inspect the applicable templates and existing JSON examples; map existing, incomplete, missing, and conflicting capabilities; research or calculate engineering values with traceable sources; then propose the blueprint and operational-data changes. Label findings as verified, owner-reported, proposed, or unresolved. Do not invent numbers, silently convert a proposal into an established design, or edit runtime code/data during a planning-only review.
 
+### 1.2 Simplified simulation, realistic starting values, and game-scale design
+
+GalaxyGame is a game simulation, not a complete real-world engineering-design package. Use real technology, common materials, published performance data, and defensible engineering estimates to establish credible starting values. Do not attempt to reproduce every subsystem, control loop, component, or physical interaction of a real spacecraft, factory, computer, or settlement.
+
+The default equipment model is deliberately consistent:
+
+- **Inputs:** materials, consumables, and other required resources.
+- **Power / energy:** operating demand or other energy input.
+- **Outputs:** useful products, by-products, and waste materials.
+- **Heat:** useful or waste thermal energy produced or required.
+- **Operating properties:** only the additional characteristics needed for gameplay, such as throughput, efficiency, capacity, mass, maintenance, service life, operating limits, and compatibility.
+
+Use the same general model for units, modules, rigs, craft equipment, industrial facilities, and settlement systems wherever it fits. A new machine should normally be another data-defined configuration of this model, not a reason to invent a bespoke simulation architecture.
+
+Realistic values are starting points, not a demand for exact real-world replicas. Research values from credible sources, record provenance and assumptions, and adapt them to a consistent game scale. Use estimates or ranges when exact values are uncertain. Do not invent precision, and do not ask the owner to supply specialist engineering specifications. Agents should research, calculate, and recommend defensible values, explaining material gameplay consequences and leaving genuine design choices for owner review.
+
+Model only the physical behavior that creates useful gameplay decisions or consequences. Prefer aggregate rates, capacities, efficiencies, thresholds, and state changes over detailed continuous physics. Add complexity only when a demonstrated gameplay requirement cannot be represented adequately by the common model. Realism is the foundation for believable behavior; it is not a mandate to simulate every real-world detail.
+
+The industrial expansion loop is a central gameplay purpose: extract resources, process and manufacture useful products, transport and deliver them, build more infrastructure and equipment, then expand extraction and production. Natural deposits need not have an arbitrary purchase price simply because they contain valuable material; model the costs of access, extraction, processing, equipment, power, maintenance, and delivery. Infrastructure, production scale, experience, and newer technology generations should be able to change costs and performance over time when supported by a credible basis.
+
+For equipment generations such as Mk1 and Mk2, use the same underlying data model while changing relevant values and capabilities. Improvements may include efficiency, throughput, mass, reliability, maintenance, or manufacturing cost. Do not assume every metric improves automatically; research and justify the differences.
+
 ---
 
 ## 2. Unit Hierarchy & Model Contract
