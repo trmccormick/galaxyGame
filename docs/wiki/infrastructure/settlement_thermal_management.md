@@ -157,6 +157,16 @@ The gameplay model can represent this system through aggregate unit and settleme
 
 Exact units, temperature-grade representation, efficiency equations, blueprint boundaries, and runtime integration remain subject to the existing thermal implementation audit. This section records owner-confirmed design direction and an illustrative Luna application; it does not claim that the HSRU or supporting equipment is already implemented.
 
+## Game-Scale Thermal Simulation
+
+Thermal behavior follows the same simplified, shared model used for other equipment flows. Units report heat generated or required; the settlement or structure accounts for heat received, transferred, stored, and rejected. Do not create a separate detailed thermal simulation for each machine.
+
+At game scale, an enclosed structure such as a pressurized lava tube can be represented by an aggregate thermal environment with a current temperature and effective thermal capacity. Net heat added raises its temperature; heat removed lowers it. Heat sources can transfer heat into that environment, and radiators or other rejection systems can remove it. Thermal storage can retain a bounded amount of energy for later use. This is sufficient to make settlement heat management consequential without tracking every wall, rock layer, gas parcel, pipe, or temperature gradient.
+
+Equipment protection can use simple operating thresholds. For example, a computer generates heat while operating; if cooling cannot keep its temperature within the safe range, a temperature sensor can trigger throttling or automatic shutdown. Continued operation beyond protection limits, or failure of the protection/cooling system, can cause damage. The game needs the resulting operating behavior, not a transistor-level thermal model or a detailed controller simulation.
+
+Use realistic published values or defensible estimates for initial heat loads, capacities, operating temperatures, and cooling performance where available. Record sources and assumptions, then simplify or normalize values consistently for the game's time and scale. Detailed thermal calculations are warranted only when a specific gameplay requirement depends on them.
+
 ## Gameplay Boundary
 
 Thermal management is a supporting settlement-infrastructure capability, not a core gameplay loop. The intended level of detail is deliberately lightweight. Meaningful decisions may include:
