@@ -1,7 +1,7 @@
 # Needs Review
 
 > **Wiki section:** Technical · **Status:** focused open questions, not an implementation task list  
-> **Last reviewed:** 2026-11-30
+> **Last reviewed:** 2026-12-05
 
 This page tracks concrete unresolved questions and verified implementation gaps that affect GalaxyGame gameplay, simulation behavior, system data, APIs, and player-facing systems. It is a review register, not an implementation task list or a request to build comprehensive infrastructure without a gameplay need. Do not duplicate or redirect work already being handled separately in the external `agent-tasks` repository.
 
@@ -110,6 +110,27 @@ These are design and integration questions, not a request to settle exact layout
 
 - **Documentation/code cross-check:** `technical/system_commands.md` still describes Earth import transactions as posting at the 1320 USD/kg constant. Verify the actual command/service path and update that page to distinguish a deliberate bootstrap fallback from current dynamic route pricing. `MissionPlannerService` also uses the constant when no target location is available; verify that this is an intentional no-route fallback rather than the normal pricing path. Scenario/template pages such as `scenario_super_mars.md`, `atmospheric_harvesting.md`, and `celestial_systems.md` still use the constant as a fixed import baseline and should be reviewed for whether they are illustrative baselines or need dynamic landed-cost wording.
 - **Procurement priority — candidate, not locked:** Grok proposed trying player buy-order supply first, then offering player missions, then considering local production, followed by peer/Earth imports using landed cost, availability, and delivery time. Validate this sequence against the AI Manager's survival mandate, stockpile urgency, communications delay, player availability, liquid GCC, and the real cost of local production. Do not treat the proposal as implemented or owner-locked until reviewed.
+
+### Parked — 2026-12-05 (not pressing vs draft reorganization)
+
+Owner review with Grok confirmed direction that is **already largely aligned** with this section and with `markets_eap_and_peg.md`. **Do not prioritize implementation now**; park for a later pass after the current draft/doc reorganization settles.
+
+**Confirmed / retained:**
+- EAP is an **Earth-path import reference**, not permanent local fair value.
+- **True EAP Earth-goods fallback:** blueprint finished Earth price → material BOM rollup → **mass + transport only** (no rarity as primary path).
+- **`usd_import_fee` / static unit op-data prices** do not belong on unit operational data; settlement policy and calculated references own that.
+- **`Market::NpcPriceCalculator` already has market-based mode** (`get_market_average` / price history) outside pure EAP; bootstrap is cost-based when history is thin.
+- Local surplus (e.g. Luna LOX overproduction) and player undercuts should move **local averages via completed trades**, then NPC asks/bids; EAP remains backstop/import context.
+- Thin-history 80/90 bands remain **candidate**, not locked policy.
+
+**Later work only (when markets are in focus again):**
+- Align cost-based bootstrap with blueprint → BOM → mass+transport (retire accidental static/legacy paths).
+- History thresholds / estimator details still OPEN (volume, window, confidence).
+- Buy-side matching, NPC↔NPC formation, dynamic transport wiring — already listed above; unchanged priority.
+- Unit template cleanup (`usd_import_fee`, stored EAP on op data) when templates are next touched.
+
+**Priority:** **Deferred.** Prefer the ongoing draft reorganization; revisit this block when economy/market code is actively scheduled.
+
 
 ## 7. Settlement bootstrap, GCC funding, and player market opportunities
 
