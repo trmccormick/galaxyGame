@@ -26,6 +26,7 @@ This folder is the **live wiki** — the front door for players, contributors, a
 | [**astronomy/**](astronomy/) | Celestial systems, star maps, and procedural system generation (StarSim) |
 | [**logistics/**](logistics/) | Hauling, markets, financial engines, AI manager, and market bootstrapping |
 | [**player/**](player/) | Orientation, getting started, player roles, discoveries, and optional world flavor |
+| [**storyline/**](storyline/README.md) | Narrative arc, Snap history, post-Snap expansion, and faction context |
 | [**infrastructure/**](infrastructure/README.md) | Pre-player logistics architecture, atmospheric harvesting, and planetary protection |
 | [Worldhouse Engineering](infrastructure/worldhouse_engineering.md) | Geological enclosures, incremental construction and occupancy, atmospheric establishment and conditioning |
 | [Settlement Thermal Management](infrastructure/settlement_thermal_management.md) | Settlement-level heat recovery, distribution, heat pumps, thermal storage, and heat rejection |
