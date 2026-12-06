@@ -1,7 +1,7 @@
 # StarSim, Unit Simulation Boundaries & Protection Classes
 > **Code Alignment Status:** `DESIGN INTENT`  
-> *Last Audited:* 2026-11-01  
-> *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
+> *Last Audited:* 2026-12-06 (targeted StarSim output audit)  
+> *Audit Summary:* Design intent specification with a targeted source audit of JSON output integrity and generic hybrid identifiers; other sections retain their stated implementation/open status.
 
 **Role:** Canonical wiki entry for StarSim system generation, unit-simulation boundaries, CelestialBody contracts, and code-reality notes. For stellar radiation environment and Planetary Protection Class physics detail, see [Stellar Radiation & Protection Classes](../astronomy/starsim_and_protection_classes.md).
 
@@ -148,6 +148,16 @@ The game should not treat every mismatch in early generated data as a defect tha
 | **Path B — Random Procedural** | Identifier NOT found in lookup service | Runs `ProceduralGenerator.generate_system_seed`, writes seed to `GENERATED_STAR_SYSTEMS_PATH` as `generated_{identifier}_{timestamp}.json`, updates solar system name/identifier, then calls `fallback_build`. |
 | **Path C — Prize Target System** | Special generation mode | Ensures first 3 wormhole shift events produce a system containing at least one prize template planet (`TPL-A01` or `TPL-A05`) from `alien_world_templates_v1.1.json`. |
 | **Path D — Accretion Mode** | `use_accretion: true` | `AccretionSimulationService` per star using dust disk model (inner 0.1 AU, outer 40 AU, band width 0.5 AU). Asteroids not produced by accretion mode. |
+
+### 2.1a JSON output integrity and hybrid identifiers — PARTIALLY VERIFIED
+
+**Targeted source audit: 2026-12-06.** The generator's output contract and current defects are documented in [System Blueprints & Procedural Generation — JSON output integrity and identifier audit](../astronomy/system_blueprints.md#json-output-integrity-and-identifier-audit--source-verified-2026-12-06).
+
+- The output-contract spec defines recursive symbol/string key-collision checks and expects non-empty, unique identifiers across stars, all body categories, and nested moons. The spec was inspected, not executed; its expectations are not a passing-test claim.
+- A template-generated atmosphere key collision is verified: template data can supply string-keyed `"atmosphere"`, while the generator adds symbol-keyed `:atmosphere`.
+- Identifier reuse is verified in the generic hybrid fill loop: template-generated additions derive the identifier from `@planet_counter + 1` without advancing the counter inside that loop.
+- The Alpha Centauri-specific hybrid path and generic hybrid completion path are distinct. The standalone hybrid runner invokes the Alpha Centauri-specific path; the Local Bubble batch runner invokes the generic path.
+- Hydrosphere/biosphere collisions, template-file Git tracking, and persistence/archive lifecycle implementation remain unverified. Stable identity and archive/reload behavior remain owner-confirmed design intent, not established implementation.
 
 ## StarSim Scope: System Generation and Additional Space Objects
 
