@@ -1410,3 +1410,27 @@ Expanded [Unit & Manufacturing Blueprints](engineering/unit_and_manufacturing_bl
 Expanded [Settlement Thermal Management](infrastructure/settlement_thermal_management.md) to make the game-scale thermal representation explicit: aggregate temperature and thermal capacity for structures such as pressurized lava tubes, simple heat transfer/storage/rejection, and threshold-based equipment protection such as throttling or automatic shutdown. Reinforced the same principles in the GalaxyGame agent-task draft guidance, including the resource-to-industry-to-expansion loop and infrastructure/technology-driven economic improvement.
 
 Documentation and planning guidance only. No application code, tests, mission definitions, blueprints, operational data, or runtime behavior changed. Draft tasks remain drafts and were not dispatched.
+
+### 2026-12-06 — Hydrosphere state-distribution semantics flagged for decision
+
+A targeted source review reconfirmed that
+`StarSim::SystemBuilderService#create_hydrosphere` already converts legacy
+array-form `state_distribution` entries into a state-to-percentage hash.
+The standard `HydrosphereGeneratorService` produces phase-state values, and
+the Hydrosphere model/TerraSim simulation paths also use the field as a
+solid/liquid/vapor distribution.
+
+The review identified a semantic conflict that needs a bounded read-only audit:
+the older hydrosphere architecture document describes the values as surface
+coverage, some monitor/presentation code treats `liquid` as coverage, while
+model and simulation paths use it as phase-state distribution. Regional
+`water_bodies` entries can separately carry coverage values. Updated
+[Hydrosphere Water Inventories & Cross-Sphere Cycling](technical/hydrosphere_water_inventories_and_cycle.md)
+to make this distinction and the unresolved contract explicit. Reframed the
+corresponding agent-task draft as an investigation/decision task rather than
+assuming another fallback implementation is required. Also refreshed the
+composition-generation audit to distinguish standard procedural generation
+from the separate accretion `PlanetBuilder` path.
+
+No application code, tests, JSON data, operational data, or blueprints changed.
+Both StarSim hydrosphere tasks remain drafts and were not promoted or dispatched.
