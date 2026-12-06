@@ -2,8 +2,8 @@
 
 # System Blueprints & Procedural Generation Spec
 > **Code Alignment Status:** `DESIGN INTENT`  
-> *Last Audited:* 2026-11-20  
-> *Audit Summary:* Design intent with a partial source audit. Current generation, seed-completion, and scouting behavior are distinguished below; this is not a full implementation audit.
+> *Last Audited:* 2026-12-06  
+> *Audit Summary:* Targeted source audit updated for generic hybrid completion, JSON output integrity, and identifier handling. Provider integration, persistence lifecycle, and other sections retain their stated open/partial status.
 
 > **Scope:** Master design-by-contract specification for Galaxy Game's procedural star system generation engine. Grounded in `star_sim/system_generator_service.rb` and `star_sim/procedural_generator.rb` as reviewed during Phase 3. All field names, structures, and constants reflect actual source code — no invented fields.
 
@@ -320,6 +320,31 @@ The current `StarSim::ProceduralGenerator#generate_hybrid_system_from_seed_gener
 
 The body-level `from_seed` marker is useful but is not a complete per-property provenance model. It does not by itself distinguish observed values from estimated/generated values within a mixed or completed body. The mixed-source Local Bubble benchmark will need that distinction preserved or strengthened; do not assume this method already provides it.
 
+### JSON output integrity and identifier audit — SOURCE VERIFIED 2026-12-06
+
+This is a targeted audit of the generator and its output-contract spec. It records observed code separately from intended behavior. The spec defines expectations; it is not evidence that the suite currently passes.
+
+**Output-contract expectations in the spec**
+- Recursively reject hashes containing keys that become identical after conversion to strings (for example, `:atmosphere` and `"atmosphere"`). JSON serialization can write both keys, while a JSON parser retains only one value.
+- Require generated terrestrial planets to have non-empty identifiers.
+- Check identifier uniqueness across stars, every celestial-body category, and nested moons.
+- Check that hybrid completion preserves seed bodies and distinguishes retained bodies from generated additions.
+
+**Verified implementation findings**
+- **Template atmosphere-key collision:** template-derived terrestrial output can retain a string-keyed `"atmosphere"` from template data and then add a symbol-keyed `:atmosphere` from the generator. The collision is present in the audited template-generation path. See `galaxy_game/app/services/star_sim/procedural_generator.rb:558,642` and the fixture/spec checks in `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb:51-78`.
+- **Generic hybrid identifier reuse:** `generate_hybrid_system_from_seed_generic` derives a template-generated planet identifier using `@planet_counter + 1` in its per-star fill loop, but does not advance the counter in that loop. More than one template-generated addition in the same invocation can therefore reuse the same identifier. The name generator formats the supplied counter; it does not reserve or check identifiers. See `procedural_generator.rb:26,232-254` and `galaxy_game/app/services/name_generator_service.rb:68-70`.
+- **Hybrid entry points are distinct:** `generate_hybrid_system_from_seed` is the Alpha Centauri-specific path; `generate_hybrid_system_from_seed_generic` is the data-driven seed-completion path. The standalone `scripts/generate_hybrid_system.rb` runner calls the Alpha Centauri-specific method. The `scripts/local_bubble_expand.rb` batch runner calls the generic method. Do not use one runner as evidence that the other path has been exercised. See `procedural_generator.rb:113-259`, `scripts/generate_hybrid_system.rb:21-33`, and `scripts/local_bubble_expand.rb`.
+- **Filename timestamps are not identity guarantees:** the inspected standalone hybrid runner and `starsim:generate_systems` Rake task format timestamps to second precision. A timestamp in a filename does not establish uniqueness of a system/body identifier or prevent two writes with the same identifier and timestamp from targeting the same path. See `scripts/generate_hybrid_system.rb:21-33` and `galaxy_game/lib/tasks/generate_star_systems.rake:39-42`.
+
+**Not established by this audit**
+- Hydrosphere and biosphere symbol/string collisions are not verified; do not report them as current defects.
+- Whether the referenced alien-world template JSON files are tracked in Git was not checked.
+- The output-contract spec was inspected but not executed as part of this documentation audit. Do not describe its expectations as passing tests.
+- Stable identifiers across persistence/reload, a live-plus-archive uniqueness registry, and the full snap archive/unload/reconnect lifecycle are design intent documented elsewhere on this page, not implementation established by the inspected generator/runner.
+
+**Spec references:** `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb:5-16,51-78,117-143`.
+
+---
 ### Scouting integration is not yet the proposed on-demand completion flow
 
 Current `AIManager::WormholeScoutingService#execute_scouting_mission` creates a scouting wormhole, calls `load_system_data`, then deploys probes and analyzes the loaded data. `load_system_data` reads the named JSON file directly from the curated `data/json-data/star_systems` directory. The method does not currently call `StarSim::ProceduralGenerator` to complete the seed before probe deployment.
