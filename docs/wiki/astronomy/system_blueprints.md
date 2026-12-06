@@ -320,7 +320,7 @@ The current `StarSim::ProceduralGenerator#generate_hybrid_system_from_seed_gener
 
 The body-level `from_seed` marker is useful but is not a complete per-property provenance model. It does not by itself distinguish observed values from estimated/generated values within a mixed or completed body. The mixed-source Local Bubble benchmark will need that distinction preserved or strengthened; do not assume this method already provides it.
 
-### JSON output integrity and identifier audit — SOURCE VERIFIED 2026-12-06
+### JSON output integrity and identifier audit (source verified 2026-12-06)
 
 This is a targeted audit of the generator and its output-contract spec. It records observed code separately from intended behavior. The spec defines expectations; it is not evidence that the suite currently passes.
 
