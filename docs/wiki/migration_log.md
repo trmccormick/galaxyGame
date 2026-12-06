@@ -1,5 +1,15 @@
 # Migration Log
 
+### 2026-12-06 — StarSim output audit harvested into canonical wiki
+
+Updated [System Blueprints & Procedural Generation](astronomy/system_blueprints.md) with the source-verified JSON output-contract findings: recursive symbol/string key collision expectations, the verified template-atmosphere collision, the generic hybrid template-identifier reuse defect, and the distinction between the Alpha Centauri-specific and generic hybrid entry points. Kept unverified hydrosphere/biosphere collisions, template-file Git tracking, and persistence/archive lifecycle implementation explicitly unverified. The output-contract spec is documented as a test definition, not as a passing test result.
+
+Updated [StarSim architecture](design/starsim_and_protection_classes.md) with a concise pointer and implementation-status summary, and corrected the [Generating Star Systems](technical/generating_star_systems.md) guide so it no longer treats a fixed 40/60 split or automatic wormhole generation as established behavior. The guide now distinguishes writing generated JSON from registering/loading a live system.
+
+The StarSim architecture/output-contract material previously placed under `docs/architecture/starsim/` was harvested into the wiki and removed from the active documentation tree; those architecture files are not maintained as a parallel source. No application code, tests, mission data, blueprints, operational data, or runtime behavior changed.
+
+---
+
 ### 2026-12-05 — Storyline narrative harvested into the live wiki
 
 Created a dedicated [Storyline & Narrative Canon](storyline/README.md) section with pages for the overall narrative arc, the Snap and Eden isolation, post-Snap research and expansion, and institutions/factions. Reconciled the frozen `docs/storyline/` source material against current owner-confirmed direction and active wiki pages.
