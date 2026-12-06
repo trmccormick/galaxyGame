@@ -139,6 +139,7 @@ Agent and implementer reference for **continuing work** — status, conventions,
 | [Migration log](migration_log.md) | Which legacy documents have been absorbed into the wiki |
 | [AI Manager logic](logistics/ai_manager_logic.md) | Canonical front door for AI priority loops, ACM boundaries, and system behavior |
 | [System commands](technical/system_commands.md) | Console / simulation command reference (re-verify names before relying on them) |
+| [Generating star systems](technical/generating_star_systems.md) | Verified Rake commands for generating, listing, and clearing StarSim JSON seed files |
 | [Ballistic corridor](technical/venus_mars_ballistic_corridor.md) | Ballistic transit corridors between Venus and Mars |
 | [Precursor mission deployment](technical/precursor_mission_deployment.md) | Initial precursor missions and deployment |
 | [Precursor discoveries & research opportunities](technical/precursor_discoveries_and_research_opportunities.md) | Possible research value of unusual discoveries; technology-tree audit required before any new research paths are considered |
