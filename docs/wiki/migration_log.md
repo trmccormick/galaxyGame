@@ -6,7 +6,7 @@ Updated [System Blueprints & Procedural Generation](astronomy/system_blueprints.
 
 Updated [StarSim architecture](design/starsim_and_protection_classes.md) with a concise pointer and implementation-status summary, and corrected the [Generating Star Systems](technical/generating_star_systems.md) guide so it no longer treats a fixed 40/60 split or automatic wormhole generation as established behavior. The guide now distinguishes writing generated JSON from registering/loading a live system.
 
-The StarSim architecture/output-contract material previously placed under `docs/architecture/starsim/` was harvested into the wiki and removed from the active documentation tree; those architecture files are not maintained as a parallel source. No application code, tests, mission data, blueprints, operational data, or runtime behavior changed.
+The new StarSim output-audit material previously added under `docs/architecture/starsim/` was harvested into the wiki. The newly created `OUTPUT_CONTRACT.md` was deleted, and the added audit section was removed from the frozen `OVERVIEW.md`; the pre-existing frozen overview remains historical reference only. No application code, tests, mission data, blueprints, operational data, or runtime behavior changed.
 
 ---
 
