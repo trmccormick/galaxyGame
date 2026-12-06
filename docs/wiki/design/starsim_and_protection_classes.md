@@ -151,7 +151,7 @@ The game should not treat every mismatch in early generated data as a defect tha
 
 ### 2.1a JSON output integrity and hybrid identifiers — PARTIALLY VERIFIED
 
-**Targeted source audit: 2026-12-06.** The generator's output contract and current defects are documented in [System Blueprints & Procedural Generation — JSON output integrity and identifier audit](../astronomy/system_blueprints.md#json-output-integrity-and-identifier-audit--source-verified-2026-12-06).
+**Targeted source audit: 2026-12-06.** The generator's output contract and current defects are documented in [System Blueprints & Procedural Generation — JSON output integrity and identifier audit](../astronomy/system_blueprints.md#json-output-integrity-and-identifier-audit-source-verified-2026-12-06).
 
 - The output-contract spec defines recursive symbol/string key-collision checks and expects non-empty, unique identifiers across stars, all body categories, and nested moons. The spec was inspected, not executed; its expectations are not a passing-test claim.
 - A template-generated atmosphere key collision is verified: template data can supply string-keyed `"atmosphere"`, while the generator adds symbol-keyed `:atmosphere`.
