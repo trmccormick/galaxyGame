@@ -1,8 +1,8 @@
 # Hydrosphere Water Inventories & Cross-Sphere Cycling
 
-> **Code Alignment Status:** `VERIFIED AGAINST CODE`  
-> *Last Audited:* 2026-11-26
-> *Audit Summary:* Existing hydrosphere model and water-cycle paths confirmed in code; behavior is simplified with distinct inventory representations.
+> **Code Alignment Status:** `PARTIALLY VERIFIED — SEMANTIC CONTRACT OPEN`  
+> *Last Audited:* 2026-12-06
+> *Audit Summary:* Targeted source review reconfirmed JSON array-to-hash normalization and identified conflicting uses of `state_distribution`: phase-state percentages in model/simulation paths versus surface-coverage interpretation in legacy documentation and some presentation consumers.
 
 > **Status:** EXISTING MODEL AND WATER-CYCLE PATHS IMPLEMENTED; current behavior is simplified and contains distinct inventory representations  
 > **Last audited:** 2026-11-21  
@@ -22,6 +22,34 @@ The main representations are related but not interchangeable:
 - `state_distribution` stores solid/liquid/vapor state percentages in the inspected model and simulation paths.
 - `liquid_materials` stores named material amounts associated with the Hydrosphere.
 - Polymorphic `materials` are a separate associated-material representation.
+
+### Important distinction — phase state versus surface coverage (OPEN)
+
+The inspected Hydrosphere model and simulation paths use
+`state_distribution` as a distribution across solid, liquid, and vapor
+phases. The JSON loader currently converts legacy array entries
+(`{ state, percentage }`) into a state-to-percentage hash; object/hash input
+is retained. This confirms a compatibility conversion, not a settled
+definition of what the percentages measure in every consumer.
+
+There is a documented semantic conflict that must not be hidden:
+
+- The older `docs/architecture/simulation/hydrosphere_system.md` describes
+  `state_distribution` as surface-coverage percentages.
+- Some presentation/monitor paths currently read
+  `state_distribution.liquid` as surface coverage.
+- Other model, habitability, and simulation paths treat the same value as a
+  phase-state percentage.
+- Regional `water_bodies` entries may separately carry their own
+  `coverage` values.
+
+Until the contract is settled, do not treat `state_distribution.liquid` as
+authoritative global surface coverage. Keep phase-state distribution distinct
+from regional or global surface coverage in new work. The exact canonical
+meaning, units, and any consumer corrections remain open for a bounded
+read-only audit and owner decision; see
+[Sphere Models & Interactions](sphere_models_and_interactions.md).
+
 
 See [Celestial Body & Sphere Data Model](celestial_body_and_sphere_data_model.md), [Celestial-Body Sphere Models & Environmental Interactions](sphere_models_and_interactions.md), and [Geosphere Materials & Stored Volatile Reservoirs](geosphere_materials_and_volatile_reservoirs.md).
 
