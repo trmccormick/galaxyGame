@@ -1,6 +1,6 @@
 # Skimmers & Mixed Volatiles
 
-> **Code Alignment Status:** `PARTIALLY IMPLEMENTED`  
+> **Code Alignment Status:** `PARhIALLY IMPLEMENhED`  
 > *Last Audited:* 2026-11-22  
 > *Audit Summary:* Reusable atmosphere extraction, proportional raw transfer, CO₂ processing, and craft exhaust code exists. The current skimmer path does not yet connect those pieces into a consistent craft-cargo-to-Luna return calculation. A boiloff implementation was not located in the code search; verify tank and transit processing before concluding it is absent.
 
@@ -29,10 +29,10 @@ HLT Mk2 Venus harvesting begins after the Luna base is inhabited and PSR mining 
 
 ### 1. HLT Mk2 — Venus atmospheric harvesting
 
-The Venus mission's Luna-bound resource purpose is to deliver **CO₂ for methane production** and some **N₂ as a supplemental supply**. Do not assume the Venusian N₂ fraction is sufficient to meet Luna's full atmosphere requirement.
+The Venus mission returns the actual recoverable atmospheric mixture to Luna, after reserving only the portion needed for the craft's own fuel and operational requirements. CO₂ is an important lunar feedstock for methane production, N₂ is a useful supplemental resource, and CO produced during CO₂ processing can also contribute to methane production. Other trace constituents may have additional uses. These are important examples, not an exhaustive list or a fixed cargo specification.
 
 - **Bulk intake:** Capture the actual current Venus atmospheric mixture in proportion to the source atmosphere and the craft's extraction throughput. Do not assume selective capture of only CO₂ and N₂ or hardcode a fixed mixture.
-- **Delivered cargo:** Preserve constituent masses so Luna can recover and process CO₂ as Sabatier feedstock. The delivered N₂ is supplemental. The useful cargo mass must account for extraction throughput, storage, mission duration, onboard processing, exhaust, leaks, boiloff, and transit losses.
+- **Delivered cargo:** Preserve the actual constituent masses of the recoverable atmospheric mixture for Luna. CO₂ is important Sabatier feedstock and N₂ is supplemental, but neither defines the entire payload. CO generated during CO₂ processing can also contribute to methane production, and other trace constituents may have uses. Account for extraction throughput, storage, mission duration, onboard fuel processing, exhaust, leaks, boiloff, and transit losses.
 - **Limited onboard processing:** Carry forward the original HLT harvester philosophy: Mk2 processes only what it needs for its own operational fuel and return reserves. It is not a mobile bulk refinery and does not manufacture methane. If captured CO₂ is processed onboard for mission fuel support, account for all products/coproducts and subtract the processed CO₂ from the cargo available to Luna. Retain the other recoverable constituents as cargo for Luna's bulk processing; do not discard them simply because they are not needed onboard.
 - **Luna processing:** Delivered CO₂ combines with H₂ derived from PSR water through the Sabatier reaction to produce CH₄ and water. Methane is produced at Luna, not onboard the Venus harvester. Track the water coproduct and recycling.
 - **Turnaround:** The craft returns to Luna for offload, inspection, maintenance, repair, refueling, and turnaround as its actual configuration requires. Model mission methane and oxidizer needs separately from delivered atmospheric cargo.
@@ -44,7 +44,7 @@ HLT Mk3 is the later Titan-specific harvesting program. Its intended Luna-bound 
 - Capture and track the actual Titan atmospheric mixture and constituent masses. Do not assume methane-only cargo or a fixed hydrocarbon/N₂ ratio.
 - **Limited onboard processing:** Mk3 processes only the portion required to obtain its own operational fuel and return reserves. It is not a mobile bulk refinery. Retain other recoverable volatile constituents as cargo for return to Luna, preserving their identities and masses.
 - Review the long-duration mission's thermal protection, cryogenic storage, insulation, boiloff management, propulsion, endurance, and return logistics against the Mk3 design.
-- Determine downstream separation, storage, and processing at the destination from actual cargo composition and installed equipment. Do not assume every hydrocarbon species is directly usable as methane or that Titan supplies oxidizer.
+- Determine downstream separation, storage, and processing at Luna from the actual cargo composition and installed equipment. Do not assume a fixed Titan product list, that every hydrocarbon species is directly usable as methane, or that Titan supplies oxidizer.
 - Titan harvesting is not part of the Mk1 prototype, robotic precursor missions, or first-human-mission readiness.
 
 ### 3. Shared mixed-volatiles handling principles
@@ -52,7 +52,7 @@ HLT Mk3 is the later Titan-specific harvesting program. Its intended Luna-bound 
 - The original Mk1-era harvester concept establishes the cross-generation boundary: onboard processing is limited to mission fuel and operational reserves; bulk processing of the remaining cargo occurs at Luna. This applies to Venus Mk2 and Titan Mk3 even as their equipment fits evolve.
 - Both remote harvesting programs return their retained volatile cargo to Luna. They do not perform full onboard separation/refining of every useful constituent.
 - At Luna, unload into mixed-volatile receiving storage and use the shared Gas Separator to recover constituents and route them to compatible product tanks. If no suitable tank exists or a tank is full, keep the separated constituent accounted for in mixed-volatile storage, subject to capacity, rather than venting/discarding it.
-- The incoming constituent mix and available tank capacities can prompt the AI Manager to propose targeted tank-farm expansion. Do not pre-assume every tank type or capacity; derive the need from actual cargo composition, existing inventory, and projected demand.
+- The incoming constituent mix and available tank capacities can prompt the AI Manager to propose targeted tank-farm expansion. Do not pre-assume a fixed list of gases, tank types, or capacities; derive the need from the actual planetary atmospheric composition, recoverable cargo, existing inventory, and projected demand. Preserve useful trace constituents rather than discarding them merely because they are not primary targets.
 - Keep each constituent's mass distinct through extraction, onboard processing, storage, transit, and offload. A generic mixed-gas mass without composition is insufficient for downstream production planning.
 - Account for all changes to the source atmosphere, including extraction and craft emissions/exhaust returned to the source.
 - Separate mission propellant carried/consumed by the craft from raw atmospheric cargo delivered to Luna.
