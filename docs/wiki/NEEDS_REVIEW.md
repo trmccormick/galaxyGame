@@ -231,7 +231,7 @@ The detailed inspection and approval steps belong in the corresponding draft tas
 **Owner-confirmed intent (2026-12-07):** Survey operations reveal or refine knowledge about resources that already exist in the modeled physical world. A survey does not create physical resources. Lazy creation of a ResourceDeposit/discovery record is acceptable only when it deterministically materializes a portion of an already-defined hidden geological inventory; it must not randomly mint deposits or alter the physical resource total.
 
 **Observed prior work and source:**
-- GalaxyGame source contains the ResourceDeposit model, migration, factory, and model specs.
+- GalaxyGame source contains the ResourceDeposit model, migration, factory, and model specs. The corresponding task file is in the completed folder but its frontmatter still says ready-for-implementation; verify the actual completion/test history.
 - The May 2026 review-folder design records survey as the canonical MVP trigger and proposes lazy deposit-record creation. Other legacy examples use random cluster counts/amounts and describe the survey action as creating deposits.
 - Current code search found the ResourceDeposit persistence layer but did not find a DepositSpawner or PlausibilityEngine implementation. Verify against the current working tree before making a final implementation assessment.
 - The 2026-08-02 data-driven celestial-body-generation task is marked completed but explicitly says its completion claims were false and it was reopened; see the existing body-generation review record (#7).
