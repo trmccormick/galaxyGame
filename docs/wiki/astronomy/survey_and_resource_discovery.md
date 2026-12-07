@@ -140,7 +140,7 @@ Known reuse candidates from the current wiki/source audit include:
 - **Mapping and resource-positioning work:** existing `PlanetaryMapGenerator`, `ResourcePositioningService`, and Earth-specific map-generation work are audit candidates, not automatically approved dependencies. Their scope and evidence semantics differ; reuse only the parts that fit after inspection.
 - **Mission and AI Manager infrastructure:** reuse existing mission prerequisites, task execution, asset deployment, and AI Manager coordination where their current behavior supports survey operations. Avoid implementing a separate survey scheduler if the existing mission framework can express the work.
 
-The shared astronomy integration boundary is explicit: StarSim and mapping should use common source-aware records and shared provider transport rather than ad hoc per-consumer API calls. The current astronomy clients expose informal result metadata, not a durable observation/provenance model. Survey work should define only the additional observation/discovery records actually required, and should not preemptively build an elaborate catalog cache or comprehensive astronomy schema.
+The shared astronomy integration boundary is explicit: StarSim and mapping should use common source-aware records and shared provider transport rather than ad hoc per-consumer API calls. The current astronomy clients expose informal result metadata, not a durable observation/provenance model. Astronomy::BaseTapClient is new and not fully tested/validated: isolated specs exist, but live-provider compatibility and consumer integration remain open. Treat it as existing work to verify and build on, not as a production-ready foundation or a reason to create another transport client. Survey work should define only the additional observation/discovery records actually required, and should not preemptively build an elaborate catalog cache or comprehensive astronomy schema.
 
 The task must produce a **reuse map** showing each candidate asset as:
 - reusable as-is;
@@ -159,3 +159,19 @@ Record concrete file/class references and evidence. Do not infer implementation 
 - [Admin Dashboard and AI Manager](../ui/03_admin_and_ai_manager.md)
 - [AI Manager & Autonomous Coordinators](../services/ai_manager.md)
 - [Celestial-Body Sphere Models & Environmental Interactions](../technical/sphere_models_and_interactions.md)
+
+
+## 10. A managed shared astronomy / planetary-science package is an option, not a decision
+
+StarSim and survey operations may eventually benefit from a common managed library for stable scientific/domain capabilities that both genuinely use. Candidate areas could include source adapters, neutral astronomy representations, coordinate/unit utilities, and reusable physical calculations. The actual boundary must be discovered from completed StarSim work, existing clients, their callers, and tests.
+
+Keep ownership separate:
+
+- StarSim owns system creation, procedural generation, seed completion, and generation orchestration.
+- Survey/gameplay owns instruments, mission execution, observation collection, coverage, and discovery flow.
+- GalaxyGame owns game-specific persistence, player/faction knowledge, authoritative resource inventory, extraction/depletion, AI Manager decisions, and mission orchestration.
+- A shared library may own stable scientific/domain logic and neutral contracts only where multiple consumers demonstrably need them.
+
+Compare retaining internal shared services, creating a bounded in-repository package, and extracting a separately versioned managed package. Prefer the least complex option that provides real reuse and manageable ownership. Do not assume a gem, separate repository, or package extraction is necessary.
+
+This investigation must wait until current StarSim implementation/stabilization work settles. Inspect its resulting code, tests, decisions, and handoff before proposing package boundaries. Package extraction is not a prerequisite for survey implementation; a well-organized internal library may be sufficient.
