@@ -47,6 +47,10 @@ For bodies without sufficient real data, the generated model should be spatially
 
 Survey is an operational mission that deploys suitable assets and instruments. Different survey capabilities reveal different kinds of information and have different coverage, resolution, depth, cost, and confidence.
 
+Survey operates at more than one scale. An **orbital survey** is a body-level characterization pass: it can estimate overall composition, identify likely material classes and broad resource-bearing regions, and report confidence/uncertainty at the resolution supported by its instruments. It does not, by itself, establish exact deposit coordinates, depth, grade, recoverable quantity, or mine-ready accessibility. A body-level composition estimate must not be presented as a precise resource map.
+
+A **local prospecting survey** follows at selected candidate sites. Higher-resolution mapping, geophysical instruments, surface sampling, or probes can narrow the location and characterize a particular deposit. The exact method and confidence depend on equipment, coverage, and depth sensitivity. A mining plan should require local evidence appropriate to its extraction method; orbital composition alone is not sufficient to select a specific mine face or claim a precise deposit.
+
 Potential observation families include:
 
 - Remote optical and spectral observations for broad surface/material characterization.
@@ -64,7 +68,8 @@ A survey result may provide:
 - confidence and uncertainty;
 - spatial coverage and resolution;
 - estimated depth or sensitivity range;
-- candidate deposits and their location, grade/concentration, quantity, and accessibility estimates;
+- at orbital scale: broad candidate resource-bearing regions and composition estimates, with explicit spatial-resolution limits;
+- at local prospecting scale: candidate deposit location, grade/concentration, quantity, depth, and accessibility estimates when supported by the instruments and coverage;
 - terrain, hazards, cavities, voids, and possible protected-site features;
 - provenance, instrument/method, timestamp, and links to supporting observations.
 
@@ -82,7 +87,7 @@ The runtime architecture must preserve the distinction between knowledge and phy
 - Extraction consumes/debits that inventory and transfers material through the normal resource-accounting path.
 - Estimates of total quantity, accessible quantity, recoverable quantity, and economically viable quantity must not be conflated.
 
-The exact implementation boundary between initial resource-distribution generation, lazy materialization of undiscovered deposits, survey-triggered discovery, and the geological inventory remains an architecture question. Existing design notes have described both initial generation and survey-triggered placement. Inspect and reconcile current models, services, fixtures, and tests before selecting ownership. If a deposit record is first materialized when surveyed, it must represent a deterministic part of the already-defined underlying world/inventory; survey must not mint resources.
+The exact implementation boundary between initial resource-distribution generation, lazy materialization of undiscovered deposits, local-prospecting-triggered discovery, and the geological inventory remains an architecture question. This is an early gameplay dependency, not something to postpone until Phobos/Deimos: before constructing Luna's PSR ice mines or other mine facilities, validate the lazy materialization path. The first validation should be automated RSpec coverage outside the game runtime/demo loop. The tests must establish deterministic materialization from pre-existing hidden inventory, idempotency across repeated surveys/requests, no resource duplication or minting, and correct extraction/depletion accounting. Do not assume those behaviors are already tested or implemented. Existing design notes have described both initial generation and survey-triggered placement. Inspect and reconcile current models, services, fixtures, and tests before selecting ownership. If a deposit record is first materialized when surveyed, it must represent a deterministic part of the already-defined underlying world/inventory; survey must not mint resources.
 
 ## 6. AI Manager behavior
 
