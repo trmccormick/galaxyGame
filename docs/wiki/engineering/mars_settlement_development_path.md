@@ -35,29 +35,22 @@ The outline below preserves the broad development logic of the archive while dis
 
 ### 1. Mars orbital access and logistics foundation
 
-The legacy plan begins with an orbital gateway built around Phobos and Deimos, supported by cyclers, depots, communications, staging, and transfer infrastructure. Its original concept assigned specialized roles:
+**The selected direction is to leave Phobos and Deimos in their existing Mars orbits and develop them as mining outposts, while building the Mars orbital depot and station as separate infrastructure.** The orbital program is the first major Mars-system development track after departure from the Earth/Luna network.
 
-- **Phobos:** a hybrid resource-processing and manufacturing location, combining local-material use with larger orbital construction capability.
-- **Deimos:** a specialized propellant depot and crew-staging location.
-- **Orbital integration:** connect orbital facilities to cycler routes and interplanetary supply lines.
+- **Phobos and Deimos:** retain both moons in place and develop them as resource-extraction/mining outposts. Their general development pattern should be comparable to Luna's resource outpost approach: establish access, power, mining, processing, storage, utilities, robotics/operations, and the logistics needed to export useful materials. Their exact resource portfolios and facility allocations still need review; do not assume the two moons must have identical equipment or roles.
+- **Mars orbital depot:** construct a dedicated depot in Mars orbit, following the general Earth–L1 depot model rather than converting either moon into the depot. It provides orbital propellant/cargo storage, transfer, servicing, and logistics functions as supported by the eventual design.
+- **Mars orbital station:** build a separate station in Mars orbit, also following the general Earth–L1 infrastructure pattern. It supplies orbital staging and station functions without requiring either moon to become a crew station or industrial megastructure.
+- **Orbital integration:** connect the two mining outposts and the separately built depot/station to Mars surface operations, transfer vehicles, cargo/crew routes, and cycler services as those capabilities become available.
 
-These are the archive's original concepts, not settled assignments. **The moon strategy is the part of this plan being reconsidered.** Preserve the source concepts for comparison, but do not treat a two-moon architecture, either moon's assigned role, or whole-moon conversion as a prerequisite for the broader Mars vision. Mars-orbit infrastructure, one-moon development, two-moon development, imported modules, or other combinations remain candidates for later evaluation.
+This is not a moon-relocation or whole-moon-conversion program. Phobos and Deimos remain where they are; mining outpost development and construction of the Mars-orbit depot/station are distinct but coordinated workstreams. The precise sequence and which capabilities are prerequisites for initial surface deployment should be recovered from the archive and evaluated, rather than assuming every orbital facility must be complete first.
 
 Mars access and early settlement do not require full-scale artificial-wormhole capability. The infrastructure must be achievable with the transport, propulsion, construction, and logistics capabilities available at the time.
 
-### Exploratory Phobos/Deimos repositioning with Atlas
+### Historical Phobos/Deimos repositioning concepts
 
-The retained historical `mars_phobos_deimos_repositioning` mission package explores repositioning Phobos and Deimos as part of establishing a Mars orbital foothold. Its original execution concept relies on coordinated relocation tugs, capture operations, and subsequent orbital adjustments. This remains useful as a record of the objective and of the planning questions the proposal raised; its tug-based execution assumptions are historical and should not be treated as current vehicle capability.
+The retained archive includes a `mars_phobos_deimos_repositioning` package and a separate `asteroid_relocation_phobos_demois_task_v2.json` exploration. These are historical alternatives, not the selected Mars plan. **The current direction is not to reposition Phobos or Deimos.** Both moons remain in their existing orbits and are developed as mining outposts; the Mars orbital depot and station are built separately using the Earth–L1 pattern.
 
-An alternative worth retaining for future evaluation is adapting the objective to the **Atlas** concept: rather than relying on a tug to capture and push a moon, establish propulsion and supporting infrastructure directly on the target moon so that the moon can perform a long-duration maneuver under its own propulsion. This is an explored architectural option, not a selected mission design or finalized Atlas specification.
-
-A separate uploaded task-data file, `asteroid_relocation_phobos_demois_task_v2.json`, records another exploratory relocation model. It describes a `tug_only` path, where the tug mines and processes material to produce the required slag, and a `cycler_first` path, where a precursor/cycler stages mining and processing equipment and stockpiles slag before the tug arrives. Its AI Manager decision description compares target mass, required delta-v, mining/processing rates, and mission time when choosing between those paths.
-
-The task data gives an asteroid mass range of `1e10`–`1e11 kg`, a required delta-v of `500 m/s`, and a maximum mission duration of `365 days`. These are parameters of that exploratory asteroid-relocation task, not validated Phobos or Deimos moon properties, approved Atlas performance, or established Mars mission limits. The file's "Phobos/Deimos-class asteroid" wording should not be read as specifying a maneuver for either actual moon. Whether the staged mining/slag-production pattern can be adapted to Atlas—whose propulsion infrastructure is installed on the target body—is a further option to examine, not a resolved design choice.
-
-The original planning concerns can still inform a future study, including orbital-mechanics assessment, candidate destination-orbit analysis, deployment and construction planning, maneuver monitoring, and post-maneuver orbital-stability verification. Phobos and Deimos should be evaluated independently; the proposal does not require moving both, prescribe a destination orbit, or establish that repositioning is necessary. Whether Atlas infrastructure is built separately on each moon or an initial deployment enables later work on the other is also unresolved.
-
-This entry records an option for later reference only. It does not create a mission, task list, vehicle blueprint, schedule, or implementation commitment.
+The legacy relocation material may still be useful for understanding old task assumptions or for other future small-body scenarios, but it must not be used to dispatch a Phobos/Deimos relocation mission or to make Atlas a prerequisite for Mars development. Small-body tug capability and the larger Atlas concept remain separate vehicle concerns; neither changes the current no-relocation decision for these moons.
 
 ### Exploratory asteroid-conversion alternatives for Mars orbital infrastructure
 
