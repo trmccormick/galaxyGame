@@ -8,7 +8,7 @@
 **Last Updated**: 2026-11-22  
 **Related**: [atmospheric_harvesting.md](../infrastructure/atmospheric_harvesting.md), [atmospheric_escape_and_recovery.md](../infrastructure/atmospheric_escape_and_recovery.md) (natural loss, retention, and optional recovery as resource paths), [terraforming_options.md](../infrastructure/terraforming_options.md), [isru_fabrication_chain.md](../technical/isru_fabrication_chain.md), Luna operations / TEU material
 
-This page records the intended Venus HLT harvesting and return setup, plus the shared mixed-volatiles inventory concept. It is a statement of intended behavior, not a claim that the current implementation is complete.
+This page records the intended Venus Mk2 and Titan Mk3 HLT harvesting/return setup, plus the shared mixed-volatiles inventory concept. It is a statement of intended behavior, not a claim that the current implementation is complete.
 
 ---
 
@@ -169,7 +169,7 @@ Do not make a tank's capacity fields the source of truth for cargo composition.
 
 - TEU already produces a lumped `mixed_volatiles` inventory item from lunar regolith thermal extraction.
 - The gas separator blueprint consumes `mixed_volatiles` and yields individual compounds.
-- Venus HLT cargo should feed the compatible Luna inventory/separation path, while preserving the actual constituent masses in the captured batch.
+- Venus Mk2 and Titan Mk3 cargo should feed the compatible Luna receiving/inventory/separation path, preserving the actual constituent masses in each captured batch.
 
 ### Composition and mass
 
@@ -179,7 +179,7 @@ Do not make a tank's capacity fields the source of truth for cargo composition.
 - Any `Item.metadata['composition']` representation should remain consistent with the item's total mass; it is a possible implementation shape, not a second source of truth.
 - **Initial batch composition (DIRECTION, owner, 2026-11-18):** a captured `mixed_volatiles` item starts from the source atmosphere's current proportions, with some variation. The amount of variation is OPEN. The mass removed from the source atmosphere must equal the mass the batch holds.
 - **One item for every producer (DIRECTION, owner, 2026-11-18):** the skimmer, the TEU and the PVE can all produce mixed volatiles. A single `mixed_volatiles` inventory item records each gas's amount in its loaded metadata, so anything that needs to store them uses the same item. A tank is only a capacity check.
-- **Onboard processing needs finer tracking (DIRECTION, owner, 2026-11-18):** products are tracked as their own inventory, for example O₂ filling the LOX tank. On Titan, methane could be extracted from the captured gases instead of being produced. Details OPEN.
+- **Onboard fuel processing needs finer tracking (DIRECTION, owner, 2026-11-18; clarified 2026-12-07):** products required for the craft's own mission fuel and operational reserves are tracked as their own inventory, for example O₂ filling a LOX tank or methane retained for propulsion. This is limited mission-support processing, not full onboard refining of the captured atmosphere. Other recoverable constituents remain mixed-volatile cargo for Luna. Exact onboard process details remain OPEN.
 - **Composition mirrors the atmosphere gas record (DIRECTION, owner, 2026-11-18):** the `mixed_volatiles` item's metadata lists each gas by chemical formula with its mass in kg, the same way an atmosphere's gas records do. Percentages are derived from those masses and are not a second source of truth. `amount` is the total mass, and merging two batches adds each gas's mass. Whether `molar_mass` is also stored on the item is OPEN.
 - **Intake and venting (DIRECTION, owner, 2026-11-18):** the skimmer removes gas in the same proportions as the source atmosphere's current composition until its capacity is full, using a generic raw gas transfer that is not tied to TerraSim (any added variation, above, is OPEN). Anything vented is added back to the source atmosphere with `add_gas`.
 - **Code alignment (verified against galaxyGame `89f9941`, 2026-11-18):** `TerraSim::AtmosphericTransferService#perform_raw_transfer` already extracts each gas in proportion to its `percentage`, up to a capacity and a per-body extraction limit, and removes it with `remove_gas`. It delivers 98% to a target body's atmosphere, and the other 2% is not returned to any atmosphere. TerraSim is the terraforming simulation and is not the right home for a generic gas-transfer operation (owner, 2026-11-18); where the generic transfer lives is OPEN. Candidate homes, not a decision: next to `add_gas` and `remove_gas` in `AtmosphereConcern` (a method that removes gas proportionally up to a given mass and returns the per-gas masses), or `Resource::AtmosphericHarvester#harvest_gases`, which removes a single named gas and stores it in the harvester. Writing the extracted masses into the craft's Mixed Volatiles item is not implemented (OPEN).
