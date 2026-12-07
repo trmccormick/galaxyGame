@@ -126,6 +126,31 @@ The implementation task must inspect:
 
 Separate verified behavior, reusable existing code, missing capability, historical/legacy behavior, and unresolved design decisions. Record contradictions in `NEEDS_REVIEW.md` rather than silently choosing between conflicting ownership assumptions.
 
+## 9. Reuse shared StarSim and game assets before creating new systems
+
+This capability should build on shared GalaxyGame data and services wherever their current contracts fit. Do not create a parallel survey-only astronomy, body, material, or inventory framework without first auditing the existing assets.
+
+Known reuse candidates from the current wiki/source audit include:
+
+- **StarSim generation paths:** `StarSim::SystemGeneratorService`, `StarSim::ProceduralGenerator`, `StarSim::SystemBuilderService`, and optional `StarSim::AccretionSimulationService`. Survey/discovery should complement these paths rather than create a second body-generation pipeline.
+- **Shared astronomy lookup services:** `Astronomy::BaseTapClient`, `Astronomy::Result`, `Astronomy::SimbadClient`, and `Astronomy::NasaExoplanetArchiveClient` already exist in source with isolated specs. They are not yet validated against live providers or integrated into StarSim. Where useful, they can supply source observations/identity data; they are not themselves the in-game survey engine and must not be represented as one.
+- **Celestial-body and sphere models:** existing body, sphere, and geosphere records may already hold physical characteristics or material state. Audit their actual fields, associations, units, initialization paths, and consumers before adding another composition store.
+- **Existing material and inventory services:** reuse canonical material records, lookup services, inventory transfers, and extraction/depletion accounting. A survey discovery should reference the appropriate material identities rather than invent a second material catalog.
+- **Geological features and natural structures:** inspect existing crater, cavity, geological-feature, and terrain/site representations for reusable spatial anchors and discovered-feature data. Do not assume these models already provide a complete survey/discovery lifecycle.
+- **Mapping and resource-positioning work:** existing `PlanetaryMapGenerator`, `ResourcePositioningService`, and Earth-specific map-generation work are audit candidates, not automatically approved dependencies. Their scope and evidence semantics differ; reuse only the parts that fit after inspection.
+- **Mission and AI Manager infrastructure:** reuse existing mission prerequisites, task execution, asset deployment, and AI Manager coordination where their current behavior supports survey operations. Avoid implementing a separate survey scheduler if the existing mission framework can express the work.
+
+The shared astronomy integration boundary is explicit: StarSim and mapping should use common source-aware records and shared provider transport rather than ad hoc per-consumer API calls. The current astronomy clients expose informal result metadata, not a durable observation/provenance model. Survey work should define only the additional observation/discovery records actually required, and should not preemptively build an elaborate catalog cache or comprehensive astronomy schema.
+
+The task must produce a **reuse map** showing each candidate asset as:
+- reusable as-is;
+- reusable with a small adapter/extension;
+- not suitable for this use;
+- incomplete or unverified and requiring a separate prerequisite; or
+- unresolved pending an owner decision.
+
+Record concrete file/class references and evidence. Do not infer implementation from a wiki mention or class name alone.
+
 ## Related wiki references
 
 - [StarSim, Unit Simulation Boundaries & Protection Classes](../design/starsim_and_protection_classes.md)
