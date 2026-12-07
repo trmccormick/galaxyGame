@@ -110,3 +110,10 @@ The following are explicitly out of scope for this doc and for any integration w
 ---
 
 *See also: [System Blueprints](./system_blueprints.md)*
+
+
+## Potential managed package boundary — open investigation
+
+A managed shared astronomy/planetary-science package may be useful if StarSim and survey operations demonstrably share stable scientific/domain code. This is not an approved extraction or a requirement to create a gem/separate repository. First inventory completed clients, their real callers/tests, and current StarSim code after its in-progress work settles. Compare an internal shared library, an in-repository package, and a separately versioned package; choose the least complex arrangement that provides genuine reuse.
+
+Provider clients remain newly implemented and incompletely validated. Isolated specs do not establish live-provider query/response compatibility or consumer integration. Preserve the current shared-service contracts and validate them before relying on provider data. Do not duplicate TAP transport or create a second provider-client framework.
