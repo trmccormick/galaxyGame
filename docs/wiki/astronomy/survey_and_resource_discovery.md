@@ -195,3 +195,19 @@ Keep ownership separate:
 Compare retaining internal shared services, creating a bounded in-repository package, and extracting a separately versioned managed package. Prefer the least complex option that provides real reuse and manageable ownership. Do not assume a gem, separate repository, or package extraction is necessary.
 
 This investigation must wait until current StarSim implementation/stabilization work settles. Inspect its resulting code, tests, decisions, and handoff before proposing package boundaries. Package extraction is not a prerequisite for survey implementation; a well-organized internal library may be sufficient.
+
+
+## 10. Scenario-driven capability discovery and dependency planning
+
+Mission examples and future-settlement scenarios are a continuing way to discover system requirements, not merely illustrations added after architecture is complete. Working through an operational example can expose a missing prerequisite, an existing design that was never connected to its consumer, a reusable capability shared by several worlds, or a stale assumption in an older task.
+
+Use scenarios to ask: what must be known, what must physically exist, what equipment and services are required, what must happen first, what can be deferred, and which existing code/design already addresses part of the need? Then reconcile the answers against the wiki, source, tests, completed work, and review-task history. Capture durable intent and rationale here or in the owning wiki page; create or refine thin draft tasks for verified gaps and cross-group dependencies. A scenario is a discovery and validation tool, not automatic approval for implementation or a fixed sequence.
+
+The Phobos/Deimos composition discussion illustrates this process. Asking how their individual resource potential would be characterized exposed the distinction between broad orbital composition surveys and local prospecting. Following that data flow exposed lazy deposit-record materialization as a shared capability. That capability is also required much earlier by Luna's PSR ice-mining workflow, so the dependency must be validated before Luna mines rely on it rather than waiting until the later small-body outposts.
+
+Keep the planning layers connected:
+- **Wiki:** durable intent, system boundaries, rationale, constraints, and unresolved decisions.
+- **Draft task groups:** anticipated capabilities, bounded gaps, dependencies, evidence, and links to wiki authority. Draft status does not authorize dispatch.
+- **Source and tests:** evidence of what is actually implemented and verified; do not treat a design note, rake demonstration, or task status as proof of runtime behavior.
+
+See [Scenario-Driven Capability Discovery](../design/scenario_driven_capability_discovery.md) for the reusable planning method.
