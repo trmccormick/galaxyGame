@@ -2,7 +2,7 @@
 title: Infrastructure — Master Table of Contents
 category: Infrastructure
 status: Active Index
-last_updated: 2026-11-29
+last_updated: 2026-12-07
 ---
 
 # Infrastructure
@@ -106,7 +106,7 @@ Propulsion classes (HLT Mk tiers), tug propulsion progression (nuclear → fusio
 ## Core Industrial Rules
 
 1. **No Magic Spawns:** Station construction is an active, physical engineering process requiring localized or imported mass, equipment, and structural assembly time.
-2. **Chemical Hard Gates:** Advanced interplanetary logistics (Phase 2+) cannot commence until the Venus-Luna Sabatier chemical loop is actively supplying Methalox ($\text{CH}_4/\text{LOX}$) to LEO/L1 fuel depots.
+2. **Cislunar logistics and fuel progression:** The required orbital milestone order is **L1 Depot → identical near-LEO Depot → L1 shipyards**. Luna-built hydrolox transport works with mass-driver infrastructure to move lunar-produced materials toward L1; its final vehicle architecture, division of work, and throughput remain under design. Earth AstroLift remains unchanged. Early N₂ and CH₄ imports from Earth remain valid; PSR ice mining begins with the first crew and supports H₂/O₂ and later hydrolox production. HLT Mk2 Venus CO₂ enables full-scale lunar methane production and local HLT refuelling, intended to be available before or during L1 Depot construction. Do not treat Venus harvesting or methane synthesis as a prerequisite for initial Luna habitation or PSR mining.
 3. **Slag Propellant Economy:** Asteroid relocation tugs utilize the 70% waste slag generated during laser hollowing (Rule B mechanics) as reaction mass propellant (`slag_fuel_id`) for self-sustaining long-haul transit.
 4. **Structural Anchoring:** Station builds around bodies without natural moons require captured, repositioned asteroids to act as physical structural anchors, preventing catastrophic failure events (e.g., the Eden Snap Event).
 
