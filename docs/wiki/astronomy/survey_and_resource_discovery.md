@@ -130,7 +130,7 @@ Separate verified behavior, reusable existing code, missing capability, historic
 
 The earlier resource-deposit work is relevant prior art, not a greenfield specification:
 
-- The GalaxyGame source already contains the ResourceDeposit model, migration, factory, and model specs. Reuse and inspect that persistence contract rather than recreating it.
+- The GalaxyGame source contains the ResourceDeposit model, migration, factory, and model specs. The corresponding task file is stored under completed but its frontmatter still says ready-for-implementation; verify current specs and task history rather than trusting folder placement/status alone. Reuse and inspect the persistence contract rather than recreating it.
 - The May 2026 review-folder designs describe a plausibility engine, equipment gating, and lazy deposit-record creation on survey. Their examples include randomized deposit/cluster creation. Those examples must not be carried forward as physical resource creation. Any lazy database materialization must deterministically represent a portion of an already-defined hidden world inventory.
 - A current source search found the ResourceDeposit persistence layer but did not find a DepositSpawner or PlausibilityEngine implementation. Verify the current branch and callers when the audit is scheduled; do not infer implementation from the design task's “complete” label.
 - The 2026-08-02 data-driven celestial-body-generation task is stored under completed but explicitly says its completion claims were false and it was reopened. It is not evidence that general body-generation work is complete; inspect its NEEDS_REVIEW #7 record and current StarSim implementation.
