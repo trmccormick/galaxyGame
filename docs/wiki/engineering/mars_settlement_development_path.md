@@ -54,7 +54,7 @@ The legacy relocation material may still be useful for understanding old task as
 
 ### Exploratory asteroid-conversion alternatives for Mars orbital infrastructure
 
-Two retained archive packages explore converting small asteroids or moons into different kinds of orbital facilities. They are useful as **separate facility concepts**, not as evidence that their original tug-based acquisition methods remain viable.
+Two retained archive packages explore converting small asteroids or moons into different kinds of orbital facilities. They are useful as historical references for facility functions, not as the selected approach for Phobos or Deimos. The current Mars plan keeps both moons in place as mining outposts and builds the orbital depot and station separately.
 
 **Orbital propellant depot.** The `asteroid_conversion_orbital_depot` package describes adapting a small asteroid or captured moon into a cryogenic propellant depot. Its conversion concept includes robotic surface assessment and access, interior excavation and reinforcement, utility installation, cryogenic tank modules, automated controls, high-flow refueling ports, pumps, power, and operational testing. The profile's start conditions explicitly allow either tug relocation or direct access, but its selection/relocation task list still specifies an asteroid tug and tug-assisted trajectory execution. This makes the package a useful source for the *depot conversion* concept even if a suitable body is developed in place or a different positioning method is later evaluated.
 
@@ -64,15 +64,15 @@ The two packages represent different scales and purposes: a **propellant depot**
 
 The planetary-staging archive includes Venus-specific assumptions such as a 65 MW solar target and Venus-proximity optimization, as well as a 200-person crew-capacity target and large industrial quantities. Those values are historical scenario parameters, not Mars requirements or validated facility specifications. Likewise, the orbital-depot package's 120-day estimate, tank count, pump count, and other quantities are archive assumptions only. The packages' environmental-compatibility labels (including Phobos-like or Deimos-like bodies) identify intended template applicability; they do not establish that either actual Martian moon is suitable for every proposed conversion.
 
-For Mars, these archives broaden the options to evaluate alongside the Atlas repositioning concept:
-- Develop an existing moon or asteroid in its current orbit if its location and physical properties support the intended facility.
-- Evaluate a propellant-depot conversion as a focused logistics foothold.
-- Evaluate a larger industrial/staging conversion as a distinct, more demanding facility concept.
-- If repositioning is useful, study Atlas target-installed propulsion separately from the facility conversion work.
+For Mars, these archives may inform the design of later facilities or other small-body scenarios, but they do not supersede the selected orbital architecture:
+- Develop Phobos and Deimos in place as mining outposts.
+- Build the Mars-orbit depot separately, using the Earth–L1 depot pattern.
+- Build the Mars-orbit station separately, using the Earth–L1 station pattern.
+- Keep asteroid conversion as a distinct option for suitable small bodies elsewhere; do not apply it to convert either Martian moon into the depot or station.
 
 The historical Phobos/Deimos repositioning package itself contains a useful orbital-mechanics analysis task, but its second planning task is tug-formation assembly and all three execution tasks require an `asteroid_relocation_tug`. The orbital analysis objective can inform later study; the tug-specific assembly, capture, and thrust execution steps are not current Atlas instructions. The destination orbits, maneuver feasibility, body suitability, conversion scale, and relationship between any depot and larger hub remain open.
 
-These are exploratory references only. They do not establish that either moon should be moved, that both moons should be converted, or that Mars must build either facility. No mission/task definitions, vehicle blueprints, or implementation requirements are created by recording these concepts.
+These are exploratory references only. They do not authorize moving or converting Phobos or Deimos. The selected Mars plan is in-place mining outposts on both moons plus separately constructed Mars-orbit depot and station infrastructure. No mission/task definitions, vehicle blueprints, or implementation requirements are created by recording the historical concepts.
 
 ### 2. Scientific assessment and surface foothold
 
@@ -219,7 +219,7 @@ The exact trade routes, corporate roles, currencies, depot locations, fleet capa
 | CNT/composite foundry and advanced manufacturing | Retain as an important industrial/export concept; validate inputs and outputs |
 | Valles Marineris Worldhouse | Retain as a major optional megastructure concept |
 | Magnetosphere, atmospheric enrichment, warming | Retain as long-horizon planetary-engineering concepts; validate prerequisites and assumptions |
-| Phobos/Deimos conversion and assigned roles | Preserve as historical concepts, but actively reconsider the moon strategy |
+| Phobos/Deimos in-place mining outposts; separately built Mars-orbit depot and station | Selected Mars orbital architecture; retain the moons in their current orbits and keep mining outposts distinct from the Earth–L1-style depot/station |
 | Venus/Titan long-range harvesting | Defer until HLT Mk2/Mk3 and supporting logistics are available |
 | Legacy phase labels, mission IDs, task structures, manifest and profile | Historical organization only; do not treat as current `missions_v2` design |
 | Resource yields, production rates, costs, technology claims, and terraforming numbers | Unvalidated source assumptions; do not promote to game data without review |
