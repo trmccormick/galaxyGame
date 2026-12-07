@@ -1,0 +1,136 @@
+# Survey, Body Characterization & Resource Discovery
+
+**Status:** Established gameplay direction; generation/discovery ownership and runtime integration remain open for implementation review.  
+**Scope:** StarSim, hybrid/procedural body generation, survey missions, geological discovery, and AI Manager planning.
+
+This page defines how GalaxyGame turns incomplete astronomical knowledge into progressively better in-game knowledge. It applies to asteroids and other small bodies, moons, planets, and generated systems. It is a foundational capability, not a Phobos/Deimos-specific feature.
+
+## 1. Core principle: distinguish the body from what is known about it
+
+A celestial body can exist in the game before its detailed composition or resource distribution is known to the player or AI Manager.
+
+Keep these concepts separate:
+
+1. **Known source information:** real astronomical observations, catalogs, published classifications, and other evidence available for the body.
+2. **Derived properties:** values calculated from known measurements and physical constraints, with the calculation and source provenance retained.
+3. **Generated properties:** plausible values created where real information is unavailable. They must be consistent with the body's known or generated physical characteristics and reproducible from the generation inputs/seed.
+4. **Survey observations:** measurements collected by in-game survey operations. Observations are evidence, not automatically accepted truth.
+5. **Accepted discoveries / active estimates:** the current best characterized values, including confidence, uncertainty, and any unresolved conflicts.
+6. **Authoritative physical inventory:** the underlying material that can actually be extracted, stored, processed, or depleted.
+
+The game must not treat an unknown property as zero, absent, or proof that a resource does not exist. Nor should a survey create physical material simply because it reveals a deposit.
+
+## 2. Real-data, hybrid, and procedural starting points
+
+The same discovery framework must work regardless of how the body entered the game.
+
+- **Real-data body:** use available observations and published properties as the starting evidence. Preserve source, date/epoch, units, measurement limits, and provenance. Do not imply that a broad published classification provides detailed knowledge of every location or the interior.
+- **Hybrid body:** preserve supplied real/source fields. Derive constrained missing values where possible, and generate only the remaining unknowns. Keep observed, derived, and generated values distinguishable.
+- **Procedurally generated body:** generate a plausible starting characterization from body class, physical properties, formation/context inputs, and other available constraints. Record the generation method and seed so the hidden world model is reproducible.
+- **Incomplete or early test data:** allow a body to enter play with plausible but incomplete information. Do not block ordinary play on exhaustive scientific completeness, and do not silently rewrite the original generation seed when later evidence improves the active model.
+
+The generator should establish a plausible underlying model even when it has no real-world measurements to use. Survey missions progressively reveal estimates from that model.
+
+## 3. Body classifications provide priors, not fixed resource manifests
+
+A broad classification is a starting constraint, not a complete composition declaration.
+
+For example, an asteroid classified as a **rubble pile** can inform probable structural characteristics: it may be an aggregate of constituent material, have substantial porosity, contain voids and irregular internal packing, and exhibit variation between surface material and deeper regions. That classification does not tell the game the exact mineralogy, resource grades, deposit locations, depth, or accessible quantities.
+
+Likewise, other asteroid classes, moons, and planetary types should have their own plausible priors and physical constraints. The generator may draw on known astronomical relationships and real-world body examples, but must not turn a broad class into a guaranteed resource list.
+
+For bodies without sufficient real data, the generated model should be spatially variable where appropriate. Composition and resource distribution need not be uniform across the whole body. A survey of one site should not automatically characterize every other site or the entire interior.
+
+**Important:** Phobos and Deimos must not receive fixed resource compositions in advance. Their classifications and any available source information provide priors; survey results determine what the game reveals about their individual bodies and sites.
+
+## 4. Survey progressively reduces uncertainty
+
+Survey is an operational mission that deploys suitable assets and instruments. Different survey capabilities reveal different kinds of information and have different coverage, resolution, depth, cost, and confidence.
+
+Potential observation families include:
+
+- Remote optical and spectral observations for broad surface/material characterization.
+- Thermal observations for surface and subsurface-property clues.
+- Shape, rotation, and close-range mapping for terrain, boulder fields, slopes, hazards, and operating conditions.
+- Radar, gravity, seismic, or other geophysical observations for constraints on internal structure, layering, density distribution, voids, and material boundaries.
+- Surface sampling and laboratory analysis for more direct identification at specific locations.
+- Subsurface probes or drilling where the mission has the equipment and access to perform them.
+
+These are capability categories to evaluate against existing game assets and mission systems, not a requirement to implement every instrument at once.
+
+A survey result may provide:
+- probable composition or material classes;
+- estimated proportions or ranges where justified;
+- confidence and uncertainty;
+- spatial coverage and resolution;
+- estimated depth or sensitivity range;
+- candidate deposits and their location, grade/concentration, quantity, and accessibility estimates;
+- terrain, hazards, cavities, voids, and possible protected-site features;
+- provenance, instrument/method, timestamp, and links to supporting observations.
+
+A survey may be inconclusive, partial, or contradictory. Repeated or more capable surveys should refine the same persistent body/site/discovery knowledge rather than create duplicate discoveries. A later result may revise an earlier estimate; retain the history and evidence behind that revision.
+
+Do not imply that a surface spectrum confirms the deep interior, that one sample represents an entire body, or that every survey can identify exact quantities. Match the claim to the capability and coverage of the survey.
+
+## 5. Discovery, geological inventory, and extraction
+
+The runtime architecture must preserve the distinction between knowledge and physical state.
+
+- A survey gathers evidence and may establish or refine a persistent discovery.
+- A discovery is a characterized estimate/record; it is not itself a new physical resource.
+- The authoritative geological inventory represents the material that physically exists in the modeled world, whether fully characterized yet or not.
+- Extraction consumes/debits that inventory and transfers material through the normal resource-accounting path.
+- Estimates of total quantity, accessible quantity, recoverable quantity, and economically viable quantity must not be conflated.
+
+The exact implementation boundary between initial resource-distribution generation, lazy materialization of undiscovered deposits, survey-triggered discovery, and the geological inventory remains an architecture question. Existing design notes have described both initial generation and survey-triggered placement. Inspect and reconcile current models, services, fixtures, and tests before selecting ownership. If a deposit record is first materialized when surveyed, it must represent a deterministic part of the already-defined underlying world/inventory; survey must not mint resources.
+
+## 6. AI Manager behavior
+
+The AI Manager should reason from the knowledge actually available to it, not from hidden generated truth.
+
+- Recognize when a target body or site is unknown or insufficiently characterized.
+- Identify which survey evidence is needed for the next decision.
+- Recommend or arrange a suitable survey when authorized and when required assets are available.
+- Keep dependent mining, construction, or settlement missions pending until their required evidence exists.
+- Evaluate returned observations and discoveries, including uncertainty and conflicting evidence.
+- Select follow-on prospecting, extraction, processing, fabrication, site preparation, or expansion based on discovered conditions and operational constraints.
+- Request more survey work when the expected value of additional information justifies its cost.
+- Avoid assuming that two bodies with the same broad classification have identical resources or require identical outpost architectures.
+
+The AI Manager may use discovered data to compare development options, but it must not use hidden generated composition as if it were already known to the operator.
+
+## 7. Example: a generated rubble-pile asteroid
+
+1. StarSim creates an asteroid and classifies it as a rubble pile. Its physical and material model is generated from plausible constraints and a recorded seed; the exact composition and deposits remain unknown to the player.
+2. An orbital survey maps shape, surface properties, and candidate material regions. The result reports probable material classes and uncertainty, not a guaranteed mine plan.
+3. A higher-resolution survey or sample mission investigates one candidate site. Its evidence refines the composition and deposit estimate for that location.
+4. The AI Manager evaluates whether the discovered material, access, power, equipment, and logistics justify a small mining operation.
+5. Extraction consumes the corresponding geological inventory. Further surveys may reveal additional sites or revise earlier estimates.
+
+This example is illustrative of the intended data flow, not a fixed asteroid composition or a claim that the full pipeline is already implemented.
+
+## 8. Implementation status and required review
+
+Current wiki intent already describes survey as a prerequisite/discovery operation, persistent survey findings, survey-based refinement of generated properties, and the separation between resource generation, discovery, and extraction. It also records unresolved ownership between StarSim, AI Manager, and possible supporting services.
+
+This page clarifies the intended behavior; it does **not** claim that the complete generation-to-survey-to-discovery pipeline is implemented.
+
+The implementation task must inspect:
+- all active StarSim generation paths, including real-data loading, hybrid seed completion, and procedural generation;
+- body classifications and available physical inputs;
+- current celestial-body, sphere, geological-feature, deposit, and inventory models;
+- survey/scouting mission definitions, execution services, assets, and results;
+- discovery persistence, resource lookup, and extraction accounting;
+- AI Manager prerequisite detection and follow-on planning;
+- existing specs, factories, rake scripts, and test/demo paths.
+
+Separate verified behavior, reusable existing code, missing capability, historical/legacy behavior, and unresolved design decisions. Record contradictions in `NEEDS_REVIEW.md` rather than silently choosing between conflicting ownership assumptions.
+
+## Related wiki references
+
+- [StarSim, Unit Simulation Boundaries & Protection Classes](../design/starsim_and_protection_classes.md)
+- [System Blueprints & Procedural Generation](../astronomy/system_blueprints.md)
+- [Mission Profiles, Templates, Tasks, and Execution](../ui/07_mission_profiles_tasks_and_execution.md)
+- [Admin Dashboard and AI Manager](../ui/03_admin_and_ai_manager.md)
+- [AI Manager & Autonomous Coordinators](../services/ai_manager.md)
+- [Celestial-Body Sphere Models & Environmental Interactions](../technical/sphere_models_and_interactions.md)
