@@ -126,6 +126,18 @@ The implementation task must inspect:
 
 Separate verified behavior, reusable existing code, missing capability, historical/legacy behavior, and unresolved design decisions. Record contradictions in `NEEDS_REVIEW.md` rather than silently choosing between conflicting ownership assumptions.
 
+### Prior-work reconciliation notes
+
+The earlier resource-deposit work is relevant prior art, not a greenfield specification:
+
+- The GalaxyGame source already contains the ResourceDeposit model, migration, factory, and model specs. Reuse and inspect that persistence contract rather than recreating it.
+- The May 2026 review-folder designs describe a plausibility engine, equipment gating, and lazy deposit-record creation on survey. Their examples include randomized deposit/cluster creation. Those examples must not be carried forward as physical resource creation. Any lazy database materialization must deterministically represent a portion of an already-defined hidden world inventory.
+- A current source search found the ResourceDeposit persistence layer but did not find a DepositSpawner or PlausibilityEngine implementation. Verify the current branch and callers when the audit is scheduled; do not infer implementation from the design task's “complete” label.
+- The 2026-08-02 data-driven celestial-body-generation task is stored under completed but explicitly says its completion claims were false and it was reopened. It is not evidence that general body-generation work is complete; inspect its NEEDS_REVIEW #7 record and current StarSim implementation.
+- The older seismic-survey task concerns asteroid structural integrity for relocation/hollowing, not mineral/resource characterization. Small-body terrain generation is also a separate terrain capability.
+
+These are audit starting points, not a replacement for checking current source, tests, data, and the active StarSim handoff.
+ 
 ## 9. Reuse shared StarSim and game assets before creating new systems
 
 This capability should build on shared GalaxyGame data and services wherever their current contracts fit. Do not create a parallel survey-only astronomy, body, material, or inventory framework without first auditing the existing assets.
