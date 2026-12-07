@@ -231,9 +231,11 @@ The detailed inspection and approval steps belong in the corresponding draft tas
 **Owner-confirmed intent (2026-12-07):** Survey operations reveal or refine knowledge about resources that already exist in the modeled physical world. A survey does not create physical resources. Lazy creation of a ResourceDeposit/discovery record is acceptable only when it deterministically materializes a portion of an already-defined hidden geological inventory; it must not randomly mint deposits or alter the physical resource total.
 
 **Observed prior work and source:**
-- GalaxyGame source contains the ResourceDeposit model, migration, factory, and model specs. The corresponding task file is in the completed folder but its frontmatter still says ready-for-implementation; verify the actual completion/test history.
-- The May 2026 review-folder design records survey as the canonical MVP trigger and proposes lazy deposit-record creation. Other legacy examples use random cluster counts/amounts and describe the survey action as creating deposits.
-- Current code search found the ResourceDeposit persistence layer but did not find a DepositSpawner or PlausibilityEngine implementation. Verify against the current working tree before making a final implementation assessment.
+- GalaxyGame source contains the ResourceDeposit model, migration, factory, and model spec. The model spec constructs an unsaved instance and tests validations only; the factory's persistence hook deliberately raises unless a DepositSpawner creates the record.
+- The migration enforces location-column exclusivity but does not provide a unique body/site/material key. The model has no idempotent materialization behavior.
+- Repository source search at main snapshot `2d057a6c8d31c6f340d3a56730b78991aa708a8e` found no DepositSpawner, DepositSpawnerService, PlausibilityEngine, or production ResourceDeposit creation/caller path. The older architecture plan lists these as NEW/TODO.
+- Geosphere stored_volatiles already represents compound/location reservoirs, but no connection from those reservoirs to spatial ResourceDeposit records was found. The existing Geosphere audit flags processing paths that read reservoir values without decrementing them.
+- The May 2026 review-folder design records survey as the canonical MVP trigger and proposes lazy deposit-record creation. Other legacy examples use random cluster counts/amounts and describe survey as creating deposits; preserve useful geology/equipment constraints but do not adopt random physical resource creation.
 - The 2026-08-02 data-driven celestial-body-generation task is marked completed but explicitly says its completion claims were false and it was reopened; see the existing body-generation review record (#7).
 
 **Review needed:**
