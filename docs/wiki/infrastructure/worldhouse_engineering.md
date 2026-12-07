@@ -195,6 +195,16 @@ See [Contamination & Biosafety](./contamination_and_biosafety.md) for containmen
 - **Terraforming-seed programs and Bio-Nurseries:** Optional biological uses hosted in suitable structures; they do not define the Worldhouse structure itself.
 - **Planetary terraforming:** A separate, larger-scale activity. A Worldhouse may support experiments or contained biological work, but is not itself a planetary-atmosphere modification.
 
+## Location-Specific Enclosure and Panel Manufacturing
+
+Worldhouse enclosure materials and panel designs are site-specific. A basic transparent panel is the intended first layer for the current Luna lava-tube concept, using locally produced lunar glass and metal where the required production and fabrication capabilities are available. This is not an early output of the regolith 3D printers. The transparent panel requires its own glass, metal, and panel-fabrication/assembly chain; the relevant smelting, material recovery, glass production, and manufacturing capabilities must be established before that enclosure stage is scheduled.
+
+Regolith 3D printers have a distinct structural role: they can produce regolith-based structural panels and I-beams for supports and related construction. Those printed components may support or frame the transparent enclosure, but they are not substitutes for the transparent glass-and-metal panels themselves. Do not conflate the structural regolith-printing chain with transparent-panel manufacture.
+
+The initial basic transparent layer is a starting stage, not a universal panel specification for every Worldhouse location. Different host geology, local materials, external environment, thermal conditions, radiation exposure, structural geometry, and intended use may require different panel materials, variants, support systems, insulation, shielding, and assembly details. The planned later Luna upgrade is a higher-quality second transparent layer separated from the first by an air gap. The air gap is part of the layered panel assembly, not the shared Worldhouse atmosphere; its sealing, venting, monitoring, and maintenance arrangements remain open design questions.
+
+The manufacturing sequence must be capability-driven. Site survey and early preparation, and production of regolith structural members where their feedstock and printer capabilities exist, may proceed before the transparent-panel manufacturing chain is ready. Do not schedule installation of the first transparent layer until the necessary glass and metal feedstocks, processing, panel fabrication, assembly, transport, and installation capabilities have been verified. Do not assume that every location can use the Luna material chain or the same panel design.
+
 ## Open Engineering Questions
 
 The following details are not settled by the current wiki intent:
