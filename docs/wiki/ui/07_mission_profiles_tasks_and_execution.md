@@ -175,3 +175,12 @@ The Task Library has navigable task-detail and Task Definition Editor routes. Th
 The next design/implementation work is the Admin Mission Template Designer: assemble reusable flows by selecting existing task definitions and expressing supported objectives, requirements, and relationships. Audit actual template/profile formats before adding composition controls. Keep authoring separate from live/recent mission-run monitoring and preserve source/version/provenance boundaries.
 
 The legacy AI Manager performance, planner, and patterns screens remain in the prototype inventory but contain placeholder/mock presentation and controls. Do not label fixture values as live performance or claim that inert controls perform real simulation actions. Reconcile these pages against the established operational workspace requirements before deciding whether to retain, reshape, or retire them.
+
+
+## 11. Mission examples as capability-discovery probes
+
+Mission examples should be used throughout design and planning to discover missing capabilities and dependencies, not only to demonstrate a workflow after it has been designed. A concrete mission can reveal that a planned operation depends on a shared system that was never included in its original phase, or that an older design already contains useful intent worth preserving.
+
+When a scenario exposes a dependency, trace it beyond the immediate mission: identify earlier consumers, shared systems, existing code and tests, related wiki decisions, and older task records. Capture the durable decision in the owning wiki page and create or refine a thin draft in the appropriate capability group. Link downstream mission drafts to shared prerequisites rather than duplicating their design. Keep scenario-derived work in draft until separately reviewed and approved; examples do not authorize implementation or force a fixed mission sequence.
+
+For example, planning Phobos and Deimos mining prompted questions about composition and prospecting. Following those questions exposed deterministic lazy resource-deposit materialization as a shared prerequisite, including for the earlier Luna PSR ice-mining workflow. The survey and resource-discovery wiki and the astronomy foundation draft group own that shared capability; the moon-outpost plan remains downstream and provisional.
