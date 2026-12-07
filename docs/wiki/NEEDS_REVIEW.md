@@ -1,7 +1,7 @@
 # Needs Review
 
 > **Wiki section:** Technical · **Status:** focused open questions, not an implementation task list  
-> **Last reviewed:** 2026-11-30
+> **Last reviewed:** 2026-12-07
 
 This page tracks concrete unresolved questions and verified implementation gaps that affect GalaxyGame gameplay, simulation behavior, system data, APIs, and player-facing systems. It is a review register, not an implementation task list or a request to build comprehensive infrastructure without a gameplay need. Do not duplicate or redirect work already being handled separately in the external `agent-tasks` repository.
 
@@ -224,3 +224,22 @@ The recent Claude session produced proposed advanced-computer operational-data c
 
 The detailed inspection and approval steps belong in the corresponding draft tasks in `agent-tasks`; this entry records only the cross-cutting open questions and prevents preliminary values from being mistaken for approved specifications.
 
+
+
+## 10. Survey discovery and legacy resource-deposit spawning
+
+**Owner-confirmed intent (2026-12-07):** Survey operations reveal or refine knowledge about resources that already exist in the modeled physical world. A survey does not create physical resources. Lazy creation of a ResourceDeposit/discovery record is acceptable only when it deterministically materializes a portion of an already-defined hidden geological inventory; it must not randomly mint deposits or alter the physical resource total.
+
+**Observed prior work and source:**
+- GalaxyGame source contains the ResourceDeposit model, migration, factory, and model specs.
+- The May 2026 review-folder design records survey as the canonical MVP trigger and proposes lazy deposit-record creation. Other legacy examples use random cluster counts/amounts and describe the survey action as creating deposits.
+- Current code search found the ResourceDeposit persistence layer but did not find a DepositSpawner or PlausibilityEngine implementation. Verify against the current working tree before making a final implementation assessment.
+- The 2026-08-02 data-driven celestial-body-generation task is marked completed but explicitly says its completion claims were false and it was reopened; see the existing body-generation review record (#7).
+
+**Review needed:**
+- Trace the current ResourceDeposit model and its consumers, plus any generated or stored geological inventory representation.
+- Determine whether the hidden physical distribution is generated/persisted up front or deterministically materialized when a location is first characterized. In either case, repeated surveys must resolve to the same underlying physical inventory and must not duplicate or mint resources.
+- Reconcile the old plausibility, equipment-gating, DepositSpawner, and trigger-integration tasks with the current survey wiki and active StarSim implementation.
+- Keep observations, accepted discoveries, and physical inventory separate. Extraction alone changes the authoritative remaining inventory.
+
+The durable design intent is settled; the exact implementation ownership and persistence/materialization boundary remain open. The related audit is grouped under the Astronomy and Survey Foundation drafts in the external agent-tasks repository. Do not duplicate that task list here.
