@@ -6,7 +6,7 @@
 
 ## Authority and reading order
 
-Use this page together with the local `data/json-data/missions_v2/guides/` collection supplied with the current mission snapshot.
+Use this page together with the [Missions V2 guide index](../../../../galaxy_game/data/json-data/missions_v2/guides/README.md) and its mission-family guides in `galaxy_game/data/json-data/missions_v2/guides/`. The guides are now checked in with the mission data.
 
 - **Active wiki:** durable mission and system intent, including decisions and boundaries recorded here.
 - **Mission guide:** human-readable objective, scope, relationships, and known conflicts for one mission or reusable mission family.
@@ -21,7 +21,7 @@ Do not treat every phase or task as a separate mission. Do not assume that a JSO
 
 ## Development and validation sequence
 
-Mission development is not one large serial chain. StarSim stabilization and mission JSON/data preparation can proceed in parallel. The HLT Prototype is the next integrated mission demonstration: it exercises a limited delivery/deployment scenario and validates selected surface operations. It is distinct from the operational HLT Mk1 and from the full Luna precursor program.
+Mission development is not one large serial chain. StarSim stabilization (Phase 01) and mission JSON/data preparation (Phase 02) can proceed in parallel. The HLT Prototype is the Phase 03 prototype launch and next integrated mission demonstration: it exercises a limited delivery/deployment scenario and validates selected surface operations. It is distinct from the operational HLT Mk1 and from the full Luna precursor program. The prototype is not a project-wide “Phase 0” and should not inherit stale Phase 0 timing or payload assumptions from older README material.
 
 The next Rake demonstration should test the intended EngineV2 contract. It should select one or more profiles, provide only legitimate external test-world setup, initialize EngineV2, call the public mission-execution interface, and report structured outcomes. It must not duplicate profile/plan/phase/task loading, invent its own dependency scheduler, hardcode Luna phase order, seed mission inventory as generic engine behavior, mutate engine internals, or call private `execute_task` methods.
 
@@ -78,7 +78,7 @@ Luna production, cargo preparation, remote harvesting, and other independent wor
 
 The current snapshot contains an initial L1 Shipyard profile, plan, manifest, and three phases. The profile assumes both depots already exist and explicitly excludes building them. The snapshot contains no dedicated L1 Depot or near-LEO Depot profile/plan yet; these are required strategic milestones whose mission definitions remain to be authored/reconciled.
 
-The follow-on L1 Asteroid Tug Construction draft is for building a smaller-body tug at the completed shipyard. Its intended capability is suitable asteroid repositioning and Phobos/Deimos hollowing support. It cannot relocate Phobos or Deimos. Larger-body relocation belongs to the separate Atlas/Moon Mover concept. The tug is not a depot, shipyard, cycler, or Atlas construction mission.
+The follow-on L1 Asteroid Tug Construction draft is for building a smaller-body tug at the completed shipyard. Its intended capability is asteroid relocation and stationkeeping only; it is not the vehicle for moving or hollowing Phobos or Deimos. Larger-body relocation belongs to the separate Atlas/Moon Mover concept. The tug is not a depot, shipyard, cycler, or Atlas construction mission.
 
 ### Remote harvesting
 
