@@ -45,6 +45,17 @@ The three mission packages have a logical readiness relationship, but the overal
 
 The guide identifies the reference settlement site and operational objective. Actual lava-tube dimensions, access, terrain, resource conditions, equipment quantities, and construction requirements must be resolved from site data, world data, reviewed blueprints, and mission constraints. Do not hardcode site-specific quantities into a reusable mission profile when the runtime can resolve them from the selected target.
 
+## Confirmed phase-level conflicts in the reviewed snapshot
+
+The two landing plans contain phase assignments that cross the intended mission boundary:
+
+- The Landing 1 plan includes `habitat_module_deployment` using `inflatable_habitat_placement_v2`. Habitat placement belongs to Landing 2's lava-tube/habitat preparation scope, not the initial Landing 1 power/ISRU foundation. Remove it from Landing 1's active plan unless a specific early external habitat module is deliberately confirmed as part of the first landing.
+- The Landing 2 plan includes `water_extraction_setup` using `psr_ice_mining_v2`. This conflicts with the agreed rule that PSR crater ice mining begins with the First Human Mission. Landing 2 may survey and prepare access, identify the PSR site, and prepare equipment interfaces, but it must not execute the mining operation.
+- The Landing 2 plan's `airlock_sealing` phase notes that the lava-tube entrance is pressurized and sealed. Do not make completion of the entire tube seal/pressurization a prerequisite for crew arrival. The initial occupied habitat area must be independently safe; robots continue sealing and developing the larger protected volume after crew arrival.
+- The Landing 1 plan's `tank_farm_infrastructure` phase uses the broad `gas_processing_v2` phase reference. Verify that its tasks actually establish storage/buffering and separation appropriate to the first landing; do not assume the phase name proves its effects.
+
+These are mission-boundary errors, not reasons to create new mission profiles. Reassign or split reusable phases/tasks only after checking their actual task effects and the full task catalog.
+
 ## Known package reconciliation
 
 - The older `luna_base_profile_v2` and `precursor_mission_profile_v1` share a combined legacy plan/manifest path. Treat them as a compatibility or validation path pending an explicit decision; they are not two additional independent missions.
