@@ -129,6 +129,22 @@ See [portals_and_aws.md](../technical/portals_and_aws.md) for the full technolog
 
 ---
 
+## Luna's Role and the Longer-Term Exodus
+
+**ESTABLISHED INTENT — Luna is an early foothold, not an assumed family-world destination (2026-12-08)**
+
+The initial Luna settlement is primarily an industrial, scientific, and logistics foothold supporting the wider Sol buildout. Do not assume that it will become a family-oriented town or city, or that a large-scale human exodus to Luna is part of this stage of the game. Long-term residence by working-age adults may be practical within the settlement's life-support and medical capabilities, but family formation and raising children on the lunar surface are not assumed.
+
+Luna's surface gravity is about 0.16 g. The long-term effects of that gravity on human health, pregnancy, fetal development, and children growing up through adulthood are unknown. There is no direct human evidence establishing that lunar gravity is safe for those stages of life. This is a real scientific uncertainty, not a claim that family life there is definitively impossible. Do not make family housing, schools, or a growing native-born population mandatory parts of the initial Luna buildout.
+
+A much larger human migration or exodus is a possible later-era development, not an assumption for the current Luna phase. It may become more plausible when portal technology makes travel faster and practical destinations with gravity closer to Earth's are accessible. The particular destinations and settlement patterns remain future choices; this does not commit the game to one exodus destination or guarantee that it occurs.
+
+**Design implication:** Size Luna's early residential and community services for its actual workforce and mission role. Expand services when population and demand justify them, but do not use a conventional Earth town/city growth path as an automatic progression requirement.
+
+**Scientific context:** [NASA, Human Adaptation to Spaceflight](https://www.nasa.gov/wp-content/uploads/2023/03/human-adaptation-2020-final.pdf) discusses uncertainty around partial-gravity health effects; [Cole et al. (2025), *A biological and ethical assessment of whether humans could or should reproduce in space*](https://www.nature.com/articles/s41526-025-00535-3) reviews the lack of direct evidence for safe human reproduction beyond Earth. These sources inform the uncertainty; they do not establish a definitive lunar-gravity threshold for family life.
+
+---
+
 ## Population and Morale Dynamics
 
 **DIRECTION**
