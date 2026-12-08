@@ -54,6 +54,40 @@ Tasks, plans, decisions, and executions are shared operational concepts. A task 
 The future player-facing AI Manager is a player-scoped interface to this shared system, not a reduced copy of the Admin workspace. It exposes the capabilities appropriate to managing the player's own assets and the policies/permissions the player can set. This does not grant players direct control over terraforming objectives or other game-level responsibilities that remain outside player authority.
 
 
+### NPC corporate identity, specialization, and cooperation
+
+**OWNER-CONFIRMED DESIGN INTENT — 2026-12-08; initial corporate specializations are provisional**
+
+NPC corporations are all managed by the same AI Manager framework. They do not each have a separate AI implementation. Their behavior differs because each corporation has its own strategic goals, priorities, specialization, resources, assets, capabilities, and economic circumstances. Those differences should influence which opportunities a corporation pursues, what work it prioritizes or defers, how it invests, and when it seeks contracts or partnerships.
+
+Corporate specialization is a strategic identity and a source of decision priorities, not an exclusive boundary that prevents a corporation from using other services or expanding into adjacent work. The initial corporations are only a starting group; additional NPC corporations may be introduced as the economy develops, including organizations specializing in areas such as extraction, refining, manufacturing, construction, research, maintenance, or other services.
+
+The current working direction for the initial logistics and infrastructure corporations is:
+
+- **AstroLift** — launch services and orbital logistics. AstroLift may launch spacecraft owned by other corporations as a contracted service; it does not need to own every spacecraft it launches. It may also launch and operate its own vehicles.
+- **Zenith Orbital** — orbital infrastructure construction and related operations. Its construction fleet may include tugs, Atlas heavy movers, and other specialized construction spacecraft. It may use different vehicle families for different jobs.
+- **Vector Hauling** — transportation, including transports and cyclers for interplanetary cargo and passenger movement.
+
+These are working specializations, not finalized corporate charters or exclusive capability lists. The existing seed descriptions and provider records are a starting implementation snapshot, not proof that every future fleet assignment or service boundary has been decided.
+
+### Separate corporate, vehicle, and contract relationships
+
+Do not collapse corporate identity into spacecraft ownership or provider assignment. These are distinct relationships:
+
+- **Owner:** the corporation or organization that owns an asset.
+- **Operator:** the corporation responsible for operating or managing it.
+- **Launch provider:** the organization contracted to launch it from a surface or other launch facility.
+- **Transport/logistics provider:** the organization contracted to move cargo, people, or equipment.
+- **Mission or project contractor:** the organization requesting, funding, coordinating, or delivering the overall work.
+
+One corporation may own a spacecraft while another launches or transports it. For example, AstroLift may launch a Zenith construction vessel or a Vector transport from Earth. A construction project may involve all three corporations because launch, transportation, and orbital construction are complementary services that no single corporation needs to provide end to end.
+
+The AI Manager should evaluate available corporations and services against the work required, their capabilities, current commitments, costs, strategic priorities, and economic condition. It may assign work to one corporation, arrange contracts between corporations, or coordinate a multi-company project. Cooperation should be normal where capabilities complement one another; corporations may still compete for eligible contracts or commercial opportunities.
+
+Do not hardwire the initial three corporations, their current specializations, or a one-corporation/one-vehicle-family mapping into mission definitions or the mission engine. Missions should express objectives, required capabilities, constraints, and delivery needs. The AI Manager and economic/contract systems should determine which qualified NPC organization performs each part of the work.
+
+Luna transports and mass drivers are delivery infrastructure and capabilities in the logistics network, not a reason to classify them as Zenith construction spacecraft or as a corporate fleet assignment. They can deliver materials and equipment needed by orbital construction while the relevant corporations provide launch, transport, and construction services.
+
 ### In-game operating model: game time, AI decisions, and concurrent work
 
 **OWNER-CONFIRMED DESIGN INTENT — 2026-11-23; runtime integration remains to be verified**
