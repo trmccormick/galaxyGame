@@ -17,6 +17,8 @@ This directory contains the human-readable intent guides for the current Mission
 
 A guide may cover a related mission family when several profiles implement one larger operational objective. This does **not** combine those profiles into one mission or make them dependent on a rigid global sequence.
 
+**Historical material:** The July 2026 `luna_precursor_mission_focus.md` and earlier HLT Prototype README text are retained as source history only. Their older combined precursor sequence, “Phase 0” framing, fixed payload assumptions, and PSR-mining timing are superseded by these guides and the current wiki intent.
+
 ## Current guide set
 
 | Guide | Missions / mission families covered | Status |
