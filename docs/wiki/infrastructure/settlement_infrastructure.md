@@ -2,7 +2,7 @@
 title: Settlement Infrastructure
 category: Infrastructure
 status: LIVE (design intent + code-verified note + draft direction + open items)
-last_updated: 2026-11-03
+last_updated: 2026-12-08
 ---
 
 # Settlement Infrastructure
@@ -128,7 +128,8 @@ Interdependence applies at every tier: almost no place is self-sufficient. Each 
 
 - **A Settlement with human residents must be able to produce oxygen.** It is the first basic life support: a place where people cannot breathe cannot be settled. By body: on Luna, oxygen from regolith; on Mars and Venus, oxygen from processing CO₂.
 - **Automated, uncrewed Settlements need no life support.** A Settlement can have zero residents.
-- Beyond oxygen, requirements per tier are not defined (see OPEN).
+- **Initial Luna sizing uses an ISS-sized six-person crew as its reference baseline.** This grounds the initial life-support and infrastructure requirements in real operational experience; it is a sizing reference, not a permanent population cap or a requirement to copy ISS hardware. See [Life-Support Systems & Waste Recycling](./life_support_systems_and_waste_recycling.md#established-intent--initial-luna-settlement-sizing-and-resource-recovery-2026-12-08) for the detailed intent, including the greenhouse, generator options, and shared gas-recovery pipeline.
+- Beyond the initial Luna reference configuration, requirements for other settlement tiers and populations scale with their actual crew, resource balances, and infrastructure needs.
 
 ### DIRECTION — lifecycle
 
@@ -161,7 +162,7 @@ No source for these was found in the documentation or the code. They are not par
 | Precursor sequence: all worlds or Luna pattern | The precursor page calls the sequence "world-invariant". The owner's direction is that it is the Luna reference pattern and only the intent is constant. The page may need rewording. |
 | What makes a location human-rated | Which conditions (environment, radiation, temperature, pressure, available oxygen source) decide it, and whether it is a property of the body, the specific location, or the facility. The code has `habitable?` for atmospheres and says gas and ice giants are "not habitable", but nothing marks a site as human-rated. |
 | Sphere of influence | Is it the existing colony, the marketplace, or a new relationship? |
-| Life support beyond oxygen | Water, food, and energy requirements for crewed Settlements, and any per-tier requirements. Code only validates per-person food, water, and energy rates; `Settlement::LifeSupport` is a stub that always reports `operational`. |
+| Life-support requirements for other settlement tiers and populations | The initial Luna reference configuration is established as an ISS-sized six-person baseline. How requirements scale for other populations, tiers, and worlds remains to be defined from their actual crew, resource balances, and infrastructure. Code only validates per-person food, water, and energy rates; `Settlement::LifeSupport` is a stub that always reports `operational`. |
 | Structure-count ranges per tier | Values such as 1–2 / 3–5 / 6–10+ structures were proposed in an earlier draft of this page with no source. The code tiers by **population**, not structure count. |
 | Stage-gate rule ("each tier needs the prior life-support loop online") | No source found; nothing in the code enforces it. |
 | Per-tier descriptions | Earlier wording ("minimal life support", "integrated ISRU loops", etc.) has no source. |
