@@ -40,6 +40,10 @@ The Rake may establish external test-world conditions and report results. It mus
 
 The prototype is a bounded validation step ahead of the larger Luna settlement program. Its results may inform the later precursor mission packages, but it does not replace Precursor Landing 1, Precursor Landing 2, or the First Human Mission.
 
+## Confirmed profile conflicts
+
+The current profile still calls this “Phase 0 Landing Site Preparation,” sets its craft ID to `hlt_prototype_mk1`, and specifies an 800 kg payload capacity. These are stale draft values against current project intent: this is the Phase 03 HLT Prototype demonstration and it is not HLT Mk1. Correct the profile identity and validate payload capacity against the actual prototype blueprint before using the profile for execution.
+
 ## Open validation items
 
 - Confirm the final prototype manifest against the current hardware blueprints and operational data.
