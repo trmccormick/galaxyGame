@@ -40,11 +40,11 @@ The reference settlement site is Marius Hills Skylight, Luna (14.1°N, 58.2°W),
 
 **Timing rules:**
 
-- The two uncrewed precursor landings prepare the settlement for people; they do not start PSR ice mining.
-- The first human mission marks the start of PSR ice mining. The mission must deliver the miners and supporting power, handling, processing, storage, and safety systems needed to begin.
+- The two uncrewed precursor landings prepare the settlement for people; they do not start PSR ice mining. Early TEU/PVE regolith processing may produce or recover some water, depending on the actual process and resource model. That is not PSR ice mining.
+- The First Human Mission marks the start of dedicated PSR ice-mining operations. It must deliver the miners and supporting power, handling, processing, storage, and safety systems needed to begin. PSR ice is the planned scalable water source for sustained H₂/O₂ production; early TEU/PVE water is a potentially limited, separate source.
 - Robotic sealing, construction, logistics, and industrial work continue after crew arrival.
 - Early N₂ and CH₄ are imported from Earth. The early settlement must not depend on Venus or Titan deliveries.
-- Water from PSR ice is processed/electrolyzed to provide the planned H₂/O₂ source. H₂ is a feedstock for both hydrolox and, later, Sabatier methane production.
+- Early TEU/PVE regolith processing may provide some water, but the amount depends on the configured process and resource data; do not treat it as guaranteed bulk supply or call it ice mining. Dedicated PSR ice mining begins with the First Human Mission and is the planned scalable source for sustained H₂/O₂ production. H₂ is a feedstock for both hydrolox and, later, Sabatier methane production.
 
 The older `luna_base_profile_v2` and `precursor_mission_profile_v1` currently point to the same combined `luna_precursor_mission_plan_v2` and `lunar_precursor_manifest_v2`. Treat these as a legacy/composite validation path pending reconciliation, not as two extra independent missions and not as the authority for the split Landing 1 / Landing 2 / Human Mission sequence.
 
@@ -53,7 +53,7 @@ The older `luna_base_profile_v2` and `precursor_mission_profile_v1` currently po
 | Mission | Intended role | Timing / dependency |
 |---|---|---|
 | Luna Landing Tanker | Deliver initial Earth-origin methane and establish compatible surface storage/transfer support | After the first crew mission in the current plan; imports bridge the period before local production |
-| Luna Hydrolox Production | Convert PSR-water-derived H₂/O₂ into propellant-grade LH₂/LOX with conditioning, cryogenic storage, and transfer | After PSR mining can provide feedstock |
+| Luna Hydrolox Production | Convert available water-derived H₂/O₂ (with sustained bulk feedstock from PSR ice mining) into propellant-grade LH₂/LOX with conditioning, cryogenic storage, and transfer | After PSR mining can provide feedstock |
 | Luna Supplies + Methane Production | Deliver/install Sabatier and supporting processing equipment; later produce CH₄ from CO₂ + PSR-derived H₂ | Full production requires both carbon feedstock and H₂; installation may precede feedstock readiness |
 | Earth Tanker Contingency | On-demand imported methane when local production/reserves cannot meet demand | Triggered by AI Manager supply/demand and cost assessment, not a fixed recurring schedule |
 
