@@ -19,11 +19,11 @@ The current general-purpose spacecraft families defined for the early design bas
 
 **Design heritage is not the same as manufacturing location.** An HLT built at an orbital or planetary shipyard remains an HLT whose architecture retains atmospheric-entry and landing requirements. Conversely, space-built craft that never land can omit those systems and devote their mass, volume, structure, and equipment to space operations. The tug and cycler are examples of this space-only design approach.
 
-The HLT Mk1 is the initial established design for early precursor and Luna logistics. HLT Mk2 is the later Venus-harvesting program, and HLT Mk3 is the later Titan-harvesting program; neither harvesting role belongs to Mk1. Later marks are expected to retain the HLT's surface-entry and landing design requirement while improving range, cryogenic handling, shielding, payload, and other capabilities. Exact mark specifications remain subject to their vehicle-specific design work. They do not become equivalent to a purpose-built space-only craft.
+The HLT Mk1 is the early chassis used for precursor and Luna logistics, and its original recommended Venus and Titan harvesting fits remain valid for shorter local harvesting loops. A Mk1 Venus fit can harvest and deliver to a Venus depot; a Mk1 Titan fit can harvest and deliver to a Saturn-system depot. The Mk1 limitation is the longer hull trip needed to deliver harvested resources directly to Luna: cumulative cryogenic propellant boiloff makes those extended missions impractical with the original arrangement. HLT Mk2 and Mk3 are distinct later chassis developed to make the expanded Luna-support missions practical. They retain the HLT's surface-entry and landing heritage; they are not merely destination settings or interchangeable Mk1 fits.
 
 Future space-only families are planned but not yet fully designed. These include dedicated **carriers** and different specialized **harvesters** intended for space construction and operation. They can be substantially larger than surface-capable HLTs because they do not have to accommodate Earth/Mars atmospheric entry and landing. A cycler may temporarily fulfill a carrier role until a dedicated carrier is designed and available; carrier is therefore a capability/operational role, not a permanent reclassification of the cycler.
 
-The later Venus and Titan harvesting programs are assigned to HLT Mk2 and HLT Mk3 respectively. They are not early Mk1 missions. This assignment does not establish that all future harvesting craft must be HLTs, nor does it preclude dedicated space-built harvesting families. The distinction between an HLT configured for a defined mission and a future purpose-built space-only harvester must be maintained.
+The expanded Luna-support harvesting programs target HLT Mk2 for Venus and HLT Mk3 for Titan. This does not invalidate the original Mk1 local-depot harvesting fits. Nor does it establish that all future harvesting craft must be HLTs or preclude dedicated space-built harvesting families. The distinction between chassis capability, operational recommended fit, route, and a future purpose-built space-only harvester must be maintained.
 
 The initial Cycler and Tug construction location is a deliberate infrastructure dependency: both are built in orbit at L1, rather than being early Earth-built ships. This assumes the L1 shipyard and its supporting industrial/logistics capacity have first been established. Exact production rates, fleet counts, and detailed build recipes remain OPEN.
 
@@ -79,7 +79,7 @@ The **HLT Mk1 is the only HLT design established for the initial fleet**. Newer 
 
 ### Venus and Titan harvesting design material: mark assignment and source status (DIRECTION)
 
-The owner-confirmed vehicle assignment is HLT Mk2 for Venus harvesting and HLT Mk3 for Titan harvesting. HLT Mk1 remains the operational transport vehicle for the Luna buildup precursor missions; it is not the Venus harvesting rework. The experimental HLT Prototype is a separate earlier demonstration vehicle and is not Mk1.
+The target chassis for the expanded Luna-support harvesting missions are HLT Mk2 for Venus and HLT Mk3 for Titan. HLT Mk1 remains the early operational transport vehicle and also retains its original local Venus- and Titan-depot harvesting fits; it is not capable of the longer hull trips made impractical by cumulative propellant boiloff. The experimental HLT Prototype is a separate earlier demonstration vehicle and is not Mk1.
 
 Existing uploaded craft operational data, mission profiles, and manifests contain Venus and Titan harvesting configurations, processing fits, storage assumptions, and repeatable mission-cycle material. Preserve these as legacy design inputs for review, but do not treat their existence or older phase labels as proof that HLT Mk1 performs Venus harvesting or that the final Mk2/Mk3 specifications are settled. Reconcile every payload, unit fit, tank count, processing chain, cargo composition, and mission profile against the current Mk2 Venus and Mk3 Titan roles before promoting it into implementation requirements.
 
@@ -89,13 +89,13 @@ The historical mission files describe outbound/return cycles, Luna turnaround, d
 
 The historical files also contain unresolved discrepancies in tank counts, separator counts, Mk2/Mk3 cryogenic tank identifiers, fuel loads, payload estimates, and transit assumptions. Preserve these as source-reconciliation questions rather than selecting values silently. No specific quantities or performance figures are validated by this section.
 
-**HLT Mk1 role clarification — OWNER-CONFIRMED (2026-12-04):** HLT Mk1 is the operational vehicle used during Luna buildup precursor missions. It is not the Venus harvesting rework and must not be assigned Venus atmospheric harvesting by default. HLT Mk2 is the later Venus-harvesting capability; its vehicle and harvesting configuration require separate design and validation.
+**HLT Mk1 role clarification — OWNER-CONFIRMED (2026-12-08):** HLT Mk1 is the early operational vehicle used during Luna buildup precursor missions. Its original Venus and Titan recommended fits remain supported for local harvesting loops to the Venus and Saturn depots respectively. Do not confuse those local missions with the later, longer hull trips required to deliver resources directly to Luna; cumulative cryogenic propellant boiloff made those extended Mk1 missions impractical. Mk2 and Mk3 are separate new chassis developed to enable the expanded Venus and Titan Luna-support missions.
 
 As industrial infrastructure expands, larger craft can be built and serviced at shipyards that have the necessary capability. L1 is the first planned deep-space shipyard; later capable shipyards at Mars and Venus can independently construct and service larger spacecraft. The exact unlock criteria, shipyard capability levels, and specifications for later HLT marks remain OPEN.
 
 Long-haul gas transport should use a purpose-built, specialized gas tanker rather than relying on the HLT Mk1. The tanker loads gases at a depot, rendezvous and docks with an interplanetary cycler for the long transit, then undocks during the destination approach and completes the local delivery leg to the receiving depot. The exact relationship between this specialized tanker design and future HLT marks (a tanker variant versus a separate space-only craft family) remains OPEN. The tanker and cycler are separate assets with coordinated but distinct missions; docking, shared transit, undocking, and final delivery are explicit navigation events.
 
-The historical Titan design constraint remains relevant but must be stated accurately: the initial HLT Mk1 cryogenic arrangement was considered inadequate for the long Titan mission because of cumulative boiloff. That limitation explains the original operational sequencing and cryogenic/research requirements; it does **not** mean the Titan harvesting craft and repeatable mission profile were never designed. The supplied Titan craft data identifies a Titan harvesting program research requirement and a boiloff-enforcement gate at Phase 12 and later. Its note refers to Mk3 cryogenic storage/cooling at 0.07% daily loss, while its recommended fit names Mk2 multipurpose cryogenic tanks. This internal tier discrepancy must remain OPEN pending reconciliation; do not convert it into a claim that the craft configuration itself is undefined.
+The historical Titan design constraint remains relevant but must be stated accurately: the initial HLT Mk1 cryogenic arrangement was considered inadequate for the extended hull trip needed to support Luna because of cumulative boiloff. This did not prevent a Mk1 Titan harvesting loop that returns to a nearby Saturn-system depot. The same distinction applies to a Mk1 Venus fit returning to a Venus depot. The limitation explains why separate Mk2 and Mk3 chassis were pursued for the longer Luna-support logistics; it does **not** mean the original Mk1 local harvesting fits or repeatable mission profiles were never designed. The supplied Titan craft data identifies a Titan harvesting program research requirement and a boiloff-enforcement gate at Phase 12 and later. Its note refers to Mk3 cryogenic storage/cooling at 0.07% daily loss, while its recommended fit names Mk2 multipurpose cryogenic tanks. This internal tier discrepancy must remain OPEN pending reconciliation; do not convert it into a claim that the craft configuration itself is undefined.
 
 PSR ice mining begins with the first human mission. Water processing and electrolysis provide H₂/O₂; as liquefaction, cryogenic storage, transfer, and supporting infrastructure become available, this production supports hydrolox for Luna-built transport working with mass-driver infrastructure to deliver lunar materials toward L1. Initial N₂ and CH₄ remain Earth imports. Later HLT Mk2 Venus harvesting supplies CO₂ and some supplemental N₂ for local Sabatier methane production using PSR-derived H₂. HLT Mk3 later supplies Titan hydrocarbons and N₂. Production rates, storage losses, throughput, and economics require simulation and validation.
 
@@ -359,3 +359,32 @@ Conventional tugs can relocate suitable smaller asteroids, including asteroid-be
 Atlas is the vehicle's name; Moon Mover describes its intended role. It is much larger than cyclers and conventional tugs and is intended to move large bodies beyond tug capability, with Phobos and Deimos as planned example applications. Atlas remains in design; do not treat its propulsion architecture, performance, limits, build requirements, or deployment window as finalized. Earlier Atlas target-installed propulsion concepts remain candidate engineering approaches, not a settled specification.
 
 After both depots are operational and methane production is ramping up, Luna's primary focus shifts to L1 shipyards while Earth develops HLT Mk3/Titan harvesting. After shipyards are complete, the production focus shifts to cyclers and tugs, with Atlas as a later large-body capability.
+
+
+## Owner-confirmed HLT harvester evolution — 2026-12-08
+
+The HLT harvesting designs evolved from local depot operations toward longer-range resource delivery to support Luna. Do not collapse this history into a rule that Mk1 cannot harvest at Venus or Titan, or that each chassis is permanently restricted to one destination.
+
+### Original Mk1 harvesting fits remain valid
+
+- **Mk1 Venus fit:** Can perform a Venus harvesting loop and return its resources to a Venus depot.
+- **Mk1 Titan fit:** Can perform a Titan harvesting loop and return its resources to a Saturn-system depot.
+- These original recommended fits remain useful design/test variants. They are not automatically part of the long-term Luna buildout fleet.
+
+The Mk1 problem is the much longer hull trip required to deliver harvested resources directly to Luna. Cumulative cryogenic propellant boiloff over the extended mission made that arrangement impractical. This is a route/endurance/cryogenic-management limitation, not an inability to harvest at either destination.
+
+### Why Mk2 and Mk3 were developed
+
+Mk2 and Mk3 are **different HLT chassis**, not destination presets or Mk1 refits:
+
+- **HLT Mk2 — Venus target design:** Developed to make the expanded Venus-to-Luna resource mission practical. Its integrated conventional solar generation must be designed to provide sufficient power for its operations. The modular solar rig is not compatible with this chassis/use case; atmospheric entry and the Venus operating environment are part of the vehicle design considerations.
+- **HLT Mk3 — Titan target design:** Developed to make the expanded Titan-to-Luna resource mission practical. The earlier concept of using the modular solar rig to meet Titan harvester power demand was abandoned in favor of RTG-style power for the Titan HLT.
+- The Mk2/Mk3 destination labels describe their intended development targets, not absolute destination locks. Once Mk3 exists, it may be assigned a Venus mission using a compatible Venus-style recommended fit in operational data. Likewise, operational data recommended fits describe equipment/configuration choices; they do not turn distinct chassis generations into the same physical vehicle.
+
+### Campaign intent and AI Manager options
+
+Luna is the priority. The planned expanded supply chain needs the Mk2 Venus capability and Mk3 Titan capability to bring the relevant resources to Luna. The Mk1 local-depot fits should be retained and tested, but their existence does not commit the long-term campaign or NPC corporations to operating them. An NPC might still choose a Mk1 local loop in another use case if acquisition, operating, or maintenance economics make it preferable.
+
+The AI Manager should eventually evaluate chassis capability, compatible recommended fit, route length, depot availability, cryogenic losses/boiloff, power needs, endurance, resource demand, and total economics. It should not assume every supported variant is a mandatory campaign deployment, nor should it discard a valid legacy fit merely because a newer chassis exists.
+
+This section records design evolution and intended option space. It does not establish final vehicle specifications, numerical performance, fleet counts, or a commitment to deploy every variant.
