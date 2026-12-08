@@ -1,5 +1,14 @@
 # Migration Log
 
+### 2026-12-08 — Current missions_v2 plan intent and Claude handoff
+
+Created [Missions V2 — Current Plan and Intent](technical/missions_v2_current_plan_and_intent.md) as the current shared reference for the supplied mission snapshot. It records the HLT Prototype's separate experimental role; the split Luna Precursor Landing 1, Precursor Landing 2, and First Human Mission sequence; the first-crew PSR mining gate; Earth-imported early CH4/N2; separate hydrolox and methane supply paths; the L1 Depot → near-LEO Depot → L1 shipyard milestone order; Zenith Orbital's depot/shipyard construction responsibility; and the distinct delivery role of Luna transports and mass drivers.
+
+The page summarizes the current mission profiles/plans and records specific snapshot conflicts for Claude to reconcile rather than treating stale JSON as design authority: combined Luna plan sequencing, duplicate legacy profile references, missing Landing 1 manifest reference, circular methane/Venus dependency, Venus routine duration mismatch, missing HLT Mk3 phase files, the L1 tug's draft schema, and the absence of depot profiles/plans. It also documents why the latest Luna Rake is a test harness that currently performs manual orchestration rather than demonstrating the intended public EngineV2 workflow.
+
+Expanded the local missions_v2/guides/ collection and replaced its stale README with an index and current interpretation rules. The guide bundle travels with the local mission JSON snapshot; the wiki page is the durable shared design authority. Documentation only: no mission JSON, blueprints, operational data, Rake implementation, application code, or runtime behavior changed.
+
+
 ### 2026-12-06 — StarSim output audit harvested into canonical wiki
 
 Updated [System Blueprints & Procedural Generation](astronomy/system_blueprints.md) with the source-verified JSON output-contract findings: recursive symbol/string key collision expectations, the verified template-atmosphere collision, the generic hybrid template-identifier reuse defect, and the distinction between the Alpha Centauri-specific and generic hybrid entry points. Kept unverified hydrosphere/biosphere collisions, template-file Git tracking, and persistence/archive lifecycle implementation explicitly unverified. The output-contract spec is documented as a test definition, not as a passing test result.
