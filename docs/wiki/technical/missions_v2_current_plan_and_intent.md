@@ -127,6 +127,23 @@ The following are concrete data-level conflicts visible in the current profile/p
 5. Author the missing L1 and near-LEO Depot mission packages before treating the L1 Shipyard package as dispatch-ready.
 6. After intent and data references are coherent, compare the templates and EngineV2 public interface against the package shape. Record code gaps as focused implementation tasks rather than embedding workarounds in Rake.
 
+### Luna split-package findings
+
+The separate Landing 1 and Landing 2 plans are a better starting point for the intended split than the old composite precursor plan, but they are not yet cleanly aligned:
+
+- **Landing 1 includes habitat placement.** Its `habitat_module_deployment` phase uses `inflatable_habitat_placement_v2`. This belongs to Landing 2's lava-tube/habitat preparation scope unless a deliberately limited first-landing habitat delivery is explicitly confirmed.
+- **Landing 2 includes PSR mining.** Its `water_extraction_setup` phase references `psr_ice_mining_v2`. This must not start mining before the First Human Mission. Landing 2 may survey the PSR, prepare access, and stage interfaces/equipment, but actual ice extraction starts with the crew mission.
+- **Landing 2 appears to overstate pre-crew sealing.** Its `airlock_sealing` notes say the lava-tube entrance is pressurized and sealed. Crew readiness must depend on a safe initial occupied habitat area, not completion/pressurization of the entire tube. Robots continue sealing and developing the larger protected volume after crew arrival.
+- **Landing 1's tank-farm phase uses a broad gas-processing phase reference.** Verify the actual task effects establish the intended first-landing storage/buffering and gas-separation capability; phase names alone do not prove operational behavior.
+
+These are phase assignment/scope corrections, not a reason to add more mission identities. Reuse or split task definitions only after checking the actual task effects and full reusable catalog. The mission guide records the approved boundary; the current JSON remains draft data until reconciled.
+
+**Landing 1 target scope:** initial power/comms, regolith handling, TEU/PVE and gas-separation foundation, initial storage/buffering, robotic site operations and validation.
+
+**Landing 2 target scope:** lava-tube survey/access, habitat module placement, initial occupied-area preparation, life-support integration, sealing/airlock preparation, robotic construction capability. No PSR ice mining operation.
+
+**First Human Mission target scope:** crew arrival and commencement of PSR ice mining with the required extraction, power, handling, processing, storage, safety, and logistics support. It also establishes the initial occupied habitat as safe and operational while robotic construction continues.
+
 ## EngineV2 and Rake boundary
 
 The latest `luna_mission(1).rake` is useful evidence of desired Luna test outcomes, but it manually performs much of the work that EngineV2 should own: selecting/loading the profile, resolving plan/phase/task files, imposing phase order, preparing manifest inventory, applying fallbacks, mutating engine state, and invoking a private task executor. It therefore does not demonstrate that the public EngineV2 mission workflow works end-to-end.
