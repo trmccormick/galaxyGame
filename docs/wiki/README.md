@@ -142,6 +142,7 @@ Agent and implementer reference for **continuing work** — status, conventions,
 | [Generating star systems](technical/generating_star_systems.md) | Verified Rake commands for generating, listing, and clearing StarSim JSON seed files |
 | [Ballistic corridor](technical/venus_mars_ballistic_corridor.md) | Ballistic transit corridors between Venus and Mars |
 | [Precursor mission deployment](technical/precursor_mission_deployment.md) | Initial precursor missions and deployment |
+| [Missions V2 — Current Plan and Intent](technical/missions_v2_current_plan_and_intent.md) | Current Luna/L1/LEO mission progression, HLT harvesting roles, V2 data reconciliation, and Claude handoff guidance |
 | [Precursor discoveries & research opportunities](technical/precursor_discoveries_and_research_opportunities.md) | Possible research value of unusual discoveries; technology-tree audit required before any new research paths are considered |
 | [ISRU fabrication chain](technical/isru_fabrication_chain.md) | In-situ resource utilization fabrication pipelines |
 | [Deposit plausibility rules](technical/deposit_plausibility_rules.md) | Lazy survey spawn, science-grounded deposit principles, stored_volatiles budget (DIRECTION) |
