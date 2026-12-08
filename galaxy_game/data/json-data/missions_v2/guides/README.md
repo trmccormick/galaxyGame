@@ -49,4 +49,4 @@ This is a milestone/dependency direction, not a requirement to serialize every i
 
 ## Canonical wiki reference
 
-See [Missions V2 — Current Plan and Intent](../../../../../../docs/wiki/technical/missions_v2_current_plan_and_intent.md) for the detailed mission inventory, known snapshot conflicts, EngineV2 boundary, and handoff instructions.
+See [Missions V2 — Current Plan and Intent](../../../../../docs/wiki/technical/missions_v2_current_plan_and_intent.md) for the detailed mission inventory, known snapshot conflicts, EngineV2 boundary, and handoff instructions.
