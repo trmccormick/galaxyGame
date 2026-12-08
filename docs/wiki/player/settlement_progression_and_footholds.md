@@ -1,7 +1,7 @@
 # Settlement Progression and Footholds
 
 **Status**: DIRECTION  
-**Last Updated**: 2026-11-09  
+**Last Updated**: 2026-12-08  
 **Related**: [Settlement Ownership and Governance](settlement_ownership_and_governance.md), [getting_started.md](getting_started.md), [player_roles_and_alignment.md](player_roles_and_alignment.md), [surface_habitat_options.md](../infrastructure/surface_habitat_options.md), [ai_manager_economic_loops.md](../logistics/ai_manager_economic_loops.md), [portals_and_aws.md](../technical/portals_and_aws.md)
 
 This page is the wiki home for the intended progression from early AI-built footholds to mature player-managed settlements and surface expansion. It consolidates prior lava-tube and early-settlement intent while adding the player-spawn, portal, population, and archetype material from the 2026-11-04 brainstorm.
@@ -147,7 +147,21 @@ Luna's surface gravity is about 0.16 g. The long-term effects of that gravity on
 
 A much larger human migration or exodus is a possible later-era development, not an assumption for the current Luna phase. It may become more plausible when portal technology makes travel faster and practical destinations with gravity closer to Earth's are accessible. The particular destinations and settlement patterns remain future choices; this does not commit the game to one exodus destination or guarantee that it occurs.
 
-**Design implication:** Size Luna's early residential and community services for its actual workforce and mission role. Expand services when population and demand justify them, but do not use a conventional Earth town/city growth path as an automatic progression requirement.
+### Planned Luna gravity-support infrastructure
+
+The **Spin-Gravity Core Mk I** is a planned Luna infrastructure option intended to help bridge the gap between early low-gravity surface settlements and the later availability of large rotating orbital habitats. The current blueprint describes an underground centrifuge with two habitat pods on a dual-pod tether, variable gravity from 0.38 g to 1.0 g, and use for crew conditioning and sleep cycles. It is intended to provide regular higher-gravity exposure for people whose work and residence remain on Luna.
+
+This is a local crew-health support facility, not a full-time rotating settlement and not a demonstrated guarantee against all effects of long-term low-gravity residence. The amount and schedule of exposure needed for meaningful health benefits remain an open scientific and design question. The blueprint's specifications are the current planned concept, not a claim that the medical effectiveness has been established.
+
+### L1 rotating habitat and remote operations
+
+The L1 Stanford-torus concept is the complementary longer-term option: a rotating habitat intended to provide sustained, near-Earth gravity and a larger residential and community environment supporting Luna, the depot, and shipyard infrastructure. The torus is a pre-portal-era settlement option, not dependent on portal travel to become useful.
+
+People based in the torus could also support Luna and orbital industry through telepresence and remote operations. Robots at work sites would use embedded AI for local navigation, routine task execution, and immediate responses; human operators in the torus would set objectives, supervise operations, inspect situations, and intervene when judgment or exception handling is needed. This is supervisory telepresence, not an assumption that every robot action requires continuous joystick control. Local autonomy is important because communications have finite delay and can be interrupted.
+
+Together, the Spin-Gravity Core and L1 torus form complementary steps in the pre-portal settlement strategy: the core helps support crews who remain on low-gravity worlds, while the torus provides a place for sustained human habitation in rotational gravity and a human operations center for the wider space-industrial network.
+
+**Design implication:** Size Luna's early residential and community services for its actual workforce and mission role. Expand services when population and demand justify them, but do not assume Luna becomes a family town or city. The torus is a possible location for a larger family-oriented population if future evidence supports that use; it is not a mandatory fixed-size destination.
 
 **Scientific context:** [NASA, Human Adaptation to Spaceflight](https://www.nasa.gov/wp-content/uploads/2023/03/human-adaptation-2020-final.pdf) discusses uncertainty around partial-gravity health effects; [Cole et al. (2025), *A biological and ethical assessment of whether humans could or should reproduce in space*](https://www.nature.com/articles/s41526-025-00535-3) reviews the lack of direct evidence for safe human reproduction beyond Earth. These sources inform the uncertainty; they do not establish a definitive lunar-gravity threshold for family life.
 
