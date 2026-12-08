@@ -26,7 +26,29 @@ The following describes what StarSim is intended to do. These are design respons
 - **Procedural systems:** generate a coherent system from scratch when no suitable predefined seed is available. This remains a valid path and must not depend on an external astronomy provider.
 - **Real-star anchoring and catalog enrichment:** when useful data exists, real catalog identity, astrometry, and known planetary information may anchor or constrain generation. Observed values and generated values must remain distinguishable, with provenance retained. A real-star match is optional; unavailable catalog data must not block world creation.
 - **JSON as the world-data handoff:** generated or curated system JSON is a durable representation used by the world-building pipeline. `StarSim::SystemBuilderService` is the JSON-to-database construction path for named/predefined system data; the Sol and Gaia calls in `galaxy_game/db/seeds.rb` demonstrate this use. Do not assume every orchestration path currently uses the same loader: the random procedural path has a separate `fallback_build` implementation whose coverage needs verification.
-- **Initial world state versus ongoing simulation:** StarSim establishes the initial system and body data. It does not own mission execution, and it should not silently become the owner of later environmental evolution, terrain/map authoring, or player survey state. Preserve the generation output as the baseline from which other systems operate.
+- **Initial world state versus ongoing simulation:** StarSim establishes the initial system and body data. It does not own mission execution, and it should not silently become the owner of later environmental evolution, terrain/map authoring, or player survey state. Generated values are an initial model, not immutable truth; other systems may refine them as better information becomes available.
+
+## Progressive astronomical accuracy and playability
+
+**The acceptance question is whether a generated system is good enough to play on, not whether every generated value is scientifically exact.** StarSim already provides the generation routes; imperfect realism in some procedural outputs is a tuning concern unless it prevents the system from functioning or creates a gameplay-breaking contradiction.
+
+Generated data may be approximate, incomplete, or incorrect. This is expected to be manageable through two complementary improvement paths:
+
+- **Generator tuning:** improve generation rules and defaults over time. These changes improve future generated systems; they do not require every existing system to be regenerated.
+- **Survey and observation:** gameplay systems can update the existing system's data as players or NPCs obtain better observations. Surveying may correct, refine, or increase confidence in previously generated estimates.
+
+This is a progressive-accuracy model: initial data makes a system available for play, and later generator improvements and in-game observations improve its quality. The game should retain enough source/provenance and uncertainty information to distinguish observed facts from generated estimates where the data model supports it.
+
+### How to classify generation findings
+
+When tests or reviews identify an unrealistic or inconsistent value, classify its impact before creating a fix task:
+
+1. **Playability defect:** prevents generation, persistence, loading, or normal gameplay, or creates a contradiction that breaks a game system. Address within stabilization when in scope.
+2. **Accuracy/tuning issue:** scientifically unrealistic or imprecise, but the system remains usable. Record it for bounded generator tuning; it need not block playability.
+3. **Survey-correctable information:** an initial estimate or unknown that can reasonably be refined through later observation. Preserve this as a supported gameplay improvement path rather than forcing perfect initial generation.
+4. **Future enhancement:** quality or realism improvement that does not affect the current playable path. Keep it in the appropriate future-work lane.
+
+Surveying updates the game's knowledge of modeled bodies and properties; it does not create physical bodies or resource deposits merely because something was surveyed. The survey/knowledge implementation remains outside StarSim's responsibility, even though StarSim's generated data must be suitable for later refinement.
 
 The intended generation routes are options, not a mandatory sequence. A known system may be loaded directly; an incomplete seed may be hybrid-completed; a real star with no useful planetary seed may anchor a system generated from scratch; and a fully procedural system without a real-world counterpart remains valid.
 
