@@ -1,0 +1,57 @@
+# Luna Settlement Establishment
+
+**Status:** Owner-confirmed mission direction; structured packages require reconciliation  
+**Reference site:** Marius Hills Skylight, Luna (14.1°N, 58.2°W), using a suitable lava-tube feature represented by `Structures::LavaTube`.
+
+## Objective
+
+Establish an inhabited, supportable Luna base inside a suitable lava tube. Robotic precursor missions progressively deliver the equipment, power, communications, resource handling, habitat infrastructure, and support systems needed for the first crew. The first human mission begins PSR water-ice mining. Robotic development of the lava tube continues after crew arrival.
+
+The objective is not to complete and pressurize the entire lava tube before people arrive. The initial crew occupies the prepared habitat modules while robots continue sealing and developing the larger protected volume.
+
+## Mission sequence
+
+### Precursor Landing 1 — initial surface and industrial capability
+
+Deliver and commission the initial uncrewed surface infrastructure, including the power/comms foundation, regolith handling, early ISRU equipment (TEU/PVE), gas separation, and appropriate storage/buffering. Establish the operating area and robotic capability needed for later work.
+
+The current profile/manifest package has known reference and content mismatches. The guide states the intended role; it does not certify the current manifest as complete or internally consistent.
+
+### Precursor Landing 2 — lava-tube and habitat preparation
+
+Continue uncrewed development with lava-tube survey/access work, habitat and sealing infrastructure, life-support support, and robotic construction capability. Prepare the initial occupied area and the systems needed for crew arrival.
+
+Do not interpret this landing as requiring the entire lava tube to be sealed, pressurized, or completed before the crew arrives.
+
+### First Human Mission — crew arrival and PSR mining start
+
+Deliver the first crew and the mining equipment plus supporting power, handling, processing, storage, and safety systems required to begin PSR ice mining. **PSR mining begins with this mission, not during the robotic precursor period.**
+
+Water extracted from PSR ice is processed and electrolyzed to provide the planned hydrogen and oxygen feedstock. The crew's arrival does not stop robotic construction, lava-tube sealing, manufacturing, or logistics work.
+
+## Resource and supply assumptions
+
+- Early nitrogen (N₂) and methane (CH₄) are imported from Earth.
+- Do not make Venus or Titan deliveries prerequisites for the first human mission or initial habitation.
+- Lunar oxygen pathways may become available as the relevant equipment and production capacity are commissioned.
+- PSR water is the planned source for the later H₂/O₂ electrolysis pathway. Do not substitute regolith/solar-wind hydrogen for this path without a separate decision.
+- Hydrolox production and methane synthesis are separate later capabilities with different inputs and uses.
+
+## Concurrency
+
+The three mission packages have a logical readiness relationship, but the overall Luna buildout is not a single serial checklist. Robotic construction, equipment commissioning, procurement, manufacturing, and logistics can overlap whenever their own dependencies and resources permit. After crew arrival, robotic work and human operations continue in parallel.
+
+## Site and hardware variability
+
+The guide identifies the reference settlement site and operational objective. Actual lava-tube dimensions, access, terrain, resource conditions, equipment quantities, and construction requirements must be resolved from site data, world data, reviewed blueprints, and mission constraints. Do not hardcode site-specific quantities into a reusable mission profile when the runtime can resolve them from the selected target.
+
+## Known package reconciliation
+
+- The older `luna_base_profile_v2` and `precursor_mission_profile_v1` share a combined legacy plan/manifest path. Treat them as a compatibility or validation path pending an explicit decision; they are not two additional independent missions.
+- The combined precursor plan places PSR mining before crew arrival and includes an early L1/LEO supply phase. This conflicts with current intent and must not be preserved as the authoritative sequence.
+- Precursor Landing 1 has a manifest filename mismatch and a habitat-module scope mismatch requiring review.
+- Verify all shared phase/task references against the intended work before reusing them.
+
+## Success intent
+
+The settlement reaches a state where the first crew can safely occupy the initial habitat, operate the base, begin PSR mining with the required support systems, and continue robotic lava-tube development. Exact quantities, dates, and throughput are not defined by this guide.
