@@ -1,0 +1,138 @@
+# Missions V2 — Current Plan and Intent
+
+> **Status:** Owner-confirmed mission direction with draft-data reconciliation in progress  
+> **Snapshot reviewed:** 2026-12-08  
+> **Purpose:** Shared intent and handoff for mission planning, Claude's blueprint work, and EngineV2 alignment. This page describes intended outcomes; it does not certify that the current JSON or runtime implements them.
+
+## Authority and reading order
+
+Use this page together with the local `data/json-data/missions_v2/guides/` collection supplied with the current mission snapshot.
+
+- **Active wiki:** durable mission and system intent, including decisions and boundaries recorded here.
+- **Mission guide:** human-readable objective, scope, relationships, and known conflicts for one mission or reusable mission family.
+- **Profile:** identifies a mission objective/configuration and references its plan and manifest.
+- **Mission plan:** organizes the mission's phases and dependencies.
+- **Phase:** composes reusable task definitions for a segment of work.
+- **Manifest:** describes cargo, hardware, materials, and consumables for the mission instance.
+- **Reusable task catalog:** describes how an activity is carried out. The catalog is not the strategic authority that decides when or where the activity is appropriate.
+- **EngineV2:** should resolve and execute the configured mission through the public mission interface. Rake is a test harness, not a second mission orchestrator.
+
+Do not treat every phase or task as a separate mission. Do not assume that a JSON reference, phase filename, or README statement is correct merely because it exists. Where a draft conflicts with owner-confirmed wiki intent, record the conflict and reconcile the draft; do not bend the intended workflow to match stale data.
+
+## Development and validation sequence
+
+Mission development is not one large serial chain. StarSim stabilization and mission JSON/data preparation can proceed in parallel. The HLT Prototype is the next integrated mission demonstration: it exercises a limited delivery/deployment scenario and validates selected surface operations. It is distinct from the operational HLT Mk1 and from the full Luna precursor program.
+
+The next Rake demonstration should test the intended EngineV2 contract. It should select one or more profiles, provide only legitimate external test-world setup, initialize EngineV2, call the public mission-execution interface, and report structured outcomes. It must not duplicate profile/plan/phase/task loading, invent its own dependency scheduler, hardcode Luna phase order, seed mission inventory as generic engine behavior, mutate engine internals, or call private `execute_task` methods.
+
+## Current mission progression
+
+### Luna settlement establishment
+
+| Mission | Intended role | Current data |
+|---|---|---|
+| HLT Prototype Demonstration | Limited early demonstration: small GCC-mining/communications satellite, selected landing/deployment support, optional landing-pad preparation, and site validation | Profile, plan, manifest, phases, and example tasks present |
+| Precursor Landing 1 | Uncrewed initial power/comms, regolith handling, ISRU equipment, gas separation, and initial storage | Profile, plan, manifest, and shared phases present; profile currently lacks its manifest reference |
+| Precursor Landing 2 | Uncrewed lava-tube survey/access, habitat and sealing infrastructure, life-support support, and continued robotic development | Profile, plan, manifest, and shared phases present |
+| First Human Mission | First crew arrival; expanded habitat and support; begins PSR ice mining with the required equipment and support systems | Profile, plan, manifest, and shared phases present |
+
+The reference settlement site is Marius Hills Skylight, Luna (14.1°N, 58.2°W), using a suitable lava tube represented by `Structures::LavaTube`. The intended settlement is developed inside the lava tube with inflatable modules and surface support. Site dimensions and quantities must come from site data and reviewed equipment definitions.
+
+**Timing rules:**
+
+- The two uncrewed precursor landings prepare the settlement for people; they do not start PSR ice mining.
+- The first human mission marks the start of PSR ice mining. The mission must deliver the miners and supporting power, handling, processing, storage, and safety systems needed to begin.
+- Robotic sealing, construction, logistics, and industrial work continue after crew arrival.
+- Early N₂ and CH₄ are imported from Earth. The early settlement must not depend on Venus or Titan deliveries.
+- Water from PSR ice is processed/electrolyzed to provide the planned H₂/O₂ source. H₂ is a feedstock for both hydrolox and, later, Sabatier methane production.
+
+The older `luna_base_profile_v2` and `precursor_mission_profile_v1` currently point to the same combined `luna_precursor_mission_plan_v2` and `lunar_precursor_manifest_v2`. Treat these as a legacy/composite validation path pending reconciliation, not as two extra independent missions and not as the authority for the split Landing 1 / Landing 2 / Human Mission sequence.
+
+### Luna supplies and propellant
+
+| Mission | Intended role | Timing / dependency |
+|---|---|---|
+| Luna Landing Tanker | Deliver initial Earth-origin methane and establish compatible surface storage/transfer support | After the first crew mission in the current plan; imports bridge the period before local production |
+| Luna Hydrolox Production | Convert PSR-water-derived H₂/O₂ into propellant-grade LH₂/LOX with conditioning, cryogenic storage, and transfer | After PSR mining can provide feedstock |
+| Luna Supplies + Methane Production | Deliver/install Sabatier and supporting processing equipment; later produce CH₄ from CO₂ + PSR-derived H₂ | Full production requires both carbon feedstock and H₂; installation may precede feedstock readiness |
+| Earth Tanker Contingency | On-demand imported methane when local production/reserves cannot meet demand | Triggered by AI Manager supply/demand and cost assessment, not a fixed recurring schedule |
+
+Keep the two propellant systems distinct:
+
+- **Hydrolox (LH₂/LOX):** produced from PSR-water-derived H₂/O₂ for suitable Luna-built transport supporting material delivery toward L1, together with mass-driver infrastructure.
+- **Methane (CH₄):** later produced at Luna from Venus-derived CO₂ and PSR-derived H₂ for compatible HLT and other craft. Earth imports cover shortfalls.
+
+Luna-built transports and mass drivers are delivery capabilities. They do not construct orbital depots or shipyards. HLT and other cargo craft deliver materials; delivery does not make them construction craft.
+
+### Cislunar infrastructure
+
+The strategic milestone order is:
+
+1. L1 Depot.
+2. A separate near-LEO Depot with the same core capability/capacity but independent inventory, demand, prices, and operations.
+3. L1 shipyards.
+
+Luna production, cargo preparation, remote harvesting, and other independent work can continue concurrently wherever dependencies and resources allow.
+
+**Zenith Orbital is the intended builder of the depots and shipyards.** It may use different specialized construction ships for different jobs. Luna transports and mass drivers deliver Luna-produced bulk materials; Earth supplies advanced or unavailable equipment and components. Do not hard-code a single ship family as the construction vehicle.
+
+The current snapshot contains an initial L1 Shipyard profile, plan, manifest, and three phases. The profile assumes both depots already exist and explicitly excludes building them. The snapshot contains no dedicated L1 Depot or near-LEO Depot profile/plan yet; these are required strategic milestones whose mission definitions remain to be authored/reconciled.
+
+The follow-on L1 Asteroid Tug Construction draft is for building a smaller-body tug at the completed shipyard. Its intended capability is suitable asteroid repositioning and Phobos/Deimos hollowing support. It cannot relocate Phobos or Deimos. Larger-body relocation belongs to the separate Atlas/Moon Mover concept. The tug is not a depot, shipyard, cycler, or Atlas construction mission.
+
+### Remote harvesting
+
+HLT Mk2 and Mk3 are separate craft fits within a reusable harvesting mission pattern.
+
+- **HLT Mk2 / Venus:** introduced after Luna habitation and the start of PSR mining, while Luna development continues. It delivers CO₂ and some supplemental N₂ to Luna. Its timing is not gated on completion of the L1 Depot. Venus CO₂ plus PSR-derived H₂ supports later full-scale lunar methane production.
+- **Venus Harvest Routine:** persistent repeatable Mk2 operations after the initial deployment/qualification. The craft harvests, processes/stores cargo, delivers, unloads, refuels/services/inspects, and repeats.
+- **HLT Mk3 / Titan:** later program after the L1 shipyard milestone as the strategic focus shifts toward Earth-led expansion. Titan provides hydrocarbons and N₂. The deployment/first-craft validation plan is separate from the fleet operations plan.
+- **Earth Tanker Contingency:** remains a fallback if local methane output and inventory are insufficient.
+
+The generic harvesting workflow must independently configure **launch point**, **harvest destination/site**, and **return/delivery point**. Launch and delivery points may differ. World/site composition determines available resources; the craft fit determines processing, storage, propulsion, thermal/boiloff, docking/landing, endurance, and autonomy. Do not make one profile per planet when the objective/workflow is the same, but do not assume a Venus fit is suitable for Titan.
+
+Routine turnaround occurs at a delivery depot: unload, exchange resources, refuel as needed, robotic inspection, and minor service. Major repairs, upgrades, or refits belong at a shipyard. A persistent harvester does not return to its original launch facility after every cycle.
+
+## Current snapshot reconciliation findings
+
+The local 2026-12-08 snapshot is a useful planning set, not a fully reconciled runtime package. The following findings should guide review:
+
+1. **Combined Luna plan is stale against current intent.** `luna_precursor_mission_plan_v2` still puts PSR ice mining before the first human mission and includes an early `l1_leo_supply` phase. Reconcile it against the split Landing 1 / Landing 2 / Human Mission guides; do not preserve the old order just to satisfy the combined profile.
+2. **Duplicate/overlapping Luna profile references.** `luna_base_profile_v2` and `precursor_mission_profile_v1` share the same combined plan and manifest. Decide whether the combined path remains a compatibility/test fixture or is retired after the split missions are established.
+3. **Landing 1 profile reference.** `lunar_precursor_landing_1_profile_v2` has a corresponding manifest file but currently lacks `manifest_ref`.
+4. **Methane/Venus circular dependency.** The methane-production plan describes Venus CO₂ as feedstock, while the Venus Mk2 plan currently depends on `luna_supplies_methane_production_complete`. Separate equipment installation/readiness from methane-production commissioning; the latter requires both CO₂ and H₂.
+5. **Venus routine duration conflict.** The routine plan describes a roughly 90–120 day cycle but includes a 150-day Venus-to-Luna transit phase. Reconcile the route and timing basis; do not silently accept both as the same full-cycle duration.
+6. **HLT Mk3 missing phase references.** The deployment plan references four phase files absent from the snapshot (`mk3_assembly_v2`, `mk3_system_testing_v2`, `first_titan_transit_v2`, `cargo_validation_v2`). The operations plan references four absent files (`titan_transit_outbound_v2`, `titan_atmospheric_harvest_v2`, `titan_transit_return_v2`, `luna_cargo_delivery_v2`). Map to the existing reusable task catalog before creating replacement tasks.
+7. **L1 tug draft format.** The tug profile/plan use a different draft structure from the other V2 profile/plan pairs. The profile carries phase data but has no common `mission_plan_ref` or `manifest_ref`; the separate plan has a phase sequence but no phase objects. Treat this as a draft requiring template/loader reconciliation, not as a validated EngineV2 package.
+8. **Depot mission coverage.** No L1 Depot or near-LEO Depot profile/plan is present in the snapshot, despite their fixed strategic order before shipyards.
+9. **Shared phase names are not proof of semantic fit.** Hydrolox, tanker, methane, and harvest plans reuse broad phase files such as `power_comms`, `gas_processing`, `initial_hlt_landings`, and `luna_isru_production`. Verify the underlying task effects and inputs against the guide intent.
+10. **Task subset versus catalog.** `missions_v2/tasks/` and `task_index/all_tasks.json` in the snapshot are a selected test subset, not the full reusable `missions/tasks_v2` catalog. Search the full catalog before identifying a genuinely missing task or authoring duplicates.
+
+## EngineV2 and Rake boundary
+
+The latest `luna_mission(1).rake` is useful evidence of desired Luna test outcomes, but it manually performs much of the work that EngineV2 should own: selecting/loading the profile, resolving plan/phase/task files, imposing phase order, preparing manifest inventory, applying fallbacks, mutating engine state, and invoking a private task executor. It therefore does not demonstrate that the public EngineV2 mission workflow works end-to-end.
+
+The intended boundary is:
+
+`Rake test harness → EngineV2 public mission interface → profile/target context → plan → phases → reusable tasks → game systems → structured results`
+
+Rake may establish external test-world conditions and report results. It must not become the generic profile loader, mission planner, dependency scheduler, or task executor. Do not copy Luna-specific staging, hardcoded order, fallback maps, direct instance-variable mutation, or private method calls into the generic engine.
+
+## Handoff guidance for Claude
+
+1. Read this page and the local mission guides before tuning mission JSON.
+2. Treat owner-confirmed wiki intent as the design source; treat the supplied JSON as drafts that need reconciliation.
+3. Review each profile, plan, manifest, phase, and task reference as a connected package. Keep mission identity distinct from reusable phases/tasks.
+4. Match intended work to the full reusable task catalog before creating new task definitions.
+5. If mission intent is unclear, update the guide/wiki first. If the template cannot express approved intent, correct the template. If the template is right but code cannot execute it, create a focused implementation task.
+6. Keep detailed hardware specifications with the active blueprint/operational-data work. Do not invent missing mass, payload, throughput, performance, cost, or schedule values.
+7. Keep the next Rake harness thin and test the public EngineV2 contract. Do not treat the current Rake's private orchestration as the desired engine architecture.
+
+## Related design pages
+
+- [Lunar ISRU and Remote Gas Operations](lunar_isru_and_remote_gas_operations.md)
+- [Atmospheric Harvesting](../infrastructure/atmospheric_harvesting.md)
+- [Pre-Player Era Logistics and Station Construction Pipeline](../infrastructure/pre_player_era_logistics_station_construction_pipeline.md)
+- [Unit and Manufacturing Blueprints](../engineering/unit_and_manufacturing_blueprints.md)
+- [AI Manager](../services/ai_manager.md)
+- [HLT Prototype Demonstration](../engineering/hlt_prototype_demonstration.md)
