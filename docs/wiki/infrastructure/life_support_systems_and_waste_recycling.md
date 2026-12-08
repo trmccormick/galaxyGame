@@ -200,3 +200,18 @@ Hydrolox and methalox generators are not intended to have separate bespoke exhau
 Recovered water and gases are useful resource streams, not automatically waste. The exact recovered products, processing requirements, losses, and usable output depend on the defined unit operations and their efficiencies; do not assume perfect recovery. Generator units report their resource inputs, power output, and exhaust/byproduct outputs through the common unit model, while the shared processing infrastructure handles separation and reuse.
 
 This is an intentional shared-infrastructure connection: the same mixed-volatiles processing capability supports both incoming harvested material and recoverable generator exhaust. Do not introduce a duplicate gas separator solely for the generators.
+
+### Local supply, recovery, reserves, and Earth as the sole backup
+
+Luna's primary resource strategy is local extraction and production, supported by recycling and recovery of usable resources from waste streams and process byproducts. Recovery is not perfect, and local production will not always cover every demand. **When local production and recovery fall short, Earth is Luna's only external backup supplier.** Do not assume that another settlement or off-world colony can supply Luna.
+
+Earth resupply takes time and depends on transport and launch logistics. The settlement therefore needs reserves of critical resources sized for consumption, production shortfalls, equipment outages, and resupply lead times. Reserves are not a fixed initial-base quantity: they must expand as population, consumption, production capacity, and the consequences of supply interruption grow. This applies to resources such as water, oxygen, hydrogen, food, and materials or replacement parts where local production and recovery cannot reliably meet demand.
+
+### Growth from outpost to city
+
+The six-person ISS-sized configuration is the initial sizing reference, not the final settlement design. As Luna's population and activity grow, **reserve capacity and supporting infrastructure must grow with them**. Expansion planning must consider the linked capacity of resource production and recovery, storage and reserves, power generation and distribution, greenhouse and other food production, life support, maintenance, and redundancy.
+
+At larger settlement scales, growth is not just adding more habitat volume or duplicating the initial outpost. A city-scale Luna settlement will also require civic and community infrastructure appropriate to its population, potentially including apartments and other residential buildings, schools, hospitals and broader medical services, and other public or commercial facilities. These should emerge as part of settlement development and service capacity, rather than being treated as equipment in the initial six-person life-support package.
+
+The AI Manager's planning and evaluation should therefore consider the settlement's current scale and its next growth needs together: increased demand must be matched by production, power, storage, reserves, services, and the infrastructure needed to operate and maintain them.
+
