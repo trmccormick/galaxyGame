@@ -26,6 +26,8 @@
 
 ---
 
+> **Related architecture note:** [StarSim World Generation, JSON Loading, and Small-Body Population](starsim_world_generation_and_population.md) clarifies the boundary between world generation, JSON-to-database loading, later physical-body materialization, and resource-deposit discovery.
+
 ## 2. Generation Paths
 
 `SystemGeneratorService#generate!` branches on whether the solar system's identifier exists in `Lookup::StarSystemLookupService`:
