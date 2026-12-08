@@ -6,7 +6,7 @@
 
 ## Authority and reading order
 
-Use this page together with the [Missions V2 guide index](../../../../galaxy_game/data/json-data/missions_v2/guides/README.md) and its mission-family guides in `galaxy_game/data/json-data/missions_v2/guides/`. The guides are now checked in with the mission data.
+Use this page together with the [Missions V2 guide index](../../../galaxy_game/data/json-data/missions_v2/guides/README.md) and its mission-family guides in `galaxy_game/data/json-data/missions_v2/guides/`. The guides are now checked in with the mission data.
 
 - **Active wiki:** durable mission and system intent, including decisions and boundaries recorded here.
 - **Mission guide:** human-readable objective, scope, relationships, and known conflicts for one mission or reusable mission family.
