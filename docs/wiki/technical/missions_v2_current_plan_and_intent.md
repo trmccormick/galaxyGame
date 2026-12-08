@@ -108,6 +108,25 @@ The local 2026-12-08 snapshot is a useful planning set, not a fully reconciled r
 9. **Shared phase names are not proof of semantic fit.** Hydrolox, tanker, methane, and harvest plans reuse broad phase files such as `power_comms`, `gas_processing`, `initial_hlt_landings`, and `luna_isru_production`. Verify the underlying task effects and inputs against the guide intent.
 10. **Task subset versus catalog.** `missions_v2/tasks/` and `task_index/all_tasks.json` in the snapshot are a selected test subset, not the full reusable `missions/tasks_v2` catalog. Search the full catalog before identifying a genuinely missing task or authoring duplicates.
 
+## Additional profile/plan conflicts confirmed during package review
+
+The following are concrete data-level conflicts visible in the current profile/plan/manifest files. They should be corrected in the structured package only after the mission identity and intended behavior in the guides are accepted.
+
+11. **HLT Prototype profile still identifies itself as Phase 0 and an HLT Mk1.** `hlt_prototype_demonstration_profile_v2.json` uses the name “Phase 0 Landing Site Preparation,” sets `craft_id` to `hlt_prototype_mk1`, and includes a fixed `payload_capacity_kg: 800`. This conflicts with the current project sequence: the prototype is the Phase 03 prototype launch and is not HLT Mk1. Reconcile the profile identity and remove or validate the stale capacity assumption against the actual prototype blueprint. The prototype remains a bounded demonstration, not a full precursor mission.
+12. **The Luna profile is still a composite timeline.** `luna_base_profile_v2.json` describes a “Phase 1” scope but includes success conditions and timeline entries for PSR mining, habitat delivery, and later phases. Its own description points to `precursor_mission_profile_v1` for the rest of the mission, while both profiles reference the same combined plan and manifest. This reinforces that the two profiles are not clean independent mission packages.
+13. **Titan operations are not yet expressed as the generic configured harvest loop.** `hlt_mk3_operations_mission_plan_v2.json` hardcodes Luna as the outbound origin and return/delivery location, assumes Luna LOX refueling, and describes direct/cycler transit in phase notes. The reusable harvesting contract requires launch point, harvest destination, and delivery point to be independently configured. Preserve Titan as the current example deployment, but move route and receiving-point choices into mission context/configuration where the engine supports them.
+14. **Titan resource assumptions need blueprint/world-data validation.** The operations plan describes methane and nitrogen extraction and use of harvested methane with stored LOX for propulsion. Confirm the actual Titan resource composition, Mk3 processing capability, cargo allocation, propellant reserves, and receiving-facility capability against world/site data and the craft blueprint. Do not treat plan prose or illustrative rates as verified specifications.
+15. **Venus and Titan deployment/operations must remain separate from the reusable mission family.** Deployment/qualification establishes the craft and operating location; the repeatable operations plan executes harvest, process/store, delivery, unload, routine service, and repeat. Do not make the repeatable operations profile rebuild or redeploy the harvester every cycle.
+
+### Recommended reconciliation order
+
+1. Separate the Luna settlement packages according to Precursor Landing 1, Precursor Landing 2, and First Human Mission; remove the old PSR-before-crew ordering from the active path.
+2. Correct the HLT Prototype profile identity and stale Phase 0/Mk1/payload assumptions.
+3. Resolve the Venus CO₂ ↔ Luna methane commissioning dependency and reconcile the Venus routine cycle duration against its route.
+4. Refactor the Titan operations configuration so launch, harvest, and delivery locations are independent; validate craft/resource assumptions.
+5. Author the missing L1 and near-LEO Depot mission packages before treating the L1 Shipyard package as dispatch-ready.
+6. After intent and data references are coherent, compare the templates and EngineV2 public interface against the package shape. Record code gaps as focused implementation tasks rather than embedding workarounds in Rake.
+
 ## EngineV2 and Rake boundary
 
 The latest `luna_mission(1).rake` is useful evidence of desired Luna test outcomes, but it manually performs much of the work that EngineV2 should own: selecting/loading the profile, resolving plan/phase/task files, imposing phase order, preparing manifest inventory, applying fallbacks, mutating engine state, and invoking a private task executor. It therefore does not demonstrate that the public EngineV2 mission workflow works end-to-end.
