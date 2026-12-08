@@ -37,7 +37,10 @@ Water synthesized from TEU-derived or imported H₂ with PVE-derived O₂, and w
 - Optional methane-fueled power generation can react imported CH₄ with O₂ to produce energy, CO₂, and H₂O. It consumes O₂, so its operation must be balanced against life-support and industrial oxygen demand. The amount of water depends on fuel availability and system configuration.
 - These early water-production pathways are separate from dedicated PSR ice mining. PSR mining is the planned scalable water source for sustained H₂/O₂ production; it begins with the First Human Mission.
 - Do not assume early synthesized water eliminates the need for PSR mining, or describe the synthesis pathway as ice extraction.
-- Hydrolox production and methane synthesis are separate later capabilities with different inputs and uses.
+- Methane synthesis is not a new or future technology gate. Small-scale Sabatier production can be an available early option when CO₂ and H₂ are available (CO₂ + 4H₂ → CH₄ + 2H₂O); full-scale production can expand later when sustained feedstocks and infrastructure are available.
+- Methane imports remain an option for craft and settlement demand. The AI Manager can choose between importing methane, producing it locally at an available scale, storing it, or consuming it in optional methane/O₂ power generation, based on inventory, feedstocks, power, oxygen balance, and cost. These are operational choices among available technologies, not mandatory sequential mission milestones.
+- Methane production outputs must be captured/assigned to inventory or another valid destination rather than silently discarded. Water and CO₂ from methane/O₂ power generation should likewise be represented as usable outputs where the modeled system supports them.
+- Hydrolox production and methane synthesis are separate capabilities with different inputs and uses.
 
 ## Concurrency
 
