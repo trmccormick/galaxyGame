@@ -49,6 +49,12 @@ Keep Mk3 deployment/first-craft validation distinct from persistent Titan fleet 
 - **Logistics craft/tankers:** move materials between surfaces, depots, and facilities.
 - **Shipyard:** performs major repair, construction, upgrades, and refits.
 
+## Confirmed package conflicts
+
+- The Titan operations plan hardcodes Luna as both launch and delivery location and assumes Luna LOX refueling. Keep Luna as the current example only; the reusable mission configuration must allow launch point, harvest site, and delivery point to vary independently.
+- The Titan plan's methane/nitrogen extraction and methane-plus-LOX propulsion notes must be checked against Titan world/site data and the actual Mk3 blueprint. Treat any stated extraction rates or cargo quantities as unverified until that check is complete.
+- The Venus initial deployment plan has a 150-day Venus-to-Luna transit, while the separate routine manifest describes a 90–120 day mission cycle. The full route/cycle definition needs reconciliation; do not silently treat both durations as compatible.
+
 ## Current package reconciliation
 
 - The Venus Mk2 plan currently depends on methane-production completion even though Venus CO₂ is a feedstock for that production. Separate installation/readiness from methane commissioning.
