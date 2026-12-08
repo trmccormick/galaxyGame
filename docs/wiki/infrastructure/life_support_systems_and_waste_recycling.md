@@ -207,11 +207,11 @@ Luna's primary resource strategy is local extraction and production, supported b
 
 Earth resupply takes time and depends on transport and launch logistics. The settlement therefore needs reserves of critical resources sized for consumption, production shortfalls, equipment outages, and resupply lead times. Reserves are not a fixed initial-base quantity: they must expand as population, consumption, production capacity, and the consequences of supply interruption grow. This applies to resources such as water, oxygen, hydrogen, food, and materials or replacement parts where local production and recovery cannot reliably meet demand.
 
-### Growth from outpost to city
+### Growth with population and community needs
 
 The six-person ISS-sized configuration is the initial sizing reference, not the final settlement design. As Luna's population and activity grow, **reserve capacity and supporting infrastructure must grow with them**. Expansion planning must consider the linked capacity of resource production and recovery, storage and reserves, power generation and distribution, greenhouse and other food production, life support, maintenance, and redundancy.
 
-At larger settlement scales, growth is not just adding more habitat volume or duplicating the initial outpost. A city-scale Luna settlement will also require civic and community infrastructure appropriate to its population, potentially including apartments and other residential buildings, schools, hospitals and broader medical services, and other public or commercial facilities. These should emerge as part of settlement development and service capacity, rather than being treated as equipment in the initial six-person life-support package.
+Do not assume Luna must grow into a city. It may remain a relatively small industrial, scientific, and logistics community, with services sized to its actual population and role. If a settled community develops, its civic facilities should follow real demand: a small community might need only modest shared services, while a much larger population could justify apartments, schools, hospitals, and broader public or commercial facilities. These are possible development needs, not mandatory milestones in the initial Luna buildout.
 
-The AI Manager's planning and evaluation should therefore consider the settlement's current scale and its next growth needs together: increased demand must be matched by production, power, storage, reserves, services, and the infrastructure needed to operate and maintain them.
+The AI Manager's planning and evaluation should consider the settlement's current scale and plausible next growth needs together: increased demand must be matched by production, power, storage, reserves, services, and the infrastructure needed to operate and maintain them.
 
