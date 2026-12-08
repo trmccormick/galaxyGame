@@ -12,6 +12,14 @@ This page is the wiki home for the intended progression from early AI-built foot
 
 The initial Sol bootstrap has a required order: establish the **Luna foothold**, then the **L1 Depot**, then a **second depot near LEO**, and then the **main station / shipyard infrastructure**. Luna's industrial output supplies bulk construction materials; specialized and high-tech imports continue to come from Earth as needed. These are foundational dependencies, not optional examples among interchangeable starting strategies. This is the current owner-confirmed sequence (2026-11-21); older frozen deployment plans that put the LEO depot first are historical and do not override it.
 
+**DIRECTION — L1 rotating residential hub (2026-12-08)**
+
+A likely long-term pattern for major orbital settlements is a large rotating habitat based on the **Stanford Torus** concept. In the Sol system, an L1 habitat could serve as a major residential and community center supporting Luna, the orbital depot, and nearby shipyard infrastructure. The habitat would provide artificial gravity through rotation, making it a more plausible location for long-term family life than the lunar surface, whose low-gravity effects on human development remain uncertain.
+
+The classic Stanford Torus study described a habitat for approximately **10,000 people**, with a diameter of about 1.8 km and a rotation rate of roughly one revolution per minute to provide close to Earth-normal gravity at the inhabited rim. This is a useful real-world design precedent and population-scale reference, not a fixed requirement that every orbital settlement use this exact size or geometry.
+
+Treat rotating habitats as a likely common orbital settlement design pattern, while allowing different sizes and configurations to suit their roles, locations, construction capabilities, and populations. The L1 example is a future development concept; it does not change the required early Sol bootstrap order or imply that the torus must be built before the depot and shipyard foundations are established.
+
 Beyond Earth, expansion is deliberately more flexible. The AI Manager should assess each destination and choose a viable development path based on local bodies and resources, available technology, fuel, logistics, and existing infrastructure. Do not impose a universal numbered phase sequence or require every system to reproduce the exact Sol construction recipe.
 
 The game still needs the relevant **station and depot functions** as infrastructure expands. Their physical arrangement, scale, combination, and construction style are open to the chosen approach and local conditions. A station and a depot need not imply one fixed blueprint or a single prescribed configuration.
