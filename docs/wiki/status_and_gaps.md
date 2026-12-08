@@ -205,6 +205,14 @@ Transport is explicitly dynamic: operational depots, refueling, local propellant
 **Settlement economy intent (2026-11-30):** The initial settlement must bootstrap and operate without players, using authorized Virtual Ledger funding for bootstrap imports only. Ongoing buy orders and player missions/contracts require available GCC to honor payouts; the settlement needs economic inflows to fund imports and player purchases. Local production, reserves, NPC suppliers, and imports protect against unreasonable player pricing, while emergency purchases remain possible when critical needs cannot wait. Debt and financial condition shape discretionary expansion and services, not essential survival or maintenance. These are connected design constraints; reserve levels, debt thresholds, funding details, and pricing/procurement formulas remain open options. See [Markets, EAP, and GCC/USD Peg](markets/markets_eap_and_peg.md), [AI Manager Economic Loops](logistics/ai_manager_economic_loops.md), and [Needs Review](NEEDS_REVIEW.md).
 
 
+## 2026-12-08 — missions_v2 mission plans and Claude handoff
+
+Added [Missions V2 — Current Plan and Intent](technical/missions_v2_current_plan_and_intent.md) as the shared handoff for the current mission snapshot. It distinguishes the HLT Prototype from operational Mk1, records the split Luna Precursor Landing 1 / Landing 2 / First Human Mission progression, separates hydrolox material-export logistics from methane harvesting propulsion, documents L1 Depot → near-LEO Depot → L1 shipyard ordering, and clarifies Zenith's orbital construction role versus Luna transport/mass-driver delivery.
+
+The page also records snapshot-level data conflicts: the older combined Luna plan schedules PSR mining before crew arrival; the methane and Venus Mk2 plans contain a circular dependency; the Venus routine's cycle duration conflicts with its transit phase; the HLT Mk3 plans reference missing phase files; the L1 tug uses a different draft structure; and depot profiles/plans are not yet present. The latest Luna Rake is documented as a test harness that currently performs manual mission orchestration and invokes a private task executor, not as the desired EngineV2 contract.
+
+A companion guide set was added to the local missions_v2 snapshot for direct mission-by-mission context. No mission JSON, blueprints, operational data, Rake implementation, application code, or runtime behavior changed.
+
 ## 2026-12-04 — Luna mission and fuel progression
 
 The current owner-confirmed direction is recorded in [Lunar ISRU and Remote Gas Operations](technical/lunar_isru_and_remote_gas_operations.md) and linked logistics/precursor pages:
@@ -216,4 +224,4 @@ The current owner-confirmed direction is recorded in [Lunar ISRU and Remote Gas 
 - Robotic lava-tube work and other industrial/settlement work continue concurrently where dependencies permit.
 - Orbital milestone order: L1 Depot, an identical near-LEO Depot, then L1 shipyards.
 
-**Current reconciliation gap:** missions_v2 profile/task JSON and the existing precursor Rake validation still encode early Venus/Titan deliveries. The existing Rake inventory also includes older stubbed/hardcoded ISRU simulations. These are documented in [Needs Review](NEEDS_REVIEW.md); application JSON and Rake code have not been changed.
+**Current reconciliation gap:** the supplied 2026-12-08 missions_v2 snapshot still contains stale combined Luna sequencing, a methane/Venus circular dependency, missing HLT Mk3 phase references, and draft L1 tug structure. The latest Luna Rake also manually orchestrates loading and execution rather than demonstrating the intended public EngineV2 workflow. The current mission intent and source-backed reconciliation list are now maintained in [Missions V2 — Current Plan and Intent](technical/missions_v2_current_plan_and_intent.md). Mission JSON and runtime code were not changed as part of this wiki update.
