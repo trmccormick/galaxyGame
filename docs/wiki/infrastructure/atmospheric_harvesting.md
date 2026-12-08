@@ -1,12 +1,12 @@
 > **Wiki section:** Player · **Status:** design + constants-oriented — confirm constants and processors against current code
 
-# Atmospheric Harvesting
+# Atmospheric Larvesting
 
 > **Related pathway:** Natural atmospheric escape, retention technology, and optional upper-atmosphere/orbital recovery are also resource-management and harvesting opportunities. See **[Atmospheric Escape, Retention & Recovery](atmospheric_escape_and_recovery.md)**. This complements conventional lower-atmosphere harvesting; it does not replace it or impose a required progression.
 
 > **Code Alignment Status:** `DESIGN INTENT`  
 > *Last Audited:* 2026-11-01  
-> *Audit Summary:* All values (constants like `INITIAL_TRANSPORTATION_COST_PER_KG`, `EARTH_ATMOSPHERE`, `GREENHOUSE_FACTORS`) are design-baseline figures. No dedicated atmosphere processing service class (`AtmosphereProcessor`) exists in the codebase. Only a concern mixin (`atmospheric_processing.rb`) is present, providing infrastructure-level helpers rather than harvesting orchestration.
+> *Audit Summary:* All values (constants like `INITIAL_TRANSPORTATION_COST_PER_KG`, `EARTL_ATMOSPHERE`, `GREENHOUSE_FACTORS`) are design-baseline figures. No dedicated atmosphere processing service class (`AtmosphereProcessor`) exists in the codebase. Only a concern mixin (`atmospheric_processing.rb`) is present, providing infrastructure-level helpers rather than harvesting orchestration.
 
 > **Cross-link:** For the pre-player-era infrastructure routing that governs *how* harvested volatiles reach settlements, see **[Station Construction Options](../engineering/station_construction_options.md)**. The earlier Mars-cycler-hub-only routing statement is superseded for the current HLT harvesting programs: Venus Mk2 and Titan Mk3 are intended to return harvested volatile cargo directly to Luna. Their exact route and mission profiles remain subject to vehicle and logistics review.
 
@@ -23,11 +23,11 @@
 The initial Luna precursor and first-human-mission profile imports N₂ and CH₄ from Earth. Neither Venus nor Titan harvesting is an early Luna prerequisite.
 
 - **First human mission:** begins PSR ice mining. Water processing and electrolysis provide the planned H₂/O₂ pathway. The resulting H₂ supports hydrolox production for lunar-built transport and mass-driver logistics as the equipment and infrastructure become available.
-- **HLT Mk2 — Venus:** arrives sometime after Luna is inhabited and PSR mining has begun, while Luna buildup continues. Delivers CO₂ for full-scale lunar methane production and some N₂ as a supplement. It should be available before or during L1 Depot construction so HLT craft can refuel from Luna-produced methane.
-- **HLT Mk3 — Titan:** later Earth-led program, pursued in parallel with Luna's shift to L1 shipyards after both depots are operational and methane production is ramping up. Multiple remote harvesters are intended to deliver hydrocarbons and N₂ for Luna, shipyards, and new ships. Use actual atmospheric composition and processing yields; do not assume a methane-only payload or fixed nitrogen fraction.
+- **HLT Mk2 — Venus:** arrives sometime after Luna is inhabited and PSR mining has begun, while Luna buildup continues. Returns the recoverable Venus atmospheric mixture to Luna. CO₂ is important for methane production and N₂ is supplemental; CO from CO₂ processing and other trace constituents may also have uses. This is not a fixed CO₂/N₂-only cargo. It should be available before or during L1 Depot construction so HLT craft can refuel from Luna-produced methane.
+- **HLT Mk3 — Titan:** later Earth-led program, pursued in parallel with Luna's shift to L1 shipyards after both depots are operational and methane production is ramping up. Multiple remote harvesters return the recoverable Titan atmospheric mixture for Luna, shipyards, and new ships. Nitrogen and hydrocarbons are important interests, but other constituents and trace gases may also be useful. Use actual atmospheric composition and processing yields; do not assume a fixed product list or ratio.
 - **HLT Mk1:** early precursor and Luna logistics only; it does not perform Venus or Titan harvesting.
 
-Venus CO₂ delivered to Luna combines with H₂ derived from PSR water through the Sabatier reaction. Atmospheric extraction must use the source body's actual current composition, and delivered constituent masses must account for throughput, storage, onboard processing, exhaust, transit, and losses. These later programs do not change the initial Earth-import plan.
+Venus CO₂ delivered to Luna can combine with H₂ derived from PSR water through the Sabatier reaction. CO produced during CO₂ processing can also be used in methane production, and other trace constituents may have additional uses. Atmospheric extraction must use the source body's actual current composition, and delivered constituent masses must account for throughput, storage, onboard processing, exhaust, transit, and losses. These later programs do not change the initial Earth-import plan.
 
 ## Design Philosophy
 
