@@ -85,6 +85,7 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [Sol System Reference](astronomy/sol_system_reference.md) | Concrete Sol system reference: bodies, roles, infrastructure milestones, wormhole context |
 | [Scenario: Super Mars](astronomy/scenario_super_mars.md) | Super-Mars test-bench scenario |
 | [System blueprints](astronomy/system_blueprints.md) | Documents **StarSim**: procedural system generation and loading JSON systems to initialize that part of the game (not manufacturing unit/structure blueprints) |
+| [StarSim world generation and population](astronomy/starsim_world_generation_and_population.md) | StarSim's world-building boundary, saved-JSON loading, small-body populations/materialization, and separation from resource-deposit discovery |
 | [Celestial systems](astronomy/celestial_systems.md) | Per-system documentation **template** (fill per system; not a Sol dump by itself) |
 | [Starsim & Protection Classes](astronomy/starsim_and_protection_classes.md) | Astrophysics / PPC physics expansion only — not the StarSim generation entry. Generation and code reality: [StarSim architecture](design/starsim_and_protection_classes.md). |
 
