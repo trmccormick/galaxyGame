@@ -173,3 +173,30 @@ The player or AI Manager should make meaningful decisions about capacity, equipm
 The intended level of detail is a simplified but connected engineering and resource simulation. Track the consequences that matter to settlement operation: resource inputs and outputs, power, capacity, efficiency, maintenance, and useful byproducts. Do not simulate every internal component or environmental-control variable when its effects can be represented by the habitat or unit's overall operating balance.
 
 This page records design intent. Blueprint definitions and operational data should be inspected, and runtime behavior verified, before treating any individual unit or resource connection as fully implemented.
+
+
+## Established Intent — Initial Luna Settlement Sizing and Resource Recovery (2026-12-08)
+
+### ISS-sized reference baseline
+
+The initial crewed Luna settlement is to be designed around an **ISS-sized crew baseline (six people)**. This is a practical reference configuration for sizing the initial settlement's life-support and supporting infrastructure, not a permanent population limit or a requirement to copy ISS hardware. Use real ISS life-support experience and other relevant operational precedents to ground crew requirements and system capacities, then compare those requirements with the options available on Luna.
+
+Use the baseline to work out the settlement's actual resource balances and capacity needs, including oxygen, water, food, waste, atmospheric processing, power, storage, maintenance, and redundancy. The lunar configuration can differ from the ISS because local water ice, regolith-derived oxygen, and processed carbon dioxide provide resource pathways that an Earth-dependent station does not have. Do not invent arbitrary capacities or assume that ISS equipment should be reproduced unchanged. Quantitative rates and equipment sizing still require source-backed verification and balancing against the intended Luna production chain.
+
+The planned inflatable greenhouse is a **supplement to imported food**, with a production goal comparable to replacing approximately one meal per crew member per day for the six-person reference crew. It is not intended to make the settlement fully food self-sufficient, and its oxygen contribution does not replace dedicated atmospheric life support. The greenhouse is a separate facility from the two general-purpose inflatable habitat units.
+
+### Settlement power options and fuel allocation
+
+The initial settlement uses RTGs as dependable early power sources. **Hydrolox and methalox generators are also planned power-generation options** that can supplement RTGs as local fuel production, storage, and reserves become sufficient. They are options in the settlement's evolving power mix, not assumptions that every generator is operating from the first landing. Fusion becomes available later as a major power source; earlier generators may remain useful as supplemental or backup capacity.
+
+- **Hydrolox generation** is an early candidate because Luna already needs hydrogen and oxygen production and storage for its hydrolox transports. Generator availability therefore builds on infrastructure required for the transport system.
+- **Methalox generation** becomes available as methane and oxygen production and reserves grow. Methane also has a separate planned demand as HLT propellant; generator use must not assume that all stored methane is surplus.
+- The AI Manager and resource model must account for transport commitments, generator demand, operating reserves, storage, and production before allocating either fuel to power generation. Oxygen demand must likewise account for crew and industrial uses as well as both generator and transport propellants.
+
+### Generator exhaust joins the existing mixed-volatiles recovery system
+
+Hydrolox and methalox generators are not intended to have separate bespoke exhaust-recycling plants. Their exhaust streams feed into the settlement's **existing mixed-volatiles gas-separation and processing pipeline**, which is already planned for processing harvested mixed volatiles. The shared system separates recoverable constituents and routes them to the appropriate downstream recovery, processing, storage, or resource inventories.
+
+Recovered water and gases are useful resource streams, not automatically waste. The exact recovered products, processing requirements, losses, and usable output depend on the defined unit operations and their efficiencies; do not assume perfect recovery. Generator units report their resource inputs, power output, and exhaust/byproduct outputs through the common unit model, while the shared processing infrastructure handles separation and reuse.
+
+This is an intentional shared-infrastructure connection: the same mixed-volatiles processing capability supports both incoming harvested material and recoverable generator exhaust. Do not introduce a duplicate gas separator solely for the generators.
