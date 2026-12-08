@@ -19,6 +19,16 @@ Use this page together with the [Missions V2 guide index](../../../galaxy_game/d
 
 Do not treat every phase or task as a separate mission. Do not assume that a JSON reference, phase filename, or README statement is correct merely because it exists. Where a draft conflicts with owner-confirmed wiki intent, record the conflict and reconcile the draft; do not bend the intended workflow to match stale data.
 
+## Initial hardware and current-technology baseline
+
+Initial settlement, spacecraft, and mission hardware should be grounded in systems that exist today, have flown, have been demonstrated, or are achievable through credible engineering using current technology. Use the ISS, operational spacecraft, launch vehicles, robotic missions, lunar-prospecting programs, and terrestrial industrial equipment as real-world references for functions, interfaces, crew demand, consumables, processing steps, and support requirements.
+
+The ISS is a useful reference for an ISS-sized initial crew and for life-support architecture (water recovery, oxygen generation, CO₂ capture, Sabatier processing, atmosphere management, and related storage and controls). It is not a complete Luna colony blueprint: lunar resources, surface power, local processing, larger inventories, and different logistics change the supply model. Other real spacecraft and missions should similarly inform craft systems, landers, rovers, communications, power, thermal control, robotics, cargo handling, and propulsion.
+
+Adapt proven components and processes to Luna's environment and resource flows rather than copying Earth-orbit operations unchanged. Distinguish flight-proven hardware, ground-demonstrated or operational industrial technology, and credible adaptations that still require integration or qualification. Do not silently present speculative technology, unproven performance, or invented capabilities as available baseline hardware. Advanced concepts can remain future options, but the initial settlement and its first missions should not depend on them when a current-technology approach is plausible.
+
+Use these references to establish realistic system functions and supply needs before assigning quantities. Crew demand, process yields, power, storage, losses, maintenance, and equipment capacity must be supported by suitable sources, blueprint data, or explicit estimates; do not invent precise values merely because a real-world analogue exists.
+
 ## Development and validation sequence
 
 Mission development is not one large serial chain. StarSim stabilization (Phase 01) and mission JSON/data preparation (Phase 02) can proceed in parallel. The HLT Prototype is the Phase 03 prototype launch and next integrated mission demonstration: it exercises a limited delivery/deployment scenario and validates selected surface operations. It is distinct from the operational HLT Mk1 and from the full Luna precursor program. The prototype is not a project-wide “Phase 0” and should not inherit stale Phase 0 timing or payload assumptions from older README material.
