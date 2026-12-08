@@ -5,7 +5,7 @@
 
 ## Objective
 
-Establish an inhabited, supportable Luna base inside a suitable lava tube. Robotic precursor missions progressively deliver the equipment, power, communications, resource handling, habitat infrastructure, and support systems needed for the first crew. The first human mission begins PSR water-ice mining. Robotic development of the lava tube continues after crew arrival.
+Establish an inhabited, supportable Luna base inside a suitable lava tube. Robotic precursor missions progressively deliver the equipment, power, communications, resource handling, habitat infrastructure, and support systems needed for the first crew. The early TEU/PVE regolith-processing capability may yield some water, depending on the selected process and resource model. That is distinct from mining water ice at a polar permanently shadowed region (PSR): dedicated PSR ice-mining operations begin with the First Human Mission. Robotic development of the lava tube continues after crew arrival.
 
 The objective is not to complete and pressurize the entire lava tube before people arrive. The initial crew occupies the prepared habitat modules while robots continue sealing and developing the larger protected volume.
 
@@ -13,7 +13,7 @@ The objective is not to complete and pressurize the entire lava tube before peop
 
 ### Precursor Landing 1 — initial surface and industrial capability
 
-Deliver and commission the initial uncrewed surface infrastructure, including the power/comms foundation, regolith handling, early ISRU equipment (TEU/PVE), gas separation, and appropriate storage/buffering. Establish the operating area and robotic capability needed for later work.
+Deliver and commission the initial uncrewed surface infrastructure, including the power/comms foundation, regolith handling, early ISRU equipment (TEU/PVE), gas separation, and appropriate storage/buffering. This regolith-processing pathway may provide some water as an early or secondary output; it is not PSR ice mining. Establish the operating area and robotic capability needed for later work.
 
 The current profile/manifest package has known reference and content mismatches. The guide states the intended role; it does not certify the current manifest as complete or internally consistent.
 
@@ -27,14 +27,15 @@ Do not interpret this landing as requiring the entire lava tube to be sealed, pr
 
 Deliver the first crew and the mining equipment plus supporting power, handling, processing, storage, and safety systems required to begin PSR ice mining. **PSR mining begins with this mission, not during the robotic precursor period.**
 
-Water extracted from PSR ice is processed and electrolyzed to provide the planned hydrogen and oxygen feedstock. The crew's arrival does not stop robotic construction, lava-tube sealing, manufacturing, or logistics work.
+Water available from early TEU/PVE processing may support limited initial use if the actual process and yields allow. The dedicated PSR ice-mining operation provides the planned scalable water feedstock, which is processed and electrolyzed to provide hydrogen and oxygen. The crew's arrival does not stop robotic construction, lava-tube sealing, manufacturing, or logistics work.
 
 ## Resource and supply assumptions
 
 - Early nitrogen (N₂) and methane (CH₄) are imported from Earth.
 - Do not make Venus or Titan deliveries prerequisites for the first human mission or initial habitation.
-- Lunar oxygen pathways may become available as the relevant equipment and production capacity are commissioned.
-- PSR water is the planned source for the later H₂/O₂ electrolysis pathway. Do not substitute regolith/solar-wind hydrogen for this path without a separate decision.
+- Early TEU/PVE regolith processing may produce or recover some water; treat the quantity and availability as process/resource-data dependent, not as guaranteed bulk supply.
+- This early water output is separate from dedicated PSR ice mining. PSR mining is the planned scalable water source for sustained H₂/O₂ production; it begins with the First Human Mission.
+- Do not assume early TEU/PVE water output eliminates the need for PSR mining, or silently substitute one resource pathway for the other.
 - Hydrolox production and methane synthesis are separate later capabilities with different inputs and uses.
 
 ## Concurrency
