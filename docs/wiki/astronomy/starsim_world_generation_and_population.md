@@ -1,34 +1,63 @@
 # StarSim World Generation, JSON Loading, and Small-Body Population
 
-> **Status:** Design intent and targeted source observations; implementation gaps remain open.
+> **Status:** Established design intent with substantial existing implementation; targeted tuning, verification, and code organization remain in progress.
 > **Last updated:** 2026-12-08
 
 ## Purpose and boundary
 
 StarSim is GalaxyGame's **world-building system**. It establishes star systems and celestial bodies, completes or generates system data, writes generated JSON where applicable, and loads saved system JSON into the game database. It is not the mission simulator and does not execute mission phases, task actions, or mission outcomes.
 
+**This is not a greenfield subsystem.** The project already contains substantial StarSim generation, hybrid-completion, JSON, and database-construction functionality. Current work should start by understanding and exercising those existing capabilities. The expected work is primarily tuning generation behavior, verifying contracts and edge cases, correcting specific gaps, and reorganizing overlapping code where useful—not replacing the system with a new architecture.
+
 Keep three related but distinct responsibilities visible:
 
 1. **Generate or complete world data** — produce a system seed or complete an existing seed while preserving supplied information.
 2. **Persist and load world data** — save generated JSON where required and build database records from saved JSON.
-3. **Materialize additional physical bodies** — establish or instantiate members of large populations such as asteroid belts, Kuiper-belt objects, and Oort-cloud objects when the game needs individual records.
+3. **Materialize additional physical bodies** — establish or instantiate members of large populations such as asteroid belts, Kuiper-belt objects, and Oort-cloud objects when the game needs individual records. This is a separate population/lifecycle concern and is not a prerequisite for current StarSim stabilization.
 
 Terrain/map generation and resource-deposit discovery are separate capabilities. Do not fold them into StarSim merely because they concern a celestial body.
 
+## Established design intent
+
+The following describes what StarSim is intended to do. These are design responsibilities, not a list of features that must all be newly implemented.
+
+- **Known/predefined systems:** use curated or otherwise available system JSON as the source for constructing the game world.
+- **Hybrid completion:** start from an existing system seed, preserve the supplied information and bodies, and procedurally fill missing content needed by the game. A seed may be sparse or rich; completion does not mean inventing a complete observed inventory.
+- **Procedural systems:** generate a coherent system from scratch when no suitable predefined seed is available. This remains a valid path and must not depend on an external astronomy provider.
+- **Real-star anchoring and catalog enrichment:** when useful data exists, real catalog identity, astrometry, and known planetary information may anchor or constrain generation. Observed values and generated values must remain distinguishable, with provenance retained. A real-star match is optional; unavailable catalog data must not block world creation.
+- **JSON as the world-data handoff:** generated or curated system JSON is a durable representation used by the world-building pipeline. `StarSim::SystemBuilderService` is the JSON-to-database construction path for named/predefined system data; the Sol and Gaia calls in `galaxy_game/db/seeds.rb` demonstrate this use. Do not assume every orchestration path currently uses the same loader: the random procedural path has a separate `fallback_build` implementation whose coverage needs verification.
+- **Initial world state versus ongoing simulation:** StarSim establishes the initial system and body data. It does not own mission execution, and it should not silently become the owner of later environmental evolution, terrain/map authoring, or player survey state. Preserve the generation output as the baseline from which other systems operate.
+
+The intended generation routes are options, not a mandatory sequence. A known system may be loaded directly; an incomplete seed may be hybrid-completed; a real star with no useful planetary seed may anchor a system generated from scratch; and a fully procedural system without a real-world counterpart remains valid.
+
+## Existing implementation and current work posture
+
+The principal services already present include:
+
+- `StarSim::SystemGeneratorService` — selects and orchestrates a system-generation route.
+- `StarSim::ProceduralGenerator` — creates procedural system seeds and completes existing seeds through hybrid-generation methods.
+- `StarSim::SystemBuilderService` — reads named system JSON and creates the corresponding database records.
+- `StarSim::AccretionSimulationService` — optional planet-generation path used by the procedural generator when accretion mode is enabled.
+
+Work should proceed from the current implementation and its tests:
+
+1. Confirm the intended output contract and preserve existing source/observed data during hybrid completion.
+2. Tune procedural generation quality and consistency using focused audits and tests, rather than assuming the generator needs to be rewritten.
+3. Verify JSON serialization, identifier handling, body-category coverage, and the database-loading paths.
+4. Reorganize or extract shared code only where the audit demonstrates duplication or inconsistent behavior, keeping the established generation routes intact.
+5. Validate the astronomy provider clients and integrate them as optional enrichment where appropriate; provider availability must not become a hard dependency for procedural generation or JSON loading.
+
+A source-level discrepancy is an investigation item until a focused test or runtime check confirms its impact. Do not turn an observed implementation difference into an automatic mandate for a broad refactor.
+
 ## Current generation and loading paths
 
-The principal services are:
-
-- `StarSim::SystemGeneratorService` — chooses the system-generation route.
-- `StarSim::ProceduralGenerator` — creates procedural system seeds and completes existing seeds through hybrid-generation methods.
-- `StarSim::SystemBuilderService` — reads a named system's JSON and creates the corresponding database records.
-- `StarSim::AccretionSimulationService` — optional planet-generation path used by the procedural generator when accretion mode is enabled.
+`SystemGeneratorService#generate!` selects a route based on whether the solar-system identifier exists in `Lookup::StarSystemLookupService`:
 
 ### Predefined JSON
 
-For a system known to `Lookup::StarSystemLookupService`, `SystemGeneratorService` normally delegates to `SystemBuilderService`. The builder normalizes supported celestial-body JSON structures, creates stars, then non-satellite bodies, then satellites so parent bodies exist before moons.
+For a system known to `StarSystemLookupService`, `SystemGeneratorService` normally delegates to `SystemBuilderService.new(name: identifier).build!`. The builder reads the corresponding JSON file and constructs ActiveRecord objects.
 
-The seed setup in `galaxy_game/db/seeds.rb` demonstrates this JSON-to-database role directly: it invokes `SystemBuilderService` for `sol-complete` and `AOL-732356`. The saved JSON remains the input to world construction; this loading step is not mission execution.
+The seed setup in `galaxy_game/db/seeds.rb` demonstrates this JSON-to-database role directly: it invokes `SystemBuilderService` for `sol-complete` and `AOL-732356`. The saved JSON is the input to world construction; this loading step is not mission execution.
 
 ### Hybrid completion
 
@@ -36,7 +65,7 @@ Hybrid generation starts from an existing seed, preserves supplied bodies and th
 
 ### Procedural generation from scratch
 
-For an identifier without a predefined JSON record, `SystemGeneratorService` asks `ProceduralGenerator` for a system seed and writes the generated JSON outside the test environment. The current source then calls a separate `fallback_build` method rather than passing the in-memory seed through `SystemBuilderService`.
+For an identifier without a predefined JSON record, `SystemGeneratorService` asks `ProceduralGenerator` for a system seed and writes the generated JSON outside the test environment. The inspected source then calls a separate `fallback_build` method rather than passing the in-memory seed through `SystemBuilderService`.
 
 **Observed integration gap to verify:** the inspected `fallback_build` path creates stars and a limited set of planets directly; it does not appear to materialize all body categories emitted by the seed, including the generated asteroid collection. Treat this as a source-level finding requiring a focused test/runtime confirmation, not as a completed diagnosis or permission for an immediate refactor.
 
