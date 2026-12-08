@@ -8,7 +8,7 @@
 **Last Updated**: 2026-11-22  
 **Related**: [atmospheric_harvesting.md](../infrastructure/atmospheric_harvesting.md), [atmospheric_escape_and_recovery.md](../infrastructure/atmospheric_escape_and_recovery.md) (natural loss, retention, and optional recovery as resource paths), [terraforming_options.md](../infrastructure/terraforming_options.md), [isru_fabrication_chain.md](../technical/isru_fabrication_chain.md), Luna operations / TEU material
 
-This page records the intended Venus Mk2 and Titan Mk3 HLT harvesting/return setup, plus the shared mixed-volatiles inventory concept. It is a statement of intended behavior, not a claim that the current implementation is complete.
+This page records the evolution from the original Mk1 Venus/Titan local-depot harvesting fits to the expanded Venus Mk2 and Titan Mk3 Luna-support missions, plus the shared mixed-volatiles inventory concept. Mk2 and Mk3 are separate chassis; their target roles are development intent, not exclusive destination locks. A compatible Venus-style recommended fit may be used on Mk3 once it exists. This is intended behavior, not a claim that the current implementation is complete.
 
 ---
 
@@ -17,7 +17,7 @@ This page records the intended Venus Mk2 and Titan Mk3 HLT harvesting/return set
 The initial Luna precursor and first-human-mission profile imports **N₂ and CH₄ from Earth**. Early Luna must not depend on Venus or Titan harvesting. Local lunar oxygen production develops through the available ISRU pathways; PSR water mining begins with the first human mission and provides the planned water-derived H₂/O₂ pathway.
 
 Vehicle assignments are now explicit:
-- **HLT Mk1:** early precursor and Luna logistics; not the Venus or Titan harvesting vehicle.
+- **HLT Mk1:** early precursor and Luna logistics, with original Venus and Titan recommended fits retained for local harvesting loops to a Venus depot or Saturn-system depot. These local loops remain valid; the original Mk1 arrangement is impractical for the longer hull trips delivering resources directly to Luna because of cumulative cryogenic propellant boiloff.
 - **HLT Mk2:** Venus harvesting arrives sometime after the Luna base is inhabited and PSR ice mining has begun. Luna buildup continues in parallel. Venus delivers CO₂ for lunar Sabatier methane production and some N₂ as a supplement; do not assume Venus supplies the full nitrogen requirement. The launch timing of HLT Mk2 remains OPEN — it is not gated on L1 Depot construction. Full-scale lunar methane production requires both Mk2 (Venus atmospheric mixture including CO₂) and PSR-derived H₂. Depot fuel supply for construction logistics benefits from Luna-based transports using hydrolox while available; this reduces early methane demand during depot build-out (with mass drivers). Methane refuel service at depots depends on the methane production chain being online; a hydrolox-assisted construction path does not require Mk2.
 - **HLT Mk3:** later Earth-led Titan harvesting, pursued in parallel with Luna's shift to L1 shipyard construction after both depots are operational and lunar methane production is ramping up. Multiple remote harvesters are intended to deliver N₂ and hydrocarbons for Luna, shipyards, and new ships; no deployment window or fleet count is fixed.
 
