@@ -225,7 +225,7 @@ Luna is the first shared benchmark for comparing approaches to the same settleme
 - **Hybrid supply:** import immediate requirements while developing local production and later harvesting as equipment and infrastructure become available.
 - **Orbital infrastructure alternatives:** compare investment timing and concurrent development of depots, transports, and shipyards, preserving the required L1 → identical near-LEO → L1 shipyard milestone order.
 
-These are comparison profiles, not a requirement to run every activity sequentially. A profile may combine workstreams where dependencies allow. HLT Mk1 does not perform Venus or Titan harvesting. HLT Mk2 and Mk3 are separate later vehicle programs.
+These are comparison profiles, not a requirement to run every activity sequentially. A profile may combine workstreams where dependencies allow. HLT Mk1 retains original Venus and Titan recommended fits for local harvesting loops to a Venus depot or Saturn-system depot. Those shorter loops do not make the original Mk1 arrangement practical for the much longer hull trips delivering resources directly to Luna, where cumulative cryogenic propellant boiloff drove development of separate Mk2 and Mk3 chassis. Mk2 targets the expanded Venus-to-Luna mission; Mk3 targets the expanded Titan-to-Luna mission. The AI Manager may still consider Mk1 local fits in other use cases when their economics make sense; testing or supporting a variant does not commit the Luna campaign to deploying it.
 
 #### Supply alternatives and the preferred Luna resource pathway
 
