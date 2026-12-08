@@ -40,11 +40,11 @@ The reference settlement site is Marius Hills Skylight, Luna (14.1°N, 58.2°W),
 
 **Timing rules:**
 
-- The two uncrewed precursor landings prepare the settlement for people; they do not start PSR ice mining. Early TEU/PVE regolith processing may produce or recover some water, depending on the actual process and resource model. That is not PSR ice mining.
-- The First Human Mission marks the start of dedicated PSR ice-mining operations. It must deliver the miners and supporting power, handling, processing, storage, and safety systems needed to begin. PSR ice is the planned scalable water source for sustained H₂/O₂ production; early TEU/PVE water is a potentially limited, separate source.
+- The two uncrewed precursor landings prepare the settlement for people; they do not start PSR ice mining. Early TEU/PVE operations provide separate streams: TEU processing may make some H₂ available and PVE provides O₂ from regolith processing. Some of those streams can be combined to synthesize limited H₂O, subject to process yields and power. That is not PSR ice mining.
+- The First Human Mission marks the start of dedicated PSR ice-mining operations. It must deliver the miners and supporting power, handling, processing, storage, and safety systems needed to begin. PSR ice is the planned scalable water source for sustained H₂/O₂ production; early TEU/PVE H₂ and PVE O₂ may be combined to synthesize a limited amount of water, a separate pathway.
 - Robotic sealing, construction, logistics, and industrial work continue after crew arrival.
 - Early N₂ and CH₄ are imported from Earth. The early settlement must not depend on Venus or Titan deliveries.
-- Early TEU/PVE regolith processing may provide some water, but the amount depends on the configured process and resource data; do not treat it as guaranteed bulk supply or call it ice mining. Dedicated PSR ice mining begins with the First Human Mission and is the planned scalable source for sustained H₂/O₂ production. H₂ is a feedstock for both hydrolox and, later, Sabatier methane production.
+- Early TEU/PVE operations may provide some H₂ from TEU and O₂ from PVE; combining part of those streams can synthesize limited water, depending on process yields and power. Do not treat this as guaranteed bulk supply or call it ice mining. Dedicated PSR ice mining begins with the First Human Mission and is the planned scalable water source for sustained H₂/O₂ production. H₂ is a feedstock for both hydrolox and, later, Sabatier methane production.
 
 The older `luna_base_profile_v2` and `precursor_mission_profile_v1` currently point to the same combined `luna_precursor_mission_plan_v2` and `lunar_precursor_manifest_v2`. Treat these as a legacy/composite validation path pending reconciliation, not as two extra independent missions and not as the authority for the split Landing 1 / Landing 2 / Human Mission sequence.
 
