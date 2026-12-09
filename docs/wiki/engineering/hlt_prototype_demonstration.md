@@ -10,6 +10,16 @@ The HLT Prototype is an experimental technology-demonstration vehicle. It is sep
 
 The prototype's game-concept hardware has already been designed. The task is to finish and reconcile its materials, templates, blueprints, operational data, variants, and fittings, then inspect the existing code against those concrete requirements. Reuse and tune existing assets wherever possible. Identify genuinely missing capabilities and make only the code changes demonstrated to be necessary; do not rebuild systems that already support the required behavior.
 
+## Deployment gate and scope control
+
+The prototype is a directed validation scenario, not an AI Manager exercise. Its integrated Rake test does **not** require the AI Manager.
+
+The Rake is gated on the required equipment blueprints and operational data being complete and reconciled with the selected manifest. Manifest entries, task affinities, or placeholder records are not substitutes for actual blueprint definitions. The relevant equipment naming pass must settle before dependent manifest and mission references are finalized. Confirm the fit inputs needed by the Rake before beginning integration.
+
+Do not start the Rake early by mocking missing hardware or inventing temporary identifiers. If a required blueprint or runtime capability is missing, record the specific blocker and return it to the owner for prioritization. Do not automatically create or dispatch adjacent repair tasks.
+
+The owner selects when Phase 03 becomes the next work item. Agent availability alone does not advance the prototype or authorize parallel work. The project-wide work-selection policy and current gates are recorded in [Status and Gaps](../status_and_gaps.md#development-work-selection-and-deployment-gates--owner-controlled).
+
 ## Work order
 
 1. Establish the intended equipment manifest and deployment sequence.
