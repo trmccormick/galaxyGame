@@ -8,6 +8,28 @@ This page is not a complete bug list. Prefer code, specs, and the topic pages li
 
 ---
 
+## Development work selection and deployment gates — owner-controlled
+
+Development work is selected by the owner according to the needs and dependencies of the next deployment milestone. This page records the current agreed gates; it is not an autonomous dispatch plan.
+
+- **The owner chooses the next piece of work.** Agents must not select another draft, start an adjacent audit, or expand scope merely because they have availability or have discovered a possible improvement.
+- **Agent availability changes scheduling only when the owner directs it.** The owner may explicitly redirect work to a different bounded piece to use an available agent. Record that as an intentional scheduling change; do not infer permission to parallelize or overload the team.
+- **Do not manufacture tasks from every gap.** Record incidental findings in the relevant handoff or `NEEDS_REVIEW.md`. Create or promote a task only when the owner selects that capability as needed for the deployment sequence and its scope is sufficiently understood.
+- **Draft folders and phase numbers are organizational.** They are not a standing queue, a fixed global sequence, or authorization to dispatch. A task's presence, readiness, or agent fit does not make it next.
+- **Respect hard dependencies.** Work may overlap only when the owner has selected the work and the tasks do not conflict over files, decisions, or runtime paths. Never bypass a required data, blueprint, or implementation prerequisite to reach an integration test.
+
+### Current agreed progression — 2026-12-09
+
+1. **SPEC-04 and required StarSim stabilization:** finish the current StarSim foundation work. Keep its scope bounded to the agreed specification and stabilization work; do not pull deferred terrain, small-body, wormhole, optional provider, or unrelated audits forward without a demonstrated dependency and owner direction.
+2. **Required equipment blueprints and operational data:** complete the equipment naming and blueprint work needed for the prototype. The already-running naming pass may finish, but it does not authorize starting additional unrelated JSON work or overlapping active edits. Reconcile the prototype manifest and references only after the relevant identifiers and blueprints are settled.
+3. **HLT Prototype Rake validation:** begin the integrated prototype Rake only after the required blueprints, operational data, manifest references, and fit inputs are ready. The directed prototype Rake does not require the AI Manager; it should exercise real game entities and report actual behavior.
+4. **AI Manager later:** implement or expand AI Manager capabilities when a later deployment milestone actually requires autonomous option selection, scoring, or buildout management. It is not a prerequisite for the prototype Rake.
+5. **Choose the next deployment capability:** after the prototype findings, the owner selects the next piece from the Luna/Sol deployment needs and verified dependencies. Do not execute every numbered phase or draft folder in sequence.
+
+This progression can change only through an explicit owner decision. If a different piece is selected because an agent becomes available, that is a deliberate scheduling override—not a new default priority or a change to the deployment dependency model. The detailed technical intent remains on the linked topic pages; this section governs how work is selected and sequenced.
+
+---
+
 ## Documentation posture
 
 | Area | Posture |
