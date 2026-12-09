@@ -111,9 +111,11 @@ The record is non-human-rated, specifies full navigation automation and planetar
 
 These historical fits are another source for the same reconciliation discipline used for robots. The current mission manifest must account for all required capabilities, not merely the hardware that happened to survive into the latest draft.
 
-For the initial generic NPC base deployment, retain the distinct robot roles already recorded in the [Robot Catalogue](robots.md): two CAR-300 deployment robots, one SMR-500 surveyor, and one HRV-400 resource harvester. The deployment robots do not replace survey capability. Any revised manifest must explicitly account for all four robots and their transport/fitting constraints.
+The generic NPC settlement-deployment plan uses a common robotic core of two CAR-300 deployment robots, one SMR-500 surveyor, and one HRV-400 resource harvester. These are distinct settlement capabilities and should be considered when reviewing full settlement-deployment manifests. The plan evolved from the original Luna work and is intended to adapt to other worlds using planetary/site data.
 
-The early HLT fitting records should be reviewed alongside that baseline before deciding what belongs on the first lander, later cargo landings, or a crewed HLT mission. Those landing options are candidates for evaluation, not a locked delivery sequence.
+Do not confuse that generic settlement cargo baseline with the HLT Prototype demonstration manifest. The Prototype is deliberately bounded and does not automatically need the full NPC deployment package; add survey or resource-harvesting robots only if its selected demonstration tasks require them.
+
+The early HLT fitting records apply to operational HLT Mk1 configurations, not to the experimental Prototype. Review them alongside the relevant Mk1 mission requirements before deciding what belongs on a crewed transport, cargo transport, or landing-capable Mk1 fit. Those variant records are candidates for evaluation, not a locked delivery sequence.
 
 ## Source files
 
