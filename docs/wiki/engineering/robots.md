@@ -82,17 +82,23 @@ These robots support greenhouse operations; they are not substitutes for general
 
 The LTR-100 provides a logistics role distinct from the HRV-400's resource-harvesting and material-transport function.
 
-## 3. First-landing robot set in the original NPC base plan
+## 3. Generic settlement-deployment robot baseline from the NPC manifests
 
-The original `npc_base_deploy_manifest_v1.1` includes:
+The three NPC base-deployment manifest iterations (`v1.1`, `v2`, and `v3`) are reference versions of a **generic, world-agnostic settlement deployment plan**. The work began with the original Luna mission and evolved into a reusable settlement plan. These are not three separate planetary missions, and the plan is not a Luna-only recipe.
 
-| Robot | Quantity | Why it is a distinct capability |
+The three iterations retain this common core robotic workforce:
+
+| Robot | Quantity | Capability represented |
 |---|---:|---|
-| CAR-300 Lunar Deployment Robot Mk I | 2 | Heavy deployment, assembly, and infrastructure handling |
+| CAR-300 Lunar Deployment Robot Mk I | 2 | Heavy deployment, assembly, payload handling, and infrastructure work |
 | SMR-500 Surveyor Mk1 | 1 | Site survey, mapping, hazard identification, and resource location |
 | HRV-400 Resource Harvester Mk1 | 1 | Initial resource harvesting and material movement |
 
-This is the starting candidate set for reviewing the first lander. The two CAR-300s do not replace the SMR-500. Later landing options may add specialized construction, maintenance, logistics, mining, or greenhouse robots as the base's needs develop. The follow-up manifests are options to consider, not automatic requirements or a fixed delivery sequence.
+The robot set represents distinct capabilities: the two CAR-300s do not replace the SMR-500, and the HRV-400's resource-handling role is separate from construction and survey. The broader manifest iterations vary other settlement infrastructure and cargo. Review those differences as deployment options; do not silently turn one iteration into a fixed universal cargo list or assume every later item is required on the first delivery.
+
+**Planetary adaptation:** Luna is the original concrete example. The same settlement-deployment intent can apply to Mars or another suitable world with changes driven by planetary/site data: environment, terrain, resources, power, construction materials, equipment suitability, and deployment constraints. Preserve the reusable settlement capabilities while adapting the actual cargo, quantities, equipment, and task sequence to the selected world.
+
+This baseline is a source for composing and tuning mission manifests. It does not mean the full settlement package belongs on the HLT Prototype, nor does it prescribe a fixed series of landings.
 
 ## 4. Data and naming issues to reconcile
 
@@ -119,8 +125,8 @@ Treat this as a runtime integration gap to re-check against current code before 
 
 - Preserve robot specialization. Survey, deployment, construction, resource extraction, maintenance, greenhouse operations, and logistics are separate capabilities.
 - Choose robots by the work the mission needs, not by treating all robots as interchangeable mobile units.
-- Use the original NPC base manifest as the starting reference for the first landing's CAR-300 ×2, SMR-500 ×1, and HRV-400 ×1 allocation.
-- Consider ACR-100, ECR-300, MRR-100, RPR-200, and LTR-100 as follow-up candidates where their work is actually needed. Orbital and environment-specific variants should be assigned to missions that match their operating environment.
+- Use the three NPC base-deployment manifest iterations as references for the generic settlement-deployment pattern and its common CAR-300 ×2, SMR-500 ×1, and HRV-400 ×1 robotic core. Treat the other cargo differences as options to evaluate, not a locked delivery sequence.
+- Adapt the generic deployment plan using planetary/site data rather than treating the Luna example as a universal manifest. Consider ACR-100, ECR-300, MRR-100, RPR-200, and LTR-100 where their capabilities are needed; assign orbital and environment-specific variants only to compatible environments.
 - Do not add a robot to a manifest merely because a blueprint exists. Balance mission capability, delivery cost, maintenance, power, charging access, and follow-up needs.
 - Before manifest fitting, validate robot mass and volume from the blueprint. Missing physical data is an incomplete validation, not a free or zero-mass robot.
 
