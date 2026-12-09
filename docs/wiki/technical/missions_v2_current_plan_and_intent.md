@@ -48,6 +48,16 @@ Technology progression expands the available hardware market; it does not automa
 
 Launch providers and other NPC corporations are not restricted to one vehicle family or a single generation of hardware. AstroLift, for example, may operate a combination of available craft and technologies as its fleet and business develop; it may also provide launch services for other organizations' vehicles. Do not assume every AstroLift mission uses an HLT or that one provider's identity requires a single standardized vehicle. Different manufacturers, providers, and operators can select, own, maintain, lease, or use hardware according to their roles and economics.
 
+## Common hardware operation model (owner-confirmed 2026-12-09)
+
+Ground units operate on the planetary strategic surface map. Their work changes site progress and location inventory/stockpile quantities at an abstract game scale; the simulation does not follow individual buckets, loads, or particles. This covers survey, site preparation, terrain development, material handling, and feeding local processing equipment.
+
+Spacecraft primarily operate in space and move cargo/resources between orbital locations, stations, and planetary destinations. When docked at a station or landed on a landing pad, they can interact with that location's infrastructure and inventory, subject to their capabilities and available connections.
+
+Use one common resource model across these contexts: hardware performs configured operations where it is located; harvesting collects material into inventory; processing consumes inputs and produces outputs; and source, destination, route, throughput, power, heat, and operating constraints determine the result. Ground versus space is an operating context, not a reason to track physical material movement or create name-specific systems. HLT is a game-world craft family, not a code-level engine dependency.
+
+This is the intended gameplay contract. The 2026-12-09 focused RH/runtime trace found gaps between this intent and current craft/unit execution paths; see [Unit & Manufacturing Blueprints](../engineering/unit_and_manufacturing_blueprints.md) and the single project review log in the agent-tasks repository at `projects/galaxyGame/NEEDS_REVIEW.md`. Do not treat the intended operations as implemented merely because they are documented.
+
 ## Development and validation sequence
 
 Mission development is not one large serial chain. StarSim stabilization (Phase 01) and mission JSON/data preparation (Phase 02) can proceed in parallel. The HLT Prototype is the Phase 03 prototype launch and next integrated mission demonstration: it exercises a limited delivery/deployment scenario and validates selected surface operations. It is distinct from the operational HLT Mk1 and from the full Luna precursor program. The prototype is not a project-wide “Phase 0” and should not inherit stale Phase 0 timing or payload assumptions from older README material.
