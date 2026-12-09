@@ -148,9 +148,12 @@ These programs expand an already operating Luna settlement. They are not prerequ
 
 #### HLT Mk3 — Titan hydrocarbons and N₂
 
-- HLT Mk3 is developed specifically for later Titan harvesting, after Luna is established and operating.
-- Its intended delivery includes hydrocarbons and N₂. Use the actual captured atmospheric composition and retained constituent masses; do not assume a fixed methane-only cargo or a guaranteed nitrogen fraction.
-- Downstream separation, processing, storage, and destination use of the hydrocarbon mixture must be determined from the actual cargo and available equipment. No specific Titan-derived lunar fuel recipe is established here.
+- HLT Mk3 is developed for the later Titan harvesting program, after Luna is established and operating.
+- **Early Sol stage:** Titan harvesting initially supports Luna before Mars orbital depots and the core cycler loop are operational. Initial deployments establish the Titan-side harvesting infrastructure and validate delivery to Luna's receiving, mixed-volatile storage, and separation facilities.
+- **Mature Sol stage:** Once Mars orbital depots and the core cycler loop are operational, the Saturn/Titan buildout expands in a manner similar to the Venus industrial buildout: establish local infrastructure first, then scale to multiple persistent harvesters operating as a planetary-system supply capability. Cyclers carry harvested gases from the Saturn/Titan system to Mars orbital depots.
+- Its resource interest includes hydrocarbons and N₂. Use the actual captured atmospheric composition and retained constituent masses; do not assume a fixed methane-only cargo or a guaranteed nitrogen fraction.
+- Downstream separation, processing, storage, and destination use of the hydrocarbon mixture must be determined from the actual cargo and available equipment. No specific Titan-derived fuel recipe is established here.
+- Do not hardcode Luna as the permanent Titan cargo destination; the receiving point changes with the Sol logistics stage.
 
 #### Concurrency and logistics
 
