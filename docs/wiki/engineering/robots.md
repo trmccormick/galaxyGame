@@ -1,0 +1,137 @@
+# Robot Catalogue
+
+> **Purpose:** Inventory the robot designs currently present in the GalaxyGame workspace. This page records what exists in the data catalogue; it does not imply that every robot is fully integrated into mission deployment or has complete runtime behavior.
+>
+> **Evidence snapshot:** Local workspace file listing and selected blueprint contents reviewed 2026-12-08. The robot JSON files are part of the local data workspace and may be ignored/untracked by Git. Treat the listed file presence as a workspace snapshot, not proof that every file is committed or loaded by production code.
+
+## 1. How to read this catalogue
+
+GalaxyGame robots are mobile units built from blueprints and associated operational data.
+
+Keep these states distinct:
+
+- **Blueprint present:** A robot design record exists in `data/json-data/blueprints/units/robots/`.
+- **Operational data present:** A matching operational-data file is present in `data/json-data/operational_data/units/robots/`.
+- **Mission referenced:** A manifest, phase, Rake task, or service names the robot.
+- **Runtime verified:** The current application can look up, instantiate, deploy, and execute the robot's intended work. This requires code-path and test verification; file presence alone does not establish it.
+
+The workspace inventory reviewed for this page contains 13 robot blueprint files and corresponding operational-data files. Their contents and naming conventions are not yet fully harmonized.
+
+## 2. Available robot designs
+
+### Deployment and surface operations
+
+| Robot | Blueprint ID | Intended role | Blueprint / operational data |
+|---|---|---|---|
+| **CAR-300 Lunar Deployment Robot Mk I** | `car_300_lunar_deployment_robot_mk1` | Heavy-duty modular surface deployment, assembly, maintenance, payload handling, and precision manipulation for lunar base infrastructure. | Present / present |
+
+The CAR-300 blueprint describes a large, high-payload lunar deployment robot (4,500 kg empty mass; 500 kg stated payload; 40 kW stated operating draw in its embedded operational reference). Its filename is `car_300_deployment_robot_mk1_bp.json`, but its internal ID is `car_300_lunar_deployment_robot_mk1`. Mission manifests and task files also use the alternate ID/name form `car_300_deployment_robot_mk1` / “CAR-300 Deployment Robot Mk1”. This is a significant identifier reconciliation item; do not silently treat these strings as interchangeable.
+
+### Survey and exploration
+
+| Robot | Blueprint ID | Intended role | Blueprint / operational data |
+|---|---|---|---|
+| **SMR-500 Surveyor Mk1** | `smr_500_surveyor_mk1` | Advanced surface and subsurface survey; detailed 3D mapping of lunar lava tubes, hazard identification, and resource location. | Present / present |
+
+The SMR-500 is the dedicated survey robot in the current catalogue. It is not a CAR-300 role or an optional feature of the deployment robot. The original NPC base deployment manifest lists one SMR-500 in addition to two CAR-300s.
+
+### Construction
+
+| Robot | Blueprint ID | Intended role | Blueprint / operational data |
+|---|---|---|---|
+| **ACR-100 Space Construction Robot Mk1** | `acr_100_space_constructor_mk1` | General-purpose autonomous construction, maintenance, and resource gathering in hazardous environments. | Present / present |
+| **ACR-200 Space Construction Robot Mk1** | `acr_200_space_constructor_mk1` | Orbital / microgravity assembly of station modules and large structures. | Present / present |
+| **ECR-300 Lava Tube Construction Robot Mk1** | `ecr_300_lava_tube_constructor_mk1` | Specialized lunar lava-tube preparation: floor leveling, support construction, and utility installation. | Present / present |
+
+The ACR-100 is the smaller general-purpose construction design. The ACR-200 is designed for microgravity construction and should not be assumed to be a surface substitute. The ECR-300 is specialized for lava-tube interior construction and is particularly relevant to the Marius Hills settlement concept.
+
+### Resource extraction and handling
+
+| Robot | Blueprint ID | Intended role | Blueprint / operational data |
+|---|---|---|---|
+| **HRV-400 Resource Harvester Mk1** | `hrv_400_resource_harvester_mk1` | Automated planetary-surface resource harvesting and material transport. | Present / present |
+| **RPR-200 Miner Mk1** | `rpr_200_miner_mk1` | Dedicated mining / extraction robot. | Present / present |
+
+The HRV-400 is a mobile harvesting and transport platform. The RPR-200 is a separate mining design; do not collapse both into a generic “mining harvester” label without checking their respective operational data and supported tasks.
+
+### Maintenance and repair
+
+| Robot | Blueprint ID | Intended role | Blueprint / operational data |
+|---|---|---|---|
+| **MRR-100 Maintenance and Repair Robot Mk1** | `mrr_100_maintenance_repair_mk1` | General maintenance and repair support for surface/base equipment. | Present / present |
+| **MRR-200 Maintenance and Repair Robot (EVA) Mk1** | `mrr_200_maintenance_repair_eva_mk1` | External maintenance and repair in vacuum / EVA environments. | Present / present |
+| **MRR-300 Maintenance and Repair Robot (Titan Variant) Mk1** | `mrr_300_maintenance_repair_titan_mk1` | Maintenance and repair adapted to Titan's atmospheric and cryogenic operating environment. | Present / present |
+
+These are environment- or mission-specialized maintenance variants. The MRR-200 is the relevant external/vacuum design; the MRR-300 is not a general lunar robot.
+
+### Greenhouse and life-support support
+
+| Robot | Blueprint ID | Intended role | Blueprint / operational data |
+|---|---|---|---|
+| **HAR-100 Greenhouse Monitor Mk1** | `har_100_greenhouse_monitor_mk1` | Greenhouse environmental monitoring and basic plant-health assessment. | Present / present |
+| **HAR-200 Greenhouse Assistant Mk1** | `har_200_greenhouse_assistant_mk1` | Plant-health inspection, pest detection, and light greenhouse maintenance. | Present / present |
+| **HAR-300 Greenhouse Automation Mk1** | `har_300_greenhouse_automation_mk1` | Higher automation level for planting, watering, nutrient delivery, monitoring, and harvesting. | Present / present |
+
+These robots support greenhouse operations; they are not substitutes for general-purpose surface construction or maintenance robots.
+
+### Logistics and transfer
+
+| Robot | Blueprint ID | Intended role | Blueprint / operational data |
+|---|---|---|---|
+| **LTR-100 Logistics and Transfer Robot Mk1** | `ltr_100_logistics_transfer_mk1` | Cargo and material transfer, handling, and logistics support. | Present / present |
+
+The LTR-100 provides a logistics role distinct from the HRV-400's resource-harvesting and material-transport function.
+
+## 3. First-landing robot set in the original NPC base plan
+
+The original `npc_base_deploy_manifest_v1.1` includes:
+
+| Robot | Quantity | Why it is a distinct capability |
+|---|---:|---|
+| CAR-300 Lunar Deployment Robot Mk I | 2 | Heavy deployment, assembly, and infrastructure handling |
+| SMR-500 Surveyor Mk1 | 1 | Site survey, mapping, hazard identification, and resource location |
+| HRV-400 Resource Harvester Mk1 | 1 | Initial resource harvesting and material movement |
+
+This is the starting candidate set for reviewing the first lander. The two CAR-300s do not replace the SMR-500. Later landing options may add specialized construction, maintenance, logistics, mining, or greenhouse robots as the base's needs develop. The follow-up manifests are options to consider, not automatic requirements or a fixed delivery sequence.
+
+## 4. Data and naming issues to reconcile
+
+The following are known catalogue issues from the reviewed snapshot. They should be addressed in the robot data before relying on the robots in mission manifests.
+
+| Issue | Finding | Required follow-up |
+|---|---|---|
+| CAR-300 identifier mismatch | Blueprint filename says `car_300_deployment_robot_mk1`; internal blueprint and produced-item ID say `car_300_lunar_deployment_robot_mk1`; mission references use both forms. | Select one canonical ID and update blueprint, operational data references, manifests, task definitions, lookup aliases, and tests consistently. |
+| Robot category values | Some blueprints use `category: robot`, others `category: robots`. | Align with the applicable unit-blueprint template and lookup expectations. |
+| Port type values | Some robot records use `port_type: module`; others use `robot_module`. | Confirm the intended robot attachment/port model and normalize only after checking consumers. |
+| Physical properties | CAR-300 and ACR-100 expose some physical dimensions/mass; several other robot blueprints do not expose equivalent mass/volume fields in the reviewed snippets. | Add defensible physical properties where required for manifest fitting and transport validation. Do not substitute zero for missing values. |
+| Operational-data references | Robot blueprints use more than one reference-path convention. | Confirm the lookup service's expected root and ensure every reference resolves to its matching operational-data file. |
+| Operational completeness | File presence does not prove required mobility, battery, storage, task, power, heat, or maintenance fields are valid or consumed. | Validate each blueprint/data pair against templates, lookup services, `Units::Robot`, and actual mission execution. |
+
+## 5. Runtime integration is a separate status
+
+A robot blueprint describes a design; it does not guarantee that the game can execute the design's intended role.
+
+A previous code review found a mismatch in the HeavyLander deployment path: `HeavyLander#deploy_units` creates `Units::Robot` records but calls `assign_task(:deploy_from_craft, location: location)` even though the robot API accepts a different argument shape, and no `deploy_from_craft` handler was found. The reviewed robot execution path supported only basic `move` and `scan` task actions at that time.
+
+Treat this as a runtime integration gap to re-check against current code before claiming robot deployment or specialized work is fully operational. The robot catalogue should not hide this distinction.
+
+## 6. Mission-planning guidance
+
+- Preserve robot specialization. Survey, deployment, construction, resource extraction, maintenance, greenhouse operations, and logistics are separate capabilities.
+- Choose robots by the work the mission needs, not by treating all robots as interchangeable mobile units.
+- Use the original NPC base manifest as the starting reference for the first landing's CAR-300 ×2, SMR-500 ×1, and HRV-400 ×1 allocation.
+- Consider ACR-100, ECR-300, MRR-100, RPR-200, and LTR-100 as follow-up candidates where their work is actually needed. Orbital and environment-specific variants should be assigned to missions that match their operating environment.
+- Do not add a robot to a manifest merely because a blueprint exists. Balance mission capability, delivery cost, maintenance, power, charging access, and follow-up needs.
+- Before manifest fitting, validate robot mass and volume from the blueprint. Missing physical data is an incomplete validation, not a free or zero-mass robot.
+
+## 7. Source locations
+
+- Blueprints: `data/json-data/blueprints/units/robots/{construction,deployment,exploration,life_support,logistics,maintenance,resource}/`
+- Operational data: `data/json-data/operational_data/units/robots/{construction,deployment,exploration,life_support,logistics,maintenance,resource}/`
+- Existing legacy architecture note: `docs/architecture/units/robots.md` (historical implementation/lifecycle note; this catalogue is the current wiki inventory)
+- Unit and manufacturing blueprint conventions: [Unit & Manufacturing Blueprints](unit_and_manufacturing_blueprints.md)
+- Mission-specific prototype use: [HLT Prototype demonstration](hlt_prototype_demonstration.md)
+
+---
+
+**Status:** Initial catalogue based on the 2026-12-08 local workspace inventory. The 13 robot designs are present as blueprint/operational-data file pairs in that snapshot. Identifier, schema, physical-property, and runtime integration checks remain open; do not interpret this page as certification that all 13 are production-ready.
