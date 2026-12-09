@@ -19,6 +19,21 @@ Use this page together with the [Missions V2 guide index](../../../galaxy_game/d
 
 Do not treat every phase or task as a separate mission. Do not assume that a JSON reference, phase filename, or README statement is correct merely because it exists. Where a draft conflicts with owner-confirmed wiki intent, record the conflict and reconcile the draft; do not bend the intended workflow to match stale data.
 
+## Mission v1 carryover and generic task recovery
+
+**Established direction (2026-12-08):** Existing missions v1 are a source of operational examples and reusable design knowledge for building out `missions/tasks_v2`. They are not a set of scripts that must be copied wholesale or converted one-for-one into new missions.
+
+When reviewing a v1 mission or phase, classify useful work as one of the following:
+
+- **Reusable task:** An operation is generic enough to become a repeatable task in the v2 task catalog.
+- **Existing task refinement:** The v1 example can help tune a generic v2 task that has been carried over but is not yet fully tested.
+- **World-specific configuration:** The operation is reusable, but its inputs, equipment, quantities, conditions, or sequence must be selected from the target world's/site's data.
+
+Some generic tasks intended for v2 have not yet been carried over. Review them alongside each new mission rather than rebuilding their behavior as mission-specific logic. Preserve the distinction between demonstrated behavior and intended behavior: an old Rake demonstration may show a sequence, but does not prove that EngineV2 supports it through its public workflow.
+
+The NPC base-deployment manifests are a concrete example of this approach. They began as the original Luna deployment work and evolved into a generic, world-agnostic settlement deployment plan. Luna is one adaptation; Mars could use the same underlying deployment intent with changes based on planetary/site data. Mission definitions should compose reusable tasks and configure them for the selected world rather than hardcode a separate settlement architecture for every planet.
+
+
 ## Initial hardware and current-technology baseline
 
 Initial settlement, spacecraft, and mission hardware should be grounded in systems that exist today, have flown, have been demonstrated, or are achievable through credible engineering using current technology. Use the ISS, operational spacecraft, launch vehicles, robotic missions, lunar-prospecting programs, and terrestrial industrial equipment as real-world references for functions, interfaces, crew demand, consumables, processing steps, and support requirements.
@@ -76,6 +91,10 @@ Keep the two propellant systems distinct:
 
 - **Hydrolox (LH₂/LOX):** produced from PSR-water-derived H₂/O₂ for suitable Luna-built transport supporting material delivery toward L1, together with mass-driver infrastructure.
 - **Methane (CH₄):** later produced at Luna from Venus-derived CO₂ and PSR-derived H₂ for compatible HLT and other craft. Earth imports cover shortfalls.
+
+**Current Luna Hydrolox facility package (2026-12-08 review):** Qwen prepared a Luna-specific manifest, profile, and mission plan as local operational JSON. The design separates imported cryogenic processing/conditioning equipment from infrastructure intended to be fabricated or assembled on Luna. This is an appropriate current Luna implementation; generalizing the facility for Mars or other worlds is longer-term mission-system tuning, not a prerequisite for this Luna package.
+
+The supplied mission plan contains nine phases. Its duration metadata needs reconciliation before the schedule is treated as reliable: the listed phase durations sum to 118 days, while the metadata says approximately 117 days. More importantly, the dependency graph does not explicitly make `cryogenic_liquefaction_deployment` a prerequisite of plumbing integration or system testing, even though the phase notes describe liquefaction as part of the production chain. Recheck the phase dependencies and the stated approximately 92-day critical path against the intended work. This is a plan-review finding, not an instruction to redesign the facility or change its JSON here.
 
 Luna-built transports and mass drivers are delivery capabilities. They do not construct orbital depots or shipyards. HLT and other cargo craft deliver materials; delivery does not make them construction craft.
 
