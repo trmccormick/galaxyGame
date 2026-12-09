@@ -1,3 +1,13 @@
+### 2026-12-08 — Generic settlement deployment manifest reference
+
+Created [Generic Settlement Deployment](technical/generic_settlement_deployment.md) as the focused reference for the three NPC base-deployment manifest iterations. Compared the supplied v1.1, v2, and v3 JSON files, recording their shared CAR-300 ×2 / SMR-500 ×1 / HRV-400 ×1 robot core, common settlement cargo, installed-craft storage changes, and the greenhouse/general-purpose inflatable additions across iterations. Clarified that the generic settlement intent evolved from Luna and adapts to Mars or other worlds through planetary/site data, while the actual legacy cargo remains Luna-derived and must not be copied unchanged.
+
+Linked the page from the wiki front door, the Missions V2 current-plan page, and the Robot Catalogue. The page also records how to carry useful missions v1 behavior into reusable tasks, refinements of existing tasks, or world-specific configuration.
+
+Documentation only. No operational JSON, manifest, profile, mission plan, blueprint, operational data, task, Rake file, application code, or runtime behavior was changed.
+
+---
+
 ### 2026-12-08 — HLT Prototype manifest reconciliation notes
 
 Updated [HLT Prototype Demonstration](engineering/hlt_prototype_demonstration.md) with the current working manifest v2.1 payload and its intended RTG / umbilical-hub / HLT-mounted solar-expansion power arrangement. Recorded that the Prototype's two CAR-300s do not make it the full generic NPC settlement deployment, and that SMR-500 / HRV-400 should be included only if the bounded demonstration tasks require them. Flagged stale Phase 0 and `hlt_prototype_mk1` labels, plus the unverified payload-capacity check.
