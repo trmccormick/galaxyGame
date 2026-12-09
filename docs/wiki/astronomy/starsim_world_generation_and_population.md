@@ -160,3 +160,78 @@ A review of the older StarSim architecture notes and retained task proposals fou
 
 Do not delete or revive a historical task solely because its title mentions StarSim. First extract its underlying problem or useful design idea, compare it with current wiki intent and current source, and classify it as already covered, completed but requiring evidence, deferred to another subsystem, or still an unresolved requirement. The current stabilization sequence remains the bounded work in the StarSim phase README; deferred ideas do not block it.
 
+
+
+## Older generation proposals — source review and design options — 2026-12-09
+
+This section records useful older design work that was compared with the current implementation. Historical task files are research inputs, not implementation specifications. The game-design objective is a coherent, plausible and playable persistent universe; generation should provide enough structure for exploration, settlement, resources, and later refinement without requiring a high-fidelity scientific model for every property.
+
+### 1. Geosphere generation and data provenance
+
+**What the older proposal got right**
+
+The old `GeosphereInitializer` architecture proposed deriving geological activity, tectonic activity, crust composition, regolith depth/particle size, and weathering-related properties from physical context such as mass, density, age, and orbital environment. It also proposed the precedence order **explicit seed data → derived value → unknown**, and warned not to overwrite hand-authored seeded worlds with generic procedural defaults. These remain useful principles.
+
+**What source review shows now**
+
+- `TerraSim::GeosphereInitializer` still exists. It selects materials and activity using body-class switches and random values; its current implementation is not the proposed physics-derived initializer.
+- `StarSim::PlanetarySeedGenerator` also exists, but is a small independent seed helper. The old March architecture note's statement that both classes were dead code is therefore stale as a description of current files. No production call path from the current system-generation entry points to these helpers was established in this review.
+- The current main `StarSim::ProceduralGenerator` path still creates several geosphere values using random ranges, including geological activity, tectonic activity, and core/mantle/crust mass fractions.
+- `StarSim::PlanetBuilder#build_data` is another older/simple generation path with placeholder atmospheric, hydrospheric, geosphere, and biosphere values. It should not be mistaken for the authoritative complete generation path.
+- Seeded JSON is loaded separately by `SystemBuilderService#create_geosphere`; that path reads supplied geosphere attributes and should remain distinct from any future procedural derivation.
+
+**Options**
+
+1. **Keep current lightweight randomized generation.** Lowest effort and adequate for disposable background systems, but it can create internally inconsistent worlds and makes repeatable comparison harder.
+2. **Use bounded, physically informed derivation.** Derive a small set of gameplay-relevant properties from existing body mass, radius/density, age, rotation, orbit/stellar environment, and composition inputs. Use ranges or qualitative bands where the science is uncertain. This is the recommended direction for generated systems because it improves plausibility without building a detailed geology simulator.
+3. **Build a detailed layered geology model.** Derive mineral proportions, internal structure, crust evolution, regolith, and weathering in depth. Defer this until gameplay needs those details; it risks duplicating TerraSim and creating expensive data requirements.
+
+**Recommendation:** Option 2, with the old precedence rule retained. Missing inputs should remain unknown or receive an explicitly identified broad estimate—not be silently filled with Earth defaults. Keep environmental change/weathering in TerraSim. Do not wire the existing TerraSim initializer into seeded-system loading.
+
+**Provenance design choice:** A single `data_confidence` enum on the whole Geosphere is a useful first sketch but too coarse if some properties are catalog-observed, others generated, and others derived. Prefer property-level origin/provenance metadata (observed/catalog, hand-authored seed, generated, derived, survey-updated, administrator-adjusted), with source/context and uncertainty where available. A simpler body-level summary can be added for display, but should not replace property-level history. This is a proposed direction, not an existing schema.
+
+### 2. Magnetosphere and atmospheric protection
+
+The older data-driven generation work exposed a real need: a single hardcoded or zero-valued magnetosphere stub could not distinguish worlds. The focused follow-up task reports that a calculation was subsequently implemented in `ProceduralGenerator`, including a core-state/dynamo gate and parent-body influence for moons. Current source contains that calculation.
+
+That completion should not be interpreted as a fully validated planetary dynamo model. It uses simplified game heuristics and tunable thresholds. Preserve the distinction between an intrinsic dynamo field, an induced field (Venus is a useful example), remanent crustal magnetism, and external/parent-body influence where the available data supports it. Do not force every source value through a terrestrial dynamo formula or overwrite known JSON baselines.
+
+**Options:** retain the current heuristic as a gameplay approximation and document its limits; replace it with a more detailed physical model only if atmospheric evolution requires the added fidelity; or use explicit sourced/seeded field values where known and apply a bounded estimate only to unknown generated bodies. The third option, combined with the current lightweight calculation, best fits progressive accuracy.
+
+### 3. Biosphere, habitability, and life history
+
+Older biosphere tasks contain useful questions about ancient habitability, lost water, extinction, and the difference between current conditions and planetary history. They also proposed a strict rule that a biosphere record should exist only when surface liquid water is currently possible, with Earth as the only present example. That rule should not be carried forward as a universal design law.
+
+Current `ProceduralGenerator#generate_biosphere_data` only attempts biosphere generation when enabled and when a body is terrestrial with atmosphere and a positive liquid-water state-distribution value. This is a generation gate, not a complete model of life, past habitability, or every possible biosphere. The current code also distinguishes an absent biosphere result from a generated biosphere record; consumers and persistence behavior need to be considered before changing that contract.
+
+**Options**
+
+1. **Earth-like life only:** use surface liquid water as a practical initial gate. Simple and understandable, but excludes subsurface oceans, non-Earth biochemistry, and extinct/historical life.
+2. **Separate habitability from life:** model environmental suitability/potential independently from whether life actually exists. Life can be absent, unknown, extinct, microbial, or complex; current and historical water are separate facts. This is the recommended design direction.
+3. **Procedurally populate life broadly:** generate life forms and complexity across many suitable worlds. This creates more gameplay variety but risks making life too common and undermining exploration/discovery.
+
+**Recommendation:** Option 2. A world can be potentially habitable without life; can have evidence of past habitability without being habitable now; or can have a biosphere that is unknown to the player. Do not infer life from liquid water alone. Let explicit catalog/seed data override generated estimates. Keep artificial worldhouse ecosystems separate from a planet's natural biosphere, so players can build enclosed biomes on otherwise sterile worlds. The game may use configurable rarity or scenario controls later, but no frequency or complexity thresholds are established here.
+
+### 4. Celestial identity and naming
+
+The old naming task proposed three rigid tiers and a settlement-triggered replacement of catalog names, plus one naming convention per system and exactly one primary world. Those details are not aligned with the current owner-confirmed naming intent and should not be revived as requirements.
+
+The durable idea is the separation of **stable identity** from **names and aliases**. Current persisted bodies use a stable identifier, a primary name, and a simple string alias list. The current `PlanetNameService` selects names from category pools and suffixes; it does not implement the old full system-level naming architecture. Its use of an in-memory used-name set and database planet-name lookup is not a substitute for durable global identity or contextual alias management.
+
+**Recommended direction:** keep identifiers permanent and names mutable/multiple. Support scientific/catalog designations, common/proper names, cultural or historical names, and player/settlement names as distinct name records or contextual aliases. A settlement may trigger a naming opportunity, but it should not erase a catalog designation or force all bodies in a system into one convention. Multiple worlds can be primary settlement targets for different factions or purposes. Preserve the source and context of names where useful. The existing plain-string alias array is a compatibility starting point, not the final rich naming model.
+
+### 5. Small-body terrain and surface detail
+
+The older Vesta- and mission-data-based terrain proposals contain useful future options: composition-aware profiles, crater and boulder distributions, low-gravity surface characteristics, and real mission data as references. Their proposed AI pattern-learning pipeline, new service/class inventory, and requirement to generate terrain for all small bodies are not justified by current StarSim scope.
+
+**Options:** (a) simple type-based terrain profiles for broad system coverage; (b) generate or refine terrain maps on demand for bodies that become survey, landing, mining, or settlement targets; (c) build high-resolution mission-data-driven terrain for selected notable bodies. A combination of (a) and (b) is the recommended gameplay-first approach, with (c) reserved for bodies where detailed terrain changes mission or settlement decisions. StarSim can supply body class, size, composition, and physical context; Map Studio/terrain services own map generation and presentation. Do not require a full terrain grid for every asteroid or KBO merely because it exists in the system.
+
+### Design questions to retain for future owner review
+
+- Which geosphere properties materially affect exploration, mining, settlement, or TerraSim outcomes, and therefore deserve physical derivation first?
+- Should provenance be represented per property from the beginning, or should the first iteration use a simpler source/origin field with an upgrade path?
+- How should the game represent potential habitability, current life, extinct life, and player knowledge without conflating them?
+- Which small bodies need only a population/profile record, and which gameplay events should trigger detailed body or terrain materialization?
+- When should settlement/player naming become available, and how should it coexist with catalog and cultural names?
+
+These are design options and proposed priorities, not approved implementation changes. The current StarSim stabilization drafts remain the bounded near-term work.
