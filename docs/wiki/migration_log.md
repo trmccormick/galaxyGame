@@ -1,3 +1,13 @@
+### 2026-12-08 — Generic settlement deployment and missions v1 carryover
+
+Updated the [Robot Catalogue](engineering/robots.md) to clarify that the three NPC base-deployment manifest iterations are references for one generic, world-agnostic settlement deployment pattern that evolved from the original Luna work. Recorded their common CAR-300 ×2, SMR-500 ×1, and HRV-400 ×1 robotic core without treating the full cargo differences as a fixed universal delivery sequence. Clarified that Luna and Mars are planetary adaptations of the same deployment intent.
+
+Updated [Missions V2 — Current Plan and Intent](technical/missions_v2_current_plan_and_intent.md) to record how missions v1 should inform v2: recover reusable tasks, refine existing but insufficiently tested generic tasks, or preserve world-specific details as configuration. Also recorded the current Luna Hydrolox plan's schedule/dependency reconciliation findings from the supplied mission plan.
+
+Documentation only. No mission JSON, manifests, profiles, mission plans, blueprints, operational data, task definitions, Rake files, application code, or runtime behavior changed. Operational JSON remains working game data and is not a Git commit deliverable.
+
+---
+
 # Migration Log
 
 ### 2026-12-08 — Current missions_v2 plan intent and Claude handoff
