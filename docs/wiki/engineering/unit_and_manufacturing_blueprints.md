@@ -64,6 +64,28 @@ The industrial expansion loop is a central gameplay purpose: extract resources, 
 
 For equipment generations such as Mk1 and Mk2, use the same underlying data model while changing relevant values and capabilities. Improvements may include efficiency, throughput, mass, reliability, maintenance, or manufacturing cost. Do not assume every metric improves automatically; research and justify the differences.
 
+
+### 1.4 JSON templates, versions, and compatibility — ESTABLISHED INTENT (2026-12-08)
+
+JSON templates and their versioning rules belong in this canonical equipment-data wiki page. Templates define the expected structure and conventions for blueprint and operational-data records; the version recorded in a JSON file identifies the structure/version against which that record was authored. Versioning helps identify records that may be stale as the data model evolves. It is not a rule that every record must be converted immediately or that older records become unusable whenever a template changes.
+
+The data model must allow different generations and types of equipment to coexist. A new unit may require metadata fields that are essential to that unit but irrelevant to older or unrelated units. Adding those fields must not make existing records invalid merely because they do not contain them.
+
+Compatibility and evolution principles:
+
+- **Field applicability is conditional.** A field may be required for a particular unit type, capability, or behavior without being required for every unit record.
+- **Safe automated updates are preferred.** When a template adds fields or changes structure, code may normalize or update older records automatically when the applicable defaults or transformations are unambiguous.
+- **Fallbacks preserve existing behavior.** If a legacy record lacks a field, code should use a defined default, fallback, or existing behavior where that is safe and meaningful.
+- **Inference must be defensible.** Code may derive a missing value from existing data when the relationship is reliable. It must not silently guess a value when doing so could produce incorrect behavior.
+- **Unit-specific requirements remain real requirements.** A new unit that depends on new metadata must provide it or have it safely derived; this does not impose that metadata on unrelated older units.
+- **Legacy versions remain usable.** New code should continue to read and operate on supported older records through explicit compatibility handling. A record being older than the current template does not by itself mean it is broken.
+- **Version status and migration status are distinct.** The version identifies the record's structure; migration/normalization records whether an update has been applied. Do not confuse a newer codebase with proof that every data record has been migrated.
+- **Flag unsafe cases.** If a required value cannot be defaulted or inferred safely, report the record for review or migration rather than silently fabricating data.
+
+When a template version changes, review the actual differences and determine which fields apply to which unit types and behaviors. Assess code support across loading, validation, normalization/migration, writing, and runtime consumption. Record compatibility for existing versions and any gaps. Template definitions alone do not prove that code supports their fields. Conversely, adding a field to a template does not automatically require all existing records to adopt it.
+
+The current project is early enough that the immediate migration burden is small, but the compatibility model should be established now so later hardware generations can introduce new metadata without breaking older equipment. Specific template proposals (including operational-data v1.5) remain proposals until reviewed against current records and code; do not treat a proposed template as an approved global conversion.
+
 ### 1.3 Inventory items, capacity, and aggregate assemblies
 
 Prefer the existing inventory and lookup services over special-purpose storage or component systems. Materials, gases, fuels, parts, and finished products are inventory items. A tank or other container is equipment that defines capacity and any relevant compatibility/operating limits; the contents are still ordinary inventory items. Capacity checks determine whether an item/quantity can be stored. Do not build a separate inventory simulation for each tank type or stored substance.
