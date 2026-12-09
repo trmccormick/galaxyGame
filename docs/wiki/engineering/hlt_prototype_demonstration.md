@@ -40,6 +40,37 @@ This is a practical dependency order for the prototype work, not a global schedu
 
 For the operational HLT family and later marks, see [Propulsion Classes & Heavy-Tug Economy](../infrastructure/propulsion_and_heavy_tug_economy.md). For the broader Luna precursor sequence, see [Precursor Mission Deployment](../technical/precursor_mission_deployment.md); that page does not expand the scope of this demonstration.
 
+## Manifest review — current working draft (2026-12-08)
+
+The reviewed working manifest is identified as `hlt_prototype_manifest_v2`, version `2.1`. It describes a deliberately limited demonstration payload:
+
+| Item | Quantity | Demonstration role |
+|---|---:|---|
+| GCC mining/communications satellite Mk1 | 1 | Early orbital GCC generation and communications |
+| CAR-300 deployment robot | 2 | Landing-area preparation and deployment support |
+| Surface preparation unit Mk1 | 1 | Regolith sintering / landing-pad preparation |
+| Surface communications relay | 1 | Local communications for robots and equipment |
+| Robot charging port Mk1 | 1 | Charging interface for deployed robots |
+| RTG | 1 | Continuous baseline power |
+| Planetary umbilical hub | 1 | Distributes HLT/RTG power to connected surface equipment |
+| Solar expansion rig | 1 | Temporary supplemental solar assembly mounted to the HLT external rig port |
+
+The power arrangement in the manifest is intentional: the RTG supplies baseline power through the umbilical hub to the charging port and connected equipment. The temporary solar expansion assembly is mounted to the HLT external rig port by the CAR-300s and is operated directly by the HLT; it is not routed through the umbilical hub. It is not the later permanent solar farm.
+
+The manifest explicitly excludes habitats, full ISRU equipment, a tank farm, permanent solar-grid expansion, PSR mining equipment, atmospheric harvesting, and depot work. Keep this bounded scope separate from the full settlement deployment package.
+
+### Relationship to the generic NPC settlement manifests
+
+The three NPC base-deployment manifest iterations are the reference for the generic, world-agnostic settlement deployment plan that evolved from the original Luna work. Their common robotic core is CAR-300 ×2, SMR-500 ×1, and HRV-400 ×1. That baseline is intended to adapt to other worlds, including Mars, using planetary/site data.
+
+The Prototype manifest currently includes the two CAR-300s but not the SMR-500 or HRV-400. This is not automatically a defect: the Prototype is a limited demonstration, not the full settlement deployment. Confirm whether its selected sample-deployment tasks actually require surveyor or resource-harvester capability before adding either robot. Do not copy the full NPC settlement inventory onto the Prototype simply because it is the generic settlement baseline.
+
+### Draft identity conflicts to reconcile in the working data
+
+The reviewed manifest still describes the payload and craft role as “Phase 0,” and its craft ID is `hlt_prototype_mk1`. That conflicts with established project intent: the HLT Prototype is the Phase 03 demonstration vehicle and is distinct from operational HLT Mk1. Its metadata `pattern_class` also retains a Phase 0 label. Correct these data labels when the manifest/profile package is reconciled; do not treat the stale labels as a change to the mission's identity.
+
+The manifest does not establish a verified payload mass or capacity. Validate the selected cargo against the actual Prototype blueprint and port/fit constraints; do not reuse the stale 800 kg profile value without that validation.
+
 ## Validation boundary
 
 The integrated prototype test belongs to the separate HLT Prototype Launch workstream. It should exercise the actual existing creation, inventory, build/assembly, attachment/deployment, and operating paths as far as they are usable, using real persisted game entities and state. It is a diagnostic demonstration of current behavior, not proof that the design or implementation is already correct. The test must expose failures and missing capabilities rather than simulate success.
