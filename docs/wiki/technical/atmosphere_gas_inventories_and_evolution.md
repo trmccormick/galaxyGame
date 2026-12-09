@@ -1,7 +1,7 @@
 # Atmosphere Gas Inventories & Evolution
 
 > **Code Alignment Status:** `VERIFIED AGAINST CODE`  
-> *Last Audited:* 2026-11-26
+> *Last Audited:* 2026-12-09
 > *Audit Summary:* Source-verified implementation snapshot — Rails 7 application, `main`, cross-checked against current code base.
 
 > **Status:** source-verified implementation snapshot — Rails 7 application, `main`, 2026-11-22. This page documents the existing planetary Atmosphere model and its active code paths; it does not propose a replacement architecture.
@@ -183,6 +183,8 @@ The Atmosphere service's own gas-loss updates bypass normal callbacks and percen
 - Pressure and temperatures are derived environmental properties, not additional mass inventories.
 - Atmospheric escape removes mass from the body atmosphere. A transfer to another body should add the delivered mass to the destination atmosphere; any efficiency loss is external/unassigned in the inspected transfer path.
 - Internal exchanges with Hydrosphere/Biosphere are material transfers between environmental records, but the individual service paths must be checked for whether they update all associated aggregate representations.
+
+The companion design page [Atmospheric Escape, Retention & Recovery](../infrastructure/atmospheric_escape_and_recovery.md) now includes the 2026-12-09 source review and separates current implementation behavior from owner intent and future options. The key unresolved dependency is the authoritative simulation cadence: the loss factor is currently applied per service invocation while the service's `days` argument is unused.
 
 ## Open verification points
 
