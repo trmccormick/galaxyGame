@@ -44,7 +44,7 @@ For the operational HLT family and later marks, see [Propulsion Classes & Heavy-
 
 ## Manifest review — current working draft (2026-12-09)
 
-The current working manifest is `hlt_prototype_manifest_v2`, version `2.2`. It describes a limited Phase 03 demonstration payload with **9 inventory entries representing 10 physical units**:
+The latest Claude working copy located in the session handoff is `hlt_prototype_manifest_v2`, version `2.3`. It describes a limited Phase 03 demonstration payload with **10 inventory entries representing 14 physical units**:
 
 | Item | Quantity | Demonstration role |
 |---|---:|---|
@@ -57,12 +57,13 @@ The current working manifest is `hlt_prototype_manifest_v2`, version `2.2`. It d
 | Radioisotope thermoelectric generator | 1 | Continuous baseline power |
 | Planetary umbilical hub | 1 | Distributes RTG power to the charging port and connected surface equipment |
 | Solar Expansion Rig | 1 | Temporary HLT-mounted solar assembly support; mounting frame, not the solar panels |
+| Standard Mk1 solar panel | 4 | Separate panels, one installed on each of the rig's four external mounts |
 
-The current manifest has 9 entries and 10 physical units because the CAR-300 entry has quantity 2. The satellite is deployed before the lunar landing/deployment portion; the mission fit review must therefore distinguish initial launch mass from the mass retained by the HLT after satellite release and from the equipment later deployed on Luna.
+The v2.3 manifest has 10 entries and 14 physical units: 10 distinct line items with the CAR-300 ×2 and solar panel ×4 quantities. The satellite is deployed before the lunar landing/deployment portion; the mission fit review must therefore distinguish initial launch mass from the mass retained by the HLT after satellite release and from the equipment later deployed on Luna. The v2.3 file is a Claude working artifact; confirm that this is the current local JSON before treating it as the active manifest.
 
 ### Solar Expansion Rig and solar panels are separate items
 
-The Solar Expansion Rig is mounting framing/support hardware, not a solar panel or a complete panel array. Claude identified four external panel mounts. The intended equipment plan therefore needs **four standard solar panels as a separate manifest entry (quantity 4)**, distinct from the single Solar Expansion Rig. The current v2.2 manifest does not yet list those panels; carry this as an explicit manifest correction for the next revision. Verify the existing panel item identifier and its blueprint before changing the manifest. Do not treat the panels as built into the rig or count the rig as a panel.
+The Solar Expansion Rig is mounting framing/support hardware, not a solar panel or a complete panel array. Claude identified four external panel mounts. The v2.3 working manifest now lists **four standard Mk1 solar panels as a separate entry (quantity 4)**, using the identifier `solar_panel_mk1`. This reflects the intended four-panel assembly, but the panel blueprint, packed mass/dimensions, and actual local-file status still need verification. Do not treat the panels as built into the rig or count the rig as a panel.
 
 The solar assembly is temporary prototype equipment, not the later permanent solar farm. The CAR-300s mount the rig/panel assembly on the HLT external rig port; the HLT operates the solar assembly directly. It is not routed through the Planetary Umbilical Hub.
 
@@ -90,6 +91,37 @@ The manifest does not establish a verified payload mass or fit. The old 800 kg p
 - which conclusions are confirmed, provisional, or blocked by missing/conflicting source data.
 
 Use packed/stowed dimensions for cargo fit and deployed dimensions only for deployment/site-clearance considerations. Do not assume a total payload-mass check alone proves that the load physically fits.
+
+
+### Prototype hull blueprint — incomplete working draft (Claude handoff, 2026-12-08)
+
+Claude reports that a working copy of `heavy_lift_transport_prototype_bp.json` was drafted from the earlier HLT/Starship blueprint. The draft keeps the copied blueprint's 163,000 kg empty-mass value, leaves payload capacity and internal ports unchanged, increases external unit ports from 1 to 5, and adds compatible-unit references for the landing legs, landing radar, navigation unit, and power distribution unit. It also adds an `external_equipment_mounts` description, but Claude reports that the current code does not read that list. The rig-port count remains zero because the solar assembly is being represented as a unit rather than a rig.
+
+These are handoff-reported draft details, not independently verified current repository/local JSON facts. The actual working blueprint and all referenced item files must be inspected before a fit conclusion is made.
+
+Open hull/fitting questions from that handoff:
+
+- The solar expansion unit has no blueprint yet, so its identifier is not established in the hull's compatible-unit list.
+- Claude found no `landing_radar` blueprint.
+- It is unknown whether the 163,000 kg empty-mass figure already includes the reported 16,500 kg landing-leg mass. Avoid double-counting or omitting the legs until the source is checked.
+- The modules list was left pending the decision about original item identifiers.
+- Claude requested the output of a local `find` command to enumerate the actual engine, tank, navigation, power, landing-control, landing-gear, and cargo-management files. That output was not provided in the handoff, so the Prototype fit audit stopped before the complete equipment fit could be checked.
+- The manifest still uses `craft.id: hlt_prototype_mk1`; confirm it against the actual prototype blueprint ID and registry. Do not infer that it is the operational HLT Mk1.
+
+**Landing-leg identifier correction:** A later owner-confirmed review note establishes the intended inventory item identifier as singular `retractable_landing_leg`, quantity 3. Do not copy Claude's plural `retractable_landing_legs` or the v2.3 manifest's `landing_gear_system` wording as an approved item ID. The three legs are craft hardware, not cargo payload. Reconcile the blueprint/fit references to the owner-confirmed singular ID when the relevant local files are reviewed.
+
+The hull's 5 external unit ports are a draft allocation (three landing legs, one landing radar, one solar expansion unit), not a verified fit. Confirm that the actual component IDs, mount types, port semantics, and mass accounting support this allocation. The external-mount list is documentation only unless the runtime is shown to consume it.
+
+### Deferred operational-data and runtime findings from Claude's handoff
+
+These are not part of the manifest mass/dimension repair, but they may block a later integrated Rake test:
+
+- The robot model is a specialized `Units::BaseUnit` and the creation path reportedly requires `mobility_type` in robot operational data. Claude's read-only inspection found that CAR-300 and SMR-500 lack it. Claude did not run tests, so treat the resulting unpack/deployment failure as a code-path risk to verify, not a reproduced test result.
+- The robot template v1.1 parses; the older v1.0 template contains a `//` comment and is invalid JSON. Claude proposed a later template revision with physical properties, stowed mass/volume, mobility, and battery fields. No template redesign is authorized in the current manifest-fit task.
+- The charging component Claude found is named `charging_ports_module`, not the manifest's `robot_charging_port_mk1`. The reported operational-data file has four power-output ports but a zero charge rate in every mode and contains a `//` comment that makes it invalid JSON. This is a component identity/data issue to reconcile later, not a reason to redesign batteries tonight.
+- Claude reports that the craft charging dock methods are on `Craft::Transport::HeavyLander`, while the Prototype currently maps to `BaseCraft`; therefore the intended robot charging path may not be available on the Prototype. This was code inspection only, not a runtime test.
+
+Keep these as bounded follow-up risks. The current work remains manifest composition and craft fit; do not fix robot runtime, mobility, batteries, charging, or craft inheritance as part of this pass.
 
 ### Robot data discrepancies — deferred, not part of manifest repair
 
