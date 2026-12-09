@@ -12,6 +12,8 @@ This page is not a complete bug list. Prefer code, specs, and the topic pages li
 
 Development work is selected by the owner according to the needs and dependencies of the next deployment milestone. This page records the current agreed gates; it is not an autonomous dispatch plan.
 
+**Simulation progress is the acceptance test for development work.** A passing unit test, isolated bug fix, refactor, or cleanup is not sufficient justification by itself. Prioritize defects that block the next required deployment step or a capability that step needs. Prefer validation that exercises the real simulation path with persisted game entities and observable state changes. Record unrelated defects for later; do not expand the active scope merely to improve test counts or make unrelated suites green. The practical question is: *does this work let us run more of the intended simulation, more reliably, and verify its results?*
+
 - **The owner chooses the next piece of work.** Agents must not select another draft, start an adjacent audit, or expand scope merely because they have availability or have discovered a possible improvement.
 - **Agent availability changes scheduling only when the owner directs it.** The owner may explicitly redirect work to a different bounded piece to use an available agent. Record that as an intentional scheduling change; do not infer permission to parallelize or overload the team.
 - **Do not manufacture tasks from every gap.** Record incidental findings in the relevant handoff or `NEEDS_REVIEW.md`. Create or promote a task only when the owner selects that capability as needed for the deployment sequence and its scope is sufficiently understood.
