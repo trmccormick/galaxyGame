@@ -8,7 +8,7 @@ This page is not a complete bug list. Prefer code, specs, and the topic pages li
 
 ---
 
-## Development work selection and deployment gates — owner-controlled
+## Development work selection and deployment gates
 
 Development work is selected by the owner according to the needs and dependencies of the next deployment milestone. This page records the current agreed gates; it is not an autonomous dispatch plan.
 
@@ -20,7 +20,7 @@ Development work is selected by the owner according to the needs and dependencie
 
 ### Current agreed progression — 2026-12-09
 
-1. **SPEC-04 and required StarSim stabilization:** finish the current StarSim foundation work. Keep its scope bounded to the agreed specification and stabilization work; do not pull deferred terrain, small-body, wormhole, optional provider, or unrelated audits forward without a demonstrated dependency and owner direction.
+1. **SPEC-04 and required StarSim stabilization:** finish the current StarSim foundation work. Keep its scope bounded to the agreed specification and stabilization work; do not add deferred or unrelated work beyond the selected StarSim scope without a demonstrated deployment dependency and owner direction.
 2. **Required equipment blueprints and operational data:** complete the equipment naming and blueprint work needed for the prototype. The already-running naming pass may finish, but it does not authorize starting additional unrelated JSON work or overlapping active edits. Reconcile the prototype manifest and references only after the relevant identifiers and blueprints are settled.
 3. **HLT Prototype Rake validation:** begin the integrated prototype Rake only after the required blueprints, operational data, manifest references, and fit inputs are ready. The directed prototype Rake does not require the AI Manager; it should exercise real game entities and report actual behavior.
 4. **AI Manager later:** implement or expand AI Manager capabilities when a later deployment milestone actually requires autonomous option selection, scoring, or buildout management. It is not a prerequisite for the prototype Rake.
