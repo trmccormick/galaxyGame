@@ -151,3 +151,12 @@ The integrated prototype test belongs to the separate HLT Prototype Launch works
 - [Material Data and Reference Pricing](material_data_and_pricing.md) — material definitions and costing conventions.
 - [Propulsion Classes & Heavy-Tug Economy](../infrastructure/propulsion_and_heavy_tug_economy.md) — HLT family and Mk roles.
 - [Precursor Mission Deployment](../technical/precursor_mission_deployment.md) — broader precursor deployment context.
+
+
+## Proposed unit operational-data template v1.5 — pending review
+
+Claude has proposed `unit_operational_data_v1.5.json` as a broader operational-data template update. It is a proposal only; this page does not approve it or claim existing local operational-data files have been migrated.
+
+The template records the intended common unit pattern as **inputs + power → heat + outputs**. The proposed optional fields cover heat dissipation and efficiency; power generation, variable output, and environmental dependency; heat generation by operating mode; physical properties; performance; battery capacity/charge behavior; aliases and operational flags; and a `real_basis` block for documenting sources and methods. It also retains `resource_management` as a legacy block because the current code reportedly still reads `resource_management.generated.mining_gcc.rate`; moving that data to `input_resources` and `output_resources` is explicitly deferred until code is adjusted. The v1.5 changelog states the additions are optional, v1.4 files remain valid, and code changes are deferred.
+
+Before adoption, review the proposal against existing operational-data records and the actual code readers. In particular, distinguish fields already consumed by code from fields added for future consistency; the presence of a field in this template does not establish runtime support. This template review is separate from the current HLT Prototype manifest mass/dimension assessment and does not authorize robot, battery, charging, or operational-data repairs during that pass.
