@@ -1481,3 +1481,14 @@ from the separate accretion `PlanetBuilder` path.
 
 No application code, tests, JSON data, operational data, or blueprints changed.
 Both StarSim hydrosphere tasks remain drafts and were not promoted or dispatched.
+
+
+### 2026-12-09 — TerraSim runtime and task consolidation review
+
+Reviewed the active TerraSim purpose page, sphere-model/process snapshot, game-time direction, selected TerraSim services/jobs, game-time callers, Admin simulation controller, and historical TerraSim task proposals. Expanded [TerraSim — Environmental Simulation, Calibration & Evolution](technical/terrasim.md) with the source-backed runtime entry-point findings and linked the review to the shared game-time direction.
+
+The review confirmed that the sphere services and simplified environmental calculations exist, but multiple invocation paths remain unreconciled. `TerraSim::Simulator#calc_current` currently accepts no elapsed-time argument while some callers pass one; `PlanetUpdateService` runs a separate sphere sequence; the background game job's `Game#advance_by_days` path does not call its defined planetary-processing helper; and two top-level `Game` definitions need boot/autoload resolution. The initializer starts `GameSimulationJob`; separate TerraSim jobs had no tracked-source enqueue caller in the initial search. These are planning findings, not a decision to replace the services or add a scheduler.
+
+Created `agent-tasks/projects/galaxyGame/tasks/drafts/terrasim/` with focused drafts for runtime/time-contract review and biome/terrain dataflow, plus a deferred reference-world evaluation task. Added a review archive index to distinguish TerraSim work from Digital Twin, atmospheric harvesting/transport, and obsolete broad terraforming proposals. The July 28 biome-dataflow task was rewritten as a thin draft because its paths and lifecycle instructions were stale. All drafts remain unapproved.
+
+No application code, tests, mission data, or operational data changed. No tests were run.
