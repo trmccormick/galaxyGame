@@ -34,7 +34,7 @@ Mk2 is the Venus atmospheric-harvesting fit. It supplies CO₂ to Luna for later
 
 Mk2 is introduced after Luna habitation and the start of PSR mining, while Luna development continues. Its work is not gated on completion of the L1 Depot. Carbon feedstock must be available before full lunar methane production can be commissioned, but the harvester must not depend on completed methane production to begin its own operation.
 
-The initial deployment/qualification mission and the repeatable Venus Harvest Routine are distinct plans over the same harvesting mission family.
+The Venus program establishes the required local operating and support infrastructure first. Once that foothold is available, harvesting craft operate as a persistent Venus-system supply capability rather than repeating a full Earth-to-Venus deployment for every cargo delivery. The initial deployment/qualification mission and the repeatable Venus Harvest Routine are distinct plans over the same harvesting mission family. Local receiving, servicing, and transfer arrangements must be represented as infrastructure and logistics capabilities, not hidden inside the harvest effect.
 
 ## HLT Mk3 — Titan
 
