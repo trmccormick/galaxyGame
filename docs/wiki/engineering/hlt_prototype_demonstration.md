@@ -134,6 +134,13 @@ These discrepancies mean the final fit conclusion may be provisional or blocked 
 
 The manifest explicitly excludes habitats, full ISRU equipment, a tank farm, permanent solar-grid expansion, PSR mining equipment, atmospheric harvesting, and depot work. Keep this bounded scope separate from the full settlement deployment package.
 
+
+### Mission plan/profile still carry the older Phase 0 framing
+
+The Claude handoff's `hlt_prototype_mission_plan_v2.json` remains version 2.0 and describes a Phase 0 landing-site-preparation mission. The previously supplied `hlt_prototype_demonstration_profile_v2.json` also retains Phase 0 labels, the `hlt_prototype_mk1` craft reference, and an 800 kg payload-capacity value. The manifest v2.3 instead identifies the work as a Phase 03 HLT Prototype demonstrator. These artifacts have not yet been reconciled.
+
+Record this as a later mission-data consistency task after the equipment manifest and craft fit are established. Do not treat the 800 kg profile value as authoritative, and do not rewrite the plan/profile while the selected craft payload and equipment fit remain unresolved.
+
 ## Validation boundary
 
 The integrated prototype test belongs to the separate HLT Prototype Launch workstream. It should consume the reviewed manifest and fit assessment, then exercise the actual existing creation, inventory, build/assembly, attachment/deployment, and operating paths as far as they are usable, using real persisted game entities and state. It is a diagnostic demonstration of current behavior, not proof that the design or implementation is already correct. The test must expose failures and missing capabilities rather than simulate success.
