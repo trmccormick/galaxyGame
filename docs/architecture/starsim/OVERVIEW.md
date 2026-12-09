@@ -1,5 +1,9 @@
 # StarSim Architecture — OVERVIEW
 
+> **HISTORICAL REFERENCE — NOT THE CURRENT STARSim ARCHITECTURE AUTHORITY (2026-12-09)**  
+> The weathering-engine, terrain-regression, and dynamic-population concepts below are retained as historical planning context. Current StarSim scope, generation routes, JSON loading, progressive accuracy, and small-body population/materialization boundaries are documented in [StarSim World Generation, JSON Loading, and Small-Body Population](../../wiki/astronomy/starsim_world_generation_and_population.md). Terrain/map generation belongs to the separate Map Studio/terrain capability; ongoing planetary environmental evolution belongs to TerraSim. Wormhole topology is a separate system. Do not dispatch work from this document without reconciling it against the active wiki and current source.
+
+
 ## The Weathering Engine
 Intent: Regress 'Goal-State' (Lush) maps into Barren starting states using NASA-derived erosion and weathering patterns. This enables realistic planetary evolution and supports both forward (terraforming) and backward (regression) simulation.
 
