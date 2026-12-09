@@ -385,7 +385,7 @@ Exact event schemas, retention policy, streaming mechanism, checkpoint cadence, 
 
 ## 2. Core Service Inventory (Source-Verified; Runtime Maturity Varies)
 
-The current tracked tree has **95 service files** in `galaxy_game/app/services/ai_manager/` (including nested testing helpers). Below are the authoritative classes organized by responsibility.
+The current tracked tree has **95 files** under `galaxy_game/app/services/ai_manager/` (including its README and nested testing helpers). Below are the authoritative classes organized by responsibility.
 
 > **Verification boundary (2026-11-23):** The 🟢 marker in this inventory confirms that a source class/file is present; it does not certify a production call site or a working end-to-end workflow. A focused audit found that network-scale coordination and several supporting inventory, acquisition, logistics, transport, and ledger paths remain scaffolding or partial implementations. See §2.13 and §3.2–3.5.
 
