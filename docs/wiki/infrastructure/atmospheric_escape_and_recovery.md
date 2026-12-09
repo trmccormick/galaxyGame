@@ -1,8 +1,8 @@
 # Atmospheric Escape, Retention & Recovery
 
-> **Code Alignment Status:** `DESIGN INTENT`  
-> *Last Audited:* 2026-11-10  
-> *Audit Summary:* Not yet verified against code. Only points marked ESTABLISHED INTENT were stated by the owner.
+> **Code Alignment Status:** `DESIGN INTENT + SOURCE REVIEW`  
+> *Last Audited:* 2026-12-09  
+> *Audit Summary:* Owner intent is established below; current StarSim/TerraSim implementation has been statically reviewed. Existing behavior is simplified and its production cadence remains unresolved.
 
 > **Wiki section:** Player / Infrastructure · **Status:** design intent — planetary rates and technology effects require game-specific calibration
 
@@ -94,3 +94,39 @@ Do not invent fixed loss rates or technology effectiveness values to close these
 - [Atmospheric harvesting](atmospheric_harvesting.md) — conventional harvesting from planetary atmospheres.
 - [Skimmers & mixed volatiles](../logistics/skimmer_and_mixed_volatiles.md) — atmospheric intake, processing, exhaust, and gas cargo accounting.
 - [Terraforming options](terraforming_options.md) — planetary atmosphere development and alternative terraforming approaches.
+
+
+## Source review — current implementation and design gaps — 2026-12-09
+
+The following is a static source review of the current implementation. It updates the implementation questions above; it does not replace the established gameplay intent or approve new rates.
+
+### What exists now
+
+- `TerraSim::AtmosphereSimulationService#simulate_atmospheric_loss` already removes mass from the existing per-gas atmospheric inventory. The August 2 task's original claim that no loss mechanism existed is stale.
+- The runtime calculation uses a binary `has_magnetosphere` gate. When the flag is true, `calculate_solar_wind_factor` returns `0.00001`, and the loss method skips values at or below that threshold. In practice, that means this path applies no loss for a flagged body; it does not represent partial protection.
+- Without the flag, the runtime factor uses inverse-square scaling from the first recorded stellar distance, with a fallback when distance is unavailable. It then applies fixed gas-name multipliers (H₂, He, N₂, O₂, Ar, CO₂, H₂O, CH₄; unknown gases default to the CO₂-like factor).
+- The gas masses and aggregate atmospheric mass are updated with `update_columns`. This avoids callbacks, but the path does not refresh gas percentage/ppm fields through the normal removal path, and it does not recalculate pressure in the same method.
+- The `days` argument accepted by `AtmosphereSimulationService#simulate(days = 1)` is not used to scale atmospheric loss or the other operations in that service. Therefore the configured loss is currently per service invocation, not a verified per-day or per-year rate.
+- `StarSim::AtmosphereGeneratorService` has a separate generation-time escape approximation. It estimates thermal escape and adjusts H₂ and He percentages using magnetosphere strength; it does not model the same per-species runtime mass-loss path.
+- The StarSim magnetosphere calculation and the completed parent-influence work are generation-time heuristics. The parent influence is a static bonus for qualifying moons, not an orbital-position- or time-varying model of a parent's magnetosphere.
+- The source tree contains multiple TerraSim update paths. The production game-time review has not yet established a single regular cadence for planetary simulation. A service implementation must not be mistaken for proof that every body receives a predictable atmospheric-loss tick.
+
+See [Atmosphere Gas Inventories & Evolution](../technical/atmosphere_gas_inventories_and_evolution.md) for the detailed source and orchestration audit, and [TerraSim](../technical/terrasim.md) for the unresolved elapsed-time contract.
+
+### Design implications and options
+
+1. **Keep the current aggregate approach as the game-scale foundation.** It already uses the authoritative gas records and can remain a periodic, per-species mass adjustment. First establish when it runs and what elapsed interval one invocation represents.
+2. **Do not treat magnetosphere presence as a universal on/off atmospheric-retention switch.** A magnetic environment can alter solar-wind-driven escape, but thermal, photochemical, and other loss mechanisms continue. Venus's induced magnetosphere is not equivalent to Earth's intrinsic dipole; Mars's historical loss is not its present-day rate.
+3. **If refinement is justified, separate broad loss mechanisms rather than adding arbitrary per-gas constants.** A small number of game-scale mechanism groups could distinguish thermal/light-species escape from stellar-wind/ion processes. Body gravity, upper-atmosphere temperature/composition, stellar environment, and intrinsic/induced/parent magnetic context should influence only the mechanisms they plausibly affect. Do not implement this until the data and gameplay use are clear.
+4. **Keep historical evolution separate from present-day loss.** For catalog/reference bodies, current observed atmosphere and known historical evidence should seed the world. If a scenario needs an evolving history, use coarse, evidence-based epochs or milestones; do not apply a present-day escape rate across geological time.
+5. **Keep recovery optional and inventory-compatible.** Upper-atmosphere/exosphere capture or orbital interception should transfer only captured material into existing facility/craft storage. It should not create a parallel atmospheric inventory or become a mandatory progression gate.
+
+### Review questions retained
+
+- What is the authoritative production simulation cadence for atmosphere updates, and how should elapsed game time scale loss?
+- Should the next bounded work be a code/accounting/cadence verification of the existing heuristic, or a design proposal for a small mechanism-based refinement? Do not assume the latter is required.
+- Which gas percentage/ppm consumers need immediate refresh after loss, and should pressure be recalculated in the same update or in a coordinated later stage?
+- Which current gameplay decisions actually consume atmospheric retention/loss outcomes beyond environmental state and AI world-state inputs?
+- What is the smallest useful treatment of induced and parent magnetic environments without pretending to model detailed magnetospheric geometry?
+
+No rates, technology effectiveness values, or implementation changes are approved by this review.
