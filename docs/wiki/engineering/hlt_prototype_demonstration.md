@@ -8,7 +8,7 @@
 
 The HLT Prototype is an experimental technology-demonstration vehicle. It is separate from the operational HLT Mk1 and is not the first vehicle of the operational Mk1 fleet. The immediate work target is the HLT Prototype demonstration mission only, not the complete Luna precursor run.
 
-The prototype's game-concept hardware has already been designed. The task is to finish and reconcile its materials, templates, blueprints, operational data, variants, and fittings, then inspect the existing code against those concrete requirements. Reuse and tune existing assets wherever possible. Identify genuinely missing capabilities and make only the code changes demonstrated to be necessary; do not rebuild systems that already support the required behavior.
+The prototype's game-concept hardware has already been designed. The task is to finish and reconcile its materials, templates, blueprints, operational data, variants, and fittings, then inspect the existing code against those concrete requirements. Reuse and tune existing assets wherever possible. Identify genuinely missing capabilities and make only the code changes demonstrated to be necessary; do not rebuild systems that already support the required behavior. A bug fix or passing test is not an end in itself: prioritize defects that block this demonstration or a required simulation capability, and validate the real mission path through observable game-state effects. Record unrelated defects for later instead of expanding the prototype scope.
 
 ## Deployment gate and scope control
 
