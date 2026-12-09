@@ -136,3 +136,27 @@ Do not pull general terrain-quality work, terrain rendering/acquisition, wormhol
 - `galaxy_game/app/services/star_sim/oort_cloud_generator.rb`
 - `galaxy_game/db/seeds.rb`
 - [System Blueprints & Procedural Generation](system_blueprints.md)
+
+
+## Historical StarSim plans and current disposition — 2026-12-09
+
+A review of the older StarSim architecture notes and retained task proposals found several useful ideas that should remain discoverable, but they do not all belong in the current stabilization sequence. The following dispositions prevent old proposals from being mistaken for current implementation requirements.
+
+### Retained generation and data-model ideas
+
+- **Data-driven body generation:** The earlier work to remove world-specific hardcoding and keep generated body properties in data was a useful foundation. The associated task was marked completed, but its completion history includes a reopened/false-completion warning. Later focused magnetosphere work is recorded separately. Treat the current code and tests—not the old completion claim—as evidence for any remaining hardcoding or missing generated fields.
+- **Derived geosphere properties and confidence:** An older proposal called for deriving geological activity, tectonic activity, crust composition, regolith properties, and weathering from physical inputs, with supplied JSON taking precedence over derived values and unknown values remaining unset. It also proposed distinguishing observed, modeled, and generated data confidence. This remains a potentially useful design direction, but the proposal's old field list, service path, and migration instructions are not current specifications. Revisit only against current sphere models, source JSON, and actual consumers; do not automatically add a confidence enum or wire a TerraSim initializer into seeded-system loading.
+- **Small-body dynamics and populations:** Older architecture notes referred to transient asteroids, Kuiper-belt objects, comets, and interstellar visitors with lifetimes and spawn rates. The current small-body audit preserves the broader population/materialization question while separating population definitions from individual persisted bodies. The exact lifecycle, movement/dynamics, and persistence policy remain open; the older dynamic-population description is not an implementation contract.
+- **Progressive world refinement:** The older fidelity-tier idea is better expressed by the current progressive-accuracy model above: known JSON, hybrid completion, and fully procedural generation are valid routes; catalog observations can enrich them; and later surveys or administrative corrections can refine existing bodies without wholesale regeneration.
+
+### Historical proposals that remain separate from StarSim
+
+- **Weathering, erosion, and terrain regression:** The old StarSim overview described a weathering engine that regresses lush goal-state maps into barren starting states and required all terrain generation to pass through a regression filter. This conflicts with the current boundary: StarSim establishes system/body data; Map Studio and terrain services prepare geographic data; TerraSim models environmental evolution. The old overview's weathering-engine ownership and mandatory regression-filter directive are historical, not current StarSim requirements.
+- **Civ4/NASA terrain fusion and protoplanet terrain:** Older proposals for multi-octave erosion, shoreline smoothing, Vesta-based protoplanet terrain, crater generation, and terrain-pattern learning may still contain useful terrain-quality ideas. They belong in the separate terrain/Map Studio future-work lane, not in current StarSim generator stabilization. Reassess them only when a concrete body/terrain requirement is prioritized and current terrain code/data are inspected.
+- **Wormhole anchors and topology:** The old `STARSIM_GENERATION_RULES.md` couples star-system generation to Saturn-mass anchor preference, a 5 AU exclusion buffer, wormhole connectivity caps, brown-dwarf hubs, and dual-link topology. These are wormhole placement/network rules, not general StarSim world-generation rules. The separate legacy task to make wormhole generation consume that file is not part of current StarSim stabilization. Any retained network rule must be reviewed against current wormhole design and code before use.
+- **Radiolytic decay, transient-object velocity, KBO transfer, and terraforming terrain hooks:** These appeared in an old missing-hooks inventory. They are not confirmed missing StarSim capabilities or approved requirements. Their ownership belongs with the relevant resource, orbital/dynamics, TerraSim, or terrain systems if a concrete gameplay need is established.
+
+### Review rule for remaining historical tasks
+
+Do not delete or revive a historical task solely because its title mentions StarSim. First extract its underlying problem or useful design idea, compare it with current wiki intent and current source, and classify it as already covered, completed but requiring evidence, deferred to another subsystem, or still an unresolved requirement. The current stabilization sequence remains the bounded work in the StarSim phase README; deferred ideas do not block it.
+
