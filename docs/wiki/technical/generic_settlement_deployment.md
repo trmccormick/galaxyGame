@@ -60,7 +60,7 @@ All three records identify the craft as `starship_cargo_variant` / “Starship (
 
 The HLT Prototype demonstration is deliberately smaller than the full settlement deployment plan. It should demonstrate selected delivery, landing, and surface-deployment capabilities; it should not inherit the entire NPC settlement inventory automatically.
 
-The reviewed Prototype manifest v2.1 includes CAR-300 ×2 but does not include the SMR-500 or HRV-400. That is not automatically a defect. Decide whether either robot is needed from the Prototype's selected demonstration tasks. The full settlement deployment baseline remains a reference for later mission packages.
+The reviewed Prototype manifest v2.1 includes CAR-300 ×2. The SMR-500 surveyor should be added for the demonstration: it surveys the landing area to identify the best landing-pad location, then continues exploring and mapping the lava tube. The HRV-400 resource harvester is not needed for this limited demonstration. This illustrates why the Prototype should be derived from its own task requirements rather than blindly copying the full settlement robot package.
 
 Keep the craft's installed fit separate from cargo delivered for deployment. A unit installed on the craft, a robot or structure carried as cargo, and a facility assembled at the destination are different manifest concerns.
 
