@@ -38,7 +38,13 @@ The initial deployment/qualification mission and the repeatable Venus Harvest Ro
 
 ## HLT Mk3 — Titan
 
-Mk3 is the later Titan harvesting fit, introduced after the L1 shipyard milestone as the strategic focus shifts toward Earth-led expansion. Titan provides hydrocarbons and N₂. The exact species mix, onboard processing, cargo allocation, route, and receiving destination must be derived from Titan/world data and the Mk3 blueprint; do not assume every hydrocarbon is directly usable as methane.
+Mk3 is the later Titan harvesting fit. Its deployment and operating plan has two distinct logistics stages; these are not competing route definitions.
+
+**Early Sol stage — Luna supply:** Mk3 supports Luna before the Mars orbital-depot and core cycler loop is operational. The initial deployment establishes the Titan-side harvesting infrastructure and validates the Titan-compatible craft and receiving workflow. Early deliveries can return to Luna, where the mixed-volatile cargo enters Luna receiving storage and the shared Gas Separator / product tank farm.
+
+**Mature Sol stage — Saturn/Titan planetary-system supply:** As Mars orbital depots and the core cycler loop become operational, the Saturn/Titan buildout expands in a manner similar to the Venus industrial buildout: establish the required local infrastructure first, then operate multiple persistent harvesters as a planetary-system supply capability. Cyclers carry harvested gases from the Saturn/Titan system to Mars orbital depots. The harvesters are not individually required to make every long-distance delivery to Mars; the cycler network provides the bulk transport leg.
+
+Titan provides hydrocarbons and N₂, but the exact species mix, onboard processing, cargo allocation, route, and receiving destination must be derived from Titan/world data and the Mk3 blueprint. Do not assume every hydrocarbon is directly usable as methane or that the mixture is a fixed recipe.
 
 Keep Mk3 deployment/first-craft validation distinct from persistent Titan fleet operations. Reuse the generic harvesting workflow with a Titan-compatible fit rather than creating a duplicate mission architecture.
 
