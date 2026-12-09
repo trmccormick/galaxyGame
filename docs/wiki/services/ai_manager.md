@@ -26,7 +26,7 @@ Incomplete early generated data is not a reason to block a system from being ava
 |--------|-------------|--------------|
 | **Logistics orchestration** | Routes freight, schedules transfers between settlements via `LogisticsCoordinator`. Dispatches harvesters & construction tugs through `TaskExecutionEngine`. | 🟢 Active — `logistics_coordinator.rb`, `task_execution_engine.rb` (92-line service directory) |
 | **Market stabilization** | NPC buyer/producer/importer of last resort; guarantees liquidity for essential items. No formal "EAP ceiling" enforcement in code. | 🟢 Partial — `market_stabilization_service.rb` implements essential-item guarantees but **not** the EAP-price-ceiling mechanism described in legacy docs |
-| **Strategic planning** | Evaluates settlement state, scores mission options via `StrategySelector → StateAnalyzer + MissionScorer`, and executes via `ServiceCoordinator`. | 🟢 Active — `strategy_selector.rb`, `state_analyzer.rb`, `mission_scorer.rb` |
+| **Strategic planning** | Intended to evaluate settlement state, score mission options, and coordinate work. | 🟡 Partial — state contract mismatch and unverified production Manager lifecycle; see 2026-12-09 review |
 | **Inter-settlement orchestration** | Manages the settlement network: priority arbitration, resource allocation, logistics scheduling. | 🟢 Active — `system_orchestrator.rb` (registers settlements, coordinates them) |
 | **Terraforming coordination** | Phase detection & orbital depot management for planetary programs. | 🔵 Partial intent — `terraforming_manager.rb` has skeleton `determine_terraforming_phase()` with an unresolved TODO |
 | **Expansion & wormhole** | Foothold placement, wormhole scouting/placement, multi-wormhole event handling. | 🟢 Active — `expansion_service.rb`, `foothold_planner.rb`, `wormhole_*` series (3 files) |
@@ -600,7 +600,7 @@ service_coordinator.start_mission(mission_data)
 
 ## 4. Class-0..4 Safety Gates (Design Intent Only — NOT in Code)
 
-The existing wiki page `ai_manager_logic.md` describes safety gates as absolute pre-conditions before any priority scoring. **These gates exist only in design intent.** There is no corresponding code class (`Class0Gate`, `Class1Gate`, etc.) or enforcement mechanism in the 92 service files.
+The existing wiki page `ai_manager_logic.md` describes safety gates as absolute pre-conditions before any priority scoring. **These gates exist only in design intent.** There is no corresponding code class (`Class0Gate`, `Class1Gate`, etc.) or enforcement mechanism in the current AI Manager service inventory.
 
 ### Target Design Intent (🔵 NOT implemented)
 
@@ -726,15 +726,15 @@ The following content was harvested from frozen legacy architecture docs in `doc
 
 | Wiki Concept | Legacy Source (ore) | Active Code | Code Status |
 |-------------|-------------------|-------------|-------------|
-| Manager orchestration loop | `AI_MANAGER_ORCHESTRATOR_SPEC.md` | `manager.rb` (275 lines) | 🟢 Verified |
-| Mission execution engine | `AI_MANAGER_ORCHESTRATOR_SPEC.md` | `task_execution_engine.rb` (822L), `_v2.rb` (866L) | 🟢 Verified |
-| Inter-settlement coordination | `RESUPPLY_AND_ESCALATION_ARCHITECTURE.md` | `system_orchestrator.rb` + `logistics_coordinator.rb` | 🟢 Verified |
+| Manager orchestration loop | `AI_MANAGER_ORCHESTRATOR_SPEC.md` | `manager.rb` | 🟡 Method exists; production caller not found in tracked source search |
+| Mission execution engine | `AI_MANAGER_ORCHESTRATOR_SPEC.md` | `task_execution_engine.rb`, `task_execution_engine_v2.rb` | 🟡 Both engines coexist; task-effect execution remains partial |
+| Inter-settlement coordination | `RESUPPLY_AND_ESCALATION_ARCHITECTURE.md` | `system_orchestrator.rb` + `logistics_coordinator.rb` | 🟡 Skeleton; not production-wired and several coordination methods are placeholders |
 | Service lifecycle management | — | `service_orchestrator.rb`, `shared_context.rb` | 🟢 Verified |
 | Priority arbitration | `AI_PRIORITY_SYSTEM.md` | `priority_arbitrator.rb` | 🟢 Verified (numeric 1-4, NOT tiered) |
 | Market stabilization | `EAP_AND_ESCALATION_ARCHITECTURE.md` | `market_stabilization_service.rb` | 🟢 Partial (no EAP ceiling) |
 | Strategic planning | `AI_MANAGER_INTENT.md` | `strategy_selector.rb`, `state_analyzer.rb`, `mission_scorer.rb` | 🟡 Partial — state contract mismatch; see 2026-12-09 review |
 | ISRU evaluation | `AI_MANAGER_CONSTRUCTION_ECONOMICS.md` | `isru_evaluator.rb`, `isru_optimizer.rb` | 🟢 Verified |
-| Expansion planning | `AI_MANAGER_EXPANSION_AND_WORMHOLE_NETWORK.md` | `expansion_service.rb`, `foothold_planner.rb` | 🟢 Verified |
+| Expansion planning | `AI_MANAGER_EXPANSION_AND_WORMHOLE_NETWORK.md` | `expansion_service.rb`, `foothold_planner.rb` | 🟡 Planning APIs exist; integration into the Manager decision cycle not found |
 | Wormhole network | `AI_MANAGER_WORMHOLE_EXPANSION.md` | `wormhole_coordinator.rb`, `*_placement*.rb`, `*_scouting*.rb` | 🟢 Verified |
 | Construction strategy | — | `station_construction_strategy.rb` (45KB) | 🟢 Verified |
 | EAP ceiling enforcement | `EAP_AND_ESCALATION_ARCHITECTURE.md` | **NOT IN CODE** | 🔵 Intent only |
