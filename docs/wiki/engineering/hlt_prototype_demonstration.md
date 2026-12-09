@@ -63,7 +63,7 @@ The manifest explicitly excludes habitats, full ISRU equipment, a tank farm, per
 
 The three NPC base-deployment manifest iterations are the reference for the generic, world-agnostic settlement deployment plan that evolved from the original Luna work. Their common robotic core is CAR-300 ×2, SMR-500 ×1, and HRV-400 ×1. That baseline is intended to adapt to other worlds, including Mars, using planetary/site data.
 
-The Prototype manifest currently includes the two CAR-300s but not the SMR-500 or HRV-400. This is not automatically a defect: the Prototype is a limited demonstration, not the full settlement deployment. Confirm whether its selected sample-deployment tasks actually require surveyor or resource-harvester capability before adding either robot. Do not copy the full NPC settlement inventory onto the Prototype simply because it is the generic settlement baseline.
+The Prototype manifest includes the two CAR-300s. The SMR-500 surveyor should also be included: it first surveys the landing area to identify the best location for the landing pad, then continues with exploration and mapping of the lava tube. This is a specific demonstration requirement, not a reason to copy the full NPC settlement inventory onto the Prototype. The HRV-400 resource harvester is not required for this demonstration payload.
 
 ### Draft identity conflicts to reconcile in the working data
 
