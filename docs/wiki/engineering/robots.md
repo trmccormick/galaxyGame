@@ -137,6 +137,7 @@ Treat this as a runtime integration gap to re-check against current code before 
 - Existing legacy architecture note: `docs/architecture/units/robots.md` (historical implementation/lifecycle note; this catalogue is the current wiki inventory)
 - Unit and manufacturing blueprint conventions: [Unit & Manufacturing Blueprints](unit_and_manufacturing_blueprints.md)
 - Mission-specific prototype use: [HLT Prototype demonstration](hlt_prototype_demonstration.md)
+- Generic NPC settlement deployment manifest baseline: [Generic Settlement Deployment](../technical/generic_settlement_deployment.md)
 
 ---
 
