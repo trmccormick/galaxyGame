@@ -1492,3 +1492,12 @@ The review confirmed that the sphere services and simplified environmental calcu
 Created `agent-tasks/projects/galaxyGame/tasks/drafts/terrasim/` with focused drafts for runtime/time-contract review and biome/terrain dataflow, plus a deferred reference-world evaluation task. Added a review archive index to distinguish TerraSim work from Digital Twin, atmospheric harvesting/transport, and obsolete broad terraforming proposals. The July 28 biome-dataflow task was rewritten as a thin draft because its paths and lifecycle instructions were stale. All drafts remain unapproved.
 
 No application code, tests, mission data, or operational data changed. No tests were run.
+
+
+### 2026-12-09 — StarSim historical-plan reconciliation
+
+Reviewed the current StarSim world-generation/population page and system-blueprint specification alongside the retained StarSim architecture notes, older generation/terrain/wormhole proposals, and current StarSim task drafts. Added a historical-plan reconciliation section to [StarSim World Generation, JSON Loading, and Small-Body Population](astronomy/starsim_world_generation_and_population.md). The section preserves useful earlier directions—data-driven generation, physically derived geosphere properties with provenance/confidence, progressive refinement, and population-versus-body lifecycle—while identifying which old implementation proposals need fresh evidence before reuse.
+
+Marked [the older StarSim architecture overview](../architecture/starsim/OVERVIEW.md) as historical and linked it to the active wiki. Its former weathering-engine/terrain-regression ownership is not current StarSim scope; terrain/Map Studio, TerraSim environmental evolution, and wormhole topology remain separate responsibilities. The old wormhole generation rules and missing-hooks inventory are not treated as current implementation requirements.
+
+No application code, tests, JSON data, blueprints, operational data, or runtime behavior changed. No tasks were promoted, dispatched, or deleted. The remaining StarSim drafts and deferred proposals retain their existing status.
