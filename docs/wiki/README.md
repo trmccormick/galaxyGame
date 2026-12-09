@@ -145,6 +145,7 @@ Agent and implementer reference for **continuing work** — status, conventions,
 | [Ballistic corridor](technical/venus_mars_ballistic_corridor.md) | Ballistic transit corridors between Venus and Mars |
 | [Precursor mission deployment](technical/precursor_mission_deployment.md) | Initial precursor missions and deployment |
 | [Missions V2 — Current Plan and Intent](technical/missions_v2_current_plan_and_intent.md) | Current Luna/L1/LEO mission progression, HLT harvesting roles, V2 data reconciliation, and Claude handoff guidance |
+| [Generic Settlement Deployment](technical/generic_settlement_deployment.md) | Generic NPC settlement deployment pattern, manifest evolution, planetary adaptation, and missions v1 task carryover |
 | [Precursor discoveries & research opportunities](technical/precursor_discoveries_and_research_opportunities.md) | Possible research value of unusual discoveries; technology-tree audit required before any new research paths are considered |
 | [ISRU fabrication chain](technical/isru_fabrication_chain.md) | In-situ resource utilization fabrication pipelines |
 | [Deposit plausibility rules](technical/deposit_plausibility_rules.md) | Lazy survey spawn, science-grounded deposit principles, stored_volatiles budget (DIRECTION) |
