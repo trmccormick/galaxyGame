@@ -7,16 +7,23 @@
 
 Demonstrate a limited HLT delivery and deployment workflow against the developing mission system. This is a prototype exercise, not the full Luna precursor program and not the operational HLT Mk1 role.
 
-The demonstration should validate that the game can configure and execute a small, coherent mission package and produce useful results. It should exercise selected delivery and surface-deployment capabilities without pretending that a complete settlement or mature ISRU chain has been established.
+The Prototype has two connected early-infrastructure objectives:
+
+1. Deploy the small GCC mining and communications satellite.
+2. Carry selected Luna hardware through a test landing and demonstrate selected surface deployment and landing-site preparation capabilities.
+
+This is a **one-off precursor demonstration mission**, not a repeatable operational mission. Its mission profile and sequence may be specific to these objectives; they do not need to be forced into the recurring mission pattern intended for operational transports or atmospheric harvesters.
+
+The demonstration should validate that the game can configure and execute this bounded mission package and produce useful results. It should exercise selected delivery, landing, and surface-deployment capabilities without pretending that a complete settlement or mature ISRU chain has been established. The one-off mission purpose does not justify a parallel mission engine: the test should still exercise the intended EngineV2 public workflow.
 
 ## Intended scope
 
 The current prototype direction includes:
 
-- A small GCC mining and communications satellite deployment.
-- HLT delivery of a deliberately limited prototype payload.
-- Deployment of selected sample robots/equipment to exercise landing and surface operations.
-- Surface landing-site preparation, including a landing-pad demonstration if the selected equipment and test conditions support it.
+- Deployment of the small GCC mining and communications satellite as an early orbital/infrastructure objective.
+- HLT delivery of a deliberately limited payload of selected Luna hardware.
+- A test landing on Luna followed by selected equipment/robot deployment to exercise surface operations.
+- Landing-area survey and preparation, including a landing-pad demonstration if the selected equipment and test conditions support it.
 - A separate radiator work item where required by the prototype hardware setup.
 - A Rake demonstration that invokes the intended EngineV2 public mission workflow and reports results.
 
@@ -29,6 +36,25 @@ The precise equipment list and manifest must follow the current prototype profil
 - It does not begin PSR ice mining.
 - It does not prove that the complete in-game AI Manager lifecycle is implemented.
 - It must not become a hardcoded Luna mission runner.
+
+## Mission type and HLT fleet boundary
+
+The Prototype is a limited-purpose demonstrator with a concrete early-infrastructure job. It is not a fourth operational HLT design and does not establish a growing sequence of prototype variants.
+
+The intended operational HLT fleet is limited to three designs:
+
+- **HLT Mk1:** the early general-purpose operational workhorse, grounded as closely as practical in existing or near-term spacecraft hardware.
+- **HLT Mk2:** the specialized Venus atmospheric harvester.
+- **HLT Mk3:** the specialized Titan atmospheric harvester.
+
+The Prototype is separate from those three operational designs. Its unusual payload or mission sequence is acceptable when needed to perform its one-off satellite deployment and Luna landing demonstration. Do not create additional operational marks merely to accommodate a different mission payload; first consider whether an existing operational design can support it through a different equipment or cargo configuration.
+
+## Relationship to reusable mission families
+
+Do not confuse the Prototype's one-off mission profile with the reusable mission architecture being developed for other work:
+
+- The generic NPC settlement-deployment plan is a world-agnostic deployment objective configured from planetary and site data. The Prototype demonstrates only selected landing and surface-deployment capabilities; it does not carry or establish the complete generic NPC settlement package. See [Generic Settlement Deployment](../../../../../docs/wiki/technical/generic_settlement_deployment.md).
+- Atmospheric harvesting is a separate reusable mission family. Its launch point, harvesting destination/site, and return/delivery point are independently configured; the repeatable Harvest → Process → Store → Deliver cycle is shared while Mk2 and Mk3 use different world-specific craft fits. Do not impose that recurring cycle on the one-off Prototype. See [Remote Resource Harvesting](remote_resource_harvesting.md).
 
 ## Demonstration outcome
 
