@@ -75,7 +75,7 @@ The RTG supplies baseline power through the Planetary Umbilical Hub to the robot
 
 The three NPC base-deployment manifest iterations are the reference for the generic, world-agnostic settlement deployment plan that evolved from the original Luna work. Their common robotic core is CAR-300 ×2, SMR-500 ×1, and HRV-400 ×1. That baseline is intended to adapt to other worlds, including Mars, using planetary/site data.
 
-The Prototype manifest includes the two CAR-300s and one SMR-500. The SMR-500 first surveys the landing area and identifies the preferred landing-pad location; after the CAR-300s prepare the site, it continues into the lava tube to explore and map it for later settlement planning. The HRV-400 resource harvester is not required for this demonstration payload. Do not copy the full NPC settlement inventory onto the Prototype.
+The Prototype manifest includes the two CAR-300s and one SMR-500. The SMR-500 first surveys the landing area and identifies the preferred landing-pad location; after the CAR-300s prepare the site, it continues into the lava tube to explore and map it for later settlement planning. The HRV-400 resource harvester is not required for this demonstration payload, and no RH-family rover is part of the Prototype robot core or required for this demonstration. Do not copy the full NPC settlement inventory onto the Prototype. The RH family remains a separate surface-operations integration effort; its runtime class, equipment fit, and production behavior are not established by this Prototype manifest.
 
 ### Manifest identity and craft-fit checks
 
