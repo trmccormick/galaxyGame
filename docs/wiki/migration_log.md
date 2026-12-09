@@ -1501,3 +1501,12 @@ Reviewed the current StarSim world-generation/population page and system-bluepri
 Marked [the older StarSim architecture overview](../architecture/starsim/OVERVIEW.md) as historical and linked it to the active wiki. Its former weathering-engine/terrain-regression ownership is not current StarSim scope; terrain/Map Studio, TerraSim environmental evolution, and wormhole topology remain separate responsibilities. The old wormhole generation rules and missing-hooks inventory are not treated as current implementation requirements.
 
 No application code, tests, JSON data, blueprints, operational data, or runtime behavior changed. No tasks were promoted, dispatched, or deleted. The remaining StarSim drafts and deferred proposals retain their existing status.
+
+
+### 2026-12-09 — StarSim legacy generation options and design gaps
+
+Continued the StarSim task-history review, comparing older geosphere, magnetosphere, biosphere, naming, and small-body terrain proposals with current source and wiki intent. Expanded [StarSim World Generation, JSON Loading, and Small-Body Population](astronomy/starsim_world_generation_and_population.md) with the source-backed findings and gameplay-oriented options.
+
+The review retained the older geosphere precedence rule (explicit seed data, then derived values, then unknown) and the goal of physically informed procedural properties, while noting that the current GeosphereInitializer still uses body-class switches/random values and was not found on the current production generation path. The active ProceduralGenerator still randomizes several geosphere values. The magnetosphere calculation is present but remains a simplified heuristic. Older biosphere rules based only on current surface liquid water and Earth-only life were not adopted as universal requirements; the wiki recommends separating habitability potential, life/history, and player knowledge. The old naming task's stable-identity/mutable-name concept remains useful, but its rigid naming tiers and mandatory settlement rename are not current intent. Small-body terrain profiles and mission-data references remain future Map Studio/terrain options, not StarSim stabilization requirements.
+
+Updated the StarSim stabilization README and the agent-tasks `NEEDS_REVIEW.md` with task dispositions and owner design questions. No old tasks were deleted or promoted. No application code, tests, JSON data, blueprints, operational data, or runtime behavior changed; no tests were run.
