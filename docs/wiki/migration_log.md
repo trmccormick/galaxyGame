@@ -1,3 +1,11 @@
+### 2026-12-08 — HLT Prototype surveyor requirement
+
+Updated [HLT Prototype Demonstration](engineering/hlt_prototype_demonstration.md) and [Generic Settlement Deployment](technical/generic_settlement_deployment.md): the SMR-500 surveyor is required in the Prototype demonstration payload. Its work begins with surveying the landing area to select a suitable landing-pad location, then continues with lava-tube exploration and mapping. The HRV-400 resource harvester is not required for this limited demonstration.
+
+Documentation only. The working manifest JSON was not modified or committed.
+
+---
+
 ### 2026-12-08 — Generic settlement deployment manifest reference
 
 Created [Generic Settlement Deployment](technical/generic_settlement_deployment.md) as the focused reference for the three NPC base-deployment manifest iterations. Compared the supplied v1.1, v2, and v3 JSON files, recording their shared CAR-300 ×2 / SMR-500 ×1 / HRV-400 ×1 robot core, common settlement cargo, installed-craft storage changes, and the greenhouse/general-purpose inflatable additions across iterations. Clarified that the generic settlement intent evolved from Luna and adapts to Mars or other worlds through planetary/site data, while the actual legacy cargo remains Luna-derived and must not be copied unchanged.
