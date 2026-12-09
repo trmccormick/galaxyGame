@@ -76,6 +76,18 @@ The codebase already contains several relevant pieces that should be inspected a
 - The skimmer extraction service always selects raw mode. The processed mode in `TerraSim::AtmosphericTransferService` is not selected by this service and is not evidence of the onboard CO₂-to-LOX process described in the operational design.
 - A runtime boiloff calculation was not located in this audit. Tank, cryogenic storage, and craft tick/transit paths still need dedicated tracing before treating boiloff as definitively absent.
 
+### Missions V2 execution boundary — code review (2026-12-09)
+
+The current V2 task executor is not yet an end-to-end harvesting executor:
+
+- `TaskExecutionEngineV2#execute_effect` has no `harvest` / atmospheric-extraction action. Unknown effect actions are logged as skipped and return success, so an unsupported harvest effect could be reported as successful without doing work.
+- `transfer_resource_from_effect` and `manufacture_from_effect` currently log the requested operation and return `true`; they do not move inventory or manufacture materials. `check_unit_state_from_effect` also reports success without checking the named unit's actual state.
+- The legacy `TaskExecutionEngine` recognizes the legacy task type `harvest`, but `harvest_resources` is itself a placeholder that logs “not yet implemented” and returns success. Its `transfer_resource` effect handler is also a success-only placeholder.
+- The V2 engine loads task JSON from `GalaxyGame::Paths::TASKS_V2_PATH` and executes nested `tasks[*].effects`; the generic remote-harvesting guide is documentation, not proof of an executable effect contract.
+- `AIManager::AtmosphericExtractionService` currently calls `TerraSim::AtmosphericTransferService` in raw mode from a source body directly to a target body's Atmosphere. It does not create a source-to-craft cargo batch. The subsequent cycler offload reads the skimmer's separate Atmosphere, so the inspected extraction and offload steps are not connected.
+
+**Planning consequence:** Do not create Venus- or Titan-specific executor branches, or treat a Rake/demo log as proof of production execution. The implementation task must first reconcile the V2 effect contract with the existing atmosphere, craft inventory, cycler cargo, and receiving-depot paths. The reusable operation must be configured by source body/site, craft, and receiving destination; preserve constituent mass/composition; enforce real capacity; and report failure when an operation is unsupported or cannot complete. Keep harvesting, bulk separation/storage, and cycler transport as distinct responsibilities. Add source-backed specs that prove mass leaves the source, enters the craft/cargo path, transfers once, and arrives at the configured receiver.
+
 These are existing building blocks, not proof that the end-to-end HLT mission loop is implemented or validated.
 
 ---
