@@ -385,7 +385,7 @@ Exact event schemas, retention policy, streaming mechanism, checkpoint cadence, 
 
 ## 2. Core Service Inventory (Source-Verified; Runtime Maturity Varies)
 
-The active codebase has **92 service files** in `galaxy_game/app/services/ai_manager/`. Below are the authoritative classes organized by responsibility.
+The current tracked tree has **95 service files** in `galaxy_game/app/services/ai_manager/` (including nested testing helpers). Below are the authoritative classes organized by responsibility.
 
 > **Verification boundary (2026-11-23):** The 🟢 marker in this inventory confirms that a source class/file is present; it does not certify a production call site or a working end-to-end workflow. A focused audit found that network-scale coordination and several supporting inventory, acquisition, logistics, transport, and ledger paths remain scaffolding or partial implementations. See §2.13 and §3.2–3.5.
 
@@ -394,12 +394,12 @@ The active codebase has **92 service files** in `galaxy_game/app/services/ai_man
 ```
 AIManager::Manager (275 lines)
 ├── @service_coordinator     → ServiceCoordinator     (mission dispatch, resource requests)
-├── @system_orchestrator     → SystemOrchestrator     (inter-settlement coordination)
+├── @system_orchestrator     → optional SystemOrchestrator (not injected by the default initializer)
 ├── @strategy_selector       → StrategySelector       (next-action evaluation)
 └── @game_data_generator     → Generators::GameDataGenerator
 ```
 
-**Primary entry point:** `Manager#advance_time` — called per game tick:
+**Defined entry point:** `Manager#advance_time` is intended to be called per game tick. A production caller/constructor was not found in the current tracked source search; treat the runtime lifecycle as unverified until that wiring is located.
 
 1. If system orchestrator present → orchestrate all settlements
 2. Service orchestrator coordinates service states
@@ -418,10 +418,10 @@ AIManager::Manager (275 lines)
 
 | Class | Responsibility | Verified? |
 |-------|----------------|-----------|
-| `SystemOrchestrator` | Inter-settlement coordination, priority arbitration, logistics scheduling | 🟢 Yes |
+| `SystemOrchestrator` | Intended inter-settlement coordination; current implementation contains scaffolding and is not production-wired from Manager | 🟡 Partial |
 | `ServiceOrchestrator` | Service state tracking (active/idle per service), coordinated operations | 🟢 Yes |
 | `PriorityArbitrator` | Critical(4) / High(3) / Medium(2) / Low(1) priority levels; crisis escalation/de-escalation | 🟢 Yes |
-| `ResourceAllocator` | Resource distribution across settlements | 🟢 Yes |
+| `ResourceAllocator` | Allocation API exists; settlement data and execution paths remain partial/mock | 🟡 Partial |
 
 ### 2.4 Logistics & Transport
 
@@ -732,7 +732,7 @@ The following content was harvested from frozen legacy architecture docs in `doc
 | Service lifecycle management | — | `service_orchestrator.rb`, `shared_context.rb` | 🟢 Verified |
 | Priority arbitration | `AI_PRIORITY_SYSTEM.md` | `priority_arbitrator.rb` | 🟢 Verified (numeric 1-4, NOT tiered) |
 | Market stabilization | `EAP_AND_ESCALATION_ARCHITECTURE.md` | `market_stabilization_service.rb` | 🟢 Partial (no EAP ceiling) |
-| Strategic planning | `AI_MANAGER_INTENT.md` | `strategy_selector.rb`, `state_analyzer.rb`, `mission_scorer.rb` | 🟢 Verified |
+| Strategic planning | `AI_MANAGER_INTENT.md` | `strategy_selector.rb`, `state_analyzer.rb`, `mission_scorer.rb` | 🟡 Partial — state contract mismatch; see 2026-12-09 review |
 | ISRU evaluation | `AI_MANAGER_CONSTRUCTION_ECONOMICS.md` | `isru_evaluator.rb`, `isru_optimizer.rb` | 🟢 Verified |
 | Expansion planning | `AI_MANAGER_EXPANSION_AND_WORMHOLE_NETWORK.md` | `expansion_service.rb`, `foothold_planner.rb` | 🟢 Verified |
 | Wormhole network | `AI_MANAGER_WORMHOLE_EXPANSION.md` | `wormhole_coordinator.rb`, `*_placement*.rb`, `*_scouting*.rb` | 🟢 Verified |
@@ -833,7 +833,7 @@ Start with: **[Market & AI Bootstrapping](../logistics/market_and_ai_bootstrappi
 
 ---
 
-*Harvested from 6 wiki pages (all under `docs/wiki/logistics/`) + ~35 legacy architecture docs (`docs/architecture/ai_manager/`, `docs/architecture/services/ai_manager/`) + direct code inspection of 92 service files.*
+*Harvested from 6 wiki pages (all under `docs/wiki/logistics/`) + ~35 legacy architecture docs (`docs/architecture/ai_manager/`, `docs/architecture/services/ai_manager/`) + direct code inspection. The service inventory was 92 files in the 2026-11-23 snapshot; the current tracked tree contains 95.*
 
 ## 2026-11-23 — Luna task execution: persisted game objects versus operational behavior
 
@@ -868,7 +868,7 @@ The AI Manager's intended responsibility is broader than selecting task names. I
 
 ### Required implementation direction
 
-The follow-on AI Manager work is tracked in `agent-tasks/projects/galaxyGame/tasks/backlog/ai-manager/2026-11-23-HIGH-FEATURE-AI-MANAGER-END-TO-END-TASK-EXECUTION.md`. The task is to inventory the effects used by the Luna-selected task set, connect each supported operation to existing authoritative game services/models, implement or explicitly reject unsupported effects, and add persistence-backed verification and targeted tests. The Luna Rake remains the benchmark harness and must not become the permanent hardcoded AI operating script.
+The follow-on AI Manager execution work is tracked in `agent-tasks/projects/galaxyGame/tasks/drafts/ai-manager/03-luna-task-execution.md`. The task is to inventory the effects used by the Luna-selected task set, connect each supported operation to existing authoritative game services/models, implement or explicitly reject unsupported effects, and add persistence-backed verification and targeted tests. The Luna Rake remains the benchmark harness and must not become the permanent hardcoded AI operating script.
 
 This audit is limited to the inspected Rake and V2 executor paths. It does not claim that no other game services already implement the missing operations; the implementation task must locate and reuse those services before adding new logic.
 
@@ -899,3 +899,78 @@ The AI Manager must not rely on a bespoke scripted buildout for every generated 
 - Atlas is the much larger Moon Mover, intended for bodies beyond tug capability, including possible Phobos and Deimos repositioning. Its design, performance, and mission schedule remain open.
 
 This is design intent, not a claim that the AI Manager already implements a complete option-scoring framework or that the listed strategies are all available in code.
+
+
+## 2026-12-09 — Current AI Manager runtime and decision-loop review
+
+This review checked the current tracked application source, tests, jobs, and existing AI Manager entry points. It is a source review, not a runtime test; no code or data was changed. File presence and isolated specs are not treated as proof of a production workflow.
+
+### 1. Manager lifecycle and runtime wiring
+
+- `AIManager::Manager` constructs a `SharedContext`, `ServiceCoordinator`, `StrategySelector`, and `ServiceOrchestrator`. `Manager#advance_time` contains the intended per-settlement decision cycle.
+- A repository search for `AIManager::Manager.new` found the service specs and documentation, but no production construction call in the current tracked application. The initializer `zzz_ai_manager.rb` only loads the service file. A production caller for `advance_time` was not found either. **Do not describe the Manager tick as active production behavior until its runtime entry point is located and verified.**
+- `SystemOrchestrator` is optional. The default Manager initializer does not create or inject one. The inspected construction call sites were specs and a manual test script. Its `initialize_settlement_managers` method currently logs initialization rather than loading active settlements.
+- `LocationOperationsCoordinatorJob` and `LocationOperationsJob` form a separate Sidekiq job path. They queue location, manufacturing, construction, extraction, mission-task, and logistics jobs; they do not call `AIManager::Manager#advance_time`. A scheduling/initial-enqueue path for the coordinator job was not located in the tracked source search.
+- `SharedContext` stores mission queues, resource requests, active mission engine instances, scouting results, and economic state in memory. It has `to_hash`/`from_hash` helpers, but the inspected Manager/Coordinator path does not persist and restore this context. The mission engine object itself is excluded from serialization.
+
+### 2. Decision-state contract mismatch
+
+`StateAnalyzer#analyze_state` currently returns:
+- unfilled buy orders;
+- settlement inventory and surface storage;
+- calculated power available from operational base units; and
+- cost analysis (`viable`, `cost_pressure`, and local-production recommendations).
+
+`StrategySelector#generate_mission_options` and `#viable_action?` also expect `resource_needs`, `scouting_opportunities`, `expansion_readiness`, `infrastructure_needs`, `acquisition_capability`, `scouting_capability`, and `building_resources`. Those values are not returned by the current `StateAnalyzer`. The StrategySelector specs supply these additional fields by stubbing the analyzer, so those specs do not establish that the real analyzer satisfies the selector's input contract. If an option is introduced without its required capability fields, the direct numeric comparisons in `viable_action?` also need safe, explicit handling.
+
+Additional decision limitations visible in the current source:
+- `MissionScorer#update_dependency_status` is an empty placeholder; selecting one mission does not update the dependency state of remaining missions.
+- When no candidate is currently executable, the scorer/selector fallback can still select the highest-priority option despite unmet constraints.
+- Mission duration and resource requirements are generic hardcoded estimates, not derived from the selected task definitions or current operating state.
+- Settlement expansion and infrastructure-building action handlers currently log that work is starting and return success; they do not dispatch an authoritative expansion or construction operation.
+- The resource-first `FootholdPlanner` exists and `MissionPlannerService.for_body` delegates to it, but no call from the Manager/StrategySelector decision cycle was found. The resource-first planner is therefore an available planning API, not demonstrated autonomous runtime behavior.
+
+### 3. Mission execution paths are not yet unified
+
+- `ServiceCoordinator#start_mission` constructs the legacy `TaskExecutionEngine`, stores the engine instance in the in-memory `SharedContext`, and starts it. `advance_mission` and `get_mission_status` inspect engine instance variables directly.
+- `StrategySelector` uses `TaskExecutionEngineV2.execute_resource_task` for its resource-acquisition action path. The Luna Rake also invokes V2 directly. These paths do not establish that the general mission lifecycle has been cut over to V2.
+- `Manager#advance_time` invokes the coordinator's private pending-mission and resource-request processors using `send`. This is an existing internal coupling, not a public coordinator contract.
+- The current V2 effect-dispatch limitations and Luna Rake verification boundary remain as recorded in the 2026-11-23 section above. The separate draft for generic profile → mission plan → phase → task loading remains in `tasks/drafts/missions-v2-profile-loading/`; do not fold loader work into effect execution.
+
+### 4. Acquisition and escalation outcomes
+
+- `ResourceAcquisitionService` routes local resources to a GCC contract path and external resources to a USD import path. The local path calls `ContractCreationService.create_player_contract`, which currently logs the intended player contract but does not persist a contract. The external path creates a `LogisticsContract`; that record alone does not prove transport, arrival, or delivery.
+- `player_sell_orders_exceed_eap?` currently returns `false` after a placeholder comment. Therefore the intended player-price/EAP ceiling decision is not implemented in this path.
+- `EscalationService` contains a useful multi-step shortage decision structure, but current source still has stubbed consumption-time and next-resupply estimates, stubbed resupply-manifest updates, and placeholder site selection coordinates. Its presence is not evidence of a complete operational escalation workflow.
+- `EmergencyMissionService#create_mission_record` currently returns a hash rather than persisting a mission record; player broadcasting and several pricing/quantity/procurement checks are placeholders.
+- These are separate acquisition/escalation integration gaps. They should not be hidden inside the V2 task-effect implementation task or addressed by creating a parallel acquisition subsystem.
+
+### 5. Network-scale coordination remains deferred
+
+- `SystemOrchestrator` calls dependency, resource-allocation, logistics, and strategic-planning stages, but several underlying methods still return empty arrays/hashes or do no work (including dependency identification, opportunity grouping, economic balancing, and emergency logistics coordination).
+- `SettlementManager` still exposes mock resource/health values, uses a default resource request, and logs rather than executes resource allocation.
+- `ResourceAllocator` contains two class definitions in the same file; the later definition replaces the earlier initializer. Its current transport-cost helper uses simplified fixed factors rather than verified route/capacity inputs.
+- The earlier multi-system resource-coordination task remains future work. It must build on reliable per-settlement acquisition and actual transport/contract execution, not replace them.
+
+### 6. Review and task disposition
+
+| Older review item | Current disposition |
+|---|---|
+| 2026-11-23 Luna end-to-end task execution | Retain and thin into the current AI Manager draft folder; scope to authoritative outcomes for the exact Luna-selected task set. |
+| 2026-09-01 Luna worked example | Retain as deferred work; capture only after the Luna operation is stable and its results are verified. |
+| 2026-06-07 multi-system resource coordination | Retain as deferred work; do not dispatch until local acquisition, transport, and multiple-settlement scenarios are real. |
+| 2026-05-18 expansion blueprint / foothold service / readiness scorer / discovery service tasks | Do not revive unchanged. The resource-first FootholdPlanner and `MissionPlannerService.for_body` now exist; review their actual runtime integration rather than recreating the proposed services. |
+| 2026-04-17 operational escalation and mission-alignment tasks | Consolidate the useful shortage/escalation gaps into a fresh, narrow review task. Their older claim that the whole escalation system is simply unimplemented is stale. |
+| 2026-05-27 task-library verification task | Superseded by the current V2 profile-loader draft and the Luna execution review; its old path assumptions are not current. |
+| 2026-06-12 training-pipeline audit | Leave in review. Its historical training-data and file assumptions need a fresh source check; current wiki intent still says V2 is not integrated into AI training. |
+| 2026-04-03 AI Manager service inventory | Historical audit; a later service-inventory task is completed. Do not rerun the old 83-file checklist as written. |
+
+### Immediate work sequence
+
+1. Establish the actual production Manager/tick entry point and decide how the Manager, Sidekiq jobs, and system-level orchestration are intended to cooperate.
+2. Align the real `StateAnalyzer` output with the selector/scorer contract and add tests using the real analyzer output, not only stubbed hashes.
+3. Complete the exact Luna-selected V2 task effects through authoritative domain operations and truthful verification.
+4. Review and repair acquisition/escalation outcomes as a separate workstream.
+5. Return to the Luna worked example and network-scale coordination only when their prerequisites are demonstrated.
+
+**Verification boundary:** This review used the current tracked default-branch source and source search. It did not run RSpec, execute a Rake task, inspect the user's uncommitted/local JSON workspace, or prove that no external scheduler or deployment configuration exists. Any claim about production wiring must be confirmed against the actual runtime configuration before implementation.
