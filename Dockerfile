@@ -1,5 +1,5 @@
 # Use the official Ruby image
-FROM ruby:3.4.3
+FROM ruby:3.4.13
 
 # Install dependencies
 
@@ -21,10 +21,11 @@ RUN bundle install
 ADD ./galaxy_game /home/galaxy_game
 
 # Install Yarn
-RUN curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -
-RUN echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list
-RUN apt-get update && apt-get install yarn
-RUN yarn install --check-files
+# -------------------------------------------------------------------------------------------------
+RUN curl -fsSL https://dl.yarnpkg.com/debian/pubkey.gpg | gpg --dearmor -o /etc/apt/trusted.gpg.d/yarn.gpg && \
+    echo "deb [signed-by=/etc/apt/trusted.gpg.d/yarn.gpg] https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list && \
+    apt-get update && apt-get install -y yarn && \
+    yarn install --check-files
 
 # Copy entrypoint script
 COPY docker-entrypoint.sh /usr/local/bin/
