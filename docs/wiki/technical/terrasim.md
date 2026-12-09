@@ -153,3 +153,27 @@ The established sphere record structure, JSON initialization, and material inven
 The initial implementation and gameplay emphasis has been planetary terraforming, especially worlds such as Mars and Venus. That priority does not narrow TerraSim's underlying purpose to intentional world modification. Natural-state simulation, historical calibration, and event modeling are foundational capabilities and validation goals for the engine.
 
 Comprehensive modeling of every natural process on every type of celestial body is not required immediately. In particular, broader ice-moon and other non-terraforming-world process models can be developed when the relevant simulation or gameplay use case is prioritized. Preserve the extensible sphere architecture and record future requirements without prematurely building systems that are not yet needed.
+
+
+## 10. Runtime entry points and elapsed-time review — 2026-12-09
+
+A source-only review found that the environmental services exist, but the application has not yet established one clearly coordinated production path for invoking them with a consistent elapsed game-time interval. This is an integration and time-contract question, not evidence that the sphere services should be rebuilt.
+
+### Current source observations
+
+- `TerraSim::Simulator#calc_current` currently accepts no elapsed-time argument. It invokes available sphere services without passing elapsed time.
+- `GameSimulation#simulate_body` passes `days_elapsed` to `calc_current`, and several Rake/demo paths also pass an argument. These callers do not match the current method signature; runtime behavior was not exercised in this review.
+- The initializer `config/initializers/game_background.rb` enqueues `GameSimulationJob` outside test/console environments. That job checks `GameState.running`, calculates elapsed real time, converts it to whole game days, invokes `Game#advance_by_days`, and schedules another run after processing.
+- The currently inspected `Game#advance_by_days` implementation in `app/services/game_service.rb` processes settlements, manufacturing jobs, and free deployed craft. Although it defines a `process_planets` helper, `advance_by_days` does not call it; its `update_planets` argument is not read. The job therefore does not demonstrate a TerraSim call through this game-time path.
+- Both `app/models/game.rb` and `app/services/game_service.rb` define a top-level `Game` class. The actual loaded implementation used by the background job needs to be established through the application boot/autoload path before any conclusion or change is made.
+- `TerraSimJob` directly iterates active bodies and `IdleTerraSimJob` selects a body needing simulation. No enqueue/scheduling caller for either job was found in the initial tracked-source search; this does not rule out deployment-side configuration.
+- Root `PlanetUpdateService` independently calls sphere services with elapsed-time values and invokes an Atmosphere–Hydrosphere interface. Its process sequence differs from `TerraSim::Simulator`.
+- Admin simulation controller actions, Rake tasks, specs, and direct service calls provide additional execution paths, but they are not by themselves evidence of normal production scheduling.
+
+### Review boundary
+
+The current production game loop, TerraSim job paths, Admin/operator controls, and test/demo paths must be classified separately. The intended shared game-time basis and coordinated advancement direction are documented in [Game Time and Simulation Loop](../engineering/game_time_and_simulation_loop.md). Pre-player pause/resume, accelerated runs, and deliberate time jumps are Admin/operator buildout controls; they are not ordinary player controls or a substitute for normal production simulation.
+
+The next review should establish the authoritative production entry point, resolve the duplicate `Game` definitions, and reconcile elapsed-time propagation and sphere-service orchestration. Do not select a replacement architecture, add a scheduler, change the `calc_current` signature, or tune process rates as part of this review.
+
+The source snapshot was inspected statically on 2026-12-09. No application code or tests were changed or run. The focused planning tasks are in `agent-tasks/projects/galaxyGame/tasks/drafts/terrasim/`.
