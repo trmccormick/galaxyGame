@@ -18,7 +18,7 @@ The Rake is gated on the required equipment blueprints and operational data bein
 
 Do not start the Rake early by mocking missing hardware or inventing temporary identifiers. If a required blueprint or runtime capability is missing, record the specific blocker and return it to the owner for prioritization. Do not automatically create or dispatch adjacent repair tasks.
 
-The owner selects when Phase 03 becomes the next work item. Agent availability alone does not advance the prototype or authorize parallel work. The project-wide work-selection policy and current gates are recorded in [Status and Gaps](../status_and_gaps.md#development-work-selection-and-deployment-gates--owner-controlled).
+The owner selects when Phase 03 becomes the next work item. Agent availability alone does not advance the prototype or authorize parallel work. The project-wide work-selection policy and current gates are recorded in [Status and Gaps](../status_and_gaps.md#development-work-selection-and-deployment-gates).
 
 ## Work order
 
