@@ -1,7 +1,7 @@
 # Unit & Manufacturing Blueprints
 
 > **Code Alignment Status:** `VERIFIED AGAINST CODE`  
-> *Last Audited:* 2026-11-01  
+> *Last Audited:* 2026-12-09  
 > *Audit Summary:* Confirmed active: `blueprints.rb` (Blueprint ORM backbone with `can_manufacture?`, `consume_runs`, `calculate_efficiencies`), `base_unit.rb` (Units::BaseUnit with full method signatures matching wiki descriptions — `job_types`, `process_materials`, `operate`, `processing_type`), `fabricator.rb` (Mk1-Mk3 stub pattern), and `base_craft.rb` (vessel registry with `HasUnits` association) all match signatures described in this page.
 
 ## Status: VERIFIED ACTIVE (code-grounded)
@@ -85,6 +85,17 @@ Compatibility and evolution principles:
 When either a blueprint-template or operational-data-template version changes, review the actual differences and determine which fields apply to which equipment types, manufacturing definitions, and operating behaviors. Assess code support across loading, validation, normalization/migration, writing, blueprint/manufacturing use, and runtime consumption. Record compatibility for existing versions and any gaps. Template definitions alone do not prove that code supports their fields. Conversely, adding a field to a template does not automatically require all existing records to adopt it.
 
 The current project is early enough that the immediate migration burden is small, but the compatibility model should be established now so later hardware generations can introduce new metadata without breaking older equipment. Specific template proposals (including operational-data v1.5) remain proposals until reviewed against current records and code; do not treat a proposed template as an approved global conversion.
+
+### 1.2.1 Operating environment, location, and resource work
+
+Hardware performs work at the location where it is operating, subject to its capabilities, operating environment, and available infrastructure or connections. The environment changes the context of an operation; it should not create separate, name-specific resource systems.
+
+- **Ground units** operate on the planetary strategic surface map. They can survey, prepare terrain and sites, develop infrastructure, handle material over short distances, and contribute work to a location. Surface work advances abstract site state (for example, unprepared to prepared) and updates the location's inventory or stockpile quantities. The simulation does not track each bucket, load, individual particle, or physical pile movement.
+- **Spacecraft** primarily operate in space and move cargo/resources between orbital locations, stations, and planetary destinations. When docked at a station or landed on a landing pad, a spacecraft can interact with the infrastructure and inventory at that location, subject to the same capability and connection rules as other hardware operating there.
+- **Harvesting and processing are distinct operations.** Harvesting removes or collects material from a source and makes it available as inventory. Processing equipment consumes available inputs and produces outputs. An atmospheric harvester may have a source world and a separate delivery location; the configured route and operating capability determine where its collected material is delivered.
+- **Craft and unit names are not runtime capability contracts.** The engine should use configured capabilities, inputs, outputs, power, heat, throughput, location, and available connections. Labels such as rover, harvester, or HLT may describe game-world designs, but should not by themselves select bespoke runtime behavior.
+
+This is the shared gameplay model for ground units and spacecraft. It does not claim that every listed operation is currently implemented or connected to EngineV2; runtime support must be verified separately.
 
 ### 1.3 Inventory items, capacity, and aggregate assemblies
 
@@ -367,10 +378,30 @@ CraftFactory.build_from_blueprint(
 )
 ```
 
-Determines craft class from subcategory:
-- Satellite mining -> `Craft::Satellite::BaseSatellite`
+The factory reads `subcategory` first and otherwise `craft_type`, then applies only these special cases:
+- Satellite mining / satellite -> `Craft::Satellite::BaseSatellite`
 - Starship / heavy lander -> `Craft::Transport::HeavyLander`
-- Fallback -> `Craft::BaseCraft`
+- Fallback for everything else -> `Craft::BaseCraft`
+
+A generic subcategory such as `harvester` or a rover designation does not select a specialized craft class. The current factory therefore creates RH-family craft as `Craft::BaseCraft`. The inspected production paths do not instantiate `Craft::Rover`; `Craft::Harvester` is used in tests and looked up by a job, but is not selected by the manufacturing factory.
+
+### 5.5.1 Focused runtime trace — craft units and resource output (2026-12-09)
+
+The focused call-path review establishes the following current behavior. These are implementation findings, not the desired long-term capability model.
+
+**Unit installation and deployment**
+- `HasUnits#add_unit` constructs `Units::BaseUnit` directly. It does not dispatch to `Units::Extractor` or another specialized unit class.
+- The satellite-specific unit path selects `Units::Computer` for computer units and `Units::BaseUnit` for other unit types.
+- `Manufacturing::UnitDeployment` also creates `Units::BaseUnit`; its additional setup for selected unit types does not instantiate `Units::Extractor`.
+- `apply_unit_effects` leads to `recalculate_stats`. The inspected `BaseCraft#recalculate_stats` aggregates mining GCC/hour from computer units and GPU rigs; it does not activate extraction or surface-construction rates from installed units.
+- Consequently, the presence of extraction-rate metadata on an installed unit does not, by itself, make that unit produce material. The reviewed install/deployment paths do not instantiate `Units::Extractor`.
+
+**Craft-level resource output**
+- `BaseCraft#input_resources` and `#output_resources` read nested `operational_data.resources.input_resources` and `operational_data.resources.output_resources`.
+- The RH third-pass output list is at the top level, so the current `BaseCraft#output_resources` accessor returns an empty list for those records.
+- The review found no EngineV2 mission task or continuous simulation loop consuming craft-level `BaseCraft#output_resources` to generate production. The inspected `Craft::Harvester#extract_resources` path updates inventory directly, but the manufacturing factory does not create that class for RH.
+
+These findings do not establish that a new extractor class, a new production service, or a physical material-movement simulation is required. First identify the intended operation and check whether an existing capability/job/inventory path can represent it.
 
 ### 5.6 Orbital Shipyard Service - `Construction::OrbitalShipyardService`
 
@@ -501,13 +532,13 @@ This is an owner-confirmed design principle, not a claim that every proposed com
 | ComponentProductionService | `app/services/manufacturing/component_production_service.rb` | Active - ISRU chain support, substitution logic, waste products |
 | ProductionService (ISRU orchestrator) | `app/services/manufacturing/production_service.rb` | Active - full PVE/TEU cycle transactional pipeline |
 | UnitModuleAssemblyService | `app/services/unit_module_assembly_service.rb` | Active - build-out from inventory items, recommended_fit application |
-| CraftFactory | `app/services/manufacturing/craft_factory.rb` | Active - class-level craft builder with subcategory routing |
+| CraftFactory | `app/services/manufacturing/craft_factory.rb` | Active - satellite and heavy-lander special cases; all other craft default to BaseCraft |
 | OrbitalShipyardService (instance) | `app/services/construction/orbital_shipyard_service.rb` | Active - project lifecycle; class method `create_shipyard_project(station, blueprint_id)` is stubbed |
 | BlueprintMaterialGenerator | `app/services/blueprint_services/material_generator.rb` | Active - procedural material generation from templates |
 | BlueprintLookupService | `app/services/lookup/blueprint_lookup_service.rb` | Active - sole catalog source |
 | BlueprintDependencyGenerator | `app/services/blueprint_dependency_generator.rb` | Active - DAG resolver with caching |
 | AIManager::ProductionManager | `app/services/ai_manager/production_manager.rb` | Active - AI production scheduling |
-| HasUnits concern | `app/models/concerns/has_units.rb` | Active - unit attachment on craft, validation constraints |
+| HasUnits concern | `app/models/concerns/has_units.rb` | Active - unit attachment on craft; `add_unit` creates BaseUnit directly, not capability-specific subclasses |
 
 ### RETIRED / DO NOT USE
 
