@@ -31,7 +31,7 @@ When reviewing a v1 mission or phase, classify useful work as one of the followi
 
 Some generic tasks intended for v2 have not yet been carried over. Review them alongside each new mission rather than rebuilding their behavior as mission-specific logic. Preserve the distinction between demonstrated behavior and intended behavior: an old Rake demonstration may show a sequence, but does not prove that EngineV2 supports it through its public workflow.
 
-The NPC base-deployment manifests are a concrete example of this approach. They began as the original Luna deployment work and evolved into a generic, world-agnostic settlement deployment plan. Luna is one adaptation; Mars could use the same underlying deployment intent with changes based on planetary/site data. Mission definitions should compose reusable tasks and configure them for the selected world rather than hardcode a separate settlement architecture for every planet.
+The NPC base-deployment manifests are a concrete example of this approach. They began as the original Luna deployment work and evolved into a generic, world-agnostic settlement deployment plan. Luna is one adaptation; Mars could use the same underlying deployment intent with changes based on planetary/site data. Mission definitions should compose reusable tasks and configure them for the selected world rather than hardcode a separate settlement architecture for every planet. See [Generic Settlement Deployment](generic_settlement_deployment.md) for the three NPC manifest iterations, their common robot core, and the distinctions between the generic plan and Luna-derived cargo.
 
 
 ## Initial hardware and current-technology baseline
