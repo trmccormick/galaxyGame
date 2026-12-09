@@ -8,7 +8,7 @@ This folder is the **live wiki** — the front door for players, contributors, a
 
 ## How this wiki relates to everything else
 
-> **Development sequencing:** work is owner-selected and deployment-driven, not selected automatically from available drafts or agents. The current agreed gates and scope-control rules are in [Status and Gaps](status_and_gaps.md#development-work-selection-and-deployment-gates--owner-controlled). Agents must not create parallel work or advance to another draft solely because capacity is available.
+> **Development sequencing:** work is owner-selected and deployment-driven, not selected automatically from available drafts or agents. The current agreed gates and scope-control rules are in [Status and Gaps](status_and_gaps.md#development-work-selection-and-deployment-gates). Agents must not create parallel work or advance to another draft solely because capacity is available.
 
 
 | Material | Role |
