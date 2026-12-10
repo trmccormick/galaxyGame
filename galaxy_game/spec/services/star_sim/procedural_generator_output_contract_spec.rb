@@ -142,4 +142,72 @@ RSpec.describe StarSim::ProceduralGenerator, 'output contract', type: :service d
       expect(ids.tally.select { |_, n| n > 1 }.keys).to eq([])
     end
   end
+
+  describe 'hybrid completion (generic): seed preservation' do
+    let(:templates) do
+      [{ 'type' => 'terrestrial', 'name' => 'Test Template', 'mass' => 5.97e24, 'radius' => 6.371e6, 'albedo' => 0.3,
+         'atmosphere' => { 'composition' => { 'N2' => { 'percentage' => 94.0 } }, 'pressure' => 1.0,
+                           'total_atmospheric_mass' => 4.9e18 } }]
+    end
+
+    let(:seed) do
+      {
+        'galaxy' => { 'name' => 'Milky Way', 'identifier' => 'MILKYWAY-01' },
+        'id' => 'Alpha Centauri', 'name' => 'Alpha Centauri', 'identifier' => 'AC-01',
+        'stars' => [
+          { 'name' => 'Alpha Centauri A', 'identifier' => 'ALPHA-CENT-A', 'r_ecosphere' => 1.232, 'mass' => 2.188e30 },
+          { 'name' => 'Alpha Centauri B', 'identifier' => 'ALPHA-CENT-B', 'r_ecosphere' => 0.707, 'mass' => 1.7901e30 },
+          { 'name' => 'Proxima Centauri', 'identifier' => 'PROXIMA-CENT', 'r_ecosphere' => 0.041, 'mass' => 2.44e29 }
+        ],
+        'celestial_bodies' => [
+          { 'name' => 'Proxima Centauri b', 'parent_star' => 'PROXIMA-CENT', 'type' => 'Terrestrial',
+            'distance_au' => 0.0485, 'mass_earth_relative' => 1.07, 'atmosphere' => { 'N2' => 0.9, 'CO2' => 0.1 },
+            'notable_traits' => ['Tidally Locked', 'Habitable Zone', 'Ancient Jumpgate Relic'] },
+          { 'name' => 'Proxima Centauri c', 'parent_star' => 'PROXIMA-CENT', 'type' => 'Super-Earth',
+            'distance_au' => 1.489, 'mass_earth_relative' => 7.0 }
+        ]
+      }
+    end
+
+    let(:system) do
+      Dir.mktmpdir do |dir|
+        path = File.join(dir, 'seed.json')
+        File.write(path, JSON.generate(seed))
+        generator.generate_hybrid_system_from_seed_generic(path)
+      end
+    end
+
+    it 'preserves every original field and nested value on each seed body' do
+      seed_bodies = seed['celestial_bodies']
+      planets = system['celestial_bodies']['terrestrial_planets']
+
+      seed_bodies.each do |seed_body|
+        output_body = planets.find { |b| b['name'] == seed_body['name'] && b['parent_star'] == seed_body['parent_star'] }
+        expect(output_body).not_to be_nil, "Expected to find output body matching seed body #{seed_body['name']}"
+
+        # Remove only the from_seed marker before comparing
+        remaining = output_body.except('from_seed')
+        expect(remaining).to eq(seed_body), "Seed body #{seed_body['name']} field mismatch"
+      end
+    end
+
+    it 'marks seed bodies with from_seed: true and never marks generated bodies as seeds' do
+      planets = system['celestial_bodies']['terrestrial_planets']
+      seed_names = seed['celestial_bodies'].map { |b| b['name'] }
+
+      seed_names.each do |name|
+        body = planets.find { |b| b['name'] == name }
+        expect(body['from_seed']).to eq(true), "Seed body #{name} should have from_seed: true"
+      end
+
+      generated_planets = planets.reject { |b| seed_names.include?(b['name']) }
+      generated_planets.each do |body|
+        expect(body['from_seed']).not_to eq(true), "Generated body #{body['name']} should not have from_seed: true"
+      end
+    end
+
+    it 'produces no duplicate JSON object keys in the hybrid result' do
+      expect(key_collisions(system)).to eq([])
+    end
+  end
 end
