@@ -72,15 +72,15 @@ Generate each applicable representation as its own image. Do not create a comple
 | **Catalog sheet** | The five-view layout above; white background; same object in all five panels | Primary visual introduction for a new object |
 | **Engineering blueprint** | Technical line drawing, white background, crisp monochrome linework; orthographic views appropriate to the object | When technical views are useful or requested |
 | **Exploded view** | One standalone isometric exploded illustration; major assemblies separated clearly while preserving their actual relationships; white background | When the blueprint defines meaningful assemblies/components |
-| **Inventory icon** | One isolated, compact representation; transparent background; no frame, border, badge, or UI treatment | For objects represented in inventory/list UI |
-| **Surface sprite** | One isolated game-scale representation on transparent background, simplified for its actual tile size and renderer | For mobile/surface objects consumed by the Surface view |
+| **Inventory icon** | One isolated, compact representation; 64×64 target; transparent background; no frame, border, badge, or UI treatment | For objects represented in inventory/list UI |
+| **Surface sprite** | One isolated 48×48 game-scale representation on transparent background, simplified for the actual tile renderer | For mobile/surface objects consumed by the Surface view |
 | **Settlement / facility representation** | Scale-appropriate isolated representation for the Settlement view | For structures/facilities represented in settlements |
 | **Space representation** | Isolated representation suited to the Space context and its scale | For spacecraft, stations, and orbital objects |
-| **Animation / state images** | Individual images for applicable idle, active, moving, working, deployment, or other defined states; preserve the same camera and object identity within a state family | Only where object function and game use require them |
-| **Damage / condition images** | Individual condition variants based on defined or owner-approved damage states | Only where relevant; do not invent gameplay damage mechanics |
+| **Animation / state images** | Separate individual images for applicable idle, moving, and working/harvesting states; preserve the same camera, scale, silhouette, and object identity within a state family | For mobile/operational objects where the game needs these states |
+| **Damage / condition images** | Separate damaged and destroyed representations, based on defined or owner-approved damage states | Only where relevant; do not invent gameplay damage mechanics |
 | **Encyclopedia / context render** | Standalone explanatory scene using an appropriate environment only when context is part of the requested image | Optional |
 | **Construction / deployment sequence** | Individual stages showing only blueprint-supported assemblies and deployment steps | When the blueprint or deployment data defines the sequence |
-| **Feature details** | Individual close-up images of important recognition features or assemblies | Optional |
+| **Recognition-point details** | Individual close-up images of the important visual recognition features and assemblies | Optional; each close-up is its own image, not a combined strip |
 
 ### Engineering blueprint is not an exploded view
 
@@ -103,6 +103,23 @@ Never allow a generation to switch a catalog, blueprint, or exploded-view backgr
 
 The small view identifiers on the five-view catalog sheet are the sole default text exception. Blueprint and exploded-view images remain text-free.
 
+## Default asset-package checklist
+
+For a blueprint-defined object, consider the following coordinated package. Generate only the representations that make sense for that object's category and actual game use; do not force a surface sprite onto a stationary facility or invent animation states for an object that has none.
+
+1. **Inventory icon** — 64×64 target, isolated, transparent, no frame.
+2. **Catalog sheet** — the five-view white-background layout defined above.
+3. **Game sprite** — 48×48 surface sprite for a surface-mobile object, or the appropriate settlement/space representation for other object classes.
+4. **Operating states** — separate idle, moving, and working/harvesting images where those states apply.
+5. **Damage states** — separate damaged and destroyed images where appropriate.
+6. **Engineering blueprint** — standalone technical line drawing.
+7. **Exploded view** — standalone separated-assembly illustration.
+8. **Encyclopedia detail render** — standalone explanatory/context image.
+9. **Construction/deployment frames** — individual stages where the object's deployment or assembly sequence is defined.
+10. **Recognition points** — individual close-up images of the defining components and features.
+
+The RH-400 reference sheet shows these categories together for orientation. It is not the requested output format: deliver the catalog as its own five-view sheet and every other applicable category as its own independent image.
+
 ## Identity continuity and generation sequence
 
 For a new blueprint-driven asset package:
@@ -121,7 +138,7 @@ The owner should be able to invoke this process with a short instruction and a b
 
 Use this short prompt with a supplied blueprint JSON:
 
-> **Use the GalaxyGame Visual Bible and the attached blueprint JSON to generate this object's applicable visual asset package. Read and apply the current GalaxyGame visual production standard and all applicable referenced visual rules; do not ask me to restate them. Generate the five-view white-background catalog sheet first, then use that approved design as the identity reference for the remaining applicable assets. Produce every deliverable as a separate, individually saveable image—not a combined asset sheet. Preserve the blueprint's geometry, components, materials, proportions, and construction. Keep backgrounds, views, lighting, and text rules fixed by asset type. Do not invent missing engineering details, add logos, or change the object's design between images.**
+> **Use the GalaxyGame Visual Bible and the attached blueprint JSON to generate this object's complete applicable visual asset package. Read and apply the current GalaxyGame visual production standard and all applicable referenced visual rules; do not ask me to restate them. Produce a 64×64 inventory icon; the five-view white-background catalog sheet; the appropriate 48×48 game sprite (surface, settlement, or space as applicable); separate idle/moving/working states where applicable; separate damaged and destroyed states where applicable; a text-free engineering line drawing; a standalone exploded view; an encyclopedia detail render; individual construction/deployment stages where defined; and individual close-ups of key recognition features. Generate the catalog sheet first and use its approved design as the identity reference for every later image. Every deliverable other than the five-view catalog sheet must be its own separate, individually saveable image—never combine the asset package into a contact sheet. Preserve the blueprint's geometry, components, materials, proportions, and construction. Keep backgrounds, views, lighting, and text rules fixed by asset type. Do not invent missing engineering details, add logos, or change the object's design between images. Generate only the asset types that apply to this object.**
 
 If the owner asks for a particular image only (for example, “exploded view”), generate only that image using the same source hierarchy and identity rules.
 
