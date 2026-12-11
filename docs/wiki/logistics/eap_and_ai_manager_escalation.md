@@ -1,6 +1,6 @@
 # Earth Anchor Price (EAP) & AI Manager Escalation
 > **Code Alignment Status:** `DESIGN INTENT`  
-> *Last Audited:* 2026-11-01  
+> *Last Audited:* 2026-12-11  
 > *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
 
 > **Wiki section:** Logistics · **Status:** target design intent — canonical architecture spec for pricing ceilings, import models, and AI decision escalation; no runtime enforcement currently exists.
@@ -195,3 +195,18 @@ During the initial Phase 1 implementation scope:
 ---
 
 *Last verified against: `docs/architecture/logistics/logistics_architecture.md` — canonical architecture spec. No runtime enforcement currently exists.*
+
+
+## Step 2 player mission offer — implementation status and open design — 2026-12-11
+
+The escalation ladder's Step 2 is the player-facing emergency mission offer after the destination buy order expires and before the AI Manager moves to direct market scanning. This is a potential player opportunity within the existing escalation flow, not yet a fully implemented player mission system. It is distinct from the emergency import override in Section 1, which allows the AI Manager to exceed EAP as a logged supply-chain failure.
+
+Source review confirms that EmergencyMissionService is called from OperationalManager and EscalationService, but its current behavior is still placeholder-level:
+
+- normal_procurement_failed? always returns true rather than checking procurement history;
+- Earth Anchor prices and emergency quantities are hardcoded in the service;
+- reward calculation multiplies by both a 1.5 factor and EMERGENCY_REWARD_MULTIPLIER = 2.0, so the code's effective factor is not a confirmed reward rule;
+- create_mission_record returns an in-memory hash rather than persisting a mission record;
+- broadcast_to_players only logs a message; no player acceptance/rejection or payout path is present in this service.
+
+Do not treat these constants or placeholders as approved economy balance. Mission type reuse/new type, eligibility and capacity, response window, expiry/failure consequences, reward scaling, anti-exploit rules, persistence, notification, acceptance, and GCC payout remain open player-gameplay design. The old July 5 research task is a post-entry feature candidate, not a current MVP blocker; revisit when player mission/economy work is prioritized. The current player-entry and first-hour authorities remain [First Hour and Entry State](../player/first_hour_and_entry_state.md) and [Player Roles and Alignment](../player/player_roles_and_alignment.md).
