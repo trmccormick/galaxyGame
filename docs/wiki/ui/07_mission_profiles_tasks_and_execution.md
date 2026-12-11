@@ -129,6 +129,24 @@ The Player and Admin clients may receive different projections and authorized ac
 
 The prototype may use fixture data to design and test these workflows. A screen that needs information unavailable from the proposed API should expose that requirement during UI/API planning, before backend contracts are finalized.
 
+## Execution foundation for AI Manager (ESTABLISHED ARCHITECTURAL DIRECTION)
+
+Mission profiles and reusable task definitions are the work descriptions available to the execution layer; they are not the strategic decision-maker and do not execute themselves. The AI Manager determines which objective matters, selects and prioritizes appropriate work, and issues task direction. `TaskExecutionEngineV2` is the shared execution foundation intended to load and carry out those assignments through the supported task effects and domain services.
+
+The operational chain is:
+
+1. **AI Manager:** evaluates authoritative world state and chooses objectives, targets, priorities, and constraints.
+2. **Mission/profile/task definitions:** describe reusable operations and their supported inputs and requirements.
+3. **TaskExecutionEngineV2:** resolves and dispatches the selected work through the execution contract.
+4. **Domain services and deployed units:** perform the actual construction, harvesting, processing, transfers, maintenance, and other supported operations.
+5. **Authoritative state and operational feedback:** persist what changed and expose genuine progress, completion, failure, and blockers for the Manager's next decision.
+
+A successful loader call, handler return value, or log line is not proof that the assigned operation occurred. The execution path must be validated through persisted, observable domain outcomes. Event/status feeds must report real execution and domain records; missing producers are dependencies to resolve, not permission to invent Manager decisions or synthetic activity.
+
+This is why the Manager may currently be wired to relatively few executable capabilities: strategic orchestration depends on EngineV2 and the domain systems being able to perform and report the work. Establish the required generic execution contracts and prove the Luna/HLT prototype path first. The Rake is a development harness and reference baseline, not the Manager's permanent operating script. Once the baseline is reliable, the Manager must independently plan and direct work through the shared execution layer without replaying Rake procedures.
+
+**Scope boundary:** EngineV2/Rake readiness is both immediate prototype work and prerequisite foundation for AI Manager. This does not authorize premature AI Manager runtime implementation; strategic decision logic and Manager wiring remain gated on a working Luna Rake baseline.
+
 ## 8. Existing implementation and verification boundary
 
 **SOURCE-VERIFIED DOCUMENTATION SNAPSHOT — 2026-11-23; not a complete runtime audit**
