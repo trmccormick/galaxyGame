@@ -166,3 +166,8 @@ A static source check found the following gap:
 ## Surface asset integration status — 2026-12-11
 
 The B3 surface-asset representation contract is a completed design artifact, but the corresponding C5 RH-400 surface-asset integration task remains in `tasks/review/asset-ui/` with backlog status; no C5 completion evidence was found in the reviewed task group. D3 explicitly depends on C5, so its requested verification cannot be performed yet. The current visual-asset intent remains that transparent surface sprites are separate from catalog renders and that the surface renderer owns terrain/background composition. Do not treat the existence of the RH-400 concept sheet or sprite test as proof of surface-renderer integration.
+
+
+## Surface renderer implementation snapshot — 2026-12-11
+
+The current `galaxy_game/app/assets/javascripts/surface_view.js` still uses the legacy unit-sprite path: `loadUnitSprites` loads a fixed set of 16 `/assets/unit_sprites/sprite_NN.png` files, while `KNOWN_ASSETS` remains an empty Set and `showUnits` defaults to false. `drawUnits` uses the legacy `sprite_index` from the unit grid. This is not the B3 manifest-based flow, which expects a pre-computed `surface_manifest` keyed by unit identity and resolved sprite paths. The B3-to-C5 RH-400 integration has therefore not been implemented in the current source snapshot. The old sprite sheet is explicitly gated as placeholder-quality; do not enable or re-crop it as a substitute. C5 remains deferred, and D3 verification remains blocked until a real integration exists.
