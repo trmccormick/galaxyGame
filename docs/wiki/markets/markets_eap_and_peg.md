@@ -864,3 +864,23 @@ Which of these are actually used in production paths is OPEN.
 ## f) No code or data changes
 
 > **Nothing was changed in code, config, scripts, templates or data as part of this documentation.**
+
+
+## Local production eligibility and world-specific capability — ESTABLISHED DIRECTION (owner, 2026-12-11)
+
+Whether a material can be produced locally is determined by the actual production environment, not by a world-specific availability flag embedded in the material record.
+
+Keep these responsibilities separate:
+
+- **Material data** describes the good: identity, properties, composition, and intrinsic processing information. It must not assert that the material is locally available on Luna, Mars, or another world.
+- **World/celestial-body data** describes local resource availability and environmental conditions, such as deposits, atmospheric constituents, and accessible feedstocks.
+- **Installed production capability** describes what the settlement can actually do with its available resources: installed extraction and processing units, facilities, recipes/process chains, and their operating constraints.
+- **Market pricing** determines whether local production is feasible from those inputs and values the actual production path, including feedstock, equipment, energy, maintenance/replacement, and operating/facility overhead. Import/landed cost is the alternative when local production is unavailable or insufficient.
+
+Do not require or add a material-level `pricing.lunar_production.available` flag to determine local-production eligibility. A world-specific path such as `pricing.lunar_production` is not an appropriate canonical material schema; it hardcodes one destination into otherwise reusable material data. Likewise, `facility_required` should not be added as a required material field merely to name a particular facility. The production chain and installed capability establish what equipment is needed.
+
+The existing `Market::NpcPriceCalculator` behavior must be reviewed and reconciled with this direction: absence of the legacy `lunar_production` block must not automatically mean local production is impossible. Preserve or replace any useful explicit local-cost override only if it can be expressed without making material availability world-specific and without bypassing capability checks. Do not silently retain a legacy override that produces a misleading price.
+
+The Sabatier reactor is an example of a production chain, not a special pricing category embedded in methane. The Sabatier unit/facility/process definitions and local CO2, water/hydrogen, catalyst, and other required inputs determine whether methane can be produced at a given location. Exact recipe, facility, and throughput data remain governed by their respective system definitions.
+
+This is an established design direction. The current calculator/spec reconciliation remains an implementation task; no application code or material JSON was changed as part of this decision.
