@@ -213,9 +213,15 @@ The July 19 Asset Registry proposal described a global single source of truth fo
 Do not adopt the July proposal's RES_/ITEM_/UNIT_/STRUCT_ ID formats, global registry JSON record, or embedded simulation/manufacturing/location fields as current schemas. Preserve the distinction between blueprint_id and asset_id; any mapping between them requires its own explicit contract. The July proposal is retained only as historical design material.
 
 
-## Historical Icon Bible proposal — not yet canonical — 2026-12-11
+## Image Bible, prompt development, and Gemini consistency work — intentionally paused — 2026-12-11
 
-The July 19 Icon Bible task contains a broad proposed visual system: semantic color/shape families, a fixed lighting direction, material library, Mk1–Mk5 visual progression, manufacturing-origin finishes, animation and damage treatments, complexity levels, and a standardized prompt template. These rules have not been confirmed as the current Visual Bible. Do not enforce them as universal requirements or use the companion July Asset Registry schema. The RH-400 comprehensive visual reference and completed object blueprints remain the current starting points; the RH-400 prototype sample leads Catalog/Blueprint view design. A future Visual Bible should be reviewed against current blueprint categories, the user's current asset hierarchy, and actual prototype needs before any standards are locked.
+The Image Bible / Visual Bible and asset-prompt work are an active, owner-directed design and experimentation workstream. The owner and ChatGPT developed the prompts and Bible together and used Gemini generation tests to evaluate how well the standards produce consistent visual assets. This work was deliberately paused while higher-priority StarSim, deployment, and blueprint/operational-data work proceeded. It was not abandoned, rejected, or superseded.
+
+**Resume condition:** once the relevant object blueprints and applicable operational-data / StarSim inputs are updated and ready, resume the prompt and Bible work, continue controlled Gemini consistency tests, and refine the standards based on observed results. Then validate the repeatable prompt-generation path against authoritative object data, beginning with the RH-400 reference/prototype as appropriate.
+
+The existing Bible, prompts, experiments, and historical notes are working material to preserve and continue—not rules to discard. Individual proposed details (for example exact color/shape families, lighting, material treatments, Mk1–Mk5 visual progression, manufacturing-origin finishes, animation/damage treatments, complexity levels, and prompt structure) should retain their actual experimental/approval status: do not silently promote an untested proposal into a universal locked rule, but do not label the whole Bible or prompt effort obsolete. The companion July global Asset Registry proposal remains superseded; that does not supersede the separate visual-language and prompt-development work.
+
+The RH-400 comprehensive visual reference remains the primary example of the breadth and coordination sought across an object's representations. The resulting visual standards must be checked against current blueprint categories, the established asset hierarchy, and actual prototype-generation results.
 
 
 ## Legacy unit-sprite generation proposal — superseded sequencing — 2026-12-11
