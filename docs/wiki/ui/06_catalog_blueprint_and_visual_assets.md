@@ -147,3 +147,17 @@ The earlier B1 architecture defines Asset Registry/orchestration as development-
 - `galaxy_game/spec/services/asset_registry_spec.rb` exists, but the specs were not executed during this review. The source review does not establish which production routes invoke catalog_data or whether this code is operationally constrained to development.
 
 This is a **static source/documentation contract discrepancy**, not yet a confirmed runtime failure. Do not silently treat the original B1 development-time boundary as satisfied, and do not redesign or repair it during documentation review. Before further Catalog/Surface asset integration is prioritized, perform a focused verification of the actual call path and environment boundary against B1, then record any required architectural correction as a separate owner-approved task.
+
+
+## Catalog UI implementation snapshot — 2026-12-11
+
+The B2 catalog contract and C2 data assembly exist, and the RH-400 C3 controller/view slice has a completion report (17 focused controller examples, 0 failures at the time of that report). C2's summary records Component data assembly as Blueprint + Visual only, without Operational Data. These implementation records do not establish that the I-beam is wired through the actual Catalog detail controller/view.
+
+A static source check found the following gap:
+
+- `galaxy_game/app/controllers/admin/catalog_controller.rb#resolve_asset_id_for_blueprint` asks the registry for `find_asset_by_blueprint_id` only when that method exists; otherwise it has a hardcoded fallback for RH-400 alone.
+- The current `galaxy_game/app/services/asset_registry.rb` does not define `find_asset_by_blueprint_id`. Its public lookup is `resolve(asset_id)`, so the controller has no generic blueprint_id-to-asset_id path for an I-beam Component.
+- `show.html.erb` renders the B2 contract section only when `@catalog_contract` exists. Its Operational Data conditional correctly omits the section when the key is absent, but that does not establish that an I-beam contract reaches the view.
+- The controller spec currently shows RH-400 contract examples; no I-beam controller/view example was present in the inspected spec. The C4 component-catalog task is marked completed but its completion report is still a placeholder. A separate C4 synthesis file documents Visual Profile resolution, so the C4 identifier was reused for two different work items.
+
+**Current conclusion:** the catalog data contract supports the Component distinction, but I-beam detail-view integration is not verified and appears incomplete at the controller lookup boundary. This is a static finding; no browser session or focused spec was run here. Reconcile the duplicate C4 history and define the canonical blueprint-to-asset identity mapping before creating any new implementation task.
