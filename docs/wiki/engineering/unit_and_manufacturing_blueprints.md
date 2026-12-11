@@ -93,6 +93,13 @@ The current code supports this separation in part: `Lookup::UnitLookupService` l
 
 The current project is early enough that the immediate migration burden is small, but the compatibility model should be established now so later hardware generations can introduce new metadata without breaking older equipment. Specific template proposals (including operational-data v1.5) remain proposals until reviewed against current records and code; do not treat a proposed template as an approved global conversion.
 
+### Current robot-template migration boundary — verified source snapshot (2026-12-11)
+
+`transform_component.rb` uses `unit_blueprint_v1.3.json` as the default template for new unit blueprints. That does not by itself require every existing robot blueprint to be converted immediately. Follow the compatibility rules above: migrate a record when an active deployment, required field, or verified code consumer needs it, not merely because a newer default template exists.
+
+The `operational_data_reference.file` field remains the documented pointer from blueprint to its separate operational-data record. In the inspected code, `Lookup::UnitLookupService` loads operational-data JSON by scanning the configured `UNITS_PATH` tree; it does not itself follow the blueprint's `operational_data_reference.file` pointer. No generic runtime reader of that pointer was established in this review. Before bulk-changing path prefixes, identify the actual consumers and verify the active lookup path. `HasMassCalculation` still contains a legacy fallback to `operational_data_reference.physical_properties.mass_kg`; do not remove a non-empty legacy value without confirming that the blueprint's top-level physical properties replace it.
+
+
 ### 1.2.2 Working design concepts — structures, operational fit, and shipyard support
 
 These concepts are still being built out and have not yet been validated across the Luna, LEO, and L1 deployments. They describe the current design direction, not a finalized schema or proof that all required runtime relationships already work.
