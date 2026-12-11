@@ -2,7 +2,7 @@
 title: Settlement Infrastructure
 category: Infrastructure
 status: LIVE (design intent + code-verified note + draft direction + open items)
-last_updated: 2026-12-08
+last_updated: 2026-12-10
 ---
 
 # Settlement Infrastructure
@@ -38,6 +38,18 @@ A **Settlement** is the core administrative, economic, and population unit in Ga
 | Blueprint-driven expansion | Artificial structures are built from blueprints and added to a settlement as it grows. |
 | Natural features | A settlement can be hosted in a natural feature (lava tube, crater) or an artificial structure (worldhouse, station, depot). |
 
+### Shared structures, facilities, and operational fit — ESTABLISHED INTENT (owner, 2026-12-10)
+
+Settlements use a common library of physical structures and facilities across planetary surfaces, protected natural environments such as lava tubes, and orbital environments. The environment and enclosing structure differ; the underlying settlement infrastructure does not need a separate equipment ecosystem for each location.
+
+- A **structure** is a physical asset. A facility is a structure designed to provide a particular space or industrial function; it is not a module merely because it is installed inside a larger structure.
+- A structure may enclose or accommodate other structures. A station can itself be an enclosing structure and can contain facilities and other internal structures.
+- The same facility design may be deployed independently on a lunar surface, inside a lava tube, or within a larger orbital structure when its physical and environmental requirements are compatible.
+- A base facility can be reused and reconfigured for different work by changing its operational fit, rather than requiring a new physical blueprint for every production role.
+- Real-world proposed orbital designs (for example, a Stanford Torus) are useful planning references. They help describe the enclosing form, scale, and environment; they do not require a separate set of game equipment or a rigid one-to-one engineering simulation.
+
+The Stanford Torus is a useful illustration: its rotating torus is the enclosing station structure. Residential, agricultural, medical, industrial, storage, and support facilities inside it are structures of the same general kind used in other settlements. The torus provides the environment and space in which those assets operate.
+
 ### Natural vs. Artificial Structures
 
 - **Natural:** lava tubes, craters, canyons (worldhouse pattern).
@@ -46,7 +58,7 @@ A **Settlement** is the core administrative, economic, and population unit in Ga
 
 ### Orbital Settlements
 
-An orbital settlement (e.g., the L1 Gateway) is **one settlement containing several peer structures**, for example a shipyard/repair structure and a cargo/refueling structure. It is not a single station object.
+An orbital settlement (e.g., the L1 Gateway) is one Settlement grouping its associated structures. It may contain several peer structures—such as a station, shipyard/repair structure, and cargo/refueling structure—or it may consist of a single space station. A single station can therefore be a valid orbital settlement; multiple stations or peer structures are not required.
 
 **ESTABLISHED INTENT (owner, 2026-11-03):** Space stations and orbital depots are part of the game, but they are represented as `Structures::OrbitalStructure`, not as separate settlement classes. The reason for the change: a space station is just a structure, and treating it that way keeps the organization simple, because an orbital settlement then has many structures in the same way a surface settlement does. **Not every orbital structure is part of a settlement:** the Earth LEO depot is an orbital structure that is not in a settlement. It works like a gas station: outgoing craft refuel there, and incoming craft dock and unload their extra fuel there instead of carrying it back to Earth. The exchange happens through the market: craft buy and sell items while docked, and fuel is one of those items. This part of the design is still being refined and is untested in places.
 
