@@ -93,7 +93,7 @@ These concepts are still being built out and have not yet been validated across 
 The working model distinguishes:
 
 - **Blueprint:** describes the physical structure or facility, its identity, physical properties, construction materials and requirements, capacity, and supported interfaces or compatible contents.
-- **Operational data:** holds a recommended operational fit. The concept under consideration is that this fit may describe structures/facilities as well as units, modules, and rigs.
+- **Operational data:** holds the recommended operational fit. This applies to structures/facilities as well as units, modules, and rigs. For facilities, the physical shell remains generic and the operational profile defines its intended role and recommended equipment fit; see [Settlement Infrastructure](../infrastructure/settlement_infrastructure.md) for the established facility model.
 - **Installed configuration:** describes what is actually present at a particular instance. A recommended fit is not proof that equipment or components have been manufactured, delivered, or installed.
 
 A reusable physical structure may support different work through its operational configuration, where its capacity, interfaces, environment, and resource requirements permit. Whether the current templates and runtime support all such configurations—including structures contained within structures or included in an operational fit—must be validated before proposing schema or code changes.
