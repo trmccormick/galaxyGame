@@ -162,3 +162,10 @@ The historical Rule B 30% hull / 70% remainder split, five-metre crust, 90% prop
 ---
 
 This page is a maintained design reference. It does not create or authorize mission tasks, blueprints, vehicle specifications, code changes, or runtime behavior.
+
+
+### Low-gravity slag containment and retrieval — OPEN
+
+For a future small-body relocation operation, the staged-mining alternatives above leave one physical/logistics question unresolved: if slag is produced or stockpiled inside a hollowed low-gravity cavity, how is it contained, retrieved, and transferred to the tug's reaction-mass feed? Candidate ideas such as wall-mounted bundles or loose floating material were brainstorm options only; no mechanism is selected. Any future design must cover containment, retrieval/loading, and the difference between temporary staging before departure and permanent depot storage.
+
+This question applies to suitable smaller asteroids within the Asteroid Relocation Tug's actual capability envelope. It does not imply that Tug Mk1 can relocate Phobos or Deimos; those are Atlas-scale intended applications and remain separate design work. The question does not block unrelated buildouts or the first suitable small-body task: a temporary placeholder may be used if explicitly labelled unresolved, but must not silently become the final reusable pattern.
