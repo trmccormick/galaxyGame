@@ -53,6 +53,18 @@ INITIAL_TRANSPORTATION_COST_PER_KG = 1320.00  # USD/kg for Earth import baseline
 >
 > **Code status:** `GCC_TO_USD_INITIAL = 1.0` is the configured initial peg. No decoupling trigger or independent exchange-rate mechanism exists in the current design described here. Unpegging is deferred research, not a near-term implementation task.
 
+### Exchange-rate implementation boundary — current code audit (2026-12-11)
+
+The current code contains two independent rate mechanisms. This is an implementation fact, not a decision to unify them now:
+
+- `Financial::ExchangeRateService` keeps rates in an instance-local hash. A new instance starts with no configured rates, and a missing pair returns `1.0`. `AIManager::SystemIntelligenceService#local_price_report` constructs it without rates, so that reporting path currently receives parity for unconfigured pairs; it does not read the persisted rate model or the configured peg.
+- `Financial::ExchangeRate` is the database-backed directed-pair model. Its `get_rate` also returns `1.0` when no record exists. The current direct application-code call found for `set_rate` is in the cislunar infrastructure Rake task, which persists GCC/USD at 1.0. No synchronization with the in-memory service is implemented.
+- `Financial::Bond#total_repaid(exchange_rate_service = nil)` uses a supplied service when a repayment currency differs from the bond currency. The Bond model does not call `Financial::ExchangeRate.get_rate`; with different currencies and no service supplied, this conversion path has no usable service. A complete live bond-repayment orchestration path was not established by this review.
+
+The older architecture task incorrectly described the database model as the bond repayment conversion provider. The current Bond model instead accepts an injected in-memory service, while the database model is separately persisted. Do not infer a working end-to-end bond FX workflow from either model's existence.
+
+**Deferred boundary:** Keep the configured USD/GCC bootstrap peg at 1:1. Do not add synchronization, select a replacement rate owner, or redesign conversion as cleanup. Revisit this architecture before activating additional currencies, non-1:1 rates, or cross-currency settlement that depends on live conversion. That future decision must establish one authoritative rate source (or an explicit separation), missing-pair behavior, inverse-rate policy, rate provenance/administration, and the actual bond and market consumers. A missing, unconfigured currency pair must not silently be treated as parity in a future multi-currency economy.
+
 ### GCC as Cryptocurrency — Verified Mining Parameters
 
 **CONFIRMED in `EconomicConfig`:**
