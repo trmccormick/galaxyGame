@@ -38,12 +38,12 @@ Immediately after landing, robots mount the Solar Expansion Rig to the HLT (land
 
 ## See Also
 
-- [3D-Printed Fabricators (Mk1–Mk3)](../units/3d_printed_fabricators.md) _(canonical unit chain documentation)_
-- [Regolith Shell Printers (Mk1–Mk3)](../units/regolith_shell_printers.md) _(parallel unit chain for advanced shell construction)_
+- [3D-Printed Fabricators (Mk1–Mk3)](../units/3d_printed_fabricators.md) _(fabricator-chain documentation)_
+- [Regolith Construction and Printed Enclosures](../../wiki/infrastructure/regolith_construction_and_printed_enclosures.md) _(owner-confirmed intent, initial tank-shell use, and expansion direction)_
 
-## Regolith Shell Printers: Parallel Construction Chain
+## Regolith Shell Printing
 
-The Regolith Shell Printer series (Mk1–Mk3) operates alongside the 3D-printed fabricators to enable advanced shell and habitat construction. These units specialize in printing large regolith-based shells and protective structures, leveraging local materials and upgraded processing capabilities as infrastructure matures. For technical details and operational data, see the canonical [Regolith Shell Printers (Mk1–Mk3)](../units/regolith_shell_printers.md) documentation.
+Regolith shell printing began as a focused capability for printing protective shells around deployed inflatable tanks. The current implementation and its intended expansion are documented in the infrastructure wiki page above. Do not infer from the shell-printer Mk1–Mk3 family name that every generation supports arbitrary habitat, facility, or building-shell geometry; supported outputs and generation limits require verification against the current blueprints, operational data, services, and tests.
 
 ## CNT Fabricators: Advanced ISRU Chain
 
