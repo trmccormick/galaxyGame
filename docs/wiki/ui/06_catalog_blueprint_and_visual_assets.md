@@ -211,3 +211,8 @@ The July 19 Asset Registry proposal described a global single source of truth fo
 - The Asset Registry is a narrow visual lookup/mapping concern for asset identity and visual-definition/render-template resolution; it is not a replacement database for game content, recipes, market values, resource availability, or simulation effects.
 
 Do not adopt the July proposal's RES_/ITEM_/UNIT_/STRUCT_ ID formats, global registry JSON record, or embedded simulation/manufacturing/location fields as current schemas. Preserve the distinction between blueprint_id and asset_id; any mapping between them requires its own explicit contract. The July proposal is retained only as historical design material.
+
+
+## Historical Icon Bible proposal — not yet canonical — 2026-12-11
+
+The July 19 Icon Bible task contains a broad proposed visual system: semantic color/shape families, a fixed lighting direction, material library, Mk1–Mk5 visual progression, manufacturing-origin finishes, animation and damage treatments, complexity levels, and a standardized prompt template. These rules have not been confirmed as the current Visual Bible. Do not enforce them as universal requirements or use the companion July Asset Registry schema. The RH-400 comprehensive visual reference and completed object blueprints remain the current starting points; the RH-400 prototype sample leads Catalog/Blueprint view design. A future Visual Bible should be reviewed against current blueprint categories, the user's current asset hierarchy, and actual prototype needs before any standards are locked.
