@@ -71,8 +71,8 @@ Generate each applicable representation as its own image. Do not create a comple
 |---|---|---|
 | **Five-view catalog sheet** | The five-view layout above; white background; same object in all five panels | **Core asset — generate for every blueprint-driven object** |
 | **Engineering blueprint** | Technical line drawing, white background, crisp monochrome linework; orthographic views appropriate to the object | **Core asset — generate for every blueprint-driven object**; show only views supported by the design |
-| **Catalog / inventory icon** | One isolated, compact representation; 64×64 target; transparent background; no frame, border, badge, or UI treatment | **Core asset — generate for every blueprint-driven object** |
-| **Game sprite** | One isolated game-scale representation on transparent background, composed for its intended world view | **Core asset — generate for every blueprint-driven object**; the appropriate form may be a Surface, Settlement, or Space representation |
+| **Catalog / inventory icon** | One isolated, compact representation; 64×64 target; plain white background; no frame, border, badge, or UI treatment | **Core asset — generate for every blueprint-driven object** |
+| **Game sprite** | One isolated game-scale representation on a plain white background, composed for its intended world view | **Core asset — generate for every blueprint-driven object**; the appropriate form may be a Surface, Settlement, or Space representation |
 | **Exploded view** | One standalone isometric exploded illustration; major assemblies separated clearly while preserving their actual relationships; white background | Optional; when the blueprint defines meaningful assemblies and the view adds value |
 | **Animation / operating-state images** | Separate individual images for idle, moving, and working states, if eventually required; preserve camera, scale, silhouette, and object identity within a state family | **Future work**; do not generate by default until the relevant Surface, Settlement, or Space view requirements and state usage are defined |
 | **Damage / condition images** | Separate damaged and destroyed representations based on defined or owner-approved damage states | **Future work**; do not invent damage mechanics or generate by default |
@@ -89,15 +89,11 @@ These are separate deliverables:
 
 ## Background, text, and presentation rules
 
-Background is determined by the deliverable type, not by the image model's stylistic preference:
+**Default background for every asset is plain white.** This applies to catalog sheets, engineering blueprints, inventory icons, game sprites, exploded views, and other standalone asset images. Do not use transparent backgrounds by default. We can revisit background treatment—including transparency—after the catalog UI is further along and its actual display requirements are clearer.
 
-- Catalog sheet: plain white.
-- Engineering blueprint: plain white.
-- Exploded view: plain white.
-- Inventory icon and game sprites: transparent background; no frame or UI container.
-- Environmental encyclopedia/context image: use a scene only when that image's purpose explicitly requires it.
+No image frames, borders, badges, panels, or UI containers. Present the object directly on the white background. Environmental scenes are not a default; use one only when the owner explicitly requests a context render.
 
-Never allow a generation to switch a catalog, blueprint, or exploded-view background to black, charcoal, colored, or scenic. The default for every image type is image-only: no text, filenames, labels, logos, corporate branding, titles, specification panels, feature captions, watermarks, decorative borders, or UI framing. This includes view labels on catalog sheets. Keep all names, labels, and technical data outside the pixels so they can be sourced from JSON and displayed by the UI. Add text or branding only if the owner explicitly requests it.
+Never switch an asset background to black, charcoal, colored, transparent, or scenic unless the owner explicitly approves that treatment for the particular asset. The default for every image type is image-only: no text, filenames, labels, logos, corporate branding, titles, specification panels, feature captions, watermarks, decorative borders, or UI framing. This includes view labels on catalog sheets. Keep all names, labels, and technical data outside the pixels so they can be sourced from JSON and displayed by the UI. Add text or branding only if the owner explicitly requests it.
 
 ## Core asset package and optional extensions
 
@@ -105,8 +101,8 @@ Every blueprint-driven object receives the same four core deliverables:
 
 1. **Five-view catalog sheet** — the approved white-background layout: two large perspective views above three supporting views.
 2. **Engineering blueprint** — a standalone, text-free technical line drawing with useful orthographic views.
-3. **Catalog / inventory icon** — an isolated 64×64-target image on a transparent background, without UI framing.
-4. **Game sprite** — an isolated, transparent-background representation composed for the object's intended game view. The view context determines whether this is a Surface, Settlement, or Space representation; do not assume every object uses the same camera or scale.
+3. **Catalog / inventory icon** — an isolated 64×64-target image on a plain white background, without a frame or UI treatment.
+4. **Game sprite** — an isolated, plain-white-background representation composed for the object's intended game view. The view context determines whether this is a Surface, Settlement, or Space representation; do not assume every object uses the same camera or scale.
 
 These four assets are the default generation scope for a new blueprint. Each is a separate image file, except that the catalog sheet itself intentionally contains its five coordinated views.
 
@@ -189,7 +185,7 @@ The owner should be able to invoke this process with a short instruction and a b
 
 Use this short prompt with a supplied blueprint JSON:
 
-> **Use the GalaxyGame Visual Bible and the attached blueprint JSON. Read the Visual Bible and its referenced production standards, then generate the four core assets for this object: the five-view white-background catalog sheet (two large views above three smaller views), a standalone engineering blueprint, a transparent-background catalog/inventory icon, and a transparent-background game sprite suited to the object's intended Surface, Settlement, or Space view. Generate each as its own individually saveable image, with the five catalog views together only in the catalog sheet. Generate the catalog first and use its approved design as the visual reference for the other core assets. Do not generate animation frames or damage states; those are future work. Generate optional extras such as exploded views or close-ups only if I ask for them. Follow the blueprint and documented standards; do not invent engineering details or combine separate assets into a contact sheet.**
+> **Use the GalaxyGame Visual Bible and the attached blueprint JSON. Read the Visual Bible and its referenced production standards, then generate the four core assets for this object: the five-view white-background catalog sheet (two large views above three smaller views), a standalone engineering blueprint, a catalog/inventory icon on a plain white background, and a game sprite on a plain white background suited to the object's intended Surface, Settlement, or Space view. Generate each as its own individually saveable image, with the five catalog views together only in the catalog sheet. Generate the catalog first and use its approved design as the visual reference for the other core assets. Do not generate animation frames or damage states; those are future work. Generate optional extras such as exploded views or close-ups only if I ask for them. Follow the blueprint and documented standards; do not invent engineering details or combine separate assets into a contact sheet.**
 
 If the owner asks for a particular image only (for example, “exploded view”), generate only that image using the same source hierarchy and identity rules.
 
