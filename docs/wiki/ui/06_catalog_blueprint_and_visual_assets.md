@@ -199,3 +199,15 @@ The RH-400 prototype sample should lead and drive the design of GalaxyGame's Cat
 Object-specific visual generation still follows the authoritative data chain: complete object blueprint first, relevant operational-data defaults and StarSim-derived properties where applicable, then Visual Bible/visual-definition/prompt translation, then coordinated generated representations. The RH-400 comprehensive concept sheet remains the primary reference for the breadth of the visual package, not an engineering authority. Visual generation must not invent missing blueprint properties or substitute for completing blueprint/operational data.
 
 The June 17 reference contains proposed manufacturing-origin styles (Earth-manufactured, field-built/ISRU, hybrid), a detailed cycler component list and ratios, asset inventories/statuses, logo naming/statuses, terrain tile styles, storage paths, and example prompts. Later owner discussions did not confirm these specifics as current canonical rules. Keep them as historical proposals for future review; do not promote the cycler ratios, 1320 m scale, exact asset statuses, logo inventory, or prompt templates into established design without checking current blueprints and owner decisions. Corporate branding assets are also distinct from blueprint-driven object representations; their inventory and final visual standard remain open.
+
+
+## Asset Registry authority boundary — 2026-12-11
+
+The July 19 Asset Registry proposal described a global single source of truth for resources, manufactured items, units, structures, vehicles, technologies, organizations, recipes, location availability, and simulation effects. That proposal is superseded. The current design separates authorities:
+
+- Blueprint JSON is authoritative for object identity and engineering/gameplay definition.
+- Operational-data JSON supplies initial operating configuration/defaults where applicable.
+- Visual definitions/profiles and render templates translate those authoritative inputs into visual representations.
+- The Asset Registry is a narrow visual lookup/mapping concern for asset identity and visual-definition/render-template resolution; it is not a replacement database for game content, recipes, market values, resource availability, or simulation effects.
+
+Do not adopt the July proposal's RES_/ITEM_/UNIT_/STRUCT_ ID formats, global registry JSON record, or embedded simulation/manufacturing/location fields as current schemas. Preserve the distinction between blueprint_id and asset_id; any mapping between them requires its own explicit contract. The July proposal is retained only as historical design material.
