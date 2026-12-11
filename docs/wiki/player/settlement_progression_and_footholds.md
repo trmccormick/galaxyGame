@@ -223,3 +223,10 @@ Larger surface habitats (see [surface_habitat_options.md](../infrastructure/surf
 - Long-term ownership and governance model when multiple player corporations operate inside the same tube or dome complex.
 
 All items remain **DIRECTION** or **OPEN** until further design decisions and acceptance.
+
+
+### Spin-Gravity Core detailed parameters — open pending current blueprint and power-budget reconciliation (2026-12-11)
+
+The current planned concept remains the underground Spin-Gravity Core Mk I with two habitat pods on a dual-pod tether, variable gravity from 0.38 g to 1.0 g, and intended crew-conditioning/sleep-cycle use. The August 1 design task proposed additional exact RPM/ramp values, weekly exposure thresholds, quantified health/morale effects, mandatory settlement/specialist gates, excavation/anchor/bearing values, emergency-braking behavior, sustained power range, costs, build times, and Mk II/Mk III scaling. Those detailed values are not established by this page and must not be treated as approved mechanics or engineering specifications.
+
+The exposure schedule and medical effectiveness remain open scientific/design questions. The old task also conflicts internally between a 250 kW blueprint figure and a 180–220 kW sustained allocation, and its Phase 3 label is not a current development-sequence authority. Reconcile technical values against the current blueprint and operational-data records and the active power-budget work before adopting them. Do not change local JSON/blueprints or duplicate the power-budget work from this historical task.
