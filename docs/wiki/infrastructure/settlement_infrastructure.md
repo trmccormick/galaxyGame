@@ -38,17 +38,23 @@ A **Settlement** is the core administrative, economic, and population unit in Ga
 | Blueprint-driven expansion | Artificial structures are built from blueprints and added to a settlement as it grows. |
 | Natural features | A settlement can be hosted in a natural feature (lava tube, crater) or an artificial structure (worldhouse, station, depot). |
 
-### Shared structures, facilities, and operational fit — ESTABLISHED INTENT (owner, 2026-12-10)
+### Working design concepts — shared infrastructure and local supply under validation
 
-Settlements use a common library of physical structures and facilities across planetary surfaces, protected natural environments such as lava tubes, and orbital environments. The environment and enclosing structure differ; the underlying settlement infrastructure does not need a separate equipment ecosystem for each location.
+These are concepts being built out and tested through the Luna, LEO, and L1 deployments. They are not a finalized taxonomy or a claim that every existing schema and runtime path already supports them. The working expectation is that most of the infrastructure can be represented by capabilities GalaxyGame already has; concrete deployments will reveal what is missing.
 
-- A **structure** is a physical asset. A facility is a structure designed to provide a particular space or industrial function; it is not a module merely because it is installed inside a larger structure.
-- A structure may enclose or accommodate other structures. A station can itself be an enclosing structure and can contain facilities and other internal structures.
-- The same facility design may be deployed independently on a lunar surface, inside a lava tube, or within a larger orbital structure when its physical and environmental requirements are compatible.
-- A base facility can be reused and reconfigured for different work by changing its operational fit, rather than requiring a new physical blueprint for every production role.
-- Real-world proposed orbital designs (for example, a Stanford Torus) are useful planning references. They help describe the enclosing form, scale, and environment; they do not require a separate set of game equipment or a rigid one-to-one engineering simulation.
+The broad pattern is intended to apply across worlds and settlements:
 
-The Stanford Torus is a useful illustration: its rotating torus is the enclosing station structure. Residential, agricultural, medical, industrial, storage, and support facilities inside it are structures of the same general kind used in other settlements. The torus provides the environment and space in which those assets operate.
+- **Local production first:** Each world produces the bulk materials and components its resources, industry, and infrastructure allow it to produce.
+- **Import the gaps:** Components and capabilities that cannot be produced locally are imported. In the initial Sol buildout, Luna is expected to supply bulk materials and large structural components, while Earth supplies fine electronics, processors, sensors, precision instruments, and other specialized components.
+- **Shipyards assemble and repair:** A shipyard is a structure with storage, robots, and supporting assembly hardware. Robots use that hardware to assemble spacecraft from supplied components or repair existing craft. The shipyard does not manufacture the parts; that work belongs to local industry and the wider supply chain. Assembly and repair use the same basic hardware.
+- **Depots supply fuel:** A depot stores fuel and makes it available to visiting or based spacecraft. Fuel storage and supply are distinct from shipyard assembly and repair.
+- **Shared infrastructure where compatible:** Facilities and supporting equipment can be reused across surface settlements, lava tubes, and orbital environments where their physical, environmental, and interface requirements allow. The enclosing structure and local conditions may differ.
+
+A shipyard and depot may be separate structures or capabilities accommodated within a larger station; their physical arrangement is something the LEO and L1 buildouts will help validate. Likewise, an orbital settlement may consist of one station or group multiple structures; a single-station settlement remains a valid working model.
+
+A large orbital design such as a Stanford Torus is a useful planning reference for an enclosing structure and its environment. Its internal facilities and operational capabilities should be considered in the same common settlement context, rather than assumed to require an orbital-only equipment ecosystem.
+
+The physical blueprint, operational fit, and installed configuration remain distinct concepts: the blueprint describes the physical structure; operational data describes a recommended fit; and the actual installed contents depend on what has been supplied and assembled. Whether current templates, loaders, validators, and runtime paths support every proposed relationship remains to be checked.
 
 ### Natural vs. Artificial Structures
 
