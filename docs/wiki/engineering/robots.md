@@ -113,6 +113,14 @@ The following are known catalogue issues from the reviewed snapshot. They should
 | Operational-data references | Robot blueprints use more than one reference-path convention. | Confirm the lookup service's expected root and ensure every reference resolves to its matching operational-data file. |
 | Operational completeness | File presence does not prove required mobility, battery, storage, task, power, heat, or maintenance fields are valid or consumed. | Validate each blueprint/data pair against templates, lookup services, `Units::Robot`, and actual mission execution. |
 
+### CAR-300 physical-property source — verified code/design boundary (2026-12-11)
+
+Physical mass and dimensions belong to the **blueprint**. Operational data describes operating characteristics and the recommended fit; it should not carry a competing copy of the robot's physical dimensions or empty mass.
+
+The September 26, 2026 review task reported a local-data mismatch (blueprint: 4,500 kg and 3.5 × 1.8 × 4.2 m; operational data: 1,200 kg and 2.1 × 1.2 × 2.0 m). Those files are in the local, potentially gitignored JSON workspace and the reported values have not been rechecked against the current working copy. The current `HasMassCalculation#get_unit_mass` path reads the unit blueprint's `physical_properties` first; it does not read the separate operational-data file's physical-properties block for the robot's mass.
+
+Do not "fix" this by copying one set of physical values into both files. After the current local robot-data work is complete, inspect the CAR-300 pair: verify the blueprint's physical properties and remove any stale duplicate physical-properties block from operational data if it remains. Do not edit the local JSON while another agent is updating it. This is a post-update data check, not a reason to change the blueprint/operational-data boundary.
+
 ## 5. Runtime integration is a separate status
 
 A robot blueprint describes a design; it does not guarantee that the game can execute the design's intended role.
