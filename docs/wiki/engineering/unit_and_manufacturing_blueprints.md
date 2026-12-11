@@ -86,21 +86,23 @@ When either a blueprint-template or operational-data-template version changes, r
 
 The current project is early enough that the immediate migration burden is small, but the compatibility model should be established now so later hardware generations can introduce new metadata without breaking older equipment. Specific template proposals (including operational-data v1.5) remain proposals until reviewed against current records and code; do not treat a proposed template as an approved global conversion.
 
-### 1.2.2 Structures, facilities, and configurable recommended fit — ESTABLISHED INTENT (owner, 2026-12-10)
+### 1.2.2 Working design concepts — structures, operational fit, and shipyard support
 
-The shared settlement model uses structures and facilities across surface, subsurface, and orbital environments. A facility is a **structure**, not a module. It may be deployed as a standalone building or accommodated inside a larger enclosing structure or station. A structure may itself contain additional structures.
+These concepts are still being built out and have not yet been validated across the Luna, LEO, and L1 deployments. They describe the current design direction, not a finalized schema or proof that all required runtime relationships already work.
 
-Keep the data responsibilities separate:
+The working model distinguishes:
 
-- **Blueprint:** describes the physical structure or facility, its identity, physical properties, construction materials and requirements, capacity, and supported interfaces or compatible contents. It does not own the recommended installed fit.
-- **Operational data:** owns the `recommended_fit`. The fit may include additional structures/facilities as well as units, modules, and rigs.
-- **Installed configuration:** describes what is actually present for a particular instance. A recommended fit is a starting recommendation, not proof that the equipment has been built, delivered, or installed.
+- **Blueprint:** describes the physical structure or facility, its identity, physical properties, construction materials and requirements, capacity, and supported interfaces or compatible contents.
+- **Operational data:** holds a recommended operational fit. The concept under consideration is that this fit may describe structures/facilities as well as units, modules, and rigs.
+- **Installed configuration:** describes what is actually present at a particular instance. A recommended fit is not proof that equipment or components have been manufactured, delivered, or installed.
 
-This separation allows a reusable base facility blueprint to support different jobs. Its operational fit can be changed for general fabrication, propulsion assembly, structural-component production, repair, or another supported role without creating a new physical blueprint for every role. The chosen contents still have to respect the host structure's capacity, interfaces, environmental limits, and resource requirements.
+A reusable physical structure may support different work through its operational configuration, where its capacity, interfaces, environment, and resource requirements permit. Whether the current templates and runtime support all such configurations—including structures contained within structures or included in an operational fit—must be validated before proposing schema or code changes.
 
-The same facility catalogue can serve lunar surface settlements, facilities inside lava tubes, other planetary settlements, and orbital settlements where the design is compatible. A large orbital station such as a Stanford Torus is an enclosing structure that accommodates the same kinds of internal facilities used elsewhere; it does not require a separate orbital-only equipment taxonomy. Real-world station concepts are planning references for form and environment, not a mandate to reproduce every engineering detail.
+The shipyard concept is deliberately narrower than manufacturing. A shipyard is a structure with storage, robots, and supporting assembly hardware. It assembles spacecraft from supplied parts and components and repairs existing craft using the same basic hardware; it does not manufacture those parts. Local industrial facilities produce what local resources and capabilities allow, while components that cannot be produced locally are imported. In the initial Sol pattern, Luna supplies bulk materials and large components, and Earth supplies fine electronics and specialized precision components.
 
-This is owner-confirmed design intent, not a claim that current templates, loaders, validators, or runtime assembly code already support structures inside `recommended_fit`. Existing records that put recommended units or modules in blueprints are legacy examples and should not override this current separation. Any schema or runtime support needed to represent nested structures and structure entries in operational fits remains to be assessed before implementation.
+A depot has a separate role: it stores and supplies spacecraft fuel. A station may accommodate a shipyard, a depot, other facilities, or some combination, but the physical arrangement and scale should emerge from concrete deployments rather than a premature taxonomy.
+
+The same general infrastructure may be usable on planetary surfaces, inside lava tubes, and in orbital settlements where compatible. Real-world station concepts are planning references for form and environment, not a mandate to reproduce every engineering detail.
 
 ### 1.2.1 Operating environment, location, and resource work
 
