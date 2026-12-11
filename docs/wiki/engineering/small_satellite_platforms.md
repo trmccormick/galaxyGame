@@ -21,6 +21,14 @@ The Mk1 is intended to be a reusable small platform rather than a one-purpose di
 
 These are configuration options for a common platform where compatible, not an assumption that every fit has identical hardware. Evaluate existing chassis, mounting interfaces, power, computer, communications, mining, and supporting equipment before proposing new assets.
 
+## Fit-driven GCC mining — ESTABLISHED INTENT (2026-09-14)
+
+GCC mining output is determined by the satellite's **installed, compatible computing capacity**, not by a fixed production rate granted by the platform chassis. Installed computer units provide the mining capability through their actual mining performance (such as hash rate and efficiency). Installed modules and rigs may modify output through their supported processing, thermal, or direct-mining effects.
+
+The satellite is the host platform: it provides the mounting/interfaces, power, thermal environment, and operational context. It does not receive a free mining capability merely because its craft type or name says "mining satellite." A base mining-rate field may serve as reference or configuration data, but it must not replace the installed-fit calculation as the sole source of production. Exact Mk1 throughput, component values, and the final calculation are not established here and must be grounded in the selected equipment data.
+
+A mining cycle must also use one authoritative execution trigger, account for its energy use once, and credit the intended owner/account once. Tick processing, scheduled jobs, and mission/Rake calls must not independently perform the same cycle. The backend-readiness workstream owns verification and correction of that execution path; this page establishes the fit-driven design rule, not a claim that the runtime is already correct.
+
 ## Data and implementation boundary
 
 - The platform blueprint defines the host and its interfaces; operational data and installed components define its configuration.
