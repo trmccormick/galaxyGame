@@ -100,7 +100,7 @@ Never switch an asset background to black, charcoal, colored, transparent, or sc
 Every blueprint-driven object receives the same four core deliverables:
 
 1. **Five-view catalog sheet** — the approved white-background layout: two large perspective views above three supporting views.
-2. **Engineering blueprint** — a standalone, text-free technical line drawing with useful orthographic views.
+2. **Engineering blueprint** — a standalone technical line drawing with useful orthographic views; omit presentation text while preserving approved physical identifiers/logos where they are part of the depicted design.
 3. **Catalog / inventory icon** — an isolated 64×64-target image on a plain white background, without a frame or UI treatment.
 4. **Game sprite** — an isolated, plain-white-background representation composed for the object's intended game view. The view context determines whether this is a Surface, Settlement, or Space representation; do not assume every object uses the same camera or scale.
 
@@ -111,6 +111,28 @@ Additional images are extensions, not part of the default generation batch. Gene
 **Animation frames and damage states are deferred future work.** Their use has not yet been defined well enough to make them standard outputs. They may ultimately belong to Surface, Settlement, or Space presentations, depending on how those views represent deployed objects and operational condition. Do not generate idle/moving/working frames or damaged/destroyed variants by default, and do not infer game mechanics from the RH-400 concept sheet.
 
 The RH-400 reference demonstrates a comprehensive possible package, not the minimum required package for every object.
+
+## Component and feature-level visual fidelity
+
+A feature image, component close-up, or assembly detail must depict the actual component belonging to the approved parent object. It is not a new design exercise and must not become a merely similar substitute.
+
+Use this evidence hierarchy for component details:
+
+1. **Blueprint JSON** defines the component's engineering identity, quantities, interfaces, geometry, materials, and relationships to other assemblies wherever those facts are specified.
+2. **Approved five-view catalog image** anchors the visible appearance and placement of the component on the complete object.
+3. **Approved component/feature references** provide additional detail for areas that the catalog views do not resolve. Once approved, these become the visual reference for later views of that component.
+4. **Operational data** may inform a requested operating configuration, but must not change the underlying component design.
+
+For every component or feature image:
+
+- Preserve the component's actual shape, proportions, quantity, arrangement, link/wheel/fastener patterns, mounting points, joints, interfaces, materials, colors, finishes, wear, and approved physical markings where visible or defined.
+- A close-up should be a magnified or alternate-angle representation of the component shown on the approved parent object—not an independently redesigned interpretation.
+- Do not add, remove, duplicate, simplify, or substitute mechanical elements to make the close-up more visually appealing.
+- Do not infer hidden construction from an attractive guess. If the blueprint and approved references do not establish a hidden detail, omit it, keep it visually indeterminate, or ask for another reference when the detail is necessary.
+- Preserve approved object and corporate identity markings when they belong on the component. Use the correct approved logo version for the object's design/manufacturing era; do not invent or modernize branding.
+- If a component cannot be matched confidently to the parent object, treat the output as unapproved and request clarification or a better reference rather than accepting a similar-looking part.
+
+**Parent-child fidelity rule:** the complete object establishes the identity of its components; component detail images must remain faithful to that parent design. A component close-up that contradicts the catalog or blueprint fails review.
 
 ## Asset folder and filename convention
 
@@ -148,7 +170,7 @@ Apply the same pattern to every object: `catalog/<object_id>/inventory_icon_64.p
 
 ### Filename is delivery metadata, never image content
 
-A filename identifies the saved asset in the project; it is not part of the artwork. **Never render a filename, file extension, object-ID filename, or download label into the pixels.** This applies even when the generation prompt includes the intended filename. The image should contain only the visual content and the limited view labels explicitly allowed for that deliverable.
+A filename identifies the saved asset in the project; it is not part of the artwork. **Never render a filename, file extension, object-ID filename, or download label into the pixels.** This applies even when the generation prompt includes the intended filename. The image should contain the object and its approved physical identity markings, but no filenames or presentation/UI labels unless explicitly requested.
 
 For every generated image, the assistant must maintain an explicit asset-to-filename mapping:
 
@@ -174,7 +196,7 @@ For a new blueprint-driven asset package:
 1. Read the supplied blueprint completely enough to identify the object, dimensions, materials, assemblies, and required recognition features. Check operational data only when relevant to the requested visible state.
 2. Resolve and read the applicable Visual Profile, Visual Definition, and render-type guidance. If an applicable source is missing, do not pretend it exists or substitute an unrelated profile.
 3. Generate the five-view catalog sheet first. This establishes the object-specific visual anchor.
-4. Use the approved catalog sheet (or an already-approved image supplied by the owner) as a visual reference for every subsequent image of that object. Preserve its geometry, proportions, component placement, materials, colors, markings, and construction character.
+4. Use the approved catalog sheet (or an already-approved image supplied by the owner) as a visual reference for every subsequent image of that object. Preserve its geometry, proportions, component placement, materials, colors, approved markings/logos, and construction character. For component close-ups, also apply the Component and feature-level visual fidelity rules; use a more detailed approved component reference when available.
 5. Generate the remaining applicable deliverables one at a time, each as a separate image. A catalog sheet may contain its five coordinated views; other deliverables must not be merged into a multi-asset sheet.
 6. Review each image against the blueprint and the approved catalog anchor before proceeding. Correct drift rather than accepting a different-looking version of the object.
 7. If a view cannot faithfully show a component because it is hidden or not defined, do not invent an alternative design to make the panel look interesting.
@@ -199,7 +221,8 @@ Before accepting an image, check:
 - Are the silhouette, proportions, components, materials, colors, and markings supported by the blueprint and applicable visual sources?
 - Is the correct background, camera/view type, lighting, and composition used for this deliverable?
 - Is the image a single standalone deliverable (except for the five views within the catalog sheet)?
-- Are all visible object markings and corporate logos supported by approved design data or exact approved logo assets, with no invented or substituted branding?
+- Do component and feature images faithfully depict the corresponding assemblies on the approved parent catalog object, with no altered geometry, quantities, wheel/link patterns, mounting details, materials, or finishes?
+- Are all visible object markings and corporate logos supported by approved design data or exact approved logo assets, using the correct approved identity version for the object's era, with no invented or substituted branding?
 - Has any unwanted filename, presentation label, title, UI framing, decorative content, or invented hardware been introduced?
 - Are all view panels internally consistent with one another?
 
