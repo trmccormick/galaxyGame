@@ -2,7 +2,7 @@
 title: Infrastructure — Master Table of Contents
 category: Infrastructure
 status: Active Index
-last_updated: 2026-12-07
+last_updated: 2026-12-11
 ---
 
 # Infrastructure
@@ -68,6 +68,14 @@ Settlement-level recovery, distribution, heat pumps, thermal storage, heat rejec
 
 → [`worldhouse_engineering.md`](./worldhouse_engineering.md)  
 Worldhouse forms, geological enclosure, in-situ construction, incremental occupancy, and the separate atmospheric establishment and conditioning program.
+
+## Regolith Construction and Printed Enclosures
+
+→ [`regolith_construction_and_printed_enclosures.md`](./regolith_construction_and_printed_enclosures.md)
+
+Early regolith-printed tank protection, the intended expansion to configurable printed enclosures, and the boundary between existing implementation and future construction capabilities.
+
+---
 
 ## Surface Habitats & Power
 
