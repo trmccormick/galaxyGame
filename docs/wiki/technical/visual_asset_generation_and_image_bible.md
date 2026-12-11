@@ -1,6 +1,6 @@
 ---
 status: active
-last_updated: 2026-12-11
+last_updated: 2026-12-12
 authority: owner-directed visual production workflow
 ---
 
@@ -138,7 +138,7 @@ The owner should be able to invoke this process with a short instruction and a b
 
 Use this short prompt with a supplied blueprint JSON:
 
-> **Use the GalaxyGame Visual Bible and the attached blueprint JSON to generate this object's complete applicable visual asset package. Read and apply the current GalaxyGame visual production standard and all applicable referenced visual rules; do not ask me to restate them. Produce a 64×64 inventory icon; the five-view white-background catalog sheet; the appropriate 48×48 game sprite (surface, settlement, or space as applicable); separate idle/moving/working states where applicable; separate damaged and destroyed states where applicable; a text-free engineering line drawing; a standalone exploded view; an encyclopedia detail render; individual construction/deployment stages where defined; and individual close-ups of key recognition features. Generate the catalog sheet first and use its approved design as the identity reference for every later image. Every deliverable other than the five-view catalog sheet must be its own separate, individually saveable image—never combine the asset package into a contact sheet. Preserve the blueprint's geometry, components, materials, proportions, and construction. Keep backgrounds, views, lighting, and text rules fixed by asset type. Do not invent missing engineering details, add logos, or change the object's design between images. Generate only the asset types that apply to this object.**
+> **Use the GalaxyGame Visual Bible and the attached blueprint JSON. Read the Visual Bible and its referenced production standards, then generate the complete applicable asset package for this object. Deliver each asset as its own individually saveable image; the catalog deliverable is the five-view white-background sheet (two large views above three smaller views). Generate the catalog first and use its approved design as the visual reference for the remaining assets. Follow the blueprint for the object's design and the documented rules for each asset type. Generate only applicable assets; do not invent engineering details or combine separate assets into a contact sheet.**
 
 If the owner asks for a particular image only (for example, “exploded view”), generate only that image using the same source hierarchy and identity rules.
 
@@ -156,6 +156,17 @@ Before accepting an image, check:
 - Are all view panels internally consistent with one another?
 
 A generated image is a visual asset candidate, not a replacement for the blueprint, a CAD model, or a fabrication-ready engineering drawing.
+
+## Prompt experiments and what they established
+
+The RH-400 and I-beam ChatGPT/Gemini comparisons are preserved experiments, not obsolete prompt drafts. The controlled runs tested prompt structure, profile composition, feature-priority handling, color anchoring, and safeguards. The validation report records which findings were treated as validated architecture or practice and which remained experimental. Frozen run prompts and test specifications must remain unchanged so their results remain interpretable.
+
+- [Asset Generation Pipeline Validation](../../reference/asset-generation/ASSET_GENERATION_PIPELINE_VALIDATION.md) — experiment summary and evidence classification.
+- [Profile Composition Assessment](../../reference/asset-generation/PROFILE_COMPOSITION_ASSESSMENT.md) — why hierarchical profile composition was introduced and what remained unimplemented.
+- [RH-400 Run 04 architecture experiment](../../reference/asset-generation/rh400_run04_architecture_experiment.md) — frozen controlled test.
+- [RH-400 Run 05 prompt](../../reference/asset-generation/rh400_run05_profile_composed_prompt.txt) and [Run 06 prompt](../../reference/asset-generation/rh400_run06_profile_composed_prompt.txt) — frozen follow-on comparisons.
+
+These experiments inform how the production prompt is assembled; they do not mean the owner must manually provide or approve a long generated prompt for each image package. The reusable owner prompt above is intentionally short and points back to this documentation. The development-time PromptCompiler/standalone execution question is a separate tooling task and must not be confused with this manual assistant workflow.
 
 ## Existing source documents and status
 
