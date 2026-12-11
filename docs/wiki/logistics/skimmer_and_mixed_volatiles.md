@@ -76,6 +76,14 @@ The codebase already contains several relevant pieces that should be inspected a
 - The skimmer extraction service always selects raw mode. The processed mode in `TerraSim::AtmosphericTransferService` is not selected by this service and is not evidence of the onboard CO₂-to-LOX process described in the operational design.
 - A runtime boiloff calculation was not located in this audit. Tank, cryogenic storage, and craft tick/transit paths still need dedicated tracing before treating boiloff as definitively absent.
 
+### Legacy proportional-extraction task disposition (2026-12-11)
+
+The September 19, 2026 proposal to add `CelestialBody#removeRawGas(target_mass_kg)` is superseded by the owner-confirmed raw-intake and mixed-volatiles direction above. Do not implement that method or place the generic transfer on `CelestialBody` solely because the old task proposed it.
+
+The required behavior remains: remove a capacity-limited batch from the source atmosphere in its current proportions, preserve each constituent's mass, and place the batch into the craft's mixed-volatiles cargo path. The generic transfer must remain independent of TerraSim. Its exact home is still OPEN; the candidates recorded above are not a decision. The old task's proposed reuse for regolith/TEU extraction is also not adopted by this atmospheric-skimmer contract; that operation needs its own source/material model.
+
+No implementation task should be created until the generic transfer's home, transaction boundary, capacity/loss semantics, and connection to the craft's actual inventory are resolved. This is later HLT Mk2/Mk3 work, not an HLT Prototype dependency.
+
 ### Missions V2 execution boundary — code review (2026-12-09)
 
 The current V2 task executor is not yet an end-to-end harvesting executor:
