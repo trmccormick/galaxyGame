@@ -58,8 +58,8 @@ The standard object catalog image is one white-background catalog sheet containi
 - All five panels depict the same exact design, proportions, components, materials, colors, and markings.
 - Use a clean white background throughout, consistent neutral studio lighting, and restrained contact shadows.
 - The object is fully visible in every panel; do not crop important components.
-- No black or colored background, environmental scene, UI frame, logo, branding, specifications, or decorative title.
-- The only permitted baked-in text is the simple lower-view identifiers (for example, TOP VIEW, FRONT VIEW, REAR VIEW) when those labels are requested for the sheet. Technical values and descriptive content belong in JSON/UI data.
+- No black or colored background, environmental scene, UI frame, logo, branding, specifications, captions, titles, filenames, or decorative text.
+- **No baked-in text at all by default, including TOP VIEW, FRONT VIEW, or REAR VIEW labels.** The panel arrangement should make the views understandable. Names, labels, and technical values belong in JSON/UI data.
 
 This five-view catalog sheet is one deliverable. It is not permission to combine the rest of the asset package into a single contact sheet.
 
@@ -97,9 +97,7 @@ Background is determined by the deliverable type, not by the image model's styli
 - Inventory icon and game sprites: transparent background; no frame or UI container.
 - Environmental encyclopedia/context image: use a scene only when that image's purpose explicitly requires it.
 
-Never allow a generation to switch a catalog, blueprint, or exploded-view background to black, charcoal, colored, or scenic. Do not add logos, corporate branding, titles, specification panels, feature captions, watermarks, decorative borders, or UI framing unless the owner explicitly requests them. Keep technical data outside the pixels so it can be sourced from JSON.
-
-The small view identifiers on the five-view catalog sheet are the sole default text exception. Blueprint and exploded-view images remain text-free.
+Never allow a generation to switch a catalog, blueprint, or exploded-view background to black, charcoal, colored, or scenic. The default for every image type is image-only: no text, filenames, labels, logos, corporate branding, titles, specification panels, feature captions, watermarks, decorative borders, or UI framing. This includes view labels on catalog sheets. Keep all names, labels, and technical data outside the pixels so they can be sourced from JSON and displayed by the UI. Add text or branding only if the owner explicitly requests it.
 
 ## Core asset package and optional extensions
 
@@ -205,7 +203,7 @@ Before accepting an image, check:
 - Are the silhouette, proportions, components, materials, colors, and markings supported by the blueprint and applicable visual sources?
 - Is the correct background, camera/view type, lighting, and composition used for this deliverable?
 - Is the image a single standalone deliverable (except for the five views within the catalog sheet)?
-- Has unwanted text, logos, UI framing, decorative content, or invented hardware been introduced?
+- Has any unwanted text, filename, label, logo, UI framing, decorative content, or invented hardware been introduced?
 - Are all view panels internally consistent with one another?
 
 A generated image is a visual asset candidate, not a replacement for the blueprint, a CAD model, or a fabrication-ready engineering drawing.
