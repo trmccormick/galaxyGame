@@ -131,6 +131,12 @@ Keep the distinctions clear:
 
 The same principle applies to modules and other recoverable equipment: fittings are not permanently bound to the host on which they first appeared. They can be removed, transferred, adapted, and reused when compatibility and condition permit.
 
+#### Example: craft-mounted solar equipment and field installation
+
+The HLT prototype's four-panel solar arrangement illustrates the distinction between rigging activity and asset classification. A passive support frame with four mounting points is a **component**: it has no active behavior or operational data and is not itself a unit, module, or rig. The four solar panels are separate power-generating equipment. CAR robots mount the frame to the craft, attach the panels, wire them in series or parallel as required, and connect their output to the craft through a **unit port**. The unit port is an electrical interface, not a rig port.
+
+The robots are performing the rigging and installation work; that does not turn the frame into a rig. The panels and compatible supporting components can later be recovered and reused, or similar arrangements can be made from recycled or locally harvested materials where suitable. After landing, the panels can also provide supplemental power to a CAR-mounted system while permanent settlement power infrastructure is being established. This example is intended to prevent the broader rigging concept from being reduced to a formal item installed through a rig port.
+
 **Status:** This records established design intent. It does not claim that every salvage, disassembly, field-modification, field-fabrication, rig-quality, or transfer mechanic is implemented in the current runtime. Those behaviors require separate implementation and validation.
 
 ---
