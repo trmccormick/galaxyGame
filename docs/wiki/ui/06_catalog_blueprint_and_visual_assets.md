@@ -3,7 +3,7 @@
 
 # Catalog, Blueprint & Visual Asset Architecture
 
-This page records the Player-facing Catalog and Blueprint experience and the intended blueprint-driven visual asset system. It complements the three primary Player views (Planetary, Surface, Settlement) and the separate Space context; it does not add another world-view level.
+This page records the Player-facing Catalog and Blueprint experience and the intended blueprint-driven visual asset system. It complements the three primary Player views (Planetary, Surface, Settlement) and the separate Space context; it does not add another world-view level. The repeatable image-generation workflow, current owner-confirmed presentation rules, and short reusable owner prompt are maintained in the [GalaxyGame Visual Bible & Image Production](../technical/visual_asset_generation_and_image_bible.md) page.
 
 ## Purpose and relationship
 
