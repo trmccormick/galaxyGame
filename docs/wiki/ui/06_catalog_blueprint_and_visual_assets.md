@@ -30,22 +30,21 @@ The RH-400 complete concept sheet below is the primary visual reference for the 
 
 The RH-400 sheet is not merely a catalog render or an isolated illustration. It expresses the major categories of visual representation sought for GalaxyGame objects. It should be used as the principal example when developing and evaluating the Visual Bible, visual definitions, generation prompts, and asset-generation workflow.
 
-## Catalog-page presentation concept: RH-400 dual view
+## Catalog sheet presentation standard — five coordinated views
 
-**EARLY UI CONCEPT — 2026-11-21**
+**OWNER-CONFIRMED PRESENTATION RULE — 2026-12-11**
 
-The RH-400 dual-view image below records an early idea for how an individual object could be presented on its Catalog page.
+The current catalog image target is one clean, white-background sheet containing five views of the same object:
 
-![RH-400 catalog dual-view presentation concept](../images/rh400_catalog_dual_view_concept.png)
+- **Upper row:** two large complementary three-quarter product views, normally front and rear.
+- **Lower row:** three smaller supporting orthographic views, normally top, front, and rear.
+- Every panel must depict the same design, proportions, components, materials, colors, and markings.
+- Use consistent neutral studio lighting and restrained contact shadows across all five views.
+- Keep the entire object visible in each panel.
+- Do not add a black/colored background, environmental scene, UI frame, logos, branding, specifications, feature panels, or decorative title.
+- The lower panels may carry only their simple view identifiers (TOP VIEW, FRONT VIEW, REAR VIEW). Technical values and descriptive content belong in JSON/UI data, not baked into the image.
 
-*Concept: a clean, product-style presentation of the same RH-400 from complementary front three-quarter and rear three-quarter angles. The paired views make the vehicle's overall form and equipment easier to examine, including features that are hidden from one angle. The plain background keeps attention on the object.*
-
-This is a Catalog presentation concept, not the complete visual asset package described above. It illustrates one possible way to present an object's primary catalog imagery; it does not establish a finalized page layout, mandatory number of views, or fixed rendering standard. The final Catalog experience may provide additional views and links into the object's Blueprint, technical illustrations, component breakdown, and other coordinated representations.
-
-The dual-view concept and the comprehensive RH-400 asset sheet serve different purposes:
-
-- **Dual-view Catalog concept:** how a single object might be visually introduced and examined in the Catalog.
-- **Comprehensive visual asset reference:** the wider set of coordinated representations that may be generated and reused across Catalog, Blueprint, inventory, Surface, Settlement, and other game interfaces.
+This is one catalog-image deliverable, not the complete RH-400 asset package. The RH-400 comprehensive sheet remains the reference for the breadth of asset types; the five-view layout above is the current owner-confirmed catalog presentation. The detailed repeatable production workflow is maintained in the [GalaxyGame Visual Bible & Image Production](../technical/visual_asset_generation_and_image_bible.md) page.
 
 ## Blueprint-driven visual generation
 
@@ -120,7 +119,7 @@ The UI should present the authoritative instance state rather than maintain a se
 
 - Catalog taxonomy, search/filtering, variants, comparison, and access/discovery rules.
 - Exact relationship and navigation between Catalog entries, Blueprint definitions, components, and deployed instances.
-- Visual Bible structure and the current status of the historical Engineering / Art / Manufacturing Bible proposal.
+- Consolidation and owner approval of the owner-developed Image Bible / Visual Bible working material and historical visual-language proposals; the current production entry point and source-status distinctions are recorded in the [Visual Bible & Image Production](../technical/visual_asset_generation_and_image_bible.md) page.
 - Visual-definition schema, prompt assembly, generation orchestration, asset naming/storage, and association with object identities.
 - Which representations are required or useful for each object class and how generated assets are validated.
 - Sprite scale, animation states, damage-state mapping, and reuse between Surface and Settlement.
