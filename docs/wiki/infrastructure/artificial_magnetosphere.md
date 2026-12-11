@@ -179,6 +179,16 @@ Session discussion has left open the possibility that both Mars and Venus may ev
 
 ---
 
+## Operating Modes and Degraded-Power Behavior (OPEN)
+
+An earlier proposal suggested a reactor `low_power_sustain` mode that would reduce fuel consumption and electrical output while preserving enough power for the superconducting-magnet cryocoolers during a fuel-supply disruption. This is retained as an **unresolved operating concept**, not an approved reactor requirement.
+
+The current magnetosphere direction does not yet define a specific reactor design, fuel cycle, normal or minimum power load, cryocooler demand, or redundancy strategy. The related August 2026 schema task proposed generic per-mode rate multipliers, but the current code has no shared operational-data mode parser or generic multiplier consumer, and mode representations differ among existing models. The proposed schema change therefore must not be assumed to be the correct solution.
+
+Before specifying degraded operation, establish the reactor and magnet system's actual operating loads, safe minimum generation, thermal/cooling requirements, fuel interruption behavior, and redundancy. Then choose a representation appropriate to that equipment; a generic multiplier mechanism is only one possible approach.
+
+---
+
 ## Explicitly OPEN (Do Not Invent)
 
 - Target magnetic field strength (Tesla). NASA workshop language used a 1–2 T class dipole; the game never locked a number.  
