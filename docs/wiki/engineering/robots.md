@@ -25,7 +25,7 @@ The workspace inventory reviewed for this page contains 13 robot blueprint files
 |---|---|---|---|
 | **CAR-300 Lunar Deployment Robot Mk I** | `car_300_lunar_deployment_robot_mk1` | Heavy-duty modular surface deployment, assembly, maintenance, payload handling, and precision manipulation for lunar base infrastructure. | Present / present |
 
-The CAR-300 blueprint describes a large, high-payload lunar deployment robot (4,500 kg empty mass; 500 kg stated payload; 40 kW stated operating draw in its embedded operational reference). Its filename is `car_300_deployment_robot_mk1_bp.json`, but its internal ID is `car_300_lunar_deployment_robot_mk1`. Mission manifests and task files also use the alternate ID/name form `car_300_deployment_robot_mk1` / “CAR-300 Deployment Robot Mk1”. This is a significant identifier reconciliation item; do not silently treat these strings as interchangeable.
+The CAR-300 blueprint describes a large, high-payload lunar deployment robot (4,500 kg empty mass; 500 kg stated payload). A prior schema snapshot recorded a 40 kW operating draw in an embedded operational reference; current design places operating characteristics in the separate operational-data record, so verify that value there before treating it as the runtime input. The filename is `car_300_deployment_robot_mk1_bp.json`, but its internal ID is `car_300_lunar_deployment_robot_mk1`. Mission manifests and task files also use the alternate ID/name form `car_300_deployment_robot_mk1` / “CAR-300 Deployment Robot Mk1”. This is a significant identifier reconciliation item; do not silently treat these strings as interchangeable.
 
 ### Survey and exploration
 
@@ -120,6 +120,10 @@ Physical mass and dimensions belong to the **blueprint**. Operational data descr
 The September 26, 2026 review task reported a local-data mismatch (blueprint: 4,500 kg and 3.5 × 1.8 × 4.2 m; operational data: 1,200 kg and 2.1 × 1.2 × 2.0 m). Those files are in the local, potentially gitignored JSON workspace and the reported values have not been rechecked against the current working copy. The current `HasMassCalculation#get_unit_mass` path reads the unit blueprint's `physical_properties` first; it does not read the separate operational-data file's physical-properties block for the robot's mass.
 
 Do not "fix" this by copying one set of physical values into both files. After the current local robot-data work is complete, inspect the CAR-300 pair: verify the blueprint's physical properties and remove any stale duplicate physical-properties block from operational data if it remains. Do not edit the local JSON while another agent is updating it. This is a post-update data check, not a reason to change the blueprint/operational-data boundary.
+
+### Operational properties belong in the operational-data file
+
+The blueprint's `operational_data_reference` is a file reference, not the place to backfill a parallel `operational_properties` object. Runtime power code reads `operational_data`; the separate robot operational-data record is the source for applicable operating characteristics. Required fields are capability-dependent, not a blanket identical set for all 14 robots. The September 26 proposal to populate every robot's embedded `operational_data_reference.operational_properties` is superseded by this boundary.
 
 ## 5. Runtime integration is a separate status
 
