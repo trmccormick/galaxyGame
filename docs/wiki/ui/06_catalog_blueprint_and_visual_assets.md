@@ -136,3 +136,14 @@ A source review confirms that the development-time pipeline exists in `tools/ass
 This is evidence of implemented source and documented API usage, **not evidence that the specs execute or that a real prompt has been generated from current production data**. The tooling directory itself contains no Gemfile or dedicated prompt-generation launcher. The separate `tools/diag_rh400*.rb` scripts are diagnostic scripts for the AssetRegistry/CatalogService path; they are not demonstrated PromptCompiler entry points. No test or prompt-generation command was run as part of this documentation review.
 
 Keep the end-to-end validation open: establish the actual host-side Ruby/RSpec dependency path, run the three targeted specs, and demonstrate prompt generation using the current canonical RH-400 blueprint, operational-data, visual-definition, and render-template inputs. Reconfirm those file paths and identifiers at execution time; do not assume the September task's historical paths still identify the current inputs. This is future asset-pipeline validation, not a blocker for the current StarSim/JSON/HLT deployment sequence.
+
+
+## Asset Registry and visual-generation boundary — source review 2026-12-11
+
+The earlier B1 architecture defines Asset Registry/orchestration as development-time infrastructure outside Rails runtime, with no repository search by asset_id and no runtime Rails dependency on docs/. The completed C1 implementation is present in the repository, but the current source layout exposes a boundary discrepancy that remains unverified:
+
+- `galaxy_game/app/services/asset_registry.rb` is located under the Rails application services tree. Its default Visual Definition and Render Template paths are built from `Rails.root.join('docs', ...)`, and `resolve` attempts `discover_from_filesystem` after checking the registry cache.
+- `galaxy_game/app/services/catalog_service.rb#catalog_data` creates an `AssetRegistry` by default and calls `resolve(asset_id)`. The C2 catalog-data path therefore invokes this service from the application service layer.
+- `galaxy_game/spec/services/asset_registry_spec.rb` exists, but the specs were not executed during this review. The source review does not establish which production routes invoke catalog_data or whether this code is operationally constrained to development.
+
+This is a **static source/documentation contract discrepancy**, not yet a confirmed runtime failure. Do not silently treat the original B1 development-time boundary as satisfied, and do not redesign or repair it during documentation review. Before further Catalog/Surface asset integration is prioritized, perform a focused verification of the actual call path and environment boundary against B1, then record any required architectural correction as a separate owner-approved task.
