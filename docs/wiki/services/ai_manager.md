@@ -182,6 +182,18 @@ There are additional path and data mismatches in this harness: the task-based in
 - The Luna integration spec verifies database-derived Luna capabilities, that an older Luna profile produces three expected phase keys, and a material-processing service call. It does not prove that the checked-in `missions_v2` profile and task examples are loaded and executed through the V2 directory structure.
 - The dedicated V2 engine spec primarily exercises resource-import helper behavior and selected effect behavior. A passing unit spec should not be interpreted as end-to-end validation of mission-plan loading, task discovery, task composition, or AI learning.
 
+#### EngineV2 and bus-routing readiness — reconciliation required (2026-12-10)
+
+A further source review identified a discrepancy between the historical Hub Bus Routing completion record and the current tracked `TaskExecutionEngineV2` implementation. Treat the following as **current source observations requiring reconciliation**, not as a reproduced runtime failure or a settled architecture decision:
+
+- `Lookup::LegacyPortAdapter` is a compatibility projection for legacy port schemas. Its completion does not establish that the replacement bus/topology behavior was completed.
+- The July 1–2, 2026 Hub Bus Routing task records an engine action, a gas-separator task migration, six targeted specs, 19 examples with 0 failures, and a 13/13 Luna Rake result. The historical task and its test results describe that earlier revision; they do not prove the current branch still behaves the same way.
+- In the current source, `register_to_bus_from_effect` writes registration metadata to the hub's `operational_data['bus_routing_table']`, records direction as `in`, and does not appear to invoke `register_bus_routing_rules`. Some skipped-port or missing-settlement paths also appear capable of returning success. These observations do not establish whether the registration table is consumed by a live routing path or whether actual power, gas, or data flow occurs.
+- Do not treat bus registration metadata as proof of functioning topology. Before relying on blueprint port names, directions, or hub connections, trace the table's consumers, compare the historical implementation and tests with current source, and verify a real persisted flow.
+- The current reconciliation is tracked in the agent-tasks draft `projects/galaxyGame/tasks/drafts/missions-v2-profile-loading/2026-12-10-HIGH-ARCHITECTURE-TASK-EXECUTION-ENGINE-V2-READINESS-AUDIT.md` and `projects/galaxyGame/NEEDS_REVIEW.md`. The audit is read-only and must stop with evidence and a proposed small task split. Do not reimplement `LegacyPortAdapter`, assume a regression, or modify the owner's in-progress local blueprints/operational data as part of this review.
+
+This note qualifies the implementation status only. It does not change the owner-confirmed mission/task design or define a new port or bus schema.
+
 **Other documentation found**
 
 The codebase contains more than Rake examples, but the sources have different authority and maturity:
