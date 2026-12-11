@@ -35,6 +35,18 @@ Generated systems will not match Sol. Different moons, no moons, dry rock, ice, 
 
 ---
 
+## Orbital enclosing structures and shared settlement facilities — ESTABLISHED INTENT (owner, 2026-12-10)
+
+Real-world proposed orbital structures are useful references for planning station form, scale, rotation, and environmental enclosure. Their purpose in GalaxyGame is to provide recognizable, science-grounded starting designs that fit the game's common settlement and infrastructure model—not to create a separate orbital equipment ecosystem or a detailed engineering simulator.
+
+A station is a structure. An orbital settlement may consist of one station alone or group multiple structures; a multi-station arrangement is not a requirement. A large enclosing design such as a Stanford Torus is the station shell and habitable environment. Its internal residential, agricultural, medical, industrial, storage, and support facilities are structures, using the same general facility catalogue available to surface and lava-tube settlements.
+
+The physical blueprint describes the enclosing structure and what it can accommodate. Operational data holds the recommended fit, which can include structures/facilities as well as units, modules, and rigs. Reusable base facilities can therefore be reconfigured for different roles through their operational fit rather than requiring a new physical blueprint for every use. Compatibility with the host's capacity, interfaces, environment, and resource supply still matters.
+
+This is planning direction, not a finalized schema or claim of runtime support. The number of orbital designs and facilities currently developed is small; extend the catalogue incrementally as concrete examples are designed. Do not infer a complete facility taxonomy or add speculative requirements merely to make the model appear finished.
+
+---
+
 ## Atlas Moon Mover — DESIGN OPEN (OWNER CLARIFICATION 2026-12-04)
 
 The Asteroid Relocation Tug and Atlas have distinct mission roles. Conventional tugs move suitable smaller asteroids within a size/mass limit that remains to be established; they cannot move Phobos or Deimos. Atlas is the much larger Moon Mover intended to move bodies beyond tug capability, with Phobos and Deimos as intended applications. Atlas remains in design. Previous concepts involving Atlas establishing propulsion engines integrated directly into a target moon remain possible engineering approaches, not an approved or finalized architecture.
