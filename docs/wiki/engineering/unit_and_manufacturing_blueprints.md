@@ -86,6 +86,22 @@ When either a blueprint-template or operational-data-template version changes, r
 
 The current project is early enough that the immediate migration burden is small, but the compatibility model should be established now so later hardware generations can introduce new metadata without breaking older equipment. Specific template proposals (including operational-data v1.5) remain proposals until reviewed against current records and code; do not treat a proposed template as an approved global conversion.
 
+### 1.2.2 Structures, facilities, and configurable recommended fit — ESTABLISHED INTENT (owner, 2026-12-10)
+
+The shared settlement model uses structures and facilities across surface, subsurface, and orbital environments. A facility is a **structure**, not a module. It may be deployed as a standalone building or accommodated inside a larger enclosing structure or station. A structure may itself contain additional structures.
+
+Keep the data responsibilities separate:
+
+- **Blueprint:** describes the physical structure or facility, its identity, physical properties, construction materials and requirements, capacity, and supported interfaces or compatible contents. It does not own the recommended installed fit.
+- **Operational data:** owns the `recommended_fit`. The fit may include additional structures/facilities as well as units, modules, and rigs.
+- **Installed configuration:** describes what is actually present for a particular instance. A recommended fit is a starting recommendation, not proof that the equipment has been built, delivered, or installed.
+
+This separation allows a reusable base facility blueprint to support different jobs. Its operational fit can be changed for general fabrication, propulsion assembly, structural-component production, repair, or another supported role without creating a new physical blueprint for every role. The chosen contents still have to respect the host structure's capacity, interfaces, environmental limits, and resource requirements.
+
+The same facility catalogue can serve lunar surface settlements, facilities inside lava tubes, other planetary settlements, and orbital settlements where the design is compatible. A large orbital station such as a Stanford Torus is an enclosing structure that accommodates the same kinds of internal facilities used elsewhere; it does not require a separate orbital-only equipment taxonomy. Real-world station concepts are planning references for form and environment, not a mandate to reproduce every engineering detail.
+
+This is owner-confirmed design intent, not a claim that current templates, loaders, validators, or runtime assembly code already support structures inside `recommended_fit`. Existing records that put recommended units or modules in blueprints are legacy examples and should not override this current separation. Any schema or runtime support needed to represent nested structures and structure entries in operational fits remains to be assessed before implementation.
+
 ### 1.2.1 Operating environment, location, and resource work
 
 Hardware performs work at the location where it is operating, subject to its capabilities, operating environment, and available infrastructure or connections. The environment changes the context of an operation; it should not create separate, name-specific resource systems.
