@@ -37,6 +37,16 @@ The Venus mission returns the actual recoverable atmospheric mixture to Luna, af
 - **Luna processing:** Delivered CO₂ combines with H₂ derived from PSR water through the Sabatier reaction to produce CH₄ and water. Methane is produced at Luna, not onboard the Venus harvester. Track the water coproduct and recycling.
 - **Turnaround:** The craft returns to Luna for offload, inspection, maintenance, repair, refueling, and turnaround as its actual configuration requires. Model mission methane and oxidizer needs separately from delivered atmospheric cargo.
 
+#### Onboard CO₂ processing — current boundary (2026-12-11)
+
+Onboard CO₂ processing is limited to the amount required for the craft's own mission fuel and operational reserves. Do not apply the September 19, 2026 task's fixed 50% cracking fraction or its market-price threshold for CO routing; neither is owner-approved. The CO coproduct may be vented, retained with the mixed-volatile cargo, or stored in optional dedicated capacity, but the choice and timing remain OPEN.
+
+The theoretical mass balance for `CO₂ → CO + ½ O₂` is **16/44 kg O₂ and 28/44 kg CO per kg of CO₂ converted**, before process efficiency or losses. The old task's 32/44 O₂ and 12/44 CO split is incorrect. Producing gaseous O₂ and storing it as LOX are also separate operations: liquefaction, cryogenic storage, and their power/thermal requirements must be accounted for rather than writing gaseous O₂ directly into a LOX tank.
+
+Venting destination depends on where the craft is when processing occurs. Do not assume CO vented during interplanetary transit can be returned to Venus's atmosphere. The exact processing trigger, conversion efficiency, energy use, product phase, tank interfaces, and venting location remain OPEN.
+
+`Mission::TransitEngine` is a stateless transfer planner/arrival-gate helper, not a per-tick transit processor. The old task's proposed `TransitEngine.process_in_flight_chemistry` hook is not adopted. Any later processing must be attached to an explicit mission/craft execution event with persisted timing and mass accounting. The codebase does not yet establish that execution path.
+
 ### 2. HLT Mk3 — Titan atmospheric harvesting
 
 HLT Mk3 is the later Titan-specific harvesting program. It has two distinct logistics stages: early deliveries support Luna before Mars orbital depots and the core cycler loop are operational; the mature Saturn/Titan operation uses local harvesting infrastructure and persistent remote harvesters, with cyclers delivering harvested gases to Mars orbital depots. Titan hydrocarbons and N₂ remain important resource interests, alongside other recoverable constituents.
