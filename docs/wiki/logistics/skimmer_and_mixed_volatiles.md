@@ -131,6 +131,13 @@ The two inspected lunar production paths also disagree about what a mixed-volati
 
 This reinforces the intended direction already recorded above: the skimmer, TEU, and PVE should converge on one mass-primary mixed-volatiles Item representation, with composition metadata consistent with its total amount. The current TEU paths are evidence of implementation divergence, not alternative approved representations.
 
+### Legacy composition-aware separator task disposition (2026-12-11)
+
+The September 19, 2026 proposal to modify `Manufacturing::MaterialProcessingService#complete_job` is not a valid implementation target for the Gas Separator. Its `when 'mixed_volatiles'` branch is currently a **producer-side** world-driven output path: it reads `geosphere.stored_volatiles` and adds individual compound Items. It is not a consumer that takes an existing `mixed_volatiles` cargo Item and separates it. The inspected `Job` model also has no `input_item` association, so the old sample's `input_item.metadata` access is not established by the current service contract.
+
+The intended composition-aware Gas Separator remains a valid capability, but the active code audit has not established a production job path that consumes the canonical mixed-volatiles batch. Do not apply the old patch to the producer branch or fall back to global `crust_volatiles` when processing an atmospheric cargo batch. Define the actual input Item lookup/consumption, composition source, output mapping, efficiency/loss accounting, and destination storage as one coherent consumer contract first. Keep the TEU/regolith producer path distinct from atmospheric-harvesting cargo; both should eventually produce the agreed batch representation from their own source data.
+
+
 ---
 
 ### PVE / TEU unit-buffer extraction is not a constituent inventory
