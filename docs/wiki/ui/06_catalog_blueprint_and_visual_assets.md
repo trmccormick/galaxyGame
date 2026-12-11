@@ -161,3 +161,8 @@ A static source check found the following gap:
 - The controller spec currently shows RH-400 contract examples; no I-beam controller/view example was present in the inspected spec. The C4 component-catalog task is marked completed but its completion report is still a placeholder. A separate C4 synthesis file documents Visual Profile resolution, so the C4 identifier was reused for two different work items.
 
 **Current conclusion:** the catalog data contract supports the Component distinction, but I-beam detail-view integration is not verified and appears incomplete at the controller lookup boundary. This is a static finding; no browser session or focused spec was run here. Reconcile the duplicate C4 history and define the canonical blueprint-to-asset identity mapping before creating any new implementation task.
+
+
+## Surface asset integration status — 2026-12-11
+
+The B3 surface-asset representation contract is a completed design artifact, but the corresponding C5 RH-400 surface-asset integration task remains in `tasks/review/asset-ui/` with backlog status; no C5 completion evidence was found in the reviewed task group. D3 explicitly depends on C5, so its requested verification cannot be performed yet. The current visual-asset intent remains that transparent surface sprites are separate from catalog renders and that the surface renderer owns terrain/background composition. Do not treat the existence of the RH-400 concept sheet or sprite test as proof of surface-renderer integration.
