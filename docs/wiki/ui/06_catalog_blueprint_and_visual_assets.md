@@ -1,5 +1,5 @@
 > **Wiki section:** UI & Experience · **Status:** design intent — established direction; detailed schemas, generation tooling, and presentation remain OPEN  
-> **Last Updated:** 2026-11-21
+> **Last Updated:** 2026-12-11
 
 # Catalog, Blueprint & Visual Asset Architecture
 
@@ -127,3 +127,12 @@ The UI should present the authoritative instance state rather than maintain a se
 - Which operational-data values are currently implemented, which are future candidates, and how the Player UI should handle stale or unavailable information.
 
 Do not treat the illustrative RH-400 sheet as proof of implementation, freeze unresolved schemas, or infer technical values from the concept image. Where historical documentation conflicts with current implementation, inspect the relevant code and tests first; then distinguish verified behavior, historical proposals, established intent, and unresolved design questions.
+
+
+## Current asset-generation tooling status — 2026-12-11
+
+A source review confirms that the development-time pipeline exists in `tools/asset_generation/`: `profile_resolution_engine.rb`, `composition_refinery.rb`, and `prompt_compiler.rb`, with one spec file for each class and a directory README. The README documents the five-layer input chain and a Ruby API example that calls `AssetGeneration::PromptCompiler.compile`; it also documents `bundle exec rspec spec/` from the tooling directory.
+
+This is evidence of implemented source and documented API usage, **not evidence that the specs execute or that a real prompt has been generated from current production data**. The tooling directory itself contains no Gemfile or dedicated prompt-generation launcher. The separate `tools/diag_rh400*.rb` scripts are diagnostic scripts for the AssetRegistry/CatalogService path; they are not demonstrated PromptCompiler entry points. No test or prompt-generation command was run as part of this documentation review.
+
+Keep the end-to-end validation open: establish the actual host-side Ruby/RSpec dependency path, run the three targeted specs, and demonstrate prompt generation using the current canonical RH-400 blueprint, operational-data, visual-definition, and render-template inputs. Reconfirm those file paths and identifiers at execution time; do not assume the September task's historical paths still identify the current inputs. This is future asset-pipeline validation, not a blocker for the current StarSim/JSON/HLT deployment sequence.
