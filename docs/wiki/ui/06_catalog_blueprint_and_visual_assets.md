@@ -41,8 +41,8 @@ The current catalog image target is one clean, white-background sheet containing
 - Every panel must depict the same design, proportions, components, materials, colors, and markings.
 - Use consistent neutral studio lighting and restrained contact shadows across all five views.
 - Keep the entire object visible in each panel.
-- Do not add a black/colored background, environmental scene, UI frame, logos, branding, specifications, feature panels, or decorative title.
-- The lower panels may carry only their simple view identifiers (TOP VIEW, FRONT VIEW, REAR VIEW). Technical values and descriptive content belong in JSON/UI data, not baked into the image.
+- Use a clean white background and no UI frame, border, presentation title, specifications, feature panels, filenames, or decorative captions. Do not invent corporate branding.
+- Preserve physical object identifiers/designations and approved corporate/manufacturer markings when they are part of the designed object and supported by blueprint/data or approved references. Use the correct approved logo version for the object's era; legacy logos may remain appropriate on older craft. Do not add view labels (TOP VIEW, FRONT VIEW, REAR VIEW) by default; those are presentation/UI content.
 
 This is one catalog-image deliverable, not the complete RH-400 asset package. The RH-400 comprehensive sheet remains the reference for the breadth of asset types; the five-view layout above is the current owner-confirmed catalog presentation. The detailed repeatable production workflow is maintained in the [GalaxyGame Visual Bible & Image Production](../technical/visual_asset_generation_and_image_bible.md) page.
 
@@ -226,3 +226,12 @@ The RH-400 comprehensive visual reference remains the primary example of the bre
 ## Legacy unit-sprite generation proposal — superseded sequencing — 2026-12-11
 
 The July 19 unit-sprite task proposed generating 16 fixed 256px images and directly replacing sprite_00–sprite_15. That is not the current integration contract. The current surface direction is a precomputed B3 surface manifest keyed by unit identity with resolved transparent sprite paths; the renderer must consume that manifest rather than rely on a fixed sprite index as the asset identity. The existing 16 legacy sprites remain placeholder-quality and are not production assets. Do not re-crop or directly replace them, and do not enable unit rendering based on this old task. Generate unit-specific visual assets only after the relevant blueprints, operational data, and StarSim-derived inputs are complete and the surface manifest integration is ready.
+
+## Component-detail and corporate-identity fidelity — 2026-12-12
+
+The approved catalog representation anchors the visible identity of the complete object and its components. Feature images and close-ups must magnify or show alternate angles of the actual assemblies on that parent object; they must not substitute a merely similar design. Preserve geometry, quantities, link/wheel patterns, mounting points, interfaces, materials, finishes, and approved markings. Use the blueprint for engineering facts and approved component references for details the catalog cannot resolve. Do not invent hidden construction. A feature image that contradicts the parent catalog or blueprint fails review.
+
+The absence of presentation text does not mean stripping legitimate physical identity from an object. Object identifiers, designations, safety markings, and approved corporate/manufacturer logos may appear when they belong to the design. Logos must come from approved project assets or approved object-specific references; image generation must not invent or approximate them. Corporate logos are versioned visual identity: use the version appropriate to the craft's or facility's design/manufacturing era, retaining approved legacy marks on older objects where appropriate. The current logo does not automatically replace every historical mark.
+
+See the [Visual Bible & Blueprint-Driven Image Production](../technical/visual_asset_generation_and_image_bible.md) for the complete production hierarchy, component-fidelity rules, default asset scope, filenames, and the 2026-12-12 RH-400 review findings.
+
