@@ -65,6 +65,17 @@ Do not collapse distinct manufacturing capabilities into one assumed universal p
 
 These systems may share feedstock qualification, material calculations, construction-job tracking, and common physical-property conventions. Their supported outputs and limits must still be verified individually.
 
+## Recovered history of the first implementation
+
+The earlier work deliberately split the first tank-protection need into two small concerns. These records are now consolidated here; the old task/synthesis files are not the ongoing source of truth.
+
+- **Tank status tracking (June 2026):** the mission deployment-stage handler was extended to record a simple `operational_data['shell']` status and thickness marker alongside deployment progress. The chosen first-use representation was `status: intact` and `thickness_cm: 2.0`. The task explicitly called for a loose, additive status/capacity-style flag—not continuous stress, damage, or degradation simulation. Damage was to be introduced only by a separate explicit event if needed. This marker records the mission-stage outcome; it must not be confused with proof that a physical construction job completed.
+- **Construction-time thickness (August 2026):** the shell-printing service was refined to derive a build-time thickness from atmospheric-pressure bands and a binary magnetosphere adjustment, with a minimum thickness floor. The resulting value was stored in `ConstructionJob.target_thickness_mm`. The design rule was that the physical shell's thickness is fixed at construction time rather than recalculated as the environment changes.
+- **Service tests and material metadata (August 2026):** previously skipped tests were enabled for job-to-target association and preservation of material composition in job metadata. The historical synthesis traced composition through material calculation, availability checks, consumption, and job creation. These were narrow correctness fixes, not a general geometry/material model.
+- **Earlier construction-job architecture (April 2026):** shell/seal printing was intended to be represented as geometry-driven `ConstructionJob` work, not as an inventory item manufactured by the ordinary component-production chain. The job schema added target-specific fields including inflatable/structure references, target thickness, and regolith-source information.
+
+These milestones explain why both a simple mission-stage shell marker and a separate construction-job workflow exist in the history. The current code review must establish whether they are still coordinated and which one is authoritative. The June value of 2.0 cm and the later service's millimetre thickness calculation must not be silently treated as equivalent or mutually synchronized.
+
 ## Scope of the initial implementation
 
 The first implementation was intentionally narrower than the long-term direction: it addressed printing a protective shell around an inflatable tank. The current service, job fields, and tests should be understood in that context.
