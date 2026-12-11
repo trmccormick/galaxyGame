@@ -109,24 +109,29 @@ This applies throughout the equipment lifecycle:
 
 For example, the prototype HLT may complete its Luna mission and never return to Earth. When it is retired, it can be disassembled at Luna. Its tanks, storage equipment, power systems, and other serviceable parts can be reused in settlement facilities or other craft; damaged or unsuitable parts can be repaired, refurbished, or recycled. This is a normal part of the intended resource and infrastructure lifecycle, not a special exception for the HLT.
 
-#### Generic rig interfaces and field-built rigs
+#### Rigging as an engineering system; rig ports as one use
 
-**Rig ports are generic compatible interfaces**, not ports permanently assigned to one named rig or one fixed capability. Rigs are separate installable items that modify the behavior or capabilities of the compatible host unit or craft. Their use follows the same general fitting principle as modules: the host must have a compatible interface and meet the rig's physical, operational, and safety requirements.
+**Rigging is the broader engineering activity and capability; a rig port is only one way to support it.** The design is not built around ports, and rigging is not limited to installing a predefined upgrade into a socket. It includes adapting, modifying, combining, reinforcing, mounting, or reconfiguring equipment so that it can perform a task or work in a different application. Some adaptations may produce a discrete, removable rig; others may be direct field modifications or temporary workarounds and need not involve a rig port or a standardized rig item at all.
 
-Rigs may be obtained as completed items or constructed by the player or AI Manager. Construction does not have to happen only in a large factory or shipyard. Where suitable materials, recovered components, tools, skills, and supporting equipment are available, rigs may be fabricated or assembled in the field. Salvage can therefore become direct input to local rig construction and refitting.
+The **rig port** is the part specifically informed by the EVE Online fitting analogy: a generic compatible interface on a host that allows a separate rig assembly to be installed. We borrowed that useful interface idea, not EVE's complete rigging model. A port is therefore an optional installation mechanism within the wider system, not the definition, prerequisite, or limit of rigging.
 
-The real-world idea of **jury-rigging** is relevant here: people adapt available parts and equipment to produce a workable solution under the circumstances. GalaxyGame's rig concept is not intended to be an exact copy of EVE Online's rig system. EVE is a useful comparison for the idea of fitting upgrades through generic ports, but the broader design includes practical field improvisation, salvage, repair, and fabrication. A field-built or jury-rigged solution may have different quality, reliability, performance, or maintenance implications from a standardized manufactured rig; the precise gameplay rules remain to be defined.
+Where a host has a suitable rig port, **rigs are separate installable items** that modify the behavior or capabilities of that compatible host unit or craft. The host must meet the rig's physical, operational, and safety requirements. Rigs may be standardized manufactured items, custom assemblies, or field-built solutions where the available parts and engineering capabilities allow.
+
+Rigs may be obtained as completed items or constructed by the player or AI Manager. Construction does not have to happen only in a large factory or shipyard. Where suitable materials, recovered components, tools, skills, and supporting equipment are available, rigs may be fabricated or assembled in the field. Salvage can therefore become direct input to local rig construction and refitting. More broadly, field rigging can adapt available equipment even when the result is not a formal installable rig.
+
+The real-world idea of **jury-rigging** is relevant here: people adapt available parts and equipment to produce a workable solution under the circumstances. GalaxyGame's design draws on real-world engineering practices such as field modification, repair, salvage, improvised mounting and connections, and in-situ fabrication. EVE is a useful comparison for the narrower idea of fitting a separate upgrade through a generic port, but GalaxyGame is not intended to copy EVE's exact rig system or confine rigging to that mechanic. A field-built or jury-rigged solution may have different quality, reliability, performance, safety, or maintenance implications from a standardized manufactured rig; the precise gameplay rules remain to be defined.
 
 Keep the distinctions clear:
 
-- **Rig port:** the generic interface on a compatible host.
-- **Rig:** the installable assembly that modifies its host.
-- **Manufacturing or field-support equipment:** the tools, units, and facilities used to build, adapt, install, or repair rigs.
-- **Salvage:** recovered equipment and materials that may be reused directly, refurbished, or recycled.
+- **Rigging:** the broader activity/system of adapting or modifying equipment for a task or application. It may or may not produce a separate rig item.
+- **Rig port:** one optional generic interface for installing a compatible, separate rig on a host.
+- **Rig:** a discrete installable assembly that modifies its compatible host.
+- **Manufacturing or field-support equipment:** the tools, units, and facilities used to fabricate, adapt, install, or repair equipment and rigs.
+- **Salvage:** recovered equipment and materials that may be reused directly, adapted, refurbished, or recycled.
 
-The same principle applies to modules and other recoverable equipment: fittings are not permanently bound to the host on which they first appeared. They can be removed, transferred, and reused when compatibility and condition permit.
+The same principle applies to modules and other recoverable equipment: fittings are not permanently bound to the host on which they first appeared. They can be removed, transferred, adapted, and reused when compatibility and condition permit.
 
-**Status:** This records established design intent. It does not claim that every salvage, disassembly, field-fabrication, rig-quality, or transfer mechanic is implemented in the current runtime. Those behaviors require separate implementation and validation.
+**Status:** This records established design intent. It does not claim that every salvage, disassembly, field-modification, field-fabrication, rig-quality, or transfer mechanic is implemented in the current runtime. Those behaviors require separate implementation and validation.
 
 ---
 
