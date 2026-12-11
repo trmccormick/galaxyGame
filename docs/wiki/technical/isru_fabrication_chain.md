@@ -326,3 +326,11 @@ CNT output from the fabricators above is the primary structural feedstock for a 
 
 *Last verified against: `docs/architecture/isru/README.md`, `docs/architecture/isru/cnt_production.md`, `docs/architecture/logistics/SYSTEM_INDUSTRIAL_CHAINS.md` — canonical architecture spec. No runtime enforcement currently exists.*
 ```
+
+## Legacy fabrication-plant proposal — unresolved distinction
+
+An August 2026 task proposed a separate `fabrication_plant` facility to manufacture `graphene_composite` from graphite and epoxy resin, with a specified 8-hour cycle, 10 kg output, and 45,000 GCC cost. That proposal is not an approved production contract and must not be used to create a blueprint or implementation task as written.
+
+The current design direction in this page assigns advanced-composite production to CNT fabricator units, while the canonical [Unit & Manufacturing Blueprints](../engineering/unit_and_manufacturing_blueprints.md) page treats fabricators as units and distinguishes them from the structures/facilities that host equipment. The current code confirms a `Units::Fabricator` class but leaves its job orchestration and supported-parts behavior as placeholders. No current wiki or code evidence reviewed establishes the proposed graphene-composite recipe or a separate fabrication-plant facility.
+
+Whether a distinct facility is ever needed, how graphene composite relates to the CNT fabrication path, and what materials, outputs, throughput, cost, and deployment stage should apply remain unresolved. Revisit only against a concrete manufacturing requirement, current blueprint/operational-data records, and the actual consuming production path. Do not revive the old Phase 11 label or its numerical assumptions as requirements.
