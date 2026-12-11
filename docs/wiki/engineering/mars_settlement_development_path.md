@@ -255,3 +255,18 @@ Cyclers are reusable transportation vehicles, not permanent stations. They can d
 Atlas is the much larger Moon Mover, intended to reposition bodies beyond conventional tug capability. Although Phobos and Deimos were considered as possible Atlas applications in earlier concepts, the selected Mars plan does not reposition either moon. Atlas remains a separate capability for other large-body scenarios and is not a prerequisite for Mars orbital development.
 
 The selected Mars architecture is to develop Phobos and Deimos in place as mining outposts, and construct a separate Mars-orbit depot and station following the Earth–L1 pattern. The AI Manager may evaluate other strategies for other worlds, but this Sol Mars decision should not be treated as unresolved or reopened by the generic planner.
+
+
+## Mars atmospheric oxygen and buffer-gas production — planned baseline unit
+
+Mars's thin CO2 atmosphere supports a local, continuous production path rather than Luna's regolith-harvester escalation pattern. The planned baseline is a **MOXIE-analog atmospheric processing unit** deployed as standard Mars settlement infrastructure, not a rare/special mission asset:
+
+- Intake and compress Mars atmosphere.
+- Feed a generic multi-output gas-separation chain.
+- Produce O2 from CO2 through the MOXIE component for habitat breathing.
+- Capture N2 and trace gases from the same intake as buffer-gas supply.
+- Operate on site continuously under normal conditions; no separate raw-material harvest-and-transport step is required.
+
+This is a Mars-specific self-fulfillment branch. Leaks, equipment damage, or population growth may create shortfalls, but the first response is to repair, scale, or reinforce local production capacity and/or top off local supplies. Do not reuse Luna's default “dispatch a regolith harvester” branch for Mars atmospheric shortages. Keep the AI Manager's escalation model body-aware and pluggable.
+
+**Open:** exact unit/blueprint name, throughput and capacity, power draw, whether N2/buffer storage is integrated or paired, and how capacity expansion is represented (additional unit deployment versus an expansion job). No numerical values or implementation shape are approved by this design note. The current AI priority architecture also allows locally available Argon to substitute for human habitat buffer gas at suitable partial pressure; Argon does not replace N2 for agricultural modules. That remains a complementary contingency, not a replacement for the planned multi-output atmospheric unit.
