@@ -2,7 +2,7 @@
 title: Settlement Infrastructure
 category: Infrastructure
 status: LIVE (design intent + code-verified note + draft direction + open items)
-last_updated: 2026-12-10
+last_updated: 2026-12-11
 ---
 
 # Settlement Infrastructure
@@ -94,6 +94,39 @@ The same facility catalog and equipment model is intended to apply on planetary 
 A Stanford Torus or other worldhouse is an **enclosing structure**. It provides the large-scale environment in which separate buildings and facilities can be placed. The facilities inside it remain ordinary structures from the shared catalog, hosting units and operational configurations; they are not Torus-specific modules. The same facility concepts can also be used in lunar surface settlements and lava tubes when their requirements are compatible.
 
 **Status:** This records the current owner-confirmed design direction. The six size classes are a working catalog for planning, not finalized numeric dimension or capacity thresholds. The example blueprint drafts are provisional and remain open to independent review and tuning. Schema compatibility, unit-fit validity, and runtime behavior must be checked separately before treating the draft data as deployable.
+
+
+### Equipment reuse, salvage, and field rigging — established design intent (2026-12-11)
+
+Equipment is not permanently restricted to the craft, structure, or original role for which it was designed. A tank built for a spacecraft, for example, may later be installed in a surface facility, warehouse, depot, or another compatible host. Original application describes the equipment's design and history; its condition and compatibility determine whether it can be reused elsewhere.
+
+This applies throughout the equipment lifecycle:
+
+- **Recover and reuse:** Functional units, tanks, engines, power systems, life-support equipment, computers, and other components can be removed from a craft or structure and installed in another compatible application.
+- **Repair or refurbish:** Damaged equipment may be repaired or refurbished before reuse when its condition and available capabilities allow.
+- **Recycle:** Equipment that cannot reasonably be reused can be broken down and its recoverable materials returned to the production and construction supply chain.
+- **Salvage in the field:** Damaged, abandoned, retired, or decommissioned craft and structures can be salvaged where they are. Recovered equipment and materials can support local repairs, construction, refitting, or fabrication rather than requiring everything to be shipped away or manufactured new.
+
+For example, the prototype HLT may complete its Luna mission and never return to Earth. When it is retired, it can be disassembled at Luna. Its tanks, storage equipment, power systems, and other serviceable parts can be reused in settlement facilities or other craft; damaged or unsuitable parts can be repaired, refurbished, or recycled. This is a normal part of the intended resource and infrastructure lifecycle, not a special exception for the HLT.
+
+#### Generic rig interfaces and field-built rigs
+
+**Rig ports are generic compatible interfaces**, not ports permanently assigned to one named rig or one fixed capability. Rigs are separate installable items that modify the behavior or capabilities of the compatible host unit or craft. Their use follows the same general fitting principle as modules: the host must have a compatible interface and meet the rig's physical, operational, and safety requirements.
+
+Rigs may be obtained as completed items or constructed by the player or AI Manager. Construction does not have to happen only in a large factory or shipyard. Where suitable materials, recovered components, tools, skills, and supporting equipment are available, rigs may be fabricated or assembled in the field. Salvage can therefore become direct input to local rig construction and refitting.
+
+The real-world idea of **jury-rigging** is relevant here: people adapt available parts and equipment to produce a workable solution under the circumstances. GalaxyGame's rig concept is not intended to be an exact copy of EVE Online's rig system. EVE is a useful comparison for the idea of fitting upgrades through generic ports, but the broader design includes practical field improvisation, salvage, repair, and fabrication. A field-built or jury-rigged solution may have different quality, reliability, performance, or maintenance implications from a standardized manufactured rig; the precise gameplay rules remain to be defined.
+
+Keep the distinctions clear:
+
+- **Rig port:** the generic interface on a compatible host.
+- **Rig:** the installable assembly that modifies its host.
+- **Manufacturing or field-support equipment:** the tools, units, and facilities used to build, adapt, install, or repair rigs.
+- **Salvage:** recovered equipment and materials that may be reused directly, refurbished, or recycled.
+
+The same principle applies to modules and other recoverable equipment: fittings are not permanently bound to the host on which they first appeared. They can be removed, transferred, and reused when compatibility and condition permit.
+
+**Status:** This records established design intent. It does not claim that every salvage, disassembly, field-fabrication, rig-quality, or transfer mechanic is implemented in the current runtime. Those behaviors require separate implementation and validation.
 
 ---
 
