@@ -117,13 +117,13 @@ Use packed/stowed dimensions for cargo fit and deployed dimensions only for depl
 
 ### Prototype hull blueprint — incomplete working draft (Claude handoff, 2026-12-08)
 
-Claude reports that a working copy of `heavy_lift_transport_prototype_bp.json` was drafted from the earlier HLT/Starship blueprint. The draft keeps the copied blueprint's 163,000 kg empty-mass value, leaves payload capacity and internal ports unchanged, increases external unit ports from 1 to 5, and adds compatible-unit references for the landing legs, landing radar, navigation unit, and power distribution unit. It also adds an `external_equipment_mounts` description, but Claude reports that the current code does not read that list. The rig-port count remains zero because the solar assembly is being represented as a unit rather than a rig.
+Claude reports that a working copy of `heavy_lift_transport_prototype_bp.json` was drafted from the earlier HLT/Starship blueprint. The draft keeps the copied blueprint's 163,000 kg empty-mass value, leaves payload capacity and internal ports unchanged, increases external unit ports from 1 to 5, and adds compatible-unit references for the landing legs, landing radar, navigation unit, and power distribution unit. It also adds an `external_equipment_mounts` description, but Claude reports that the current code does not read that list. The earlier draft's rig-port count was zero. That is consistent with the clarified design: the passive frame is a component, and the panels connect through a unit port, not a rig port.
 
 These are handoff-reported draft details, not independently verified current repository/local JSON facts. The actual working blueprint and all referenced item files must be inspected before a fit conclusion is made.
 
 Open hull/fitting questions from that handoff:
 
-- The solar expansion unit has no blueprint yet, so its identifier is not established in the hull's compatible-unit list.
+- The passive solar support frame and the four separate solar panels must be represented according to their distinct classifications. Do not create or refer to a solar expansion unit merely to represent the frame; verify the actual component and panel records before updating compatible-item references.
 - Claude found no `landing_radar` blueprint.
 - It is unknown whether the 163,000 kg empty-mass figure already includes the reported 16,500 kg landing-leg mass. Avoid double-counting or omitting the legs until the source is checked.
 - The modules list was left pending the decision about original item identifiers.
@@ -132,7 +132,7 @@ Open hull/fitting questions from that handoff:
 
 **Landing-leg identifier correction:** A later owner-confirmed review note establishes the intended inventory item identifier as singular `retractable_landing_leg`, quantity 3. Do not copy Claude's plural `retractable_landing_legs` or the v2.3 manifest's `landing_gear_system` wording as an approved item ID. The three legs are craft hardware, not cargo payload. Reconcile the blueprint/fit references to the owner-confirmed singular ID when the relevant local files are reviewed.
 
-The hull's 5 external unit ports are a draft allocation (three landing legs, one landing radar, one solar expansion unit), not a verified fit. Confirm that the actual component IDs, mount types, port semantics, and mass accounting support this allocation. The external-mount list is documentation only unless the runtime is shown to consume it.
+The hull's 5 external unit ports are a draft allocation, not a verified fit. The passive solar frame's physical mounting is separate from the panels' electrical connection through a unit port; do not allocate a rig port for the solar arrangement. Confirm the actual component IDs, mount types, port semantics, and mass accounting before treating the draft allocation as authoritative. The external-mount list is documentation only unless the runtime is shown to consume it.
 
 ### Deferred operational-data and runtime findings from Claude's handoff
 
