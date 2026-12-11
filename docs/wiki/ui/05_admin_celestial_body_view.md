@@ -122,3 +122,10 @@ Resolve these questions through view design and owner review. Do not infer answe
 ## Change history
 
 - **2026-11-15** — Established Celestial Body View as the intended Admin workspace name; distinguished design intent, legacy Rails 7 route/page behavior, and future UI porting direction. Recorded the legacy Monitor/Planetary naming mismatch and lifecycle investigation separately.
+
+
+## Legacy terrain-quality investigation disposition — 2026-12-11
+
+The old task “Investigate Terrain Quality Issues” is not a current Celestial Body View implementation task. Its requested audit spans two different responsibilities: Earth source/derivative/rendering quality and exoplanet initial terrain generation/learned-pattern application. Current design separates these: Map Studio prepares or generates initial terrain/geographic data; TerraSim handles environmental simulation/projection; Celestial Body View inspects and presents the resulting authoritative data. The current UI-state record already reports that the Earth map looked coarse/blurry and explicitly says to inspect source data, generated derivatives, processing, and map delivery separately before blaming the GeoTIFF source.
+
+The task's proposed docs/testing/terrain_quality_audit.md does not currently exist. Treat the old task as an uncompleted research lead, not an approved implementation scope. When Map Studio/terrain-generation capability work is prioritized, define a focused investigation that separates input-data quality, generator behavior/provenance, processing/resolution, and UI/map delivery. Do not make generator or data changes from the old task as written.
