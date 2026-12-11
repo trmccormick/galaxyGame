@@ -866,21 +866,32 @@ Which of these are actually used in production paths is OPEN.
 > **Nothing was changed in code, config, scripts, templates or data as part of this documentation.**
 
 
-## Local production eligibility and world-specific capability — ESTABLISHED DIRECTION (owner, 2026-12-11)
+## Local production, regional supply chains, and landed-cost valuation — ESTABLISHED DIRECTION (owner, 2026-12-11)
 
-Whether a material can be produced locally is determined by the actual production environment, not by a world-specific availability flag embedded in the material record.
+Whether a material or product can be manufactured locally is determined by the actual production environment and available supply chain, not by a world-specific availability flag embedded in the material record.
 
 Keep these responsibilities separate:
 
 - **Material data** describes the good: identity, properties, composition, and intrinsic processing information. It must not assert that the material is locally available on Luna, Mars, or another world.
-- **World/celestial-body data** describes local resource availability and environmental conditions, such as deposits, atmospheric constituents, and accessible feedstocks.
-- **Installed production capability** describes what the settlement can actually do with its available resources: installed extraction and processing units, facilities, recipes/process chains, and their operating constraints.
-- **Market pricing** determines whether local production is feasible from those inputs and values the actual production path, including feedstock, equipment, energy, maintenance/replacement, and operating/facility overhead. Import/landed cost is the alternative when local production is unavailable or insufficient.
+- **World/celestial-body data** describes natural resources and environmental conditions, such as deposits, atmospheric constituents, and accessible feedstocks.
+- **Supply and inventory** describe what the settlement can actually use: locally extracted resources, existing stocks, and materials delivered or imported through logistics.
+- **Installed production capability** describes what the settlement can do with those available inputs: installed extraction and processing units, facilities, recipes/process chains, throughput, and operating constraints.
+- **Market pricing** evaluates the complete feasible production path and compares it with the alternative landed cost of importing the finished good.
+
+A product can be locally manufactured using a mixture of local and imported feedstocks. Imported inputs do not turn the finished product into an imported good, but their purchase and delivery costs absolutely contribute to the local product's production cost. The cost comparison must account for the actual source and delivery path of every input, plus local extraction/processing, energy, equipment operation, maintenance/replacement, facility overhead, and relevant production/storage losses. Avoid double-counting transport when an input or supplier price already includes delivery.
+
+For example, Luna can produce methane through a Sabatier chain using hydrogen derived from locally mined PSR ice and CO2 delivered through imports or regional logistics. The methane is locally manufactured; its cost includes the landed cost of imported CO2 as well as local water/ice processing, the Sabatier process, energy, equipment, maintenance, and operating costs. If a local source of CO2 later becomes available, the production cost can change without changing the identity or material definition of methane. Sabatier is an example of a general production-chain model, not a special methane pricing category.
+
+Hydrolox for Luna transports illustrates the complementary regional-logistics effect. Luna can produce hydrogen and oxygen from local water resources, and hydrolox is useful to transports operating in and around the Luna region. Nearby, recurring demand can keep locally produced fuel moving through inventory quickly. Faster inventory turnover reduces the time fuel spends in storage and therefore reduces cumulative boiloff losses; it does not change the fuel's physical boiloff rate. The market and logistics valuation should reflect local production cost, delivery route, demand, storage residence time, and actual losses. A locally supplied fuel can therefore be economically preferable not only because its feedstocks are local, but also because regional use reduces storage and transport exposure.
+
+The market should compare:
+- **Local production cost:** all local processing and operating costs plus the landed cost of imported/delivered feedstocks and applicable losses.
+- **Finished-good import cost:** the supplier price of the finished good plus its applicable delivery, handling, and logistics costs.
+
+Local production is economically preferable when its complete cost and service characteristics compare favorably with the finished-good import alternative. Production capability and feedstock sufficiency still matter: local capacity may be unavailable, constrained, or insufficient to meet demand, in which case imports can supplement local production. Do not assume that the presence of one local resource makes a complete production chain viable.
 
 Do not require or add a material-level `pricing.lunar_production.available` flag to determine local-production eligibility. A world-specific path such as `pricing.lunar_production` is not an appropriate canonical material schema; it hardcodes one destination into otherwise reusable material data. Likewise, `facility_required` should not be added as a required material field merely to name a particular facility. The production chain and installed capability establish what equipment is needed.
 
-The existing `Market::NpcPriceCalculator` behavior must be reviewed and reconciled with this direction: absence of the legacy `lunar_production` block must not automatically mean local production is impossible. Preserve or replace any useful explicit local-cost override only if it can be expressed without making material availability world-specific and without bypassing capability checks. Do not silently retain a legacy override that produces a misleading price.
+The existing `Market::NpcPriceCalculator` behavior must be reviewed and reconciled with this direction: absence of the legacy `lunar_production` block must not automatically mean local production is impossible. Preserve or replace any useful explicit local-cost override only if it can be expressed without making material availability world-specific and without bypassing capability, supply, inventory, and landed-feedstock-cost evaluation. Do not silently retain a legacy override that produces a misleading price.
 
-The Sabatier reactor is an example of a production chain, not a special pricing category embedded in methane. The Sabatier unit/facility/process definitions and local CO2, water/hydrogen, catalyst, and other required inputs determine whether methane can be produced at a given location. Exact recipe, facility, and throughput data remain governed by their respective system definitions.
-
-This is an established design direction. The current calculator/spec reconciliation remains an implementation task; no application code or material JSON was changed as part of this decision.
+This is established design direction. The current calculator/spec reconciliation remains an implementation task; verify the actual supply, inventory, production, and logistics code paths before selecting implementation details. No application code or material JSON was changed as part of this decision.
