@@ -87,7 +87,7 @@ gcc_minimum_block_reward     => 1
 
 This active page currently identifies GCC as **Galactic Crypto Currency** and the economic configuration uses the `cryptocurrency.gcc_mining` namespace. A September 14, 2026 planning/review package proposed describing GCC as a fiat-like virtual-ledger currency and LDC as its sole initial authorized issuer. That package explicitly remained held pending Gemini and owner review; it is not evidence that the proposed terminology or policy was approved.
 
-Until the owner resolves that proposal, retain the current active terminology and configuration names. Do not infer that an LDC-only authorization guard is implemented merely because the mining concern or an LDC account exists. The precise issuer/authorization policy, eligibility rules for future compute infrastructure, pre-seeding treatment, and distinction between potential hardware capacity and actual authorized issuance remain open. This does not change the established fact that GCC is an account currency, not physical material or cargo.
+Until the owner resolves that proposal, retain the current active terminology and configuration names. Do not infer that an LDC-only authorization guard is implemented merely because the mining concern or an LDC account exists. The precise issuer/authorization policy, recipient account routing (satellite, owner, or LDC), eligibility rules for future compute infrastructure, pre-seeding treatment, and distinction between potential hardware capacity and actual authorized issuance remain open. This does not change the established fact that GCC is an account currency, not physical material or cargo.
 
 
 ---
