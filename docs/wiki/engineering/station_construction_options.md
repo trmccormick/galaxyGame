@@ -35,17 +35,19 @@ Generated systems will not match Sol. Different moons, no moons, dry rock, ice, 
 
 ---
 
-## Orbital enclosing structures and shared settlement facilities — ESTABLISHED INTENT (owner, 2026-12-10)
+## Working orbital structure and logistics concepts — under validation
 
-Real-world proposed orbital structures are useful references for planning station form, scale, rotation, and environmental enclosure. Their purpose in GalaxyGame is to provide recognizable, science-grounded starting designs that fit the game's common settlement and infrastructure model—not to create a separate orbital equipment ecosystem or a detailed engineering simulator.
+Real-world proposed orbital structures are useful references for planning station form, scale, rotation, and environmental enclosure. The designs being explored should fit the common settlement model, but the concepts remain untested until the Luna, LEO, and L1 buildouts exercise them. Do not infer a complete facility taxonomy or assume every proposed nesting and operational-fit relationship is already supported by code.
 
-A station is a structure. An orbital settlement may consist of one station alone or group multiple structures; a multi-station arrangement is not a requirement. A large enclosing design such as a Stanford Torus is the station shell and habitable environment. Its internal residential, agricultural, medical, industrial, storage, and support facilities are structures, using the same general facility catalogue available to surface and lava-tube settlements.
+A station is a structure. An orbital settlement may consist of one station alone or group multiple structures. A larger station may accommodate a shipyard, depot, and other facilities or structures; alternatively, some capabilities may be separate structures. Their arrangement and scale should follow operational needs.
 
-The physical blueprint describes the enclosing structure and what it can accommodate. Operational data holds the recommended fit, which can include structures/facilities as well as units, modules, and rigs. Reusable base facilities can therefore be reconfigured for different roles through their operational fit rather than requiring a new physical blueprint for every use. Compatibility with the host's capacity, interfaces, environment, and resource supply still matters.
+The shipyard is an **assembly and repair structure**, not a parts-manufacturing industry. It primarily needs storage for supplied components, robots to handle the work, and supporting hardware for positioning, joining, installing, and inspecting craft components. The same basic hardware is used to assemble a new craft or repair an existing one. The shipyard does not manufacture the parts.
 
-This is planning direction, not a finalized schema or claim of runtime support. The number of orbital designs and facilities currently developed is small; extend the catalogue incrementally as concrete examples are designed. Do not infer a complete facility taxonomy or add speculative requirements merely to make the model appear finished.
+The depot has a separate function: it stores and supplies fuel to spacecraft. A shipyard and depot may therefore operate together as complementary orbital infrastructure without becoming the same facility.
 
----
+The supply model is intended to generalize across worlds: local industry produces the bulk materials and components that local resources and capabilities allow; anything that cannot be produced locally is imported. In the initial Sol buildout, Luna supplies bulk materials and large structural components, while Earth supplies fine electronics, processors, sensors, precision instruments, and other specialized components. Orbital shipyards assemble and repair craft from those supplied items, and depots provide fuel.
+
+The physical blueprint describes the structure and what it can accommodate. Operational data may describe a recommended fit, while installed configuration records what is actually present. The precise representation of internal structures, supporting hardware, storage, and robotics remains subject to validation against the existing templates and runtime.
 
 ## Atlas Moon Mover — DESIGN OPEN (OWNER CLARIFICATION 2026-12-04)
 
