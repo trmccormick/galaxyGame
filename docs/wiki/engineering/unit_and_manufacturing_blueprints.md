@@ -619,3 +619,10 @@ This is an owner-confirmed design principle, not a claim that every proposed com
 ## 11. Section Status
 
 > **Code-grounded.** All sections in section 2 through section 9 are verified against live code inspection. Legacy doc citations carry authority only for naming conventions and design intent that has no code equivalent. See section 9 for the active vs target design map.
+
+
+## Visual representation boundary — ESTABLISHED INTENT (2026-12-11)
+
+Blueprints and visual definitions are separate authorities. Blueprint JSON remains the source for object identity and engineering/gameplay facts: dimensions, mass, materials, components, interfaces, manufacturing requirements, and supported variants where defined. Operational-data JSON remains the separate source for initial runtime configuration and operating defaults. Visual Definition/profile documents and render templates translate those authoritative inputs into appearance and requested representations; prompts and generated-asset paths do not belong inside blueprint manufacturing or operational fields.
+
+Do not add the July 2026 proposal's generic visualization or assets sections to blueprint records as a schema-v2 requirement. In particular, do not duplicate blueprint facts, operational properties, simulation effects, recipes, or location availability inside visual metadata. Keep blueprint_id distinct from visual asset_id; the general mapping between them remains an explicit open contract documented in [Catalog, Blueprint, and Visual Assets](../ui/06_catalog_blueprint_and_visual_assets.md). The old v2 review task's proposed visualization/assets JSON blocks and migration plan were not adopted.
