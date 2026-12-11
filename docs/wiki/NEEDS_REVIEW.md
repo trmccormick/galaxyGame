@@ -247,3 +247,17 @@ The detailed inspection and approval steps belong in the corresponding draft tas
 - Keep observations, accepted discoveries, and physical inventory separate. Extraction alone changes the authoritative remaining inventory.
 
 The durable design intent is settled; the exact implementation ownership and persistence/materialization boundary remain open. The related audit is grouped under the Astronomy and Survey Foundation drafts in the external agent-tasks repository. Do not duplicate that task list here.
+
+
+## 11. TransitEngine spec failures — current evidence required (2026-12-11)
+
+The September 29 TransitEngine refactor task is stale and is not dispatchable as written.
+
+- The old task describes eight failures and assumes hardcoded transit-day assertions conflict with dynamic orbital calculations.
+- The Dec 6 full-suite inventory reports six failures in `mission/transit_engine_spec.rb`, but the available report does not include the six example descriptions, exception messages, backtraces, random seed, or matching local run context.
+- The Dec 6 read-only code review found a topology-containment guard before orbital-data lookup, dynamic calculation, fallback, or route-table behavior. The current spec already characterizes topology behavior and avoids a numeric assertion for the dynamic Earth→Venus case. Remaining legacy fixed-value helper/downstream assertions do not prove they are the current failures.
+- The current celestial-systems wiki does not define the TransitEngine transfer-window contract; do not infer that the old task's constants or proposed dynamic fixture values are canonical design.
+
+**Required evidence:** capture the exact six failed example descriptions and exception/backtrace output from the matching local run, with random seed and commit/environment context. Classify failures as topology, dynamic orbital-data characterization, or legacy route-table/helper/fallback expectations. Then establish whether any failure blocks actual mission transit before drafting implementation work.
+
+Do not change the transfer model, remove orbital fixtures, force legacy fallback, or guess expected transit durations to satisfy tests. The review task remains in `agent-tasks/projects/galaxyGame/tasks/review/current/` pending this local evidence. No application code or specs were changed.
