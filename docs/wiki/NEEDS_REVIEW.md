@@ -249,15 +249,20 @@ The detailed inspection and approval steps belong in the corresponding draft tas
 The durable design intent is settled; the exact implementation ownership and persistence/materialization boundary remain open. The related audit is grouped under the Astronomy and Survey Foundation drafts in the external agent-tasks repository. Do not duplicate that task list here.
 
 
-## 11. TransitEngine spec failures — current evidence required (2026-12-11)
+## 11. TransitEngine spec failures — Dec 6 evidence reviewed (2026-12-11)
 
-The September 29 TransitEngine refactor task is stale and is not dispatchable as written.
+The September 29 TransitEngine refactor task is stale and remains non-dispatchable as written. The December 6 full-suite log has now been supplied and inspected; it is the latest full-suite baseline, and no new full-suite run is requested.
 
-- The old task describes eight failures and assumes hardcoded transit-day assertions conflict with dynamic orbital calculations.
-- The Dec 6 full-suite inventory reports six failures in `mission/transit_engine_spec.rb`, but the available report does not include the six example descriptions, exception messages, backtraces, random seed, or matching local run context.
-- The Dec 6 read-only code review found a topology-containment guard before orbital-data lookup, dynamic calculation, fallback, or route-table behavior. The current spec already characterizes topology behavior and avoids a numeric assertion for the dynamic Earth→Venus case. Remaining legacy fixed-value helper/downstream assertions do not prove they are the current failures.
-- The current celestial-systems wiki does not define the TransitEngine transfer-window contract; do not infer that the old task's constants or proposed dynamic fixture values are canonical design.
+The run completed **4,963 examples, 146 failures, and 53 pending** in 21 minutes 27 seconds. The six TransitEngine failures are:
+- `spec/services/mission/transit_engine_spec.rb:66` — Earth→Venus transfer window: expected arrival 10 Jun 2030, got 15 Jan 2030.
+- `spec/services/mission/transit_engine_spec.rb:84` — Earth→Mars transfer window: expected 259 transit days, got 0.
+- `spec/services/mission/transit_engine_spec.rb:124` — scheduled departure: expected arrival 10 Jun 2030, got 15 Jan 2030.
+- `spec/services/mission/transit_engine_spec.rb:148` — `has_arrived?` before arrival: expected false, got true.
+- `spec/services/mission/transit_engine_spec.rb:164` — `days_remaining` before arrival: expected positive, got -100.
+- `spec/services/mission/transit_engine_spec.rb:169` — `days_remaining` on arrival day: expected 0, got -146.
 
-**Required evidence:** capture the exact six failed example descriptions and exception/backtrace output from the matching local run, with random seed and commit/environment context. Classify failures as topology, dynamic orbital-data characterization, or legacy route-table/helper/fallback expectations. Then establish whether any failure blocks actual mission transit before drafting implementation work.
+The same TransitEngine spec run logged that orbital data was unavailable for Earth→Venus and Earth→Mars and that the fallback transit-days estimate was being used instead of a real phase-angle calculation. This contradicts the old task's unverified assumption that these failures are caused by valid ambient orbital data selecting the dynamic Hohmann path. The transfer-window failures point toward unexpected fallback results; the arrival/helper failures appear consistent with those bad duration/date values propagating downstream. This is a lead for targeted code inspection, not a confirmed root cause.
 
-Do not change the transfer model, remove orbital fixtures, force legacy fallback, or guess expected transit durations to satisfy tests. The review task remains in `agent-tasks/projects/galaxyGame/tasks/review/current/` pending this local evidence. No application code or specs were changed.
+**Next review:** correlate the exact December 6 implementation/spec/factory state, inspect fallback route lookup for the Earth/Venus and Earth/Mars identifiers, trace the resulting transit record through `schedule_departure`, `has_arrived?`, and `days_remaining`, then reconcile the intended transfer-window contract with actual mission use. Do not rerun the full suite for this review.
+
+The supplied log contains no `Randomized with seed` line and does not establish the exact Git commit/branch or Docker image identity; those details remain unknown. Do not invent them. Do not change the physical transfer model, delete orbital fixtures, force another calculation path, or guess expected transit durations. No application code or specs were changed. The detailed task disposition is in the corresponding TransitEngine review item in the external `agent-tasks` repository.
