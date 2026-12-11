@@ -502,6 +502,18 @@ has_many :base_units, class_name: 'Units::BaseUnit', as: :attachable, dependent:
 
 ---
 
+### Compatibility metadata versus installation validation — verified source snapshot (2026-12-11)
+
+The similarly named compatibility fields have different current behavior:
+
+- Blueprint `compatible_units` is read by `BlueprintDependencyGenerator` to enumerate unit dependencies and by `SkimmerCyclerHandshakeService#identify_vessel_variant` as one heuristic for vessel identification. It is not a universal unit-installation validator.
+- `HasUnits#add_unit` checks `operational_data.compatible_unit_types`, when that field is present. It does not read the blueprint's `compatible_units` field.
+- `Craft::Satellite::BaseSatellite#build_units_and_modules` and `factory_refit!` create components from the craft's recommended configuration directly; those paths do not pass through `HasUnits#add_unit` or validate the blueprint `compatible_units` list.
+
+Therefore, the old mismatch between the generic satellite's `compatible_units` list and the legacy crypto-mining data's recommended battery fit did not establish a runtime installation blocker. Do not add `satellite_battery` to the generic blueprint solely to repair that historical mismatch. The current small Mk1 GCC-mining/communications platform is a separate design from the oversized generic satellite deferred to Mk2; assess its actual blueprint interfaces and selected fit directly.
+
+**Boundary:** The source snapshot establishes which fields the inspected methods read; it does not prove that every installation path enforces a complete physical-compatibility contract. The intended blueprint/fit relationship remains governed by the design rules above. No runtime test was run for this documentation update.
+
 ## 8. Mission Manifest & Unit Seeding
 
 **Harvested from:** `docs/architecture/units/manifest_integration.md` (frozen doc)
