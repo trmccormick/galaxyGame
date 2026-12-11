@@ -87,6 +87,18 @@ This milestone validates the core settlement simulation and its AI management. I
 
 The AI Manager's purpose is to establish and manage the footholds, settlements, and stations that open locations for people and enable player expansion. It should make strategic decisions from the state of the world rather than merely replay a fixed construction script.
 
+### Execution foundation and dependency on TaskExecutionEngineV2 (ESTABLISHED ARCHITECTURAL DIRECTION; current integration incomplete)
+
+The AI Manager's strategic role and the execution of assigned work are separate responsibilities. The Manager evaluates the world, chooses objectives, prioritizes work, and issues task direction. It does not make those decisions operational merely by creating a plan or recording an assignment. A dependable execution layer must accept the assignment, resolve the relevant mission/profile/task definitions, coordinate the required assets and services, dispatch the supported effects, and report the actual result.
+
+`TaskExecutionEngineV2` is the intended task-execution foundation for this path. Reusable mission/task definitions describe the work; EngineV2 loads and executes those definitions; domain services and deployed units perform the operations; authoritative persisted state records what changed; and genuine operational events/status records make progress, completion, failure, and blockers observable to the Manager. The feedback path is essential: the Manager must base its next decisions on actual inventory, infrastructure, production, transfer, asset, and mission state—not on a task handler's success return or a log message alone.
+
+This dependency explains why the AI Manager is currently connected to relatively few executable capabilities. Its strategic/runtime layer cannot reliably direct work that the generic execution engine cannot yet load, dispatch, or complete through the required domain systems. The correct response is not to build a parallel Manager executor or prematurely wire every Manager subsystem. First establish the required EngineV2 contracts and prove the selected Luna/HLT prototype path through real, persisted, observable outcomes. Then connect the Manager incrementally to those verified capabilities.
+
+The Luna Rake is a development harness for establishing and validating that execution baseline. It is not the Manager's permanent operating script and must not become a substitute for Manager planning. Once the baseline is trustworthy, the Manager should independently select and direct work through the shared execution capability, respond to changing conditions, and verify outcomes from authoritative state without invoking the Rake.
+
+**Sequencing rule:** EngineV2 and the required domain/Rake path are immediate prototype work and foundational AI Manager dependencies. AI Manager strategic/runtime wiring remains gated until the working Luna Rake baseline demonstrates the required execution and outcome contracts. The EngineV2 audit may map these dependencies, but it must not expand into implementing Manager decisions, runtime orchestration, or a synthetic event feed. Missing event producers or domain capabilities must be reported as explicit dependencies, not replaced with invented Manager events.
+
 ### Strategic selection versus mission/task execution
 
 An operator-defined mission supplies the desired outcome, target context, starting conditions, available resources, and constraints. It does not prescribe the sequence of work. The AI Manager is responsible for evaluating the world and deciding **whether** an activity is needed, **where** it should occur, **when** it should occur, and **why** it should take priority over alternatives.
