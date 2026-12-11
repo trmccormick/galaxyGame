@@ -251,7 +251,7 @@ The durable design intent is settled; the exact implementation ownership and per
 
 ## 11. TransitEngine spec failures — Dec 6 evidence reviewed (2026-12-11)
 
-The September 29 TransitEngine refactor task is stale. The December 6 full-suite log has now been supplied and inspected; it is the latest full-suite baseline, and no new full-suite run is requested.
+The September 29 TransitEngine refactor task has been retired and replaced by a focused draft in the external `agent-tasks` repository. The December 6 full-suite log is the latest full-suite baseline; no new full-suite run is requested.
 
 The run completed **4,963 examples, 146 failures, and 53 pending** in 21 minutes 27 seconds. The six TransitEngine failures are:
 - `spec/services/mission/transit_engine_spec.rb:66` — Earth→Venus transfer window: expected arrival 10 Jun 2030, got 15 Jan 2030.
@@ -265,6 +265,10 @@ The run completed **4,963 examples, 146 failures, and 53 pending** in 21 minutes
 
 The fallback warnings printed later in the spec run belong to explicit fallback-characterization examples; they do not explain these six failures. The old September task's broad hardcoded-vs-dynamic diagnosis was incomplete.
 
-**Version caveat:** the supplied log does not establish its Git commit/branch or Docker image identity. The key-type defect is directly visible in the current GitHub source snapshot and is consistent with the logged JSONB values and observed results, but correlate the December 6 local implementation with that snapshot before dispatching a fix.
+**Adjacent contract checks in the focused draft:**
+- The logged `orbital_elements` hashes include `semi_major_axis`, `eccentricity`, `inclination`, and `mean_anomaly`, but not `orbital_period_days`. The CelestialBody records do have a model-level `orbital_period` value, while the phase/synodic helpers expect `orbital_period_days` inside the orbital hash. Reconcile these through the existing canonical data source; do not add duplicate or invented orbital values.
+- Verify the Hohmann transfer-time expression and units. The current method halves `r1 + r2` into `semi_major_sum` and then divides by `8μ`; compare that implementation carefully with its documented expression based on `(r1 + r2)^3 / (8μ)`. Do not accept or change transit durations until the derivation is verified.
 
-**Focused follow-up:** prepare a small code task to normalize `orbital_data` keys consistently (symbolize after name normalization, or consistently use string keys) and add narrow regression coverage for populated string-keyed JSONB orbital data. Do not change the physical transfer model, alter expected durations without a documented contract, weaken topology checks, or rerun the full suite for this review. No application code or specs were changed. Retire the stale September task in favor of the focused draft.
+**Version caveat:** the supplied log does not establish its Git commit/branch or Docker image identity. The key-type defect is directly visible in the current GitHub source snapshot and is consistent with the logged JSONB values and observed results, but the December 6 local source version must be correlated before implementation.
+
+The focused draft `tasks/drafts/transit-engine-orbital-data/2026-12-11-MEDIUM-BUGFIX-TRANSIT-ENGINE-ORBITAL-DATA-CONTRACT.md` covers key normalization, orbital-period mapping, formula validation, and targeted regression tests. Preserve the topology guard and existing missing-data fallback. Do not alter expected durations by guesswork, edit star-system JSON, weaken topology checks, or rerun the full suite. No application code or specs were changed.
