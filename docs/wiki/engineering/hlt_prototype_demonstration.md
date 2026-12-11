@@ -66,20 +66,32 @@ The latest Claude working copy located in the session handoff is `hlt_prototype_
 | SMR-500 surveyor Mk1 | 1 | Landing-site survey and subsequent lava-tube exploration/mapping |
 | Radioisotope thermoelectric generator | 1 | Continuous baseline power |
 | Planetary umbilical hub | 1 | Distributes RTG power to the charging port and connected surface equipment |
-| Solar Expansion Rig | 1 | Temporary HLT-mounted solar assembly support; mounting frame, not the solar panels |
-| Standard Mk1 solar panel | 4 | Separate panels, one installed on each of the rig's four external mounts |
+| Solar support frame (passive component) | 1 | Physical frame with four panel mounting points; not a unit, module, or rig |
+| Standard Mk1 solar panel | 4 | Separate power-generating panels mounted to the frame and electrically connected to the HLT |
 
 The v2.3 manifest has 10 entries and 14 physical units: 10 distinct line items with the CAR-300 ×2 and solar panel ×4 quantities. The satellite is deployed before the lunar landing/deployment portion; the mission fit review must therefore distinguish initial launch mass from the mass retained by the HLT after satellite release and from the equipment later deployed on Luna. The v2.3 file is a Claude working artifact; confirm that this is the current local JSON before treating it as the active manifest.
 
-### Solar Expansion Rig and solar panels are separate items
+### Solar support frame and panels — established design intent
 
-The Solar Expansion Rig is mounting framing/support hardware, not a solar panel or a complete panel array. Claude identified four external panel mounts. The v2.3 working manifest now lists **four standard Mk1 solar panels as a separate entry (quantity 4)**, using the identifier `solar_panel_mk1`. This reflects the intended four-panel assembly, but the panel blueprint, packed mass/dimensions, and actual local-file status still need verification. Do not treat the panels as built into the rig or count the rig as a panel.
+The solar support frame is a **passive physical component**, not a unit, module, or rig. It has four mounting points and no active behavior or operational data of its own. The four standard Mk1 solar panels are separate power-generating equipment; they are not built into the frame.
 
-The solar assembly is temporary prototype equipment, not the later permanent solar farm. The CAR-300s mount the rig/panel assembly on the HLT external rig port; the HLT operates the solar assembly directly. It is not routed through the Planetary Umbilical Hub.
+The CAR robots perform the field installation: they mount the frame to the craft, attach the four panels to its mounting points, connect the panels electrically in series or parallel as appropriate for the craft's electrical requirements, and connect the resulting panel output to the craft through a **unit port**. This is an electrical connection to the craft, not a rig-port installation. Do not classify the frame itself as a rig or describe the panels as connected through a rig port.
 
-### Baseline power arrangement
+The panels and supporting materials are reusable. After landing, the panels may continue supporting the HLT or a CAR-mounted system as needed while permanent settlement power infrastructure is being established. Recovered panels and compatible components may be reused, and equivalent support arrangements may be built or reconfigured using recycled materials and locally harvested materials where suitable. The frame remains a passive component; the robots perform the rigging, mounting, wiring, and connection work.
 
-The RTG supplies baseline power through the Planetary Umbilical Hub to the robot charging port and connected surface equipment. The temporary solar assembly is mounted to the HLT external rig port and operated directly by the HLT. This records the intended deployment arrangement only; it does not authorize a battery, power-budget, or electrical-runtime redesign during manifest planning.
+### Prototype HLT as initial Luna infrastructure — established design intent
+
+After landing, the prototype HLT is intended to remain in service as an early operational base rather than being immediately dismantled or treated as a disposable lander. Its built-in tanks provide initial resource-storage capacity for the first harvesters before the permanent tank farm has been constructed. Its built-in solar power, optional solar expansion, tanks, and other equipment available in the early deployment support this initial setup. This gives harvesting operations somewhere to deliver and store resources while the settlement's permanent infrastructure is still being built.
+
+The prototype's equipment can later be transferred, repurposed, recovered, or reused as the tank farm and other settlement infrastructure come online. The prototype therefore bridges the gap between the first landing and the establishment of permanent Luna facilities.
+
+### Lunar-night standby and robot refuge — established design intent
+
+During lunar daylight, CAR robots carry out deployment, installation, harvesting support, maintenance, and construction work. Before lunar night, they return to the HLT and enter sleep mode there. They are not expected to continue working during the lunar night.
+
+The RTG provides **baseline survival/standby power only** during this period: enough to keep the robots' batteries warm and maintain the HLT's minimal essential systems. It is not intended to power active robot work or full HLT operations through the night. Solar generation supports daytime operation; the RTG allows the prototype and its sheltered robots to survive the night in a reduced-power state.
+
+The detailed power budget and electrical sizing are being worked out separately. This page records the intended operating behavior and does not replace or pre-empt that engineering work.
 
 ### Relationship to the generic NPC settlement manifests
 
