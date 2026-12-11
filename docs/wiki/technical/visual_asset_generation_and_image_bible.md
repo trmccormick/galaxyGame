@@ -120,6 +120,40 @@ For a blueprint-defined object, consider the following coordinated package. Gene
 
 The RH-400 reference sheet shows these categories together for orientation. It is not the requested output format: deliver the catalog as its own five-view sheet and every other applicable category as its own independent image.
 
+## Asset folder and filename convention
+
+Store each object's generated assets together under its own object-ID folder beneath the catalog asset root. The folder supplies the object identity, so filenames inside it should describe the asset role and **must not repeat the object ID**.
+
+Example for the RH-400:
+
+```text
+catalog/
+└── rh400/
+    ├── inventory_icon_64.png
+    ├── catalog_render_5view.png
+    ├── surface_sprite_48.png
+    ├── surface_idle_48.png
+    ├── surface_moving_48.png
+    ├── surface_harvesting_48.png
+    ├── damage_damaged_48.png
+    ├── damage_destroyed_48.png
+    ├── engineering_blueprint.png
+    ├── exploded_view.png
+    ├── encyclopedia_render.png
+    ├── deploy_01_chassis.png
+    ├── deploy_02_superstructure.png
+    ├── deploy_03_front_assembly.png
+    ├── deploy_04_systems_online.png
+    └── features/
+        ├── scoop_blade.png
+        ├── tracks.png
+        ├── conveyor.png
+        ├── sensor_array.png
+        └── rear_assembly.png
+```
+
+Apply the same pattern to every object: `catalog/<object_id>/inventory_icon_64.png`, not `catalog/<object_id>/<object_id>_inventory_icon_64.png`. Use concise, stable, descriptive filenames; include dimensions or state where they distinguish variants. Use subfolders only where they help group related deliverables. Each file remains an independent image asset.
+
 ## Identity continuity and generation sequence
 
 For a new blueprint-driven asset package:
