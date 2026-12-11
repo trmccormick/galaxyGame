@@ -225,6 +225,8 @@ The specific lease, service-pricing, investment, and support mechanisms—and ho
 
 The current code is built around per-entity, per-currency Financial::Account balances. NPC organizations and colonies can overdraw; Account#transfer_funds moves the recorded balance between accounts and records transactions. Financial::LedgerEntry and VirtualLedgerService provide an additional record of NPC/off-market transfers, including goods-transfer entries. The current implementation therefore has account-balance and transaction-history foundations; it should not be described as having no ledger accounting.
 
+A specific valuation mismatch is also confirmed in `VirtualLedgerService.record_in_situ_savings`: it divides the USD-valued saving by a hardcoded 100.0 even though the configured bootstrap USD/GCC peg is 1:1. The ledger entry is written with `currency: nil`, so the denomination and downstream interpretation still need to be verified before prescribing a code change. The arithmetic mismatch is confirmed; whether any AI Manager decision currently consumes the resulting value has not yet been established. The canonical peg page records the finding and links the focused follow-up task.
+
 However, the full intended economic behavior still needs review:
 - The NPC account overdraft permission currently has no explicit credit limit in the inspected Account#can_overdraft? logic.
 - The current VirtualLedgerService.record_transfer records an audit entry; it does not itself implement the complete transaction/payment policy.
