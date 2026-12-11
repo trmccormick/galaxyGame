@@ -66,6 +66,22 @@ Do not collapse distinct manufacturing capabilities into one assumed universal p
 
 These systems may share feedstock qualification, material calculations, construction-job tracking, and common physical-property conventions. Their supported outputs and limits must still be verified individually.
 
+## Construction-job model decision
+
+Shell and seal printing were moved onto `ConstructionJob` during the April 2026 Phase 8 work:
+
+- `ConstructionJob` received shell/seal job types and geometry-specific fields, including `inflatable_id`, `structure_port_id`, `target_thickness_mm`, and `regolith_source_settlement_id`.
+- The shell/seal services and game-loop queries were migrated away from the standalone `ShellPrintingJob` and `SealPrintingJob` models.
+- The standalone shell/seal job models and tables were retired.
+
+A May 2026 proposal to merge all construction work into the ordinary `Job` model was explicitly cancelled after architectural review. The settled distinction is:
+
+- `ConstructionJob`: progress-tracked surface construction, including shell printing, seal printing, habitat/facility construction and other physical construction work.
+- `Job`: smaller timer-based manufacturing and processing work.
+- `OrbitalConstructionProject`: orbital and large-craft construction.
+
+Do not revive the cancelled unification proposal or treat shell printing as ordinary manufacturing. The May 27–28 legacy-job migration reaffirmed that `ConstructionJob` remains a permanent separate model.
+
 ## Recovered history of the first implementation
 
 The earlier work deliberately split the first tank-protection need into two small concerns. These records are now consolidated here; the old task/synthesis files are not the ongoing source of truth.
