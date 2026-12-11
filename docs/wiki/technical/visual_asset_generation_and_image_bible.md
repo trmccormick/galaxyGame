@@ -58,8 +58,8 @@ The standard object catalog image is one white-background catalog sheet containi
 - All five panels depict the same exact design, proportions, components, materials, colors, and markings.
 - Use a clean white background throughout, consistent neutral studio lighting, and restrained contact shadows.
 - The object is fully visible in every panel; do not crop important components.
-- No black or colored background, environmental scene, UI frame, logo, branding, specifications, captions, titles, filenames, or decorative text.
-- **No baked-in text at all by default, including TOP VIEW, FRONT VIEW, or REAR VIEW labels.** The panel arrangement should make the views understandable. Names, labels, and technical values belong in JSON/UI data.
+- No black or colored background, environmental scene, UI frame, presentation title, specifications, captions, filenames, or decorative text.
+- Preserve object-identity markings that are part of the approved design, including its identifier/designation and approved corporate or manufacturer logos. Do not invent, substitute, redraw, or alter these marks; use the approved logo assets and design data. View labels (TOP VIEW, FRONT VIEW, REAR VIEW) are presentation text and are not included by default.
 
 This five-view catalog sheet is one deliverable. It is not permission to combine the rest of the asset package into a single contact sheet.
 
@@ -84,7 +84,7 @@ Generate each applicable representation as its own image. Do not create a comple
 
 These are separate deliverables:
 
-- The **engineering blueprint** is a line drawing. Use clear technical outlines and orthographic projections (such as side, top, front, and rear as appropriate). It is not a shaded 3D product render. Do not bake in names, logos, dimensions, specifications, callouts, or explanatory text; those values and labels come from structured data and the UI.
+- The **engineering blueprint** is a line drawing. Use clear technical outlines and orthographic projections (such as side, top, front, and rear as appropriate). It is not a shaded 3D product render. Do not add presentation titles, dimensions, specifications, callouts, or explanatory text unless requested as a separately data-driven blueprint annotation. If an approved physical identifier or corporate logo is part of the depicted object's design, preserve its location and appearance using the approved design data/logo asset.
 - The **exploded view** is a 3D-style assembly illustration. Separate the actual major components/subassemblies enough to show how the object fits together. Do not invent parts, duplicate components, or add labels and specifications that belong in JSON.
 
 ## Background, text, and presentation rules
@@ -93,7 +93,7 @@ These are separate deliverables:
 
 No image frames, borders, badges, panels, or UI containers. Present the object directly on the white background. Environmental scenes are not a default; use one only when the owner explicitly requests a context render.
 
-Never switch an asset background to black, charcoal, colored, transparent, or scenic unless the owner explicitly approves that treatment for the particular asset. The default for every image type is image-only: no text, filenames, labels, logos, corporate branding, titles, specification panels, feature captions, watermarks, decorative borders, or UI framing. This includes view labels on catalog sheets. Keep all names, labels, and technical data outside the pixels so they can be sourced from JSON and displayed by the UI. Add text or branding only if the owner explicitly requests it.
+Never switch an asset background to black, charcoal, colored, transparent, or scenic unless the owner explicitly approves that treatment for the particular asset. The default is artwork without presentation/UI text: no filenames, view labels, titles, specification panels, feature captions, watermarks, decorative borders, or UI framing. **Object markings are different:** preserve identifiers, designations, safety markings, and corporate/manufacturer logos when they are part of the approved physical design and supported by the blueprint/JSON or approved visual references. Logos must come from the project's approved logo assets (including the established logo library under `galaxy_game/data/images/logos/`); never let image generation invent a corporate logo or substitute an unapproved one. The established GalaxyGame brand reference is `Luminous Blue Spiral Galaxy Icon.png`; do not replace it with a newly invented wordmark. Keep descriptive names, specifications, and other UI content in JSON/UI data. Add presentation text only when explicitly requested.
 
 ## Core asset package and optional extensions
 
@@ -199,7 +199,8 @@ Before accepting an image, check:
 - Are the silhouette, proportions, components, materials, colors, and markings supported by the blueprint and applicable visual sources?
 - Is the correct background, camera/view type, lighting, and composition used for this deliverable?
 - Is the image a single standalone deliverable (except for the five views within the catalog sheet)?
-- Has any unwanted text, filename, label, logo, UI framing, decorative content, or invented hardware been introduced?
+- Are all visible object markings and corporate logos supported by approved design data or exact approved logo assets, with no invented or substituted branding?
+- Has any unwanted filename, presentation label, title, UI framing, decorative content, or invented hardware been introduced?
 - Are all view panels internally consistent with one another?
 
 A generated image is a visual asset candidate, not a replacement for the blueprint, a CAD model, or a fabrication-ready engineering drawing.
