@@ -256,3 +256,37 @@ These sources remain relevant and should be read according to their actual scope
 **Important historical distinction:** the file named `2026-07-19-HIGH-DESIGN-GALAXYGAME_ICON_BIBLE.md` is not present as an approved canonical document in the current repository. Its legacy proposal was moved to the agent-tasks reference archive and explicitly marked unapproved on 2026-12-11. Do not silently treat its proposed color/shape semantics, lighting, material library, tech-level appearances, manufacturing-origin treatments, animation/damage rules, complexity levels, or prompt templates as owner-approved canon. The owner-directed Image Bible / Visual Bible and Gemini consistency work remains active working material and should be continued and reconciled deliberately; it was not abandoned or superseded.
 
 This page records the current production entry point and the owner-confirmed presentation rules above. It does not silently promote every historical proposal or experimental result into a universal standard.
+
+## Owner review findings and pause point — 2026-12-12
+
+Today's RH-400 asset-generation review clarified and tested the production rules below. This records observed results; it does not claim that the workflow is automated or that every asset has passed final approval.
+
+### Confirmed asset presentation
+
+- The standard catalog deliverable remains one coordinated five-view sheet: two large three-quarter views above three supporting views, all on white.
+- The four default deliverables remain separate files: five-view catalog sheet, engineering blueprint, inventory icon, and game sprite.
+- The engineering blueprint is a technical line drawing, not a shaded render.
+- Inventory icons and game sprites are standalone images: no frame, border, badge, or UI container. White is the default background; do not switch to transparency or another background without an explicit decision.
+- Do not bake filenames, download names, presentation captions, view labels, titles, or specification panels into standalone asset images. The saved filename is delivery metadata and must map to the canonical project filename.
+- Exploded views and feature close-ups are optional extensions, not required in every object's default generation batch. Animation frames and damage/condition states remain future work until their game-view usage and requirements are defined.
+
+### Object identity, physical markings, and corporate identity
+
+The no-presentation-text rule is not a blanket prohibition on text or logos that physically belong to the designed object.
+
+- Preserve blueprint/data-supported object identifiers and designations (for example, RH-400 / REGOLITH HARVESTER) in their intended physical locations.
+- Preserve approved physical safety markings and other design-defined markings.
+- Corporate and manufacturer logos are permitted only when sourced from approved project logo assets or approved object-specific references. Never invent, approximate, redraw, or substitute a logo during image generation.
+- Corporate identity is versioned. Select the approved logo version appropriate to the craft, facility, manufacturer, and design/manufacturing era. A newer corporate logo does not automatically replace a legacy logo on older equipment. Retain approved legacy versions for historically appropriate use.
+- A complete branded presentation may use approved logos and data-driven presentation content, but that is a separate presentation asset—not the default standalone game asset.
+
+### Component-level fidelity: observed RH-400 failure
+
+A generated RH-400 track feature image did not faithfully match the track assembly shown on the approved five-view catalog image. The close-up changed the track-link/block geometry, wheel arrangement and scale, end-wheel/hub treatment, and side protection. It looked plausible as a tracked-vehicle component, but it was not the RH-400's actual component design.
+
+This confirms why feature images must be treated as component magnifications or alternate views of the approved parent object, not independent redesigns. The blueprint defines supported engineering facts; the approved catalog anchors visible identity and placement; approved component references resolve details not visible in the catalog. Do not guess hidden construction. Reject a close-up when its geometry, quantities, pattern, mounting, materials, or finish contradict the parent object or blueprint.
+
+### Current pause point
+
+The RH-400 generation exercises were sufficient to expose and document the remaining consistency problem. Further image generation is intentionally paused. When this work resumes, use the RH-400 as the validation object and check the component-detail process against its approved catalog and blueprint before expanding to other objects. Preserve the existing Gemini prompt experiments and historical visual references; do not replace them with a competing prompt system or silently promote untested experimental ideas into universal rules.
+
