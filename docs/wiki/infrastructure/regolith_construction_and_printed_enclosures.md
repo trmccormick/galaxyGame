@@ -1,0 +1,102 @@
+---
+title: Regolith Construction and Printed Enclosures
+category: Infrastructure
+status: LIVE (owner-confirmed direction; implementation partially verified)
+last_updated: 2026-12-11
+---
+
+# Regolith Construction and Printed Enclosures
+
+## Purpose and scope
+
+GalaxyGame already has an early regolith shell-printing capability whose initial practical purpose was to print protective shells around deployed inflatable storage tanks. That limited first use was intentional. The original system was built to meet an early settlement need, with the expectation that the construction capability could expand later.
+
+Do not interpret the tank-focused implementation as the final limit of the construction concept. Equally, do not assume that the current tank workflow already supports general-purpose building shells, arbitrary geometry, variable section thickness, or quantified radiation shielding. Those capabilities require review and, where necessary, further development.
+
+This page records the durable design direction. Detailed code contracts, task history, and implementation findings belong in the linked technical references and review tasks.
+
+## Established design direction
+
+- **Construction is physical work.** Printed shells and enclosures are constructed from available feedstock, using suitable printers, power, equipment, and time. They are not instant inventory outputs or abstract protection toggles.
+- **The first implemented use is tank protection.** A regolith shell is printed around a deployed inflatable tank to provide a protective outer structure. The tank remains the pressure vessel; its printed shell is a protective enclosure, not a replacement pressure boundary.
+- **The capability is intended to expand.** The same broad construction capability may eventually support protective shells around habitats and facilities, printed enclosure sections, and other locally constructed protective structures where the printer and construction process are suitable.
+- **Thickness is a construction choice.** The intended geometry-driven model uses target thickness as a construction parameter. Greater thickness should affect material demand, resulting mass, and construction effort/time. A blueprint may supply a default; the construction request may select an allowed value appropriate to the application and local conditions.
+- **Construction conditions are evaluated at build time.** Environmental conditions relevant to a build inform the chosen design. The resulting physical thickness and construction properties belong to the completed structure and should not silently change when the environment later changes.
+- **Local materials matter.** Regolith feedstock and any required additives or reinforcement must be available, qualified for the process, and accounted for. The system should not assume all regolith compositions or printer generations can produce every material or geometry.
+- **Physical capability constrains the result.** Printer generation, feedstock, geometry, structural requirements, installation access, and the host structure's limits determine what can actually be printed.
+
+## Construction configuration and resulting structure
+
+Keep these concerns distinct:
+
+| Concern | Responsibility |
+|---|---|
+| Physical blueprint or host design | Defines the object being enclosed or built, its geometry, dimensions, physical limits, and any default construction parameters. |
+| Construction request/configuration | Selects the target geometry and permitted thickness or other construction options for this particular job. |
+| Printer and feedstock capability | Determines supported materials, geometry, dimensions, precision, throughput, and process limits. |
+| Construction job | Tracks required materials, work, progress, and the selected construction parameters. |
+| Completed physical result | Retains the actual built dimensions, thickness, materials, mass, and supported protection/structural properties. |
+| Operational data and installed units | Describe how the resulting facility or equipment is operated; they do not replace the physical construction record. |
+
+Do not put a construction choice into operational data merely because it is selected when a job is submitted. If a value determines the physical result, it must be captured in the construction definition/job and retained on the resulting asset as appropriate.
+
+## Thickness, shielding, and structural performance
+
+A thicker regolith shell can provide more material between the protected asset and the external environment, but thickness alone is not a complete radiation-protection model. Radiation performance depends on the radiation environment, material composition, geometry, and secondary-particle effects. Structural strength, impact protection, thermal behavior, sealing, and radiation shielding are related but distinct performance questions.
+
+The current tank-shell implementation includes a construction-time thickness calculation using coarse atmospheric-pressure bands, a binary magnetosphere adjustment, and a minimum thickness floor. This is existing game logic, not a validated engineering model or a general shielding-performance calculation. Do not treat its numerical values as established engineering specifications for habitats, facilities, or other worlds.
+
+The broader design may support:
+- A default thickness with an allowed construction-time override.
+- Different thicknesses in different sections, if the geometry and printer model support it.
+- Local reinforcement or additional protective layers.
+- Regolith shells printed around an existing facility or habitat, where access, foundations, utilities, and construction staging permit.
+- Additional materials or layers where regolith alone does not provide the required performance.
+
+Variable thickness by section, composition-dependent protection ratings, and the construction of complete building shells are **design questions to investigate**, not verified current capabilities.
+
+## Relationship to other construction systems
+
+Do not collapse distinct manufacturing capabilities into one assumed universal printer:
+
+- **3D-printed fabricators** produce supported components such as regolith panels and I-beams.
+- **Regolith shell printers** are a related construction capability intended for shells and protective structures.
+- **Construction and covering services** handle other physical enclosure work, such as panels, segments, and sealing, where their geometry and workflows apply.
+
+These systems may share feedstock qualification, material calculations, construction-job tracking, and common physical-property conventions. Their supported outputs and limits must still be verified individually.
+
+## Scope of the initial implementation
+
+The first implementation was intentionally narrower than the long-term direction: it addressed printing a protective shell around an inflatable tank. The current service, job fields, and tests should be understood in that context.
+
+A later review must establish which parts are reusable foundations and which are tank-specific assumptions. In particular, verify the full path from construction request through printer validation, material calculation and consumption, job progression, completion, and persistent properties on the resulting asset.
+
+## Open questions for the construction-system review
+
+1. Which geometry and dimensions are actually available to the current tank-shell workflow?
+2. Does the selected thickness affect calculated feedstock quantity, resulting mass, and construction duration consistently?
+3. Which construction-job fields and lifecycle methods are active in the current runtime?
+4. How do printer Mk1–Mk3 differ in supported feedstock, geometry, dimensions, precision, and throughput?
+5. Can the existing model represent a printed shell around a facility or habitat, or does it assume an inflatable tank?
+6. What is the correct boundary between a printed outer shell, a facility's own structural walls, and a separate protective enclosure?
+7. Can thickness vary by section, or is one thickness applied to the entire target?
+8. What material properties and radiation/structural performance calculations are defensible and appropriate for the simulation?
+9. Which older architecture notes remain valid, which are historical, and which should be reduced to pointers to this wiki page?
+
+Until this review is complete, do not create new printer types, general-purpose shell blueprints, or radiation-shielding upgrades solely to fill an assumed gap. First determine what the existing construction and printer systems already support.
+
+## Related references
+
+- [Settlement Infrastructure](./settlement_infrastructure.md) — reusable facility shells, physical blueprints, operational configurations, and installed units.
+- [Worldhouse Engineering](./worldhouse_engineering.md) — geological enclosures, printed structural components, panels, covering, and incremental construction.
+- [Infrastructure index](./README.md).
+
+Implementation references currently under review include:
+- `docs/architecture/systems/job_system_mechanics_spec.md`
+- `docs/architecture/isru/README.md`
+- `docs/architecture/isru/3d_printing.md`
+- `docs/architecture/simulation/construction_system.md`
+- `galaxy_game/app/services/manufacturing/shell_printing_service.rb`
+- `galaxy_game/app/models/construction_job.rb`
+
+These references describe different historical and implementation layers. Their current runtime alignment must be established by the review task; this wiki page does not certify them as a single coherent implementation contract.
