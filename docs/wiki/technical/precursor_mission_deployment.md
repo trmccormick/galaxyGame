@@ -29,13 +29,13 @@ After crew arrival, robotic lava-tube sealing and development continue alongside
 
 The broader orbital logistics milestones remain L1 Depot first, an identical near-LEO Depot second, and L1 shipyards third. Those are strategic capability dependencies, not a requirement to serialize every task that contributes to them. See [Lunar ISRU and Remote Gas Operations](lunar_isru_and_remote_gas_operations.md) for the fuel and resource progression.
 
-## 1. Canonical Precursor Deployment Sequence
+## 1. Precursor Deployment Pattern
 
-Every precursor mission follows this exact four-step order:
+The following is a planning pattern, not a fixed equipment sequence for every world or mission. The HLT Prototype's specific solar installation, early tank-storage role, and lunar-night behavior are recorded in [HLT Prototype Demonstration](../engineering/hlt_prototype_demonstration.md). Do not treat its passive solar frame as a standardized rig or assume that every precursor mission uses the same panel count, mounting arrangement, or power configuration.
 
 ```
 Step 1: Land & deploy robots ──────────────────────────► Surface operations begin
-Step 2: Comms + Power (RTG + Solar Expansion Rig) ───► Power online
+Step 2: Establish communications and the available power system ─► Initial support online
 Step 3: Regolith harvesting units deployed ─────────────► Raw feedstock available
 Step 4: First 3D-printed structure (solar array support) ► Full solar farm construction
 ```
@@ -52,25 +52,25 @@ Step 4: First 3D-printed structure (solar array support) ► Full solar farm con
 
 This step has two sub-phases that happen in sequence:
 
-#### 2a. Solar Expansion Rig Mounting (Temporary Power Bridge)
+#### 2a. Deploy the mission's temporary solar support equipment
 
-Immediately after landing, robots mount the **Solar Expansion Rig** to the HLT (lander):
+For the HLT Prototype, CAR robots mount a passive four-point solar support frame to the craft, attach four separate panels, wire them in series or parallel as required, and connect their output through a unit port. The frame is a component, not a rig, unit, or module; the electrical connection is a unit port, not a rig port. Other precursor missions may use different compatible solar equipment and deployment arrangements.
 
 | Property | Detail |
 |----------|--------|
-| **Purpose** | Temporarily expand available power for initial ISRU, robotics, and infrastructure setup |
-| **Power source** | Additional solar panels deployed on the rig |
-| **Duration** | Temporary — bridges the gap between RTG-only power and full solar farm construction |
-| **Distinction** | The Solar Expansion Rig is **distinct from the permanent solar farm**; it is modular and early-deployed |
-| **3D-printing status** | **NOT 3D-printed** — mounted directly by deployed robots |
+| **Purpose** | Provide additional daytime electrical generation for the HLT and early deployment |
+| **Power source** | Four separate solar panels mounted to the passive frame and connected to the craft through a unit port |
+| **Duration** | An early support arrangement; panels and components may later be reused or reconfigured |
+| **Distinction** | This temporary equipment is separate from the later permanent settlement solar farm |
+| **Installation** | CAR robots mount the frame, attach and wire the panels, and connect them to the craft |
 
 #### 2b. Comms & Power Network Online
 
 | Component | Detail |
 |-----------|--------|
-| RTG (Radioisotope Thermoelectric Generator) | Baseline power before solar panels deploy |
-| Solar farm support structure | First thing produced after Step 3 (see Step 4) |
-| Power management systems | Connect RTG, expansion rig, and solar farm |
+| RTG (Radioisotope Thermoelectric Generator) | Baseline survival/standby power when solar generation is unavailable; for the HLT Prototype's lunar night, this means keeping batteries warm and minimal essential systems online, not powering active robot work |
+| Temporary solar equipment | Provides additional daytime power through the craft's unit port where fitted |
+| Solar farm support structure | First thing produced after Step 3 (see Step 4), where this is the selected local buildout |
 
 ### Step 3 — Deploy Regolith Harvesting & Extraction Units
 
@@ -107,7 +107,7 @@ The **first** 3D-printed structure on any world is always the **support array fo
 
 ---
 
-## 2. Power Bridge: Solar Expansion Rig Mechanics
+## 2. Power Bridge: Temporary Solar Support and Nighttime Standby
 
 ### Design Purpose
 
@@ -115,18 +115,18 @@ The Solar Expansion Rig solves the power gap problem during the earliest phase o
 
 | Time Window | Power Source | Duration |
 |------------|-------------|----------|
-| **Phase 0:** Landing to rig deployment | RTG only | Very limited; enough for robots and comms |
-| **Phase 1:** Rig deployed, solar farm under construction | RTG + Solar Expansion Rig panels | Adequate for ISRU setup and robotics |
-| **Phase 2:** Full solar farm operational | Permanent solar farm (3D-printed support + panels) | Sustained power for settlement growth |
+| **Initial landing / solar unavailable** | RTG baseline standby power | Essential survival loads only; not active robot work during lunar night |
+| **Daylight with temporary solar equipment** | RTG baseline plus solar generation | Daytime deployment and other loads according to the mission's power budget |
+| **Permanent solar farm operational** | Permanent solar farm plus available backup/standby sources | Sustained power for settlement growth |
 
 ### Key Characteristics
 
 | Characteristic | Detail |
 |---------------|--------|
-| Modular design | Rapid deployment by robots; no precision alignment required |
-| Temporary solution | Intentionally bridging to permanent infrastructure, not a long-term fix |
-| Distinct from permanent farm | Different hardware, different deployment method (robot-mounted vs 3D-printed) |
-| Immediate power gain | Enables ISRU and robotics to scale up immediately after landing |
+| Robot installation | CAR robots perform the physical mounting, panel installation, wiring, and connection |
+| Reusable equipment | Panels and compatible supporting components may be recovered and reused; recycled or locally harvested materials may be used for replacements or new arrangements where suitable |
+| Distinct from permanent farm | Temporary craft-mounted equipment is separate from the later permanent settlement solar farm |
+| Power boundary | The RTG's lunar-night role is reduced-power survival/standby, not active robot operation |
 
 ---
 
@@ -184,7 +184,7 @@ The deployment sequence is **canonical for all worlds**, not just Luna. The foll
 |------|--------|
 | Order cannot be reordered | Power/comms before construction; first print always solar array support |
 | Equipment names may evolve | The intent (solar farm support as first structure) is fixed, even if item names change |
-| Solar Expansion Rig always robot-mounted | Never produced by fabricators — it is a deployed hardware component |
+| Equipment and terminology are mission-specific | Do not classify a passive solar support frame as a rig; the HLT Prototype frame is a component, and its panels connect through a unit port |
 | Tether severance is the AI Manager's priority | All ISRU expansion decisions are evaluated against their impact on reducing USD import ratio |
 
 ---
