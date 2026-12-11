@@ -121,6 +121,10 @@ The September 26, 2026 review task reported a local-data mismatch (blueprint: 4,
 
 Do not "fix" this by copying one set of physical values into both files. After the current local robot-data work is complete, inspect the CAR-300 pair: verify the blueprint's physical properties and remove any stale duplicate physical-properties block from operational data if it remains. Do not edit the local JSON while another agent is updating it. This is a post-update data check, not a reason to change the blueprint/operational-data boundary.
 
+### Robot fleet v1.3 migration scope
+
+The current default unit-blueprint template is v1.3, but that does not authorize a blanket migration of all 13 legacy robot records. Preserve supported legacy records until an active deployment or verified code consumer requires a specific field or schema change. For the current mission, validate only the robot blueprint/operational-data pairs actually referenced by the active manifest. Treat reference-path cleanup as a data-contract check: `UnitLookupService` scans the operational-data `UNITS_PATH`; it does not itself follow `operational_data_reference.file`. Verify any other pointer consumer before mass-rewriting paths. The legacy `HasMassCalculation` fallback to non-empty `operational_data_reference.physical_properties.mass_kg` must also be considered before deleting such fields.
+
 ### Operational properties belong in the operational-data file
 
 The blueprint's `operational_data_reference` is a file reference, not the place to backfill a parallel `operational_properties` object. Runtime power code reads `operational_data`; the separate robot operational-data record is the source for applicable operating characteristics. Required fields are capability-dependent, not a blanket identical set for all 14 robots. The September 26 proposal to populate every robot's embedded `operational_data_reference.operational_properties` is superseded by this boundary.
