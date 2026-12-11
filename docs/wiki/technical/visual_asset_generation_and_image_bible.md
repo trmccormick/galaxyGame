@@ -152,6 +152,27 @@ catalog/
 
 Apply the same pattern to every object: `catalog/<object_id>/inventory_icon_64.png`, not `catalog/<object_id>/<object_id>_inventory_icon_64.png`. Use concise, stable, descriptive filenames; include dimensions or state where they distinguish variants. Use subfolders only where they help group related deliverables. Each file remains an independent image asset.
 
+### Filename is delivery metadata, never image content
+
+A filename identifies the saved asset in the project; it is not part of the artwork. **Never render a filename, file extension, object-ID filename, or download label into the pixels.** This applies even when the generation prompt includes the intended filename. The image should contain only the visual content and the limited view labels explicitly allowed for that deliverable.
+
+For every generated image, the assistant must maintain an explicit asset-to-filename mapping:
+
+| Deliverable | Canonical filename |
+|---|---|
+| Five-view catalog sheet | `catalog_render_5view.png` |
+| Engineering blueprint | `engineering_blueprint.png` |
+| Catalog / inventory icon | `inventory_icon_64.png` |
+| Game sprite | Use the view-specific name, such as `surface_sprite_48.png` or `space_sprite_48.png` |
+| Exploded view | `exploded_view.png` |
+| Encyclopedia / context render | `encyclopedia_render.png` |
+
+These names are relative to the object's folder (for example, `catalog/rh400/catalog_render_5view.png`). Use the appropriate role name for optional assets; do not label a single-view render as the five-view catalog sheet.
+
+The generation service may assign its own download filename (for example, `RH-400 Regolith Harvester Render-3.webp`). That automatic name is not the project's canonical asset name. After generation, rename or copy the output to the canonical filename before presenting it for download whenever the file-handling workflow supports this. If direct renaming is not available, provide an explicit mapping from the downloaded filename to its required project path. Never leave the owner to infer which output belongs in which slot.
+
+**Example of a defect to reject:** an image has the text `rh400_catalog.png` printed along its bottom edge but downloads as `RH-400 Regolith Harvester Render-3.webp`. Both are wrong as identifiers inside the artwork. Regenerate without the baked-in filename; then deliver the clean image under the correct role-based filename (or provide the exact rename mapping).
+
 ## Identity continuity and generation sequence
 
 For a new blueprint-driven asset package:
