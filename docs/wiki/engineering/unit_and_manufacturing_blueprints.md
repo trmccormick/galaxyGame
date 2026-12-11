@@ -84,6 +84,13 @@ Compatibility and evolution principles:
 
 When either a blueprint-template or operational-data-template version changes, review the actual differences and determine which fields apply to which equipment types, manufacturing definitions, and operating behaviors. Assess code support across loading, validation, normalization/migration, writing, blueprint/manufacturing use, and runtime consumption. Record compatibility for existing versions and any gaps. Template definitions alone do not prove that code supports their fields. Conversely, adding a field to a template does not automatically require all existing records to adopt it.
 
+### Operational-data reference boundary — ESTABLISHED INTENT (2026-12-11)
+
+A blueprint's `operational_data_reference.file` points to the separate operational-data record. It is not a second home for that record's operating properties. Fields such as `operational_properties.power_consumption_kw`, mobility behavior, battery characteristics, supported tasks, and recommended fit belong in the operational-data JSON, with applicability determined by the equipment's actual role and capabilities. Physical dimensions and mass remain blueprint properties.
+
+The current code supports this separation in part: `Lookup::UnitLookupService` loads unit records from the operational-data `UNITS_PATH` tree, and `EnergyManagement` reads power rates from the unit's `operational_data` (preferring `resource_management.consumables.energy_kwh.rate`, then `operational_properties.power_consumption_kw`). Do not populate `operational_data_reference.operational_properties` in blueprints as a substitute for missing or incomplete operational-data files. Do not impose one blanket field set on every robot; define required properties by capability and verify the actual consumers.
+
+
 The current project is early enough that the immediate migration burden is small, but the compatibility model should be established now so later hardware generations can introduce new metadata without breaking older equipment. Specific template proposals (including operational-data v1.5) remain proposals until reviewed against current records and code; do not treat a proposed template as an approved global conversion.
 
 ### 1.2.2 Working design concepts — structures, operational fit, and shipyard support
