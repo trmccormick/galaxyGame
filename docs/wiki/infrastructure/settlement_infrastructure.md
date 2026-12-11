@@ -56,6 +56,47 @@ A large orbital design such as a Stanford Torus is a useful planning reference f
 
 The physical blueprint, operational fit, and installed configuration remain distinct concepts: the blueprint describes the physical structure; operational data describes a recommended fit; and the actual installed contents depend on what has been supplied and assembled. Whether current templates, loaders, validators, and runtime paths support every proposed relationship remains to be checked.
 
+### Reusable facility shells and configurable use — established design intent (2026-12-11)
+
+The settlement infrastructure model uses a **shared catalog of generic physical facility/building shells**. These are reusable structures, not purpose-locked modules. The shell establishes the physical envelope and constraints; its current use is determined by the operational configuration and the units installed within it.
+
+This is a size-based physical catalog, not a list of fixed-purpose building types. The current working size classes are:
+
+| Size class | General physical role | Illustrative uses (not restrictions) |
+|------------|-----------------------|--------------------------------------|
+| **Compact** | Small, specialized facility footprint | Small support, control, or service facilities |
+| **Small** | Basic facility or workshop | Workshops, small production and support spaces |
+| **Medium** | General-purpose facility | Shared services, research, biological or utility facilities |
+| **Large** | Substantial building-scale facility | Apartment buildings, hospitals, hotels, research buildings, and community facilities |
+| **Commercial** | Larger service, office, retail, or mixed-use building | Offices, shopping, substantial services, and larger mixed-use buildings |
+| **Industrial** | Heavy-duty production and processing building | Smelting, refining, resource processing, and other heavy industrial operations |
+
+These classes provide a common planning vocabulary for estimating physical scale and construction requirements. They are not rigid capacity bands or a claim that every example has one mandatory size. A function may occupy one building, several buildings, or a different size class as settlement needs and engineering constraints dictate. Large and Commercial may overlap in use; Commercial identifies a useful building-scale category for service, office, retail, and mixed-use arrangements, not a restriction on what can be housed there.
+
+**Residential and mixed-use describe functions, not additional size classes.** The same applies to medical, agricultural, life-support, recreation, manufacturing, logistics, communications, power, storage, and other operational roles. These uses can be accommodated in whichever shell has suitable space, capacity, interfaces, environmental controls, structural limits, and safety provisions. A hospital or apartment building is therefore an example of a possible Large building, not a special mandatory blueprint family.
+
+#### Separate physical design from operational use
+
+- **Physical blueprint:** defines what is built — dimensions, footprint, height, mass, construction materials and requirements, structural capacity, physical interfaces, environmental envelope, and safety constraints.
+- **Operational data:** describes how the structure is intended or configured to operate — its role, recommended or installed unit fit, operating requirements, resource inputs and outputs, and relevant operating modes.
+- **Installed instance state:** records what equipment is actually present, connected, available, damaged, or operating. A recommended fit is not proof that the units have been installed.
+- **Units:** perform the facility's work. Different unit combinations can give compatible shells different operational purposes.
+- **Modules and rigs:** modify compatible units or craft. They are not direct fittings for a settlement, worldhouse shell, station, or facility building.
+
+A blueprint's name or original example use must not permanently lock the physical shell to that use. A building may be repurposed or reconfigured when the replacement use fits its physical and environmental limits. Operational configuration should determine the current use rather than creating a separate physical blueprint for every possible role.
+
+The physical blueprint is the authoritative source for dimensions and mass. Operational data should not introduce a conflicting second physical definition. If an existing data template or loader requires duplicated physical fields, those values must remain synchronized until the schema and runtime contract can be reviewed; this design intent does not assume that the current schema already enforces the separation.
+
+#### Reuse across settlement environments
+
+The same facility catalog and equipment model is intended to apply on planetary surfaces, inside lava tubes or other enclosures, and within orbital stations or worldhouses. The environment and enclosing structure impose different constraints — for example, pressure, radiation protection, thermal control, structural loads, access, and utility connections — but do not require a separate infrastructure taxonomy for every location.
+
+A Stanford Torus or other worldhouse is an **enclosing structure**. It provides the large-scale environment in which separate buildings and facilities can be placed. The facilities inside it remain ordinary structures from the shared catalog, hosting units and operational configurations; they are not Torus-specific modules. The same facility concepts can also be used in lunar surface settlements and lava tubes when their requirements are compatible.
+
+**Status:** This records the current owner-confirmed design direction. The six size classes are a working catalog for planning, not finalized numeric dimension or capacity thresholds. The example blueprint drafts are provisional and remain open to independent review and tuning. Schema compatibility, unit-fit validity, and runtime behavior must be checked separately before treating the draft data as deployable.
+
+---
+
 ### Natural vs. Artificial Structures
 
 - **Natural:** lava tubes, craters, canyons (worldhouse pattern).
