@@ -34,6 +34,53 @@ Some generic tasks intended for v2 have not yet been carried over. Review them a
 The NPC base-deployment manifests are a concrete example of this approach. They began as the original Luna deployment work and evolved into a generic, world-agnostic settlement deployment plan. Luna is one adaptation; Mars could use the same underlying deployment intent with changes based on planetary/site data. Mission definitions should compose reusable tasks and configure them for the selected world rather than hardcode a separate settlement architecture for every planet. See [Generic Settlement Deployment](generic_settlement_deployment.md) for the three NPC manifest iterations, their common robot core, and the distinctions between the generic plan and Luna-derived cargo.
 
 
+## Mission origin, destination, and supply context (owner-confirmed 2026-12-12)
+
+Mission definitions should remain reusable wherever the objective and work can be shared. Do not make a generic mission specific to Earth, Luna, one launch site, or one supply network merely because the first concrete example uses those things. Separate the reusable objective from the context used to configure an individual execution.
+
+Keep these concepts distinct:
+
+- **Mission definition:** the reusable objective, required capabilities, and general work to be performed.
+- **Destination:** the place or world where the mission's work is intended to happen. Destination-specific environmental conditions, resources, and infrastructure affect how the mission is configured.
+- **Origin / execution starting location:** where a particular mission execution begins. This may be explicitly specified for a demonstrator or supplied when a reusable mission is configured. It is not necessarily the source of every material or item used by the mission.
+- **Supply sources:** the locations from which equipment, materials, and consumables can be obtained. A mission may have one starting location and multiple supply sources.
+- **Runtime configuration:** the player or AI Manager's configuration of a reusable mission for the current world, destination, available infrastructure, equipment, and supply network. This may determine the actual origin, destination details, and manifest.
+
+An origin recorded in a profile, where appropriate, should be treated as an optional default or explicit scenario setting—not a mandatory property of every reusable mission and not a restriction that prevents a configured execution from using another valid starting location. A generic mission may leave its origin and other operational details unresolved until the player or AI Manager configures an execution. Do not force every possible origin, destination, or supply source into the reusable mission definition. The exact division of these fields between profile, plan, and runtime configuration remains subject to the template and EngineV2 review.
+
+### Initial Earth/Luna source relationship
+
+The initial Earth/Luna economy is a special starting configuration, not a universal rule for all future missions:
+
+- Earth is the original industrial, equipment, and supply source. Earth-side launch infrastructure and its expansion are managed by the AI Manager; the player does not develop Earth's launch infrastructure.
+- Luna is the first major off-world development. It initially depends on Earth imports and support, then becomes an additional source of locally produced materials and capabilities as its infrastructure comes online.
+- The HLT Prototype is a specific demonstrator and may explicitly identify Cape Canaveral as its Earth-side origin. That scenario must not become a hardcoded origin rule for generic NPC or player missions.
+- As the simulation expands beyond the initial Earth/Luna setup, valid origins and supply sources may include orbital depots, stations, settlements, shipyards, and other suitable infrastructure. Availability and capability—not a universal Earth-origin assumption—determine what can be used.
+
+### Reusable mission example: the two identical depots
+
+The planned LEO and L1 depots are a useful acceptance example for the generic mission architecture. They have the same intended depot design/capability, but their construction executions have different destinations and supply contexts:
+
+- **Near-LEO depot:** Earth is the initial supply source.
+- **L1 depot:** Earth and the established Luna industrial/logistics network can both supply materials and equipment.
+
+The reusable depot-construction objective should not need to be duplicated just because the deployments have different destinations or supply networks. The configured execution must be able to account for the selected destination, available infrastructure, required manifest, and multiple supply sources. Its physical execution starting point is a separate question: a construction mission may begin at one location while receiving materials from more than one location.
+
+This example also preserves the progression dependency: the Luna contribution to L1 supply becomes available only after the relevant Luna production and transport capabilities have been established. Do not assume that the initial L1 depot build can draw on Luna production before those capabilities exist.
+
+### Template and runtime implications
+
+The V2 template review should determine the smallest backward-compatible way to express these distinctions without making optional context mandatory or prematurely fixing every field's location in the schema. In particular:
+
+- Do not conflate origin with a phase's launch-window departure or with the origin of all cargo.
+- Do not conflate destination with the place where a mission's equipment is staged.
+- Do not conflate a mission's execution starting location with its material supply sources.
+- Do not hardcode Cape Canaveral, Earth, or Luna into generic NPC deployment or harvesting definitions.
+- Preserve the ability to reuse one mission definition for different destinations and supply networks, with the player or AI Manager supplying configuration details later.
+- Keep the HLT Prototype as a specific configured demonstrator; use generic NPC deployment missions and the two-depot example to validate reusability and contextual configuration.
+
+A profile being loaded as a Hash and retaining an additional field does not prove that EngineV2 resolves or uses that field. Review separately whether the engine and public execution path load, resolve, validate, and act on configured origin, destination, and supply context. Rake remains a test harness; it must not become a second mission orchestrator or hide missing engine behavior with mission-specific setup.
+
 ## Initial hardware and current-technology baseline
 
 Initial settlement, spacecraft, and mission hardware should be grounded in systems that exist today, have flown, have been demonstrated, or are achievable through credible engineering using current technology. Use the ISS, operational spacecraft, launch vehicles, robotic missions, lunar-prospecting programs, and terrestrial industrial equipment as real-world references for functions, interfaces, crew demand, consumables, processing steps, and support requirements.
