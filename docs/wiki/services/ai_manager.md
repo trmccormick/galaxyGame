@@ -218,6 +218,46 @@ The codebase contains more than Rake examples, but the sources have different au
 
 **Current conclusion:** the repository contains the beginnings of the intended V2 model, a real but prototype task-effect executor, separate mission/profile examples, and mission-specific Rake integration. It does not yet contain a verified, unified path from the supplied templates and examples through generic task discovery, mission-plan/phase resolution, flexible task composition, execution evidence, and AI Manager learning. Keep the intended architecture documented as intent; describe the current implementation as partial and identify the wiring gaps above rather than silently treating the templates as a completed schema or the Rake as the architecture.
 
+#### Earlier OperationalManager, teaching, and performance history (source review and supplied records — 2026-12-12)
+
+The earlier AI Manager work must be distinguished from the newer `AIManager::Manager` orchestration class reviewed below. The 2026-12-09 runtime review searched for construction and callers of the newer `AIManager::Manager` instance lifecycle. Its finding that no production `Manager.new` / `Manager#advance_time` path was located does **not** establish that all AI Manager decision code is dormant or has never been invoked.
+
+**Legacy operational decision path — verified code presence; invocation provenance still under audit**
+
+- `AIManager::OperationalManager` is a separate, older decision implementation. It initializes a `PerformanceTracker` for its settlement. Its `make_decision` method captures settlement context, asks the tracker for an adaptation recommendation, checks critical priorities, checks market escalation, assesses operational needs, selects/handles a decision, and records the decision with its context.
+- The manager also exposes a separate `record_decision_outcome` path and a `tune_behavior` path. Decision creation and outcome evaluation are therefore distinct operations; a recorded decision does not imply that its outcome was later measured or written.
+- `PerformanceTracker#record_decision` persists a decision record with `outcome: nil`, `success_score: nil`, and an empty lessons list until a separate outcome call updates it. The tracker can use similar prior contexts to recommend an action and label the reason `learned_from_past_experience`. This is a prototype adaptation mechanism, not evidence of model-weight training.
+- The current tracker retains a bounded decision history (last 100 records). Its recommendation and similarity logic is based on a small set of settlement metrics; it should not be described as a complete strategic model.
+
+**What the supplied performance records establish**
+
+The supplied `performance_1.json` contains 100 retained decisions spanning 2026-02-14 through 2026-03-06. The records include repeated maintain, emergency-procurement, resource-procurement, and expansion decisions, with repeated condition sets. The supplied smaller per-settlement files contain additional decision records from 2026-09-29 through 2026-10-01. These are evidence that decision records were generated and persisted in discrete batches; they are not evidence that the game had to run continuously.
+
+The supplied records have an important limitation: their decision entries have null outcomes and success scores and empty lesson lists. The large file also records Venus-pattern usage without measured successes, and its adaptation-rules object is empty. Some entries carry adaptation metadata, but that alone does not demonstrate that the proposed action was executed, that its effect was observed, or that the system learned a validated lesson. The source path that produced each supplied file and the reason outcomes were not recorded remain to be traced.
+
+**Teaching, analysis, and pattern files are different kinds of knowledge**
+
+The supplied artifacts represent several distinct forms of persisted information; do not collapse them into one training dataset:
+
+- `training_results.json` reports a 2026-01-19 direct-mission-profile-analysis session over 10 patterns, with 3 marked trained, 5 failed, and 2 updated. The current `MissionProfileAnalyzer#train_single_pattern` implementation validates pattern structure and reports details; `create_training_ai_manager` returns nil, and the current results writer does not emit the uploaded report's `updated_patterns` / `recent_updates` fields. The report's exact generating revision or writer is therefore unverified. Its status labels are not proof of neural-network or model-weight training.
+- `system_analyses.json` contains separate Mars and Luna system assessments, including resource/infrastructure/ISRU/hazard scores, selected primary/fallback patterns, adaptations, and estimated success rates. Those rates are analysis outputs, not measured mission outcomes.
+- `mars_settlement_patterns.json` and `venus_settlement_patterns.json` describe candidate settlement approaches with phases, equipment/craft fit, inventory, local resources, imports, ISRU, economics, population, and terraforming characteristics. They are useful authored knowledge/examples; their presence does not prove that the Manager dynamically selected or executed those plans.
+- `terraforming_patterns.json` contains six structured knowledge areas. The teaching Rake task `store_terraforming_pattern` writes this file, and `PatternLoader.load_terraforming_patterns` loads it into `TerraformingManager`. However, several main terraforming decision paths still have pattern application commented out or fall back to threshold logic. The inspected biosphere-seeding path is the notable path that can consume a loaded biosphere-engineering pattern.
+- `TestScenarioExtractor` currently constructs a small set of predefined scenarios in Ruby. Despite comments describing extraction from test mocks, the current implementation does not dynamically scan RSpec files.
+
+**Important path and provenance gaps**
+
+- Mission-profile analysis scans the legacy `MISSIONS_PATH` and writes extracted mission patterns to `AI_MISSION_PATTERNS_PATH`. The inspected `OperationalManager#load_trained_patterns` reads JSON files from `AI_SETTLEMENT_PATTERNS_PATH`. These are different paths; a complete producer-to-consumer connection has not been established.
+- `PerformanceTracker` writes per-settlement files under the AI Manager performance directory, while the current `analyze_performance` Rake task searches for `performance_*.json` directly under the AI Manager data directory. Treat this as a path discrepancy to investigate, not as proof that either side is unused.
+- The `ai_manager.rake` adaptation simulation can create synthetic decision/outcome examples directly. Those demonstrations must be distinguished from naturally observed settlement operations and from the supplied performance records whose outcomes remain null.
+- The current analyzer's use of the word “training” should be read as profile analysis, pattern extraction, structural validation, and persistence unless a specific code path proves more. The evidence reviewed here does not establish machine-learning weight updates.
+
+**Operational implication and validation boundary**
+
+The AI Manager does not need to be continuously running for a Rake task, console/script invocation, or other discrete evaluation to create persistent decision or knowledge records. The next investigation should identify the actual callers and producers for the supplied performance files and the writer-to-reader path for each knowledge artifact. Do not infer a game-tick hook from those files, and do not infer that no AI Manager work has occurred from the absence of a caller for the newer `Manager#advance_time` method.
+
+Full autonomous settlement validation remains dependent on the Luna buildout and a working Rake/domain baseline. Once that exists, the intended test is whether the Manager can assess the actual settlement, determine required work, prioritize it, compose or adapt missions/tasks, create a location-appropriate cargo manifest, and manage resources and settlement operations while verifying real outcomes. The records and knowledge files described above are preparatory evidence, not proof that this complete behavior is already working.
+
 #### How to interpret the training material
 
 Mission profiles are **options and examples**, not approved recipes. They can be supplied to the AI Manager as early training material before their effectiveness is known. A profile can illustrate a possible deployment approach, equipment combination, sequence, or set of assumptions. It remains useful as an example even if it has not been run, proves only partially effective, or fails under the conditions tested.
@@ -928,6 +968,8 @@ This is design intent, not a claim that the AI Manager already implements a comp
 ## 2026-12-09 — Current AI Manager runtime and decision-loop review
 
 This review checked the current tracked application source, tests, jobs, and existing AI Manager entry points. It is a source review, not a runtime test; no code or data was changed. File presence and isolated specs are not treated as proof of a production workflow.
+
+**Scope clarification added 2026-12-12:** The negative construction/caller finding in this section is specifically about the newer `AIManager::Manager` instance lifecycle and its `advance_time` method. It must not be generalized to the older `AIManager::OperationalManager`, its `PerformanceTracker`, teaching Rake tasks, or other discrete evaluation paths. Supplied performance files demonstrate persisted decision records from discrete runs; their exact invocation source and outcome provenance are still under investigation.
 
 ### 1. Manager lifecycle and runtime wiring
 
