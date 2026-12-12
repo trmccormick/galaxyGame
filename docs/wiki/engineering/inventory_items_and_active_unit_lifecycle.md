@@ -51,6 +51,17 @@ This is a critical unresolved runtime boundary: establish how an active unit of 
 
 Likewise, a battery pack must remain an independently identifiable active unit attached to its host. Robot/craft power behavior must read and update the installed pack(s), rather than silently creating an embedded default battery on the host. The detailed battery data contract and charging behavior remain an open implementation design; this page establishes only the equipment lifecycle and separation.
 
+
+### 4.1 Current battery implementation evidence (2026-12-11)
+
+- `Units::Robot` includes `BatteryManagement` and `RechargeBehavior`. The concern stores `capacity`, `current_charge`, and `drain_rate` inside the host's own `operational_data['battery']`; its initialization callback supplies a default 100/100 battery for new records. Robot movement and scanning call `consume_battery` on the robot itself with fixed costs (5 and 3). The mobility-based drain method returns fixed values for wheels/legs and a fallback for other values.
+- `Units::Battery` also includes `BatteryManagement`, with default charge/discharge limits of 50/75 kW. Its self-discharge method accepts elapsed hours and is explicitly marked untested.
+- `RechargeBehavior` calls the host's battery methods and uses a placeholder fixed recharge amount. It does not establish a real charger-to-pack energy transfer.
+- `Craft::Satellite::BaseSatellite#process_tick` contains a special lookup for the first attached `satellite_battery` unit and directly reads/writes its battery hash. This is satellite-specific and does not provide a common robot/craft host interface or multi-pack aggregation.
+- `Game#advance_by_days` advances settlement units via `consume_resources`, docked/free craft via `process_tick`, and shared settlement services. Manufacturing separately converts elapsed days to hours (`days * 24`). The reviewed settlement robot service selects/logs robot units but does not itself prove robot task execution. Do not infer that isolated `Units::Robot` methods are invoked by the simulation loop.
+
+These are source-inspection facts, not a validated energy model. In particular, numeric battery amounts are not consistently typed as kWh versus kW, and elapsed simulation time is not yet consistently converted into battery energy consumption. The Phase 03 review should establish only the conversions required by its actual tick interval; a global clock redesign is not implied.
+
 ## 5. Demonstrator implications and current blockers to verify
 
 The HLT Prototype mission needs the normal lifecycle to work for robots and other payload units. Before claiming the demonstrator is ready, validate these concrete issues against the exact active Rake/profile and current working data:
