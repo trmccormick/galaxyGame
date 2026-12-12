@@ -114,7 +114,7 @@ Logistics::Provider.find_or_create_by!(
 end
 
 # Note: Wormhole Transit Consortium is NOT created during initial seed
-# It will be formed later during the "Snap Event" storyline when access to 
+# It will be formed later during the "Snap Event" storyline when access to
 # the first extrasolar system is lost, forcing LDC and AstroLift to collaborate
 # on artificial wormhole technology
 puts "Note: Wormhole Transit Consortium will be created during Snap Event storyline"
@@ -143,4 +143,64 @@ end
 
 if cape_canaveral_location.locationable.nil?
   cape_canaveral_location.update!(locationable: cape_canaveral)
+end
+
+# Seed a small, representative set of additional real-world Earth launch sites.
+# Launch sites are physical locations; their operators/owners are separate organizations.
+ussf = Organizations::BaseOrganization.find_or_create_by!(
+  identifier: 'USSF'
+) do |org|
+  org.name = 'United States Space Force'
+  org.organization_type = :government
+  org.description = 'U.S. government organization responsible for military space operations'
+  org.operational_data = { 'is_npc' => true }
+end
+
+cnes = Organizations::BaseOrganization.find_or_create_by!(
+  identifier: 'CNES'
+) do |org|
+  org.name = 'Centre National d\'Études Spatiales'
+  org.organization_type = :government
+  org.description = 'French national space agency and operator of the Guiana Space Centre'
+  org.operational_data = { 'is_npc' => true }
+end
+
+vandenberg_location = Location::CelestialLocation.find_or_create_by!(
+  celestial_body: earth_body,
+  coordinates: '34.74°N 120.57°W'
+) do |loc|
+  loc.name = 'Vandenberg Space Force Base, California'
+end
+
+vandenberg = Settlement::BaseSettlement.find_or_create_by!(
+  name: 'Vandenberg Space Force Base'
+) do |s|
+  s.settlement_type = :base
+  s.current_population = 0
+  s.owner = ussf
+  s.operational_data = {}
+end
+
+if vandenberg_location.locationable.nil?
+  vandenberg_location.update!(locationable: vandenberg)
+end
+
+guiana_location = Location::CelestialLocation.find_or_create_by!(
+  celestial_body: earth_body,
+  coordinates: '5.24°N 52.77°W'
+) do |loc|
+  loc.name = 'Guiana Space Centre, Kourou'
+end
+
+guiana = Settlement::BaseSettlement.find_or_create_by!(
+  name: 'Guiana Space Centre'
+) do |s|
+  s.settlement_type = :base
+  s.current_population = 0
+  s.owner = cnes
+  s.operational_data = {}
+end
+
+if guiana_location.locationable.nil?
+  guiana_location.update!(locationable: guiana)
 end
