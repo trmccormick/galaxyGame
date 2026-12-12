@@ -131,6 +131,10 @@ This is the shared gameplay model for ground units and spacecraft. It does not c
 
 ### 1.3 Inventory items, capacity, and aggregate assemblies
 
+For the lifecycle of finished equipment items—especially conversion of a robot or battery pack from an inventory item into a separately persisted active unit—see [Inventory Items and Active-Unit Lifecycle](inventory_items_and_active_unit_lifecycle.md). That page records the owner-confirmed item-to-active-unit intent and distinguishes it from the several current code paths that create, fit, attach, or deploy units.
+
+
+
 Prefer the existing inventory and lookup services over special-purpose storage or component systems. Materials, gases, fuels, parts, and finished products are inventory items. A tank or other container is equipment that defines capacity and any relevant compatibility/operating limits; the contents are still ordinary inventory items. Capacity checks determine whether an item/quantity can be stored. Do not build a separate inventory simulation for each tank type or stored substance.
 
 Use individual item records where the game's economy, ownership, manufacturing, purchase, transport, or installation requires an actual item. Use aggregate quantities where repeated elements only matter collectively. For example, a solar-shade swarm may record `CNT Panel Mk1: 1,000`; panel metadata plus quantity determines aggregate shading. A worldhouse may use estimated panel and I-beam counts for construction, then track aggregate damaged and replacement quantities. The model need not identify which particular panel or beam failed. Calculate collective performance, material requirements, repair inventory, and estimated repair time from type metadata, counts, condition, labor, and available supplies.
