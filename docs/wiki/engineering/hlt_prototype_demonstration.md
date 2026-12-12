@@ -12,7 +12,9 @@ The prototype's game-concept hardware has already been designed. The task is to 
 
 ## Deployment gate and scope control
 
-The prototype is a directed validation scenario, not an AI Manager exercise. Its integrated Rake test does **not** require the AI Manager.
+The prototype is a directed scenario and the first end-to-end operational demonstration. The Rake task is a controlled simulation/test harness for establishing and validating the real deployed entities; it must not substitute mock entities or hide missing runtime behavior. The complete demonstrator also includes the AI Manager operational loop after the satellite, landed base, robots, and supporting equipment are available. Keep the deployment harness and the subsequent AI-managed operations distinct as stages, but treat both as part of the prototype's overall acceptance objective.
+
+The AI Manager must be able to consume status reports from the Luna base, assess the reported state, assign or adjust work for deployed robots, and evaluate subsequent reports. The communications path matters: a report being generated at Luna, transmitted through the lunar-orbit satellite, received on Earth, and consumed by the AI Manager are separate observable events. Do not model this as instantaneous delivery or treat a local log message as proof of successful remote communication.
 
 The Rake is gated on the required equipment blueprints and operational data being complete and reconciled with the selected manifest. Manifest entries, task affinities, or placeholder records are not substitutes for actual blueprint definitions. The relevant equipment naming pass must settle before dependent manifest and mission references are finalized. Confirm the fit inputs needed by the Rake before beginning integration.
 
@@ -51,6 +53,69 @@ This is a practical dependency order for the prototype work, not a global schedu
 - Broader settlement thermal-management design, general satellite architecture, and unrelated mission programs are outside this page unless a specific prototype requirement demonstrates a dependency.
 
 For the operational HLT family and later marks, see [Propulsion Classes & Heavy-Tug Economy](../infrastructure/propulsion_and_heavy_tug_economy.md). For the broader Luna precursor sequence, see [Precursor Mission Deployment](../technical/precursor_mission_deployment.md); that page does not expand the scope of this demonstration.
+
+## Operational demonstrator and observable simulation (owner-confirmed 2026-12-12)
+
+The HLT Prototype is intended to prove a functioning remote operation, not merely that a craft or cargo record can be placed at Luna. The demonstration has three connected operational stages:
+
+1. **Orbital satellite operation:** deploy the small GCC-mining/communications satellite into its intended lunar orbit and verify that it is operating. Its orbital position and state must be represented by actual simulation data. It provides the communications path between the Luna base and Earth for this demonstration.
+2. **Luna base establishment:** land the HLT Prototype at the intended surface location, establish or select the settlement there, and deploy the approved robots and support equipment through real application paths. Verify that deployed equipment exists as active, correctly located and associated game entities—not merely as manifest entries or copied inventory rows.
+3. **AI Manager operation:** the Earth-side AI Manager receives and reads status reports from the Luna base, assesses the base and robot state, assigns or adjusts robot tasks, and observes the resulting reports. The prototype should demonstrate a working feedback loop between remote assets and the AI Manager.
+
+The mission is successful only when the deployed assets can perform their intended sample operations and their results can be observed. For the initial surface sequence, preserve the approved SMR-500 survey, CAR-300 site-preparation, and subsequent SMR-500 lava-tube survey/mapping roles. Do not expand this into the full Luna precursor program.
+
+### Communications and report evidence
+
+The first validation surface is application logs, but logs must reflect real state transitions and message handling. Use distinguishable events for at least:
+
+- base report created/generated;
+- report queued or prepared for transmission;
+- report transmitted through the satellite communications path;
+- report received at Earth;
+- report made available to and consumed by the AI Manager;
+- AI Manager assessment or task decision recorded;
+- resulting command/assignment delivered to the base or robot;
+- robot task started, progressed, completed, or failed;
+- subsequent base report reflecting the outcome.
+
+These are separate stages. A generated report is not proof of transmission; transmission is not proof of Earth receipt; receipt is not proof of AI Manager consumption. Preserve the project's distance-dependent, light-speed/store-forward communications intent. Report freshness, delivery state, source, destination, and relevant timestamps should be observable. Do not make the path instantaneous merely to simplify the prototype.
+
+### API and UI as part of the demonstrator
+
+The GalaxyGame application is the authoritative source of simulation state and events. The API should expose the actual persisted operational data needed by galaxy-game-ui, rather than requiring the UI to invent or independently simulate mission activity. The API and UI work should be derived from the real deployed base and its operating/reporting behavior; do not freeze an API schema around mock fixtures before the source data is understood.
+
+At minimum, the eventual API/UI integration needs to make available:
+
+- current asset and settlement state, identity, type, and associations;
+- orbital position/state for the satellite, with the reference frame, epoch, units, and orbital data needed to render its position correctly;
+- surface position/location for the settlement, HLT, robots, and deployed equipment;
+- operational state and robot task progress/results;
+- communication/report lifecycle and report contents or summaries;
+- AI Manager assessments, decisions, and assignments;
+- timestamped event history, separate from current-state snapshots.
+
+The Space Operations experience has complementary spatial views:
+
+- **Orbital view:** show the satellite in its actual orbit around Luna and its current reported position/state. Use authoritative simulation orbital data; the UI must not invent physical orbital geometry.
+- **Surface view:** show the settlement at its actual surface location and mark the HLT, robots, and deployed assets at their actual reported positions. As the settlement develops and robots move, the view should reflect those state changes.
+- **Operational scrollers:** first display verified structured events in application logs, then expose the same event stream through the API for UI scrollers. The UI is a presentation of simulation events and state, not a second source of game behavior.
+
+Current mock/fixture data in galaxy-game-ui remains useful for visual development, but it must be clearly distinguished from live GalaxyGame data. The API contract and integration sequence should be reviewed as a separate work package after the required simulation state and event sources have been identified.
+
+### Prototype acceptance evidence
+
+The integrated demonstration should be able to prove, using persisted state and traceable events, that:
+
+- the satellite is deployed in lunar orbit and its operating/communications state is observable;
+- the HLT has landed at the intended Luna surface location;
+- the settlement exists at that location and deployed robots/equipment are active, correctly associated, and spatially located;
+- at least the selected sample robot tasks actually execute and produce their expected persisted effects;
+- a base status report is generated, transmitted through the satellite path, received on Earth, and consumed by the AI Manager;
+- the AI Manager makes an observable operational decision or assignment based on received status;
+- the subsequent robot activity and base report can be traced back through the same event/state chain;
+- the API can expose the authoritative state and events needed for the orbital, surface, and scroller views.
+
+Do not claim the full demonstrator is complete because a Rake prints success, an asset appears in inventory, a report is locally generated, or a UI fixture renders. Each stage needs evidence from its actual application path.
 
 ## Manifest review — current working draft (2026-12-09)
 
