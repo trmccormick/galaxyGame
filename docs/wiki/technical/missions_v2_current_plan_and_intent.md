@@ -61,12 +61,12 @@ The initial Earth/Luna economy is a special starting configuration, not a univer
 
 The planned LEO and L1 depots are a useful acceptance example for the generic mission architecture. They have the same intended depot design/capability, but their construction executions have different destinations and supply contexts:
 
-- **Near-LEO depot:** Earth is the initial supply source.
-- **L1 depot:** Earth and the established Luna industrial/logistics network can both supply materials and equipment.
+- **Both depots:** Luna supplies the bulk materials; Earth supplies refined electronics, components, units, and other equipment that Luna does not yet manufacture or provide for this construction package. The same supply division applies to both depot builds.
+- **Different destinations, same construction intent:** one depot is placed in near-LEO and the other at L1. Their destination-specific delivery and execution arrangements may differ, but neither depot has a different core design or a different assumed material-source split.
 
-The reusable depot-construction objective should not need to be duplicated just because the deployments have different destinations or supply networks. The configured execution must be able to account for the selected destination, available infrastructure, required manifest, and multiple supply sources. Its physical execution starting point is a separate question: a construction mission may begin at one location while receiving materials from more than one location.
+The reusable depot-construction objective and its core design should not be duplicated or changed merely because the destination differs. Each configured execution must account for its destination, available infrastructure, required manifest, and the shared multi-source supply arrangement. Its physical execution starting point is a separate question: a construction mission may begin at one location while receiving materials from more than one location.
 
-This example also preserves the progression dependency: the Luna contribution to L1 supply becomes available only after the relevant Luna production and transport capabilities have been established. Do not assume that the initial L1 depot build can draw on Luna production before those capabilities exist.
+This supply arrangement depends on Luna having established the required bulk-material production and transport capabilities before it contributes to either build. Earth remains the source for refined electronics, components, units, and other items not supplied by Luna. Do not interpret the near-LEO depot as Earth-only supplied or the L1 depot as uniquely receiving Luna materials.
 
 ### Template and runtime implications
 
