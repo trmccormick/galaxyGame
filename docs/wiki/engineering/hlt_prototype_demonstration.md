@@ -1,7 +1,7 @@
 # HLT Prototype Demonstration
 
 > **Code Alignment Status:** `DESIGN INTENT`
-> *Last Updated:* 2026-12-09
+> *Last Updated:* 2026-12-12
 > *Page Role:* Owner-confirmed scope and design boundary for the experimental HLT Prototype demonstration. This page does not define the operational HLT Mk1 or the full Luna precursor program.
 
 ## Purpose and scope — ESTABLISHED INTENT (2026-12-04)
@@ -53,6 +53,27 @@ This is a practical dependency order for the prototype work, not a global schedu
 - Broader settlement thermal-management design, general satellite architecture, and unrelated mission programs are outside this page unless a specific prototype requirement demonstrates a dependency.
 
 For the operational HLT family and later marks, see [Propulsion Classes & Heavy-Tug Economy](../infrastructure/propulsion_and_heavy_tug_economy.md). For the broader Luna precursor sequence, see [Precursor Mission Deployment](../technical/precursor_mission_deployment.md); that page does not expand the scope of this demonstration.
+
+## Craft capabilities, manufacture, ownership, and operation (owner-confirmed 2026-12-12)
+
+Craft behavior is capability-driven, not craft-class-driven. The game should determine whether a craft can perform an operation from its available capabilities, installed equipment, resources, condition, and current operational state—not from a special workflow hardcoded for a particular craft class. Operations such as rendezvous, docking, cargo transfer, landing, surface delivery, and unit deployment are distinct capabilities or operations with their own requirements. A craft may perform an operation when it satisfies those requirements; its class name alone must neither grant nor prohibit the behavior.
+
+Deployment must therefore be reusable across craft that possess the necessary capabilities. Do not make a craft-specific method such as `HeavyLander#deploy_units` the canonical deployment architecture. The existing `heavy_lander.rb` implementation is not an authoritative design reference for GalaxyGame's intended craft model; inspect it only when tracing obsolete assumptions or existing dependencies that need to be replaced. Do not repair or reuse it as the default deployment solution.
+
+The identity and economic relationships of a craft are also independent:
+
+- **Manufacturer / producer:** the organization that designs or builds the craft.
+- **Owner:** the organization or person that owns the asset; ownership may change through purchase or transfer.
+- **Operator:** the organization or person responsible for operating it; this may differ from the owner where the game supports that arrangement.
+- **Home base:** the location where it is normally based, maintained, or supplied.
+- **Capabilities and installed equipment:** determine what operations it can perform.
+- **Mission assignment:** determines what it is currently tasked to do.
+
+A craft's manufacturer does not permanently determine its owner, operator, route, or mission. For example, LDC may build a hydrolox transport primarily intended for Luna-to-L1 and Luna-orbit logistics and initially own and operate it. AstroLift or another organization may later purchase that same LDC-built craft and operate it in its own fleet. Conversely, LDC may purchase and operate an AstroLift-built HLT. Neither purchase changes the craft's manufacturer or its underlying capabilities.
+
+The LDC hydrolox transport's primary economic role is the recurring two-way logistics connection between Luna and L1: carrying lunar-produced cargo to the L1 depot and bringing Earth-delivered cargo from the depot back to Luna. This is not limited to one-time delivery of L1 station construction materials. Its primary route and home base describe its intended fleet role, not a hard restriction preventing assignment to another location when its capabilities and mission requirements permit.
+
+These distinctions should be represented separately in the game model. Do not encode manufacturer as owner, owner as operator, a craft class as a capability, or a primary route as an immutable travel restriction.
 
 ## Operational demonstrator and observable simulation (owner-confirmed 2026-12-12)
 
