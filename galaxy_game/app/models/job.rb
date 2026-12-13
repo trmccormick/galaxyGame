@@ -6,7 +6,7 @@ class Job < ApplicationRecord
   # Use a generic production_unit reference if needed in the future:
   # belongs_to :production_unit, class_name: 'Units::BaseUnit', optional: true
 
-  enum job_type: {
+  enum :job_type, {
     material_processing: 0,
     component_production: 1,
     smelting: 2,
@@ -15,7 +15,7 @@ class Job < ApplicationRecord
     environment_processing: 5
   }
 
-  enum status: {
+  enum :status, {
     in_progress: 0,
     ready_to_claim: 1,
     claimed: 2,

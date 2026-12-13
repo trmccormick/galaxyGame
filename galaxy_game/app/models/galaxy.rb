@@ -3,13 +3,13 @@ class Galaxy < ApplicationRecord
   has_one :spatial_location, as: :spatial_context, class_name: 'Location::SpatialLocation', dependent: :destroy
 
   # Add enum for galaxy_type
-  enum galaxy_type: {
+  enum :galaxy_type, {
     spiral: "spiral",
     elliptical: "elliptical",
     irregular: "irregular",
     ring: "ring",
     lenticular: "lenticular"
-  }, _prefix: true
+  }, prefix: true
 
   # Validations
   validates :identifier, presence: true, uniqueness: true  

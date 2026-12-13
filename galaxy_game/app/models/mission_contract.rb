@@ -8,7 +8,7 @@ class MissionContract < ApplicationRecord
   serialize :manifest, JSON
   serialize :phases, JSON
 
-  enum status: { open: 0, accepted: 1, completed: 2, failed: 3, expired: 4 }
+  enum :status, { open: 0, accepted: 1, completed: 2, failed: 3, expired: 4 }
 
   validates :mission_id, :name, :requirements, :reward, presence: true
 

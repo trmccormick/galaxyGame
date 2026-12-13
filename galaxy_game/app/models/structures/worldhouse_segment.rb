@@ -21,7 +21,7 @@ module Structures
     # Segment type attribute
     attribute :segment_type, :string, default: 'residential'
     
-    enum status: {
+    enum :status, {
       planned: 'planned',
       materials_requested: 'materials_requested',
       under_construction: 'under_construction',

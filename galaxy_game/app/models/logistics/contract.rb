@@ -6,8 +6,8 @@ module Logistics
     belongs_to :from_settlement, class_name: 'Settlement::BaseSettlement'
     belongs_to :to_settlement, class_name: 'Settlement::BaseSettlement'
 
-    enum status: { pending: 0, in_transit: 1, delivered: 2, failed: 3, cancelled: 4 }
-    enum transport_method: {
+    enum :status, { pending: 0, in_transit: 1, delivered: 2, failed: 3, cancelled: 4 }
+    enum :transport_method, {
       orbital_transfer: 'orbital_transfer',
       surface_conveyance: 'surface_conveyance',
       drone_delivery: 'drone_delivery',

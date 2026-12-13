@@ -4,7 +4,7 @@ module Logistics
   class Manifest < ApplicationRecord
     self.table_name = 'logistics_manifests'
 
-    enum status: {
+    enum :status, {
       pending: 0,
       in_transit: 1,
       delivered: 2,
@@ -27,7 +27,7 @@ module Logistics
     belongs_to :source_settlement, class_name: 'Settlement::BaseSettlement'
     belongs_to :destination_settlement, class_name: 'Settlement::BaseSettlement'
 
-    serialize :items, Array
+    serialize :items, coder: YAML, type: Array
 
     validates :manifest_id, presence: true, uniqueness: true
     validates :items, presence: true

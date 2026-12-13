@@ -10,8 +10,8 @@ module Biology
     validates :name, presence: true
     validates :population, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
 
-    enum complexity: { microbial: 0, simple: 1, complex: 2, intelligent: 3 }
-    enum domain: { aquatic: 0, terrestrial: 1, aerial: 2, subterranean: 3 }
+    enum :complexity, { microbial: 0, simple: 1, complex: 2, intelligent: 3 }
+    enum :domain, { aquatic: 0, terrestrial: 1, aerial: 2, subterranean: 3 }
 
     # UPDATED: Add terraforming and simulation properties
     store_accessor :properties, 

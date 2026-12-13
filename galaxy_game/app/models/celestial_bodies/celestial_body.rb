@@ -49,7 +49,7 @@ module CelestialBodies
     }, allow_nil: true
     validates :known_pressure, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
 
-    enum status: { active: 0, mined_out: 1 }
+    enum :status, { active: 0, mined_out: 1 }
 
     before_validation :set_defaults
     before_validation :ensure_properties

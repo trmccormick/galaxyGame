@@ -25,7 +25,7 @@ class ResourceDeposit < ApplicationRecord
   belongs_to :celestial_location, class_name: 'Location::CelestialLocation', optional: true
   belongs_to :spatial_location, class_name: 'Location::SpatialLocation', optional: true
 
-  enum status: {
+  enum :status, {
     undiscovered: 0,
     available: 1,
     claimed: 2,

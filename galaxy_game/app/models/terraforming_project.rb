@@ -2,8 +2,8 @@ class TerraformingProject < ApplicationRecord
   belongs_to :target_celestial_body, class_name: 'CelestialBodies::CelestialBody'
   belongs_to :source_celestial_body, class_name: 'CelestialBodies::CelestialBody', optional: true
   
-  enum status: { pending: 0, active: 1, paused: 2, completed: 3, failed: 4 }
-  enum project_type: { 
+  enum :status, { pending: 0, active: 1, paused: 2, completed: 3, failed: 4 }
+  enum :project_type, { 
     atmospheric_transfer: 0, 
     moxie_processing: 1,
     magnetic_shield: 2,
@@ -15,8 +15,8 @@ class TerraformingProject < ApplicationRecord
   }
   
   # Project settings and progress
-  serialize :settings, Hash
-  serialize :progress_data, Hash
+  serialize :settings, coder: YAML, type: Hash
+  serialize :progress_data, coder: YAML, type: Hash
   
   def process_cycle
     # Use the appropriate service based on project type

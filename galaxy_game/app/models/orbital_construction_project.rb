@@ -1,7 +1,7 @@
 class OrbitalConstructionProject < ApplicationRecord
   belongs_to :station, class_name: 'Settlement::OrbitalSettlement', foreign_key: 'station_id'
 
-  enum status: {
+  enum :status, {
     materials_pending: 0,
     in_progress: 1,
     completed: 2,

@@ -5,7 +5,7 @@ class EarthSupplyRequest < ApplicationRecord
   validates :quantity, presence: true, numericality: { greater_than: 0 }
   validates :total_cost, presence: true, numericality: { greater_than: 0 }
   
-  enum status: {
+  enum :status, {
     pending_approval: 'pending_approval',
     approved: 'approved',
     in_transit: 'in_transit',
@@ -13,7 +13,7 @@ class EarthSupplyRequest < ApplicationRecord
     canceled: 'canceled'
   }
   
-  enum priority: {
+  enum :priority, {
     economy: 'economy',    # 60 days, 20% discount
     normal: 'normal',      # 30 days, standard price
     rush: 'rush'          # 14 days, 100% premium

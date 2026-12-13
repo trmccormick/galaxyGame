@@ -6,7 +6,7 @@ module Craft
         belongs_to :departure_location, polymorphic: true
         has_many :docked_craft_trips, dependent: :destroy
   
-        serialize :destinations, Array
+        serialize :destinations, coder: YAML, type: Array
   
         attribute :departure_time, :datetime
   

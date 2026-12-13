@@ -4,8 +4,8 @@ module Structures
     belongs_to :lava_tube, class_name: 'CelestialBodies::Features::LavaTube', foreign_key: :lavatube_id
     
     # Maintain the enum from original model
-    enum access_type: { large: 0, medium: 1, small: 2 }
-    enum conversion_status: { 
+    enum :access_type, { large: 0, medium: 1, small: 2 }
+    enum :conversion_status, { 
       uncovered: 0, 
       sealed: 1, 
       airlock_installed: 2, 

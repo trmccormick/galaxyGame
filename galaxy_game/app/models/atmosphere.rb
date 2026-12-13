@@ -17,7 +17,7 @@ class Atmosphere < ApplicationRecord
   # ✅ ADD: Ensure exactly one parent is set
   validate :has_exactly_one_parent
   
-  enum environment_type: {
+  enum :environment_type, {
     planetary: 'planetary',
     enclosed: 'enclosed', 
     artificial: 'artificial',

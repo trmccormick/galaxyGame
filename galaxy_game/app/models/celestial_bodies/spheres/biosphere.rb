@@ -20,7 +20,7 @@ module CelestialBodies
       attr_accessor :simulation_running
       
       # JSONB field accessors - explicitly define as hash
-      serialize :biome_distribution, Hash
+      serialize :biome_distribution, coder: YAML, type: Hash
       
       # Fix the store_accessor issue by using the correct syntax
       store :base_values, coder: JSON # First define the store

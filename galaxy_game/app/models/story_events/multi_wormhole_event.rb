@@ -7,7 +7,7 @@ class MultiWormholeEvent < ApplicationRecord
   validates :event_status, presence: true
   validates :stability_window_hours, presence: true, numericality: { greater_than: 0 }
 
-  enum event_status: { triggered: 0, assessing: 1, deciding: 2, executing: 3, completed: 4, failed: 5 }
+  enum :event_status, { triggered: 0, assessing: 1, deciding: 2, executing: 3, completed: 4, failed: 5 }
 
   scope :active, -> { where(event_status: [:triggered, :assessing, :deciding, :executing]) }
   scope :completed_successfully, -> { where(event_status: :completed) }

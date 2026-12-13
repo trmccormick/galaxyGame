@@ -10,7 +10,7 @@ module Structures
     validates :quantity, presence: true, numericality: { greater_than: 0 }
     validates :component_type, presence: true
     
-    enum component_type: {
+    enum :component_type, {
       structural: 'structural',  # modular_structural_panel
       transparent: 'transparent', # transparent variant
       solar: 'solar',            # solar variant

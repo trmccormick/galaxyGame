@@ -2,8 +2,8 @@ class MegaProject < ApplicationRecord
   belongs_to :settlement, class_name: 'Settlement::BaseSettlement'
   belongs_to :project_manager, class_name: 'Player', optional: true
 
-  enum status: { planning: 0, active: 1, paused: 2, completed: 3, failed: 4, cancelled: 5 }
-  enum project_type: {
+  enum :status, { planning: 0, active: 1, paused: 2, completed: 3, failed: 4, cancelled: 5 }
+  enum :project_type, {
     mars_l1_shield: 0,
     mariana_worldhouse: 1,
     orbital_ring: 2,

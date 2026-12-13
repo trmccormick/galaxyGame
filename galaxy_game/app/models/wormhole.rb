@@ -13,13 +13,13 @@ class Wormhole < ApplicationRecord
            foreign_key: :stabilizing_wormhole_id,
            inverse_of: :stabilizing_wormhole
 
-  enum wormhole_type: {
+  enum :wormhole_type, {
     traversable: 0,
     non_traversable: 1,
     one_way: 2
   }
 
-  enum stability: { unstable: 0, stabilizing: 1, stable: 2 }
+  enum :stability, { unstable: 0, stabilizing: 1, stable: 2 }
 
   scope :natural, -> { where(natural: true) }
   scope :artificial, -> { where(natural: false) }

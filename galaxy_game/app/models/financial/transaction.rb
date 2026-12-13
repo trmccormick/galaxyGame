@@ -10,7 +10,7 @@ module Financial
     belongs_to :currency
 
     # Define transaction types as an enum for better maintainability and data integrity
-    enum transaction_type: { 
+    enum :transaction_type, { 
       deposit: 'deposit', 
       withdraw: 'withdraw', 
       transfer: 'transfer', 

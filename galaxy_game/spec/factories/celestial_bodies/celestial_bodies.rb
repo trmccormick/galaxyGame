@@ -19,11 +19,6 @@ FactoryBot.define do
     # Set solar_system to nil by default, then use traits to add it
     solar_system { nil }
 
-    # Ensure properties is ALWAYS initialized before saving
-    before(:build) do |celestial_body|
-      celestial_body.properties ||= {}
-    end
-    
     # After create callback
     after(:create) do |celestial_body|
       # Ensure properties is never nil

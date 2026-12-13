@@ -4,13 +4,13 @@ class PlayerContract < ApplicationRecord
   belongs_to :acceptor, polymorphic: true, optional: true
   belongs_to :location, class_name: 'Location::BaseLocation', optional: true  # Station/base where contract is available
 
-  enum contract_type: {
+  enum :contract_type, {
     item_exchange: 0,    # Direct item trade
     courier: 1          # Transport contract
     # auction: 2,          # Auction-style selling (future expansion)
     # loan: 3             # Future expansion
   }
-  enum status: { open: 0, accepted: 1, completed: 2, failed: 3, cancelled: 4 }
+  enum :status, { open: 0, accepted: 1, completed: 2, failed: 3, cancelled: 4 }
 
   # Contract terms
   serialize :requirements, JSON    # What acceptor must provide

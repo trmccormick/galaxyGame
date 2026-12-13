@@ -5,7 +5,7 @@ module Financial
     belongs_to :holder, polymorphic: true
     belongs_to :currency
 
-    enum status: { issued: "issued", paid: "paid", defaulted: "defaulted" }
+    enum :status, { issued: "issued", paid: "paid", defaulted: "defaulted" }
 
     has_many :repayments, class_name: "Financial::BondRepayment", dependent: :destroy
 

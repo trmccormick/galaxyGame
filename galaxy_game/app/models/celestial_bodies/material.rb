@@ -7,8 +7,8 @@ module CelestialBodies
     belongs_to :materializable, polymorphic: true, optional: true
 
     # Ensure these enums are correctly defined
-    enum state: { solid: 0, liquid: 1, gas: 2 }
-    enum location: {
+    enum :state, { solid: 0, liquid: 1, gas: 2 }
+    enum :location, {
       'atmosphere' => 0,
       'surface' => 1,
       'geosphere' => 2,
@@ -18,12 +18,12 @@ module CelestialBodies
       'core' => 6
     }
     
-    enum layer: {
+    enum :layer, {
       'crust' => 'crust',
       'mantle' => 'mantle',
       'core' => 'core',
       'unknown' => 'unknown'
-    }, _prefix: true
+    }, prefix: true
     
     validates :name, presence: true
     validates :amount, numericality: { greater_than_or_equal_to: 0 }

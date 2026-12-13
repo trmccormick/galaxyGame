@@ -1,7 +1,7 @@
 class SpecialMission < ApplicationRecord
   belongs_to :settlement, class_name: 'Settlement::BaseSettlement'
 
-  enum status: { open: 0, accepted: 1, completed: 2, expired: 3, cancelled: 4 }
+  enum :status, { open: 0, accepted: 1, completed: 2, expired: 3, cancelled: 4 }
 
   validates :material, :required_quantity, :reward_eap, presence: true
   validates :required_quantity, :reward_eap, numericality: { greater_than: 0 }

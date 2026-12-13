@@ -13,7 +13,7 @@ module Market
                  foreign_key: 'base_settlement_id'
 
       # Order types enum (assuming 0 = buy, 1 = sell based on common patterns)
-      enum order_type: { buy: 0, sell: 1 }
+      enum :order_type, { buy: 0, sell: 1 }
 
       validates :quantity, presence: true
       validates :order_type, presence: true

@@ -18,7 +18,7 @@ module CelestialBodies
                                         :polar_temperature,
                                         :tropical_temperature
 
-      store :dust, accessors: [:concentration, :particle_size]
+      store_accessor :dust, :concentration, :particle_size
 
       # Validations
       validates :pressure, :temperature, presence: true

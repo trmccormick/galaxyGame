@@ -11,7 +11,7 @@ module Biology
       less_than_or_equal_to: 100 
     }
     
-    enum status: {
+    enum :status, {
       thriving: 0,      # Ideal conditions, expanding
       stable: 1,        # Maintaining current coverage
       struggling: 2,    # Conditions marginal, may decline

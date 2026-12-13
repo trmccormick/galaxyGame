@@ -4,7 +4,7 @@ class CelestialBodies::Spheres::Cryosphere < ApplicationRecord
   belongs_to :celestial_body
   
   store :properties, coder: JSON
-  serialize :composition, Hash
+  serialize :composition, coder: YAML, type: Hash
   
   validates :thickness, numericality: { greater_than: 0 }, allow_nil: true
   validates :shell_type, inclusion: { in: ['ice', 'metallic', 'carbon_composite', 'ceramic', 'hybrid'] }, allow_nil: true

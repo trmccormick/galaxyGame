@@ -1,5 +1,5 @@
 class Item < ApplicationRecord
-    enum material_type: {
+    enum :material_type, {
       manufactured_goods: 0,
       metal: 1,
       component: 2,
@@ -10,7 +10,7 @@ class Item < ApplicationRecord
       fuel: 7,
       raw_material: 8,
       unknown: 99
-    }, _default: :unknown
+    }, default: :unknown
   # Associations
   belongs_to :inventory, optional: true
   belongs_to :container, class_name: "Item", optional: true

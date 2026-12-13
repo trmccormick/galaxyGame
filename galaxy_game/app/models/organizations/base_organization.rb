@@ -2,7 +2,7 @@ module Organizations
   class BaseOrganization < ApplicationRecord
     self.table_name = "organizations"
     # Enums
-    enum organization_type: {
+    enum :organization_type, {
       development_corporation: 0,
       corporation: 1,
       consortium: 2,  # NEW!

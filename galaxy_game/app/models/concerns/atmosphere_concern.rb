@@ -69,9 +69,14 @@ module AtmosphereConcern
     lookup_service = Lookup::MaterialLookupService.new
     total_mass = total_atmospheric_mass || 0
     created = false
-    composition.each do |input_key, data|
+    
+    # Rails 8.1: Convert JSON object to plain Hash
+    comp_hash = normalize_composition(composition)
+    
+    comp_hash.each do |input_key, data|
+      # Handle both simple values (floats) and hash values with 'percentage' key
       percentage = if data.is_a?(Hash)
-                    data['percentage'].to_f
+                    (data['percentage'] || data.fetch('pct', 0)).to_f
                   else
                     data.to_f
                   end
@@ -216,15 +221,23 @@ module AtmosphereConcern
   end  
   
   def estimate_molar_mass(composition)
-    return 0.029 if composition.empty? # Default to air-like (29 g/mol)
+    return 0.029 if composition.blank? # Default to air-like (29 g/mol)
+
+    # Rails 8.1: Convert JSON object to plain Hash
+    comp_hash = normalize_composition(composition)
+    return 0.029 if comp_hash.blank?
 
     material_service = Lookup::MaterialLookupService.new
     total_weight = 0.0
     total_percentage = 0.0
     unknown_gases = []
 
-    composition.each do |gas_name, percentage|
-      pct = percentage.is_a?(Numeric) ? percentage : percentage.to_f
+    comp_hash.each do |gas_name, percentage|
+      pct = if percentage.is_a?(Hash)
+              (percentage['percentage'] || percentage.fetch('pct', 0)).to_f
+            else
+              percentage.to_f
+            end
       next if pct <= 0
       gas_material = material_service.find_material(gas_name)
       if gas_material
@@ -338,23 +351,46 @@ module AtmosphereConcern
     end
   
     self.temperature ||= celestial_body.surface_temperature
-    self.composition ||= {}
+    # Rails 8.1: composition should already be initialized from DB schema default ({}),
+    # just ensure it's a Hash if it's nil
+    self.composition = {} if composition.nil?
     self.total_atmospheric_mass ||= calculate_total_mass
     self.pollution ||= 0
-    self.dust ||= {}
   end
 
   def calculate_total_mass
+    return 0 if composition.blank? || !composition.is_a?(Hash)
+    
     total_mass = 0
-    composition.each do |gas, data|
-      material = Lookup::MaterialLookupService.new.find_material(gas)
-      next unless material
+    begin
+      composition.each do |gas, data|
+        material = Lookup::MaterialLookupService.new.find_material(gas)
+        next unless material
 
-      molar_mass = material['molar_mass']
-      percentage = data['percentage'] / 100.0
-      total_mass += molar_mass * percentage
+        molar_mass = material['molar_mass']
+        # Handle both simple values (floats) and hash values with 'percentage' key
+        percentage = if data.is_a?(Hash)
+                      (data['percentage'] || data.fetch('pct', 0)).to_f / 100.0
+                    else
+                      data.to_f / 100.0
+                    end
+        total_mass += molar_mass * percentage
+      end
+    rescue => e
+      Rails.logger.error "[AtmosphereConcern] Error calculating total mass: #{e.message}"
+      return 0
     end
     total_mass
+  end
+
+  def normalize_composition(comp)
+    return {} if comp.blank?
+    
+    # Ensure it's a Hash
+    return {} unless comp.is_a?(Hash)
+    
+    # Stringify keys and return
+    comp.stringify_keys
   end
 
   def destroy_gases

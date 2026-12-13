@@ -5,20 +5,20 @@ class EquipmentRequest < ApplicationRecord
   validates :quantity_requested, numericality: { greater_than: 0 }
   
   # Status enum - FIXED to use string values to match database
-  enum status: {
+  enum :status, {
     pending: 'pending',
     partially_fulfilled: 'partially_fulfilled',
     fulfilled: 'fulfilled',
     canceled: 'canceled'
-  }, _default: 'pending'
+  }, default: 'pending'
   
   # Priority enum - FIXED to use string values and 'normal' to match migration
-  enum priority: {
+  enum :priority, {
     low: 'low',
     normal: 'normal',
     high: 'high',
     critical: 'critical'
-  }, _default: 'normal'
+  }, default: 'normal'
   
   # Scopes
   scope :pending_requests, -> { where(status: [:pending, :partially_fulfilled]) }

@@ -27,7 +27,7 @@ module Settlement
              inverse_of: :docked_at
 
     has_many :base_units, class_name: 'Units::BaseUnit', as: :attachable
-    alias_attribute :units, :base_units
+    alias_method :units, :base_units
 
     has_many :orbital_construction_projects, class_name: 'OrbitalConstructionProject', foreign_key: 'station_id'
 
@@ -45,7 +45,7 @@ module Settlement
     validates :water_per_person, numericality: { greater_than: 0 }, allow_nil: true
     validates :energy_per_person, numericality: { greater_than: 0 }, allow_nil: true
 
-    enum settlement_type: { base: 0, outpost: 1, settlement: 2, city: 3, station: 4 }
+    enum :settlement_type, { base: 0, outpost: 1, settlement: 2, city: 3, station: 4 }
 
     after_create :create_account_and_inventory
     after_update :adjust_settlement_type_based_on_population, if: :saved_change_to_current_population?

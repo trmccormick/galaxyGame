@@ -18,7 +18,7 @@ class ConstructionJob < ApplicationRecord
   store :result_data, coder: JSON
   
   # Job type enum
-  enum job_type: {
+  enum :job_type, {
     crater_dome_construction: 0,
     skylight_cover: 1,
     access_point_conversion: 2,
@@ -29,7 +29,7 @@ class ConstructionJob < ApplicationRecord
   }
   
   # Status enum
-  enum status: {
+  enum :status, {
     pending: 0,
     scheduled: 1,
     materials_pending: 2,

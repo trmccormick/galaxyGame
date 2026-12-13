@@ -5,7 +5,7 @@ module Financial
     belongs_to :currency, optional: true
     belongs_to :item, optional: true
 
-    enum entry_type: {
+    enum :entry_type, {
       currency_transfer: 0,
       goods_transfer: 1
     }

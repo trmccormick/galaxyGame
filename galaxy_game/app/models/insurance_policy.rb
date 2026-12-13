@@ -4,8 +4,8 @@ class InsurancePolicy < ApplicationRecord
   belongs_to :policy_holder, polymorphic: true  # Contractor taking out insurance
   belongs_to :covered_contract, polymorphic: true  # Contract being insured
 
-  enum policy_type: { logistics: 0, cargo: 1, liability: 2 }
-  enum status: { active: 0, expired: 1, claimed: 2, cancelled: 3 }
+  enum :policy_type, { logistics: 0, cargo: 1, liability: 2 }
+  enum :status, { active: 0, expired: 1, claimed: 2, cancelled: 3 }
 
   # Policy terms
   attribute :coverage_amount, :float
