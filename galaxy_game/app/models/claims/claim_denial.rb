@@ -4,8 +4,7 @@ module Claims
     belongs_to :policy, class_name: 'InsurancePolicy'
 
     attribute :reason, :string
-    serialize :loss_details, JSON
+    serialize :loss_details, coder: JSON
 
     validates :reason, presence: true
   end
-end

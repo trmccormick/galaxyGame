@@ -18,8 +18,8 @@ class AiDecisionLog < ApplicationRecord
 
   validates :location_context, :decision_type, :reasoning, presence: true
 
-  serialize :constraints, JSON
-  serialize :outcome, JSON
+  serialize :constraints, coder: JSON
+  serialize :outcome, coder: JSON
 
   # Optionally, add scopes for admin filtering
   scope :for_body, ->(body_id) { where(celestial_body_id: body_id) }

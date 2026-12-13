@@ -3,10 +3,10 @@ class MissionContract < ApplicationRecord
   belongs_to :accepted_by, polymorphic: true, optional: true # Player, NPC, Org, etc.
 
   # JSON fields for flexibility
-  serialize :requirements, JSON
-  serialize :reward, JSON
-  serialize :manifest, JSON
-  serialize :phases, JSON
+  serialize :requirements, coder: JSON
+  serialize :reward, coder: JSON
+  serialize :manifest, coder: JSON
+  serialize :phases, coder: JSON
 
   enum :status, { open: 0, accepted: 1, completed: 2, failed: 3, expired: 4 }
 

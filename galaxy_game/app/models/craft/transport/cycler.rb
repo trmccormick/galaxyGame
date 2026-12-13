@@ -4,7 +4,7 @@ module Craft
     class Cycler < ApplicationRecord
       self.table_name = 'cyclers'
       
-      serialize :definition_data, JSON
+      serialize :definition_data, coder: JSON
 
       attr_accessor :craft_info, :craft_name, :craft_type
 

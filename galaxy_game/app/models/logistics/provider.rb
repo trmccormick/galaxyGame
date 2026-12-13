@@ -10,9 +10,9 @@ module Logistics
     validates :speed_multiplier, numericality: { greater_than: 0 }
 
     # Store capabilities, cost_modifiers, time_modifiers as JSON
-    serialize :capabilities, JSON
-    serialize :cost_modifiers, JSON
-    serialize :time_modifiers, JSON
+    serialize :capabilities, coder: JSON
+    serialize :cost_modifiers, coder: JSON
+    serialize :time_modifiers, coder: JSON
 
     # Robustly normalize capabilities to array of strings
     def normalized_capabilities

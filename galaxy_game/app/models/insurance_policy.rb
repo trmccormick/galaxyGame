@@ -14,8 +14,8 @@ class InsurancePolicy < ApplicationRecord
   attribute :coverage_percentage, :float  # 0.0 to 1.0
 
   # Risk assessment
-  serialize :risk_factors, JSON
-  serialize :underwriting_data, JSON
+  serialize :risk_factors, coder: JSON
+  serialize :underwriting_data, coder: JSON
 
   # Dates
   attribute :effective_date, :datetime

@@ -13,13 +13,13 @@ class PlayerContract < ApplicationRecord
   enum :status, { open: 0, accepted: 1, completed: 2, failed: 3, cancelled: 4 }
 
   # Contract terms
-  serialize :requirements, JSON    # What acceptor must provide
-  serialize :reward, JSON         # What issuer provides
-  serialize :collateral, JSON     # Security deposit
+  serialize :requirements, coder: JSON    # What acceptor must provide
+  serialize :reward, coder: JSON         # What issuer provides
+  serialize :collateral, coder: JSON     # Security deposit
 
   # Security fields
   # belongs_to :collateral_account, class_name: 'Financial::Account', optional: true
-  serialize :security_terms, JSON
+  serialize :security_terms, coder: JSON
 
   # Insurance
   has_one :insurance_policy, as: :covered_contract

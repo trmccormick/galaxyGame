@@ -4,8 +4,7 @@ module Claims
     belongs_to :policy, class_name: 'InsurancePolicy'
 
     attribute :amount, :float
-    serialize :loss_details, JSON
+    serialize :loss_details, coder: JSON
 
     validates :amount, numericality: { greater_than: 0 }
   end
-end

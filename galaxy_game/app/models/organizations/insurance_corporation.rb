@@ -10,9 +10,9 @@ module Organizations
     # belongs_to :premium_account, class_name: 'Financial::Account', optional: true
 
     # Risk assessment
-    serialize :risk_models, JSON      # Underwriting algorithms
-    serialize :pricing_models, JSON   # Premium calculation
-    serialize :reserve_requirements, JSON
+    serialize :risk_models, coder: JSON      # Underwriting algorithms
+    serialize :pricing_models, coder: JSON   # Premium calculation
+    serialize :reserve_requirements, coder: JSON
 
     # Market position
     attribute :market_share, :float, default: 0.0
