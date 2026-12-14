@@ -8,3 +8,4 @@ module Claims
 
     validates :reason, presence: true
   end
+end
