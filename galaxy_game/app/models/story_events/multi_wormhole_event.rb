@@ -12,12 +12,7 @@ class MultiWormholeEvent < ApplicationRecord
   scope :active, -> { where(event_status: [:triggered, :assessing, :deciding, :executing]) }
   scope :completed_successfully, -> { where(event_status: :completed) }
 
-  # JSON fields for complex data storage
-  serialize :system_assessments, coder: JSON
-  serialize :strategic_decisions, coder: JSON
-  serialize :stabilization_results, coder: JSON
-  serialize :learning_patterns, coder: JSON
-  serialize :event_characteristics, coder: JSON
+  # JSON fields (native JSON columns — no serialize needed)
 
   def self.trigger_event(trigger_system, system_a, system_b, event_characteristics = {})
     create!(

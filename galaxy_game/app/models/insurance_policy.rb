@@ -13,9 +13,7 @@ class InsurancePolicy < ApplicationRecord
   attribute :deductible, :float, default: 0.0
   attribute :coverage_percentage, :float  # 0.0 to 1.0
 
-  # Risk assessment
-  serialize :risk_factors, coder: JSON
-  serialize :underwriting_data, coder: JSON
+  # Risk assessment (native JSON columns — no serialize needed)
 
   # Dates
   attribute :effective_date, :datetime
