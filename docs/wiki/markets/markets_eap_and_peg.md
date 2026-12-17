@@ -895,3 +895,11 @@ Do not require or add a material-level `pricing.lunar_production.available` flag
 The existing `Market::NpcPriceCalculator` behavior must be reviewed and reconciled with this direction: absence of the legacy `lunar_production` block must not automatically mean local production is impossible. Preserve or replace any useful explicit local-cost override only if it can be expressed without making material availability world-specific and without bypassing capability, supply, inventory, and landed-feedstock-cost evaluation. Do not silently retain a legacy override that produces a misleading price.
 
 This is established design direction. The current calculator/spec reconciliation remains an implementation task; verify the actual supply, inventory, production, and logistics code paths before selecting implementation details. No application code or material JSON was changed as part of this decision.
+
+### Earth supply assumptions (ESTABLISHED DIRECTION)
+
+- **Earth industrial capacity is not simulated.** If an item has a defined record (blueprint or catalog entry) and its cost is paid, Earth can supply it. Do not model Earth factories, build queues, tooling lead times, or any other production constraint on the home world.
+- **Soft limits are already in force:** when local capability and feedstocks exist, prefer local production. Transport *time* and transport *cost* (landed price / EAP-style path) make remote Earth supply worse than viable local supply in most economically interesting situations.
+- The EAP / Earth-import price is a **reference ceiling** only — it must not be treated as proof that unlimited mass flow from Earth is available in practice.
+- A future optional **hard limit** may be **Earth-departure / launch throughput** (pad count, heavy-lift cadence, departure mass per time window). That is a logistics constraint, not an Earth-industry model; do not implement it until the work is explicitly assigned by the owner.
+- Reverse trade (e.g. LDC-style sales to Earth for USD) is a separate economy track and does not require simulating Earth's factories.
