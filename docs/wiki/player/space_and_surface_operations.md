@@ -217,3 +217,6 @@ These pages provide more detailed domain intent for particular systems. This pag
 - [AI Manager and autonomous coordinators](../services/ai_manager.md) — autonomous operations and coordinator responsibilities.
 - [Player View Architecture](../ui/02_player_view_architecture.md) — Player Space, Fleet Manager, Route Planner, Craft Tracking, and Surface interface boundaries.
 
+## Movement and travel implementation context
+
+The design boundaries above are now paired with an evidence summary of the existing travel and movement code: [Travel, Transit, and Mobile-Entity Movement](../engineering/travel_and_movement.md). That page distinguishes natural celestial motion, spacecraft transit, and surface-unit movement; records the current TransitEngine/cycler/robot/spatial-location findings; and identifies the remaining execution and position-reporting questions. It does not change the established distinction between Space Operations and Planetary Surface Operations.
