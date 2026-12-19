@@ -1734,3 +1734,7 @@ Reviewed `docs/agent/rules/ENVIRONMENT_BOUNDARIES.md` against the current projec
 ### 2026-12-19 — Early agent-folder guardrails migration index reviewed
 
 Reviewed `docs/agent/rules/GUARDRAILS.md`. This July 2026 file is a migration index created after a prior guardrails consolidation, not the original substantive guardrails source. It explicitly directs future changes to destination documents and says not to add content to the index. Its destination paths, gap lists, and pending-review notes are historical snapshots and are not evidence that each item remains current or unresolved. The index's purpose and migration history are already explicit; no canonical wiki content change was needed. The original source remains intact. No application code, tests, agent rules, or runtime behavior changed.
+
+### 2026-12-19 — Early agent-folder Phase 2 canvas commit note reviewed
+
+Reviewed `docs/agent/rules/PHASE2_CANVAS_COMMIT.md`. This is a brief historical implementation/commit note for a fixed 16,384 × 8,192 regional canvas, nine-tile sprite sheet, and regional-view template change. The earlier review of `PHASE_2_REGIONAL_VIEW_PLAN.md` already established that these implementation dimensions and rendering details are not current approved requirements. The note adds no independent design intent, and its historical validation statement is not evidence of present behavior. No canonical wiki content change was needed. The original source remains intact. No application code, UI, assets, or runtime behavior changed.
