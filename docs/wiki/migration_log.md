@@ -1722,3 +1722,7 @@ The notes' proposed Skyhook/Megastructure implementation was explicitly deferred
 No unique canonical wiki content was required. The historical notes remain unchanged.
 
 Documentation review only. No code, specs, tests, material data, sphere models, mission profiles, economy, portals, wormholes, or runtime behavior changed.
+
+### 2026-12-19 — Early agent-folder contributor playbook reviewed
+
+Reviewed `docs/agent/rules/CONTRIBUTOR_TASK_PLAYBOOK.md` against the current project documentation and operating boundaries. The document is a historical January–February 2026 collection of test procedures, recovery recipes, contributor templates, and implementation proposals. Its general principles—verify test-environment isolation, preserve useful test output, keep changes scoped, and document verified behavior—remain sound, but its exact Docker/container paths, database commands, backup locations, cleanup procedures, and environment assumptions are historical and must not be reused without checking current configuration. Its autonomous Grinder permissions and destructive database-recovery steps are not standing authorization. Mission folder conventions, Anchor Law requirements, fixed market-impact percentages, and terrain/UI proposals are not promoted to current requirements. Existing wiki pages already preserve the durable project design context; no canonical wiki content change was needed. The original source remains intact. No application code, tests, database, mission data, terrain data, or runtime behavior changed.
