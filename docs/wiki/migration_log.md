@@ -1644,3 +1644,16 @@ The current Admin resource-flow page is a placeholder: `ResourcesController#flow
 The current [Admin Dashboard and AI Manager](ui/03_admin_and_ai_manager.md) wiki already includes resource-flow inspection in the Admin capability scope. No additional canonical design requirement or implementation detail from this research needed to be added. The exact visualization choice, D3 dependency/version, data contract, aggregation source, time-series semantics, filtering, export, rendering strategy, and performance thresholds remain undecided and should be selected only after the authoritative resource/trade data and intended Admin workflow are audited.
 
 The historical source remains unchanged. Documentation review only; no frontend assets, dependencies, routes, controllers, services, tests, API contracts, or runtime behavior changed. No implementation tasks were created or dispatched.
+
+
+### 2026-12-19 — Early agent-folder Sankey proof-of-concept plan reviewed
+
+Reviewed `docs/agent/planning/PHASE_4_SANKEY_POC.md` against the current Admin resource-flow design, the earlier D3 research review, and the inspected Rails resource-flow implementation.
+
+The January 2026 document is a proposed mock-data proof of concept, not an implemented feature or approved frontend/API contract. It specifies a D3 Sankey rendering with illustrative Earth, Mars, Venus, and Titan nodes; sample resource volumes, GCC values, and route-efficiency figures; node/link styling; hover tooltips; responsive layout; and PNG export. It also proposes a Rails view, controller action, and collection route. These examples and implementation choices do not establish authoritative game entities, trade records, resource quantities, economic values, efficiency calculations, or a production route.
+
+The earlier [D3 resource-flow research review](#2026-12-19--early-agent-folder-d3-resource-flow-research-reviewed) already records that the Admin resource-flow page is a placeholder, that its separate controller method contains mock data, and that no corresponding D3 visualization or authoritative trade-flow aggregation pipeline was established. The current [Admin Dashboard and AI Manager](ui/03_admin_and_ai_manager.md) page already records resource-flow inspection as an intended Admin capability. No additional canonical wiki change was needed.
+
+A mock-data Sankey could demonstrate diagram rendering, but would not validate the real resource/trade data model or the intended Admin workflow. The visualization choice, source data, aggregation semantics, data contract, and interaction requirements remain open for a separately grounded design decision. The historical source remains unchanged.
+
+Documentation review only. No frontend assets, JavaScript dependencies, routes, controllers, services, tests, API contracts, game data, or runtime behavior changed. No implementation tasks were created or dispatched.
