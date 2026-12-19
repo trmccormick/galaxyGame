@@ -1,3 +1,13 @@
+### 2026-12-19 — Early agent-folder precursor capability plan reviewed
+
+Reviewed `docs/agent/planning/PRECURSOR_CAPABILITY_SERVICE.md` against the current `AIManager::PrecursorCapabilityService`, its specs, `MissionPlannerService`, and the active sphere/ISRU wiki. The durable local-first sourcing strategy and world-dependent resource assessment are already represented in current precursor, logistics, and ISRU design material. The service is implemented as a data-driven assessment of body-level potential from atmosphere, geosphere, hydrosphere, and solid-surface data; it does not track precursor phase completion, deployed equipment, facility readiness, actual extraction, or inventory delivery. Added that boundary and the source/spec references to [Geosphere Materials & Stored Volatile Reservoirs](technical/geosphere_materials_and_volatile_reservoirs.md), and added phase/readiness verification to its open questions.
+
+The historical source's named-world examples, fixed economic multipliers, maintenance-crate assumptions, and proposed admin UI/phase tracking were not promoted as current requirements. Existing wiki material already contains the relevant owner-confirmed Luna deployment/economic direction, while the exact older cost and tier assumptions need current source/configuration review before reuse. The historical source remains unchanged.
+
+Documentation only. No application code, tests, mission data, blueprints, operational data, or runtime behavior changed.
+
+---
+
 ### 2026-12-19 — Early agent-folder courier proposal reviewed
 
 Reviewed `docs/agent/planning/courier_network_plan.md` against the owner-confirmed [Interstellar Communications](engineering/interstellar_communications.md) design. Preserved the still-relevant principles—store-and-forward delivery, origin-side packet retention until acknowledgment, duplicate-delivery protection, and distinct receipt / execution / acknowledgment states. The early proposal's dedicated Manifest and AckReceipt tables, mandatory hash chains, recursive taint propagation, reputation penalties, station broadcast buffers, spoofing missions, and EM-leakage mechanics were exploratory implementation suggestions, not approved requirements; they were explicitly marked as not adopted in the canonical page. The current design remains intentionally simpler and leaves persistence, integrity, retry, ordering, and delivery-guarantee details open for proportionate engineering design.
