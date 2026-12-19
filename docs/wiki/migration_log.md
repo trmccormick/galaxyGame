@@ -1687,3 +1687,18 @@ The preparation plan's queue also combines distinct capabilities that should not
 No task was created from this historical checklist. Any future implementation planning should be based on current project priorities, verified test/runtime state, the canonical wiki, and focused audits of the relevant data and service contracts—not this January 2026 queue. The historical source remains unchanged.
 
 Documentation review only. No code, services, tests, API contracts, database schema, UI, or runtime behavior changed.
+
+
+### 2026-12-19 — Early agent-folder restoration and enhancement plan reviewed
+
+Reviewed `docs/agent/planning/RESTORATION_AND_ENHANCEMENT_PLAN.md` against the current AI Manager, material/sphere, mission/task, and Admin/Digital Twin wiki documentation.
+
+The January–March 2026 plan combines an obsolete post-code-loss RSpec restoration campaign, location/material architecture fixes, manufacturing and energy work, Admin UI proposals, AI Manager pattern-learning ideas, wormhole-scouting enhancements, and documentation guardrails. Its failure counts, spec priorities, backup comparisons, completion estimates, phase sequencing, and “current status” are historical snapshots—not evidence of current repository state or a current work queue. The document is also internally inconsistent and visibly malformed in places; its embedded Grok commands and file/line references should not be executed or treated as reliable current instructions.
+
+The durable architectural direction is already represented in current wiki pages: data-driven body/resource capability rather than named-world assumptions; chemical/material and regolith handling grounded in sphere and source-body data; separation of AI Manager strategic decisions from mission/task execution; reusable patterns as contextual evidence rather than fixed sequences; and explicit distinction between intended capabilities and verified implementation. The current AI Manager page also documents implementation gaps and hardcoded behavior where those remain present. The Admin/Digital Twin page records the current owner-confirmed simulation boundaries and source-verified scaffolding status. No additional canonical wiki content was needed.
+
+The historical autonomous-restoration protocol is not an authorization or safe operating procedure. In particular, its instructions to restore or delete files/specs, reset databases, commit changes, or proceed without user prompts must not be reused as current agent permissions. Jan 8 backup comparison and its old test-failure thresholds are not substitutes for current source review, project-specific guardrails, explicit task scope, or the present approval workflow. Likewise, the proposed learned-pattern schema, fixed applicability thresholds, automatic deployment decisions, generated-system composition rules, and location-specific examples remain historical proposals unless independently established by current owner-approved design and implementation evidence.
+
+No implementation task was created from this historical plan. The source remains unchanged.
+
+Documentation review only. No code, specs, tests, databases, services, mission profiles, system-generation behavior, or runtime behavior changed.
