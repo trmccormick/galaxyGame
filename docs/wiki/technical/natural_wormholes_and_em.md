@@ -195,6 +195,16 @@ The exact numerical mass limit is **not yet determined**. The equations governin
 
 The natural wormhole itself is the source of the gravitational disturbance that creates the counterbalance problem. A suitable natural mass arrangement can oppose that disturbance; alternatively, opening an artificial wormhole at an appropriately opposing location creates an artificial gravitational anchor through the artificial rift itself. The rift—not the AWS station—provides that artificial counterbalance. The station is infrastructure that houses and operates the technology required to open and maintain the artificial connection. Likewise, a Wormhole Station (WS) is infrastructure housing and operating natural-wormhole stabilization and EM-recovery technology; the station does not itself create the stabilizing gravitational effect. Better counterbalance reduces the natural aperture's instability and associated stabilization burden and EM drain/loss, but does not remove the separate EM costs of opening or closing a connection or eliminate all stabilization requirements. Exact geometry, equations, thresholds, and quantitative effects remain OPEN.
 
+### Early wormhole satellites and stations
+
+**OWNER-CONFIRMED DESIGN INTENT — 2026-12-19**
+
+- The wormhole satellite line is the **early** technology. Three platforms are planned: Mk3 observes and characterizes a newly discovered natural wormhole, Mk4 is an experimental stabilization satellite, and Mk5 is an early satellite that harvests EM at a natural wormhole. All three are satellites (crafts).
+- **Stations** house and operate the mature stabilization and EM-harvesting technology that manages the rift: the artificial wormhole station and the natural wormhole anchor. Stations are structures, not crafts. A satellite is not a station and does not replace one. If a larger deployed asset is wanted, it is a different asset type, not a bigger satellite.
+- Satellites may later serve as **supplemental support** to a station, for example when a station has a fault or needs repair or an upgrade.
+- A separate **servicing craft** that can be deployed to a station for repairs and upgrades is a possible future asset. It is **OPEN** and not scoped.
+- **OPEN:** dimensions, ports, power source and thermal rejection for the Mk3 to Mk5 platforms, how a station calls for supplemental support, and what a servicing craft would carry. The Mk3 to Mk5 blueprints are drafts with placeholder values only. See [Small Satellite Platforms](../engineering/small_satellite_platforms.md) for the Mk1 platform and the satellite numbering.
+
 ## 5. Shifting, snapping, and the Hammer Protocol
 
 A natural exit can shift as part of the natural wormhole lifecycle. A snap is a failure event when accumulated mass throughput reaches the wormhole's modeled limit without adequate counterbalance/stabilization. The historical Eden-side Snap happened before the later EM stabilization technology existed. Its timing is driven by traffic history and modeled conditions, including AI Manager decisions that affect system development; it is not an operator-scheduled event.
