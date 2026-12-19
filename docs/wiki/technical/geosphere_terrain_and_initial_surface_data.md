@@ -122,6 +122,7 @@ Map Studio's initial-data role and TerraSim's ongoing-evolution role are complem
 - Existing populated terrain is skipped by the automatic generator.
 - The generator supports NASA elevation loading, body-specific paths, generic map-based fallback, and AI/procedural fallback.
 - `StarSim::AutomaticTerrainGenerator#generate_hybrid_biomes` returns `nil` when the celestial body has no Biosphere record. This keeps the hybrid biome-generation path from assigning biosphere biome grids to bodies without a modeled Biosphere; it does not prevent those bodies from having geological terrain, elevation, or hydrosphere data.
+- `calculate_biome_density` has no Earth-name override in the inspected source. It derives density from surface temperature, hydrosphere water coverage, atmospheric pressure, and magnetic-field strength, then clamps the result to `0.0..0.8`. The adjacent code comment says “Earth gets 1.0,” which contradicts the actual clamp; do not treat 1.0 as the current method's output ceiling. Correcting that stale comment is a separate code-maintenance action, not part of this documentation harvest.
 - The persistence payload includes source and generation metadata alongside terrain layers and quality information.
 - The Admin Surface action consumes the stored map through `TerrainDataBuilder`.
 - `EarthMapProcessor` is used by `MapLayerService#generate_earth_layers`, a distinct layer-import path.
