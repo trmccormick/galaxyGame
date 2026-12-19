@@ -1672,3 +1672,18 @@ The current [Admin Dashboard and AI Manager](ui/03_admin_and_ai_manager.md) page
 The proposed 90-day/one-year/two-year retention periods, Redis key layout, Sidekiq/ActiveJob queue, 100:1 acceleration ratio, JSONB result schema, and Phase 5 learned-pattern model are historical implementation suggestions, not current requirements. Any future persistence design should begin with the owner-confirmed scenario/projection contract and an audit of existing world-state models and storage needs, rather than adopting this schema wholesale. The historical source remains unchanged.
 
 Documentation review only. No models, migrations, database records, services, jobs, tests, API contracts, or runtime behavior changed. No implementation tasks were created or dispatched.
+
+
+### 2026-12-19 — Early agent-folder Phase 4 preparation plan reviewed
+
+Reviewed `docs/agent/planning/PHASE_4_PREPARATION_PLAN.md` against the current Admin/Digital Twin and mission-profile wiki pages, the retained Digital Twin schema/API/D3 planning reviews, and the inspected Rails services.
+
+The January 2026 document is a phase-level preparation checklist that groups earlier proposals: Digital Twin API and manifest documentation, D3 resource-flow prototyping, database schema planning, Admin UI wireframes, test stubs, and a proposed implementation queue. Its effort estimates, “ready for implementation” labels, Phase 3 test-failure threshold, completion checklist, and sequencing are historical project-management assertions, not current readiness evidence or approved implementation authorization.
+
+The current [Admin Dashboard and AI Manager](ui/03_admin_and_ai_manager.md) page already records the owner-confirmed Digital Twin responsibility and the important boundary: Digital Twin supplies isolated scenario state/projection capabilities while TerraSim calculates environmental response. It also records that the inspected Rails Digital Twin path remains scaffolding rather than an operational TerraSim-backed projection system, and that snapshot semantics, scenario/result contracts, service boundaries, and orchestration remain open. The [Mission Profiles, Templates, Tasks, and Execution](ui/07_mission_profiles_tasks_and_execution.md) page records the intended mission/task model and its current integration gaps. The earlier source-by-source reviews of `PHASE_4_API_DESIGN.md`, `PHASE_4_D3_RESEARCH.md`, `PHASE_4_SANKEY_POC.md`, and `PHASE_4_DATABASE_SCHEMA.md` already preserve the relevant distinctions; no new canonical wiki content was needed.
+
+The preparation plan's queue also combines distinct capabilities that should not be assumed to form one implementation package: Digital Twin scenario/projection, mission-profile editing and execution, and Admin resource-flow inspection. In particular, the presence of a resource-flow simulator does not establish the separate authoritative trade-flow aggregation and Admin visualization pipeline. The plan's checklist statements that TerraSim services were stable/integrated and that a prototype UI demonstrated the intended interface are not carried forward as current operational claims; current source-verified implementation status and open questions in the wiki take precedence.
+
+No task was created from this historical checklist. Any future implementation planning should be based on current project priorities, verified test/runtime state, the canonical wiki, and focused audits of the relevant data and service contracts—not this January 2026 queue. The historical source remains unchanged.
+
+Documentation review only. No code, services, tests, API contracts, database schema, UI, or runtime behavior changed.
