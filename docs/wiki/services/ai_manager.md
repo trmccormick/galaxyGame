@@ -527,6 +527,17 @@ AIManager::Manager (275 lines)
 
 **Approximation boundary:** the evaluator still defines `DEFAULT_VOLATILE_FRACTION = 0.02`. It uses this fallback when stored volatile survey data is missing/empty and for the generic `mixed_volatiles` output. Its `geosphere_output?` helper also classifies `O2`, `CO`, and `CH4` as atmospheric outputs by identifier. These are current implementation heuristics, not a fully surveyed world-specific mass balance. In particular, the 2% default must not be reported as a measured deposit or universal planetary composition.
 
+
+**IsruOptimizer — source-verified current behavior and limits (2026-12-19):**
+
+- `optimize_isru_priorities(settlement)` queries `Market::Order.where(base_settlement: settlement).buy`, then excludes orders for which `fulfilled?` or `expired?` is true. This matches the current `Market::Order` model: the association is `base_settlement`, `buy` is the enum scope, and `status` is a computed method rather than a stored `:open` enum. Do not copy the older task's `where(settlement:, order_type: :buy, status: :open)` query.
+- It delegates capability assessment to `ISRUEvaluator`, passes through a blocked-power result, and otherwise returns no-orders, all-satisfied, or a deployment phase list.
+- The current `DEPLOYMENT_CHAIN` is a Ruby constant, not a dynamically loaded operational-data graph. It selects raw-regolith supply when stock is below 100 kg, TEU when `teu_present` is false, PVE when `regolith_processing` is false, and a combined gas-conversion phase for CH4/O2 orders when `methane_generation` is false.
+- The current optimizer does **not** read `ResourceFlowSimulator::RESOURCE_CHAINS` or map each demanded resource to producer units through UnitLookupService. ResourceFlowSimulator has separate TEU, PVE, CO2-splitter, and Sabatier-reactor entries; the optimizer's single GCU gas-conversion phase is not the same chain. This is a planning-logic divergence that remains OPEN.
+- The optimizer's `all_satisfied` result means none of its phase predicates fired. It does not establish that current production rates meet the quantity or delivery-time requirements of every open order. Its specs use doubles and validate phase selection, not the complete persisted-order-to-production fulfillment path.
+
+Treat the current optimizer as a working settlement/order-driven phase planner with hardcoded phase predicates, not a fully data-driven dependency planner or verified demand-satisfaction engine.
+
 **TEU/PVE dependency semantics — unresolved code/design conflict (2026-12-19):** `AIManager::ResourceFlowSimulator::RESOURCE_CHAINS` models `processed_regolith_production` as requiring a `teu_unit`, then `water_production` as requiring a `pve_unit` and consuming processed regolith. The current ISRUEvaluator comments instead say PVE can operate standalone on raw regolith and TEU only improves its efficiency; however, `pve_capable?` checks the PVE unit's first operational-data input ID for `processed_regolith`. These sources do not establish one consistent operational rule. Treat ResourceFlowSimulator's chain as a planner-side static assumption and the evaluator comment as unverified until the actual TEU/PVE operational-data records and intended material flow are reconciled. Do not encode TEU as a universal hard prerequisite or declare PVE independently capable of raw-regolith processing based only on these conflicting sources.
 
 ### 2.7 Strategic Planning & Decision-Making
