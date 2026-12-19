@@ -1,0 +1,129 @@
+---
+title: Travel, Transit, and Mobile-Entity Movement
+category: Engineering
+status: EVIDENCE SUMMARY — architecture reconciliation remains open
+last_updated: 2026-12-19
+---
+
+# Travel, Transit, and Mobile-Entity Movement
+
+This page consolidates the durable distinctions and current evidence needed to reason about GalaxyGame travel. It is not a final movement-engine specification. It records owner-confirmed gameplay intent, an initial source snapshot, known defects, and questions that must be resolved before implementation work is split.
+
+**Evidence snapshot:** Rails branch `upgrade/rails-8.2`, repository snapshot `24bc606750c4f6959172614aeab58fb541667d06`, inspected 2026-12-19. The findings below are source inspection, not a fresh runtime or RSpec verification. Recheck the exact branch and commit before acting.
+
+## 1. Keep three kinds of movement distinct
+
+GalaxyGame has related but different spatial problems:
+
+1. **Natural celestial-body motion.** StarSim initializes and may evolve planets, moons, and other natural bodies using orbital data and game time. This is not spacecraft transit.
+2. **Manufactured craft travel.** Craft launch/depart, follow an in-system transfer or inter-system route, rendezvous/dock, arrive, and possibly land. Transfer planning and execution are separate responsibilities.
+3. **Surface-unit movement.** A deployed robot or vehicle receives an order, travels over a body's surface to a worksite, and then performs an activity. Its mobility, terrain/path constraints, and operating state differ from spacecraft transit.
+
+The Space and Surface Operations design keeps the player-facing activity models and interfaces distinct. Shared concepts such as destination, route, movement state, progress, and reporting do not make them one simulation or one UI. See [Space and Surface Operations](../player/space_and_surface_operations.md) and [StarSim architecture](../design/starsim_and_protection_classes.md).
+
+## 2. Established gameplay and presentation intent
+
+- Spacecraft are autonomous operational assets. Players issue destinations, missions, and high-level instructions; they do not directly pilot craft.
+- Previously authorized craft work may continue during communication gaps. New remote instructions are not effective until delivered and acted upon.
+- Surface vehicles and mobile units belong to Planetary Surface Operations, not the Space Fleet Manager.
+- The UI presents GalaxyGame's authoritative state. It must not invent authoritative craft trajectories, surface movement, or position updates.
+- Current craft-reported state, a player's last-known information and its age, and projected future events are different facts and must remain distinguishable.
+- Launch/deployment, travel, arrival/landing, and subsequent AI Manager operation are separate readiness gates.
+
+These are design intentions, not proof that the complete runtime paths are implemented.
+
+## 3. Existing travel-related code — what it does and does not establish
+
+### Transfer planning: `Mission::TransitEngine`
+
+Source: `galaxy_game/app/services/mission/transit_engine.rb`.
+
+The service contains orbital-data lookup, transfer-window and duration calculations, delta-v/synodic-period helpers, `schedule_departure`, and arrival/day-remaining helpers. Its class documentation describes it as a stateless computation service returning hashes; callers own the state of which craft are in transit. In particular, `schedule_departure` calculates a window and returns a transit-record hash. That method alone does not establish a persisted mission or craft execution record, nor does it advance a craft's spatial coordinates.
+
+The current topology guard is deliberately restrictive. The transportation notes record that the retained dynamic calculation path accepts only a same-system, parentless planet-lineage proxy. Parent-centric moons such as Luna are rejected in this path. The precursor `luna_mission:phase_timing` scenario therefore labels Earth→Luna as a static seven-game-day duration; Earth→Venus remains on the engine path. Passing the proxy is not proof of physically correct transfer planning.
+
+**Known calculation defect:** `orbital_data` normalizes JSONB keys to strings while downstream helpers such as `orbit_radius_km` read symbol keys. The transportation gap record documents a zero radius and zero-day result for the checked seeded Earth record, with six pre-existing `transit_engine_spec.rb` failures attributed to this mismatch. Treat those as recorded findings to reverify, not as a claim that tests were rerun for this page.
+
+The focused repair remains in the agent-tasks [TransitEngine Orbital Data workstream](https://github.com/trmccormick/agent-tasks/tree/main/projects/galaxyGame/tasks/backlog/drafts/transit-engine-orbital-data). Do not duplicate that repair in a broader movement task.
+
+### Cycler/logistics progress: legacy path requiring caller verification
+
+Source: `galaxy_game/app/jobs/inter_location_logistics_job.rb` and `galaxy_game/app/jobs/cycler_scheduler_job.rb`.
+
+The inspected logistics job selects `CyclerTransport` records marked `in_transit`, calculates progress from `Time.current - departure_time` divided by `travel_time_days`, updates a percentage, and completes arrival by transferring the cargo manifest to a destination settlement and marking the record arrived. It also schedules new departures through a separate orbital-mechanics calculator and scheduler job.
+
+This is meaningful existing transit/logistics behavior, but it must not be conflated with the `Mission::TransitEngine` path or assumed to be the canonical game-time movement processor. The caller/scheduling chain, wall-clock versus game-clock semantics, position updates, and relationship to actual `Craft::BaseCraft` records still require source tracing.
+
+### Spatial coordinates: `Location::SpatialLocation`
+
+Source: `galaxy_game/app/models/location/spatial_location.rb`.
+
+The model stores three coordinate components and exposes a Euclidean `distance_to` plus `update_location` to replace the coordinate values. The inspected model does not itself define a route, destination, trajectory, movement lifecycle, update cadence, game-time timestamp, coordinate units, or reference-frame contract.
+
+`Craft::BaseCraft` has a `has_one :spatial_location` association. That association is not evidence that craft movement is executed or that every craft has a valid current position.
+
+### Surface robots: `Units::Robot` and `Units::BaseUnit`
+
+Source: `galaxy_game/app/models/units/robot.rb` and `galaxy_game/app/models/units/base_unit.rb`.
+
+The inspected `Units::Robot#move_to` consumes a fixed battery amount and stores the requested target in `operational_data['last_location']`; it does not update a persisted spatial coordinate in that method. `execute_current_task` calls `move_to` for a move task and then removes the task from its queue.
+
+The active-unit model boundary matters: `Units::BaseUnit` disables STI and the inventory/attachment paths commonly create BaseUnit records. The existence of a `Units::Robot` class does not prove that an inventory-created unit record receives or executes that behavior. The inspected `Game#process_units` loop calls `unit.operate(time_skipped)`; it does not call `execute_current_task`. The canonical scheduled simulation path and any alternate robot executor must be traced before concluding what runs in production.
+
+### Game time and simulation scheduling
+
+[Game Time and Simulation Loop](./game_time_and_simulation_loop.md) describes the intended shared clock and coordinated advancement contract, including fractional time, idempotent processing, and read-only time queries. That page explicitly marks coordinated processing details as direction/design intent rather than a verified implementation. Do not assume its proposed runner is already the active runtime path.
+
+## 4. Why updating `SpatialLocation` on ticks is not the whole travel solution
+
+A position update is only one stage of movement. A working travel lifecycle also needs to know:
+
+- what initiated movement and whether departure is authorized;
+- the origin/reference state and its coordinate frame, units, and time basis;
+- the destination and any ordered route legs or waypoints;
+- the movement model appropriate to the entity (craft transfer/trajectory versus surface mobility);
+- the authoritative game-time interval being processed;
+- current movement state, progress, interruption/pause, and arrival behavior;
+- how a new authoritative position is derived and reported;
+- how retries, large time jumps, and worker failures avoid lost or duplicated progress.
+
+Repeatedly adding a delta to a stale coordinate is not automatically safe. Nor is straight-line interpolation automatically a valid interplanetary trajectory. A deliberately simplified game model may be sufficient, but its assumptions must be explicit.
+
+A tick-based processor, query-time calculation from persisted movement inputs, and a hybrid of deterministic calculation plus controlled snapshots are all candidates. No single approach is approved here. A hybrid is worth evaluating because it can preserve a stable execution reference while supporting efficient read/API queries, but the correct choice depends on actual save/retry/time-jump and entity-volume requirements.
+
+## 5. Minimum spatial and UI reporting distinctions
+
+At minimum, consumers need to distinguish:
+
+- **Current authoritative position:** position at a stated simulation time, with a declared context/frame and units.
+- **Destination:** intended endpoint, not the current position.
+- **Route/active leg:** planned path or ordered stops; a connector on a map is not necessarily a physical trajectory.
+- **Movement state and progress:** preparing, departed/in transit, navigating, arrived/landed, blocked, paused, or other states actually supported by the game.
+- **Last-known position:** what a remote player/UI has received, with its timestamp/age; it may differ from the craft's current local state.
+- **Projected position/event:** a forecast, not an observed current state.
+
+The UI/API readiness work for Space Operations is downstream of reliable simulation state. It must reuse the authoritative game contract and must not calculate movement to fill missing backend data. See the [Space Operations live API and spatial-data readiness draft](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxy-game-ui/tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md).
+
+## 6. Open questions for the consolidated review
+
+1. Which launch, mission, cycler, and arrival paths create persistent execution state, and which only return hashes, update a percentage, or print scenario progress?
+2. Which transit and movement processors are actually scheduled/called, and which clock do they use?
+3. Which craft and unit records have valid spatial positions, and which coordinate frames/units are understood by consumers?
+4. How do robot orders reach executable behavior on the actual active-unit record?
+5. Should craft and surface movement share a small lifecycle/data contract while retaining separate movement strategies?
+6. Which position values should be persisted on ticks/events versus calculated from immutable movement inputs at query time?
+7. What is the smallest API/UI contract for current position, last-known position, destination, route, progress, and event history?
+8. Which defects block the HLT demonstration, and which can be deferred without confusing deployment, travel, landing, or AI Manager takeover?
+
+## 7. Related documentation and work
+
+- [Space and Surface Operations](../player/space_and_surface_operations.md) — owner-confirmed activity-model boundary and remote-command intent.
+- [Game Time and Simulation Loop](./game_time_and_simulation_loop.md) — shared clock direction; implementation remains to be verified.
+- [StarSim architecture](../design/starsim_and_protection_classes.md) — natural-body initialization and spatial provenance.
+- [Inventory Items and Active-Unit Lifecycle](./inventory_items_and_active_unit_lifecycle.md) — active-unit runtime and robot specialization boundary.
+- [Import Order and Cycler Transport Models](../logistics/import_order_and_cycler_models.md) — transport/logistics design intent, including future cycler routes and rendezvous.
+- [Transportation historical gap notes](../../wiki_reorganization/transportation/GAPS.md) — legacy audit notes, including TransitEngine topology/data defects; archaeology only, not the live wiki authority.
+- [Travel and Transit draft workstream](https://github.com/trmccormick/agent-tasks/tree/main/projects/galaxyGame/tasks/backlog/drafts/travel-and-transit) — capability reconciliation and historical source inputs.
+- [HLT deployment/operations synthesis](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/summaries/2026-12-12-SYNTHESIS-HLT-PROTOTYPE-DEPLOYMENT-AND-OPERATIONS-SEQUENCE.md) — existing demonstrator sequence; do not repeat its broad audit.
+
+**Implementation boundary:** preserve and repair existing transit/logistics behavior where appropriate. Do not start a parallel transit engine, do not equate celestial orbital movement with craft travel, and do not treat `SpatialLocation` as a complete movement system.
