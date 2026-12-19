@@ -99,6 +99,8 @@ Treat these results as **body-level capability estimates**, not proof of an oper
 
 `Manufacturing::MaterialProcessingService#complete_job` removes the declared input from settlement inventory and processes output definitions from unit operational data.
 
+**Processing-time contract — source-verified gap (2026-12-19):** The service does not currently consume an explicit `processing_time_hours` field. Both `create_processing_job` and `process` derive a stored `production_time_hours` value from `operational_properties.maintenance_interval_hours`, falling back to 24 hours. However, `create_processing_job` uses that value for `completes_at`, while `process` sets `completes_at` to a fixed one hour and only stores the derived value in `operational_data`. Do not treat maintenance interval as an approved production-cycle duration or assume both entry points schedule jobs consistently. The correct operational-data field and the job scheduling contract remain OPEN.
+
 For zero-amount/world-driven outputs, the inspected implementation reads `geosphere.stored_volatiles`, totals the stored-volatile quantities, and normalizes each compound's share of that total. It then uses those shares to estimate outputs such as H2O, mixed volatiles, or depleted regolith.
 
 Important distinctions from the inspected implementation:
