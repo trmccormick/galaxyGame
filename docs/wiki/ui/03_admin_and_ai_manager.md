@@ -597,6 +597,18 @@ Each intended screen/page should receive its own small draft task when planning 
 
 Shared components may have separate tasks where useful, but do not replace page-specific tasks with a broad “build Admin” task. Main GalaxyGame wiki design intent must be updated before tasks are drafted. Draft tasks remain non-actionable until independently reviewed and explicitly approved.
 
+
+### Decision history — source-verified partial implementation (2026-12-19)
+
+The repository has a persisted AI decision-log path, but it is narrower than the comprehensive location-aware audit/analytics proposal in the archived task.
+
+- **Model:** `AiDecisionLog` belongs to `CelestialBodies::CelestialBody`. Its current schema stores `location_context`, `decision_type`, `reasoning`, optional `constraints` and `outcome`, and JSONB `metadata`. The current model does not have the proposed settlement/project associations or separate `decision_data`, `constraints_evaluated`, and `location_factors` fields from the older task.
+- **Recording:** `AIManager::OperationalManager#record_decision_with_context` writes records for the inspected critical, operational, scouting, expansion, and maintenance decision paths. It captures the celestial body, a location label (context value, body name, or `unknown`), decision type/action, reasoning, constraints, outcome, and metadata such as context, category, timestamp, and lessons learned. Database statement/transaction errors are logged rather than propagated from this recording block.
+- **Admin review:** `Admin::AiManagerController#decisions` loads the latest 200 records with their celestial body. The current view displays time, body, location, type, reasoning, constraints, outcome, and lessons learned.
+- **Not established:** this does not prove every AI Manager decision across all services is recorded; nor does it establish location-filtered search, decision-success analytics, override feedback, a complete learning loop, or the proposed performance guarantees. The page's summary metric cards remain placeholders in the inspected view.
+
+Treat this as a source-verified partial implementation snapshot, not proof that the full audit-trail design is complete. Any expansion should first define the required coverage, event/outcome semantics, authority and privacy boundaries, and how recorded decisions feed training or operator review.
+
 ## 6. Open details
 
 The exact dashboard navigation, grouping, page count, layouts, permission matrix, and implementation order remain OPEN. The detailed behavior of some StarSim, TerraSim, Spawning System, template-versioning, and account-administration operations must be audited against existing code before screens are specified. Do not silently convert this capability inventory into a finalized screen list.
