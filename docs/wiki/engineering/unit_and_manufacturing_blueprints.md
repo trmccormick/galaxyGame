@@ -129,6 +129,21 @@ Hardware performs work at the location where it is operating, subject to its cap
 
 This is the shared gameplay model for ground units and spacecraft. It does not claim that every listed operation is currently implemented or connected to EngineV2; runtime support must be verified separately.
 
+
+### 1.2.3 Portable manufacturing capability and independent design progression — OWNER-CONFIRMED DIRECTION
+
+Manufacturing capability is not tied to a planet, settlement, or manufacturing origin. A design can be built at any location that has the required facilities, materials, manufacturing processes, technical knowledge/training, and supporting infrastructure. A colony does not need to manufacture everything on Earth or import finished equipment solely because it is away from Earth. Local production is limited by what that location can actually support; items or processes beyond its capability must be obtained elsewhere until the necessary capability is developed.
+
+Keep three concepts separate:
+
+- **Blueprint generation / design revision (for example, Mk1, Mk2, Mk3):** describes the engineering design itself—its geometry, performance, interfaces, materials/specifications, and capabilities. A newer generation represents an improved or changed design when the corresponding blueprint exists and is available.
+- **Industrial technology level and manufacturing capability:** describes the processes, facilities, tooling, automation, skills/training, tolerances, and quality that a location can support. It affects which designs and processes can be manufactured and how well the selected process can realize them; it does not silently change the underlying blueprint revision.
+- **Material selection and quality:** describes the actual materials and grades available and permitted by the blueprint/process. Material source may affect composition, finish, and physical properties where the design allows alternatives; geographic origin alone is not a manufacturing method or quality rating.
+
+The same Mk1 blueprint can therefore be manufactured at different locations and at different levels of process capability. A more capable facility may produce that same Mk1 design with better process control or finish, but it has not thereby turned the design into Mk2. Conversely, a newer blueprint does not become locally manufacturable merely because the location wants it; the required facilities, materials, technology, and training must be available.
+
+For visual production, do not assign an “Earth style,” “Luna style,” or “Mars style” based only on manufacturing location. The object's appearance should reflect the actual blueprint, manufacturing process/capability, and selected materials. Exact technology-level tiers, process unlocks, quality modifiers, allowed material substitutions, and their quantitative effects remain OPEN; do not adopt historical chat examples as fixed levels or values.
+
 ### 1.3 Inventory items, capacity, and aggregate assemblies
 
 For the lifecycle of finished equipment items—especially conversion of a robot or battery pack from an inventory item into a separately persisted active unit—see [Inventory Items and Active-Unit Lifecycle](inventory_items_and_active_unit_lifecycle.md). That page records the owner-confirmed item-to-active-unit intent and distinguishes it from the several current code paths that create, fit, attach, or deploy units.
