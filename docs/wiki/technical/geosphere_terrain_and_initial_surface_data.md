@@ -80,6 +80,25 @@ One implementation detail to keep distinct from the persisted terrain dimensions
 
 The existing [Titan elevation data page](titan_elevation_data_generation.md) records Titan-specific source files, conversion history, runtime rendering evidence, and unresolved source/consumer provenance. That history should remain separate from the generic generation contract.
 
+
+### Surface visual assets — condition-driven and world-agnostic
+
+**OWNER-CONFIRMED VISUAL DIRECTION — 2026-07-15**
+
+Surface terrain and biome artwork must be reusable across Sol and procedurally generated systems. Do not create asset families keyed to named worlds such as Mars or Titan. Sol is the initial content/test set, not the boundary of the asset library. Select visual families from the body's actual physical conditions and the tile's terrain/geographic data so different bodies with comparable conditions can reuse the same assets.
+
+A tile-based Surface renderer is a presentation choice; it does not make the underlying geographic data a tile-generated simulation or replace the stored terrain/elevation source. Visual assets should represent the authoritative terrain and environmental state, not invent or overwrite it. The exact asset-family taxonomy, division between geological base and feature overlays, and ownership of hydrosphere/biosphere imagery remain subject to focused design and renderer review; proposals in historical chat logs are not by themselves approved asset contracts.
+
+**Current code snapshot — `galaxy_game/app/assets/javascripts/surface_view.js`, inspected 2026-12-19:**
+
+- The Surface View uses a 32-pixel base tile size and retains an elevation/color rendering path, liquid coloring, biome color mapping, and a separate biome PNG-renderer path.
+- A property-driven terrain-family selector exists. It reads surface temperature, atmospheric pressure, crust iron-oxide percentage, geological activity, biosphere presence, and hydrosphere liquid type; it does not select a family by celestial-body name.
+- Terrain type selection uses biome/elevation hints, and variant selection is deterministic from the world seed and tile coordinates.
+- The image lookup remains scaffolding in the inspected source: `KNOWN_ASSETS` is empty, the configured family/type variant counts are all one, and `_terrainTileRef` is defined but has no call site in the inspected file. Therefore the property-driven terrain-image selection is not established as an active rendering path yet.
+- The July 2026 chat includes a local filesystem listing of biome/terrain PNGs, but that dated listing does not establish their current presence, paths, or integration in the repository. Verify the actual asset library before relying on those files.
+
+Keep the distinction clear between a property-driven design direction, helper code that has been added, an asset file that exists, and an image path that is actually loaded and rendered. Do not describe the terrain-family image pipeline as complete until its asset inventory, lookup contract, and render-loop integration are verified.
+
 ## 4. Relationship to Geosphere and TerraSim
 
 The terrain map is one part of Geosphere state. It should not be confused with:
