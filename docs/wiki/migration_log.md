@@ -1657,3 +1657,18 @@ The earlier [D3 resource-flow research review](#2026-12-19--early-agent-folder-d
 A mock-data Sankey could demonstrate diagram rendering, but would not validate the real resource/trade data model or the intended Admin workflow. The visualization choice, source data, aggregation semantics, data contract, and interaction requirements remain open for a separately grounded design decision. The historical source remains unchanged.
 
 Documentation review only. No frontend assets, JavaScript dependencies, routes, controllers, services, tests, API contracts, game data, or runtime behavior changed. No implementation tasks were created or dispatched.
+
+
+### 2026-12-19 — Early agent-folder Digital Twin database schema proposal reviewed
+
+Reviewed `docs/agent/planning/PHASE_4_DATABASE_SCHEMA.md` against the current [Admin Dashboard and AI Manager](ui/03_admin_and_ai_manager.md) design, the retained Digital Twin developer notes, and the Rails Digital Twin controller, service, and spec.
+
+The January 2026 document is explicitly pre-implementation schema design. It proposes persistent `DigitalTwin`, `SimulationRun`, and `SimulationResult` models, a future `LearnedPattern` model, JSONB snapshots/results, status and pattern enums, indexes, Redis transient state, asynchronous jobs, expiration cleanup, retention periods, and caching. These model names, associations, fields, enum values, storage choices, retention periods, and job architecture are not an approved database contract.
+
+The current repository tree contains the Digital Twin controller, service, view, and placeholder service spec, but no corresponding `DigitalTwin`, `SimulationRun`, `SimulationResult`, or `LearnedPattern` model or migration files. `DigitalTwinService` methods remain `NotImplementedError` placeholders. The controller has mock/cache-backed behavior and a shallow attribute copy; its simulation tick does not advance a TerraSim projection. This matches the source-verified implementation boundary already recorded in the canonical Admin wiki.
+
+The current [Admin Dashboard and AI Manager](ui/03_admin_and_ai_manager.md) page already establishes the intended Digital Twin responsibility: an isolated copy of an existing world for scenario-based projection, with TerraSim supplying environmental simulation and shared scenario/projection capabilities serving both visual Admin and structured AI Manager workflows. It also records that snapshot completeness/isolation/versioning, scenario schema, result format, service/API boundaries, orchestration, and validation remain open. No additional canonical wiki change was needed.
+
+The proposed 90-day/one-year/two-year retention periods, Redis key layout, Sidekiq/ActiveJob queue, 100:1 acceleration ratio, JSONB result schema, and Phase 5 learned-pattern model are historical implementation suggestions, not current requirements. Any future persistence design should begin with the owner-confirmed scenario/projection contract and an audit of existing world-state models and storage needs, rather than adopting this schema wholesale. The historical source remains unchanged.
+
+Documentation review only. No models, migrations, database records, services, jobs, tests, API contracts, or runtime behavior changed. No implementation tasks were created or dispatched.
