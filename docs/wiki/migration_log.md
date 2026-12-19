@@ -1702,3 +1702,23 @@ The historical autonomous-restoration protocol is not an authorization or safe o
 No implementation task was created from this historical plan. The source remains unchanged.
 
 Documentation review only. No code, specs, tests, databases, services, mission profiles, system-generation behavior, or runtime behavior changed.
+
+
+### 2026-12-19 — Early agent-folder Grok working notes reviewed
+
+Reviewed `docs/agent/reference/grok_notes.md` (January 2026 working log and copied agent prompts) against the current Hydrosphere, AI Manager economic-loop, operational feedback, terraforming, Mars development, natural-wormhole, and portal wiki pages.
+
+The file is a mixed historical activity log, not a current technical specification or agent instruction source. Its recorded code fixes, test counts, commit summaries, paths, and implementation claims are snapshots from January 2026 and are not evidence of current behavior. Its repeated container/host commands, autonomous restoration protocols, Jan 8 backup procedures, and instructions to commit or push are superseded historical prompts; they do not grant current permission to run commands, alter files, delete tests, reset data, or commit.
+
+Several durable directions are already represented in the canonical wiki:
+- Generic-liquid Hydrosphere intent, including methane/ethane as well as water, is recorded in [Hydrosphere Water Inventories & Cross-Sphere Cycling](../technical/hydrosphere_water_inventories_and_cycle.md). That page also explicitly distinguishes generic data-model intent from the more H2O-oriented current simulation paths.
+- EAP-based procurement, NPC-to-NPC economic activity, player market participation, local production, and the limits of current NPC market-loop implementation are recorded in [AI Manager Economic Loops](../logistics/ai_manager_economic_loops.md) and [Operational and Economic Feedback Loop](../design/operational_and_economic_feedback_loop.md).
+- Venus/Mars industrial and terraforming concepts, AI-led footholds, and the distinction between strategic intent and fixed execution sequences are recorded in the Mars development, terraforming, and settlement progression pages.
+- Natural-wormhole EM behavior and the later portal technology lineage are recorded in [Natural Wormholes & EM](../technical/natural_wormholes_and_em.md) and [Portals & AWS](../technical/portals_and_aws.md). The old dynamic point-to-point portal/network economics discussion is not current technology chronology or an approved replacement for those pages.
+- The AI Manager's strategic role and mission/task execution boundary are already documented in the AI Manager and mission/task wiki references.
+
+The notes' proposed Skyhook/Megastructure implementation was explicitly deferred in the same historical notes in favor of the playable harvesting, refining, and market loop. Its dimensions, material quantities, power draw, automatic project trigger, and Venus-specific implementation details are not current requirements. Likewise, the old fixed solar-system generation attributes, population/economic percentages, portal payload/network assumptions, and example industrial conversion recipes are not promoted to requirements without current owner confirmation and technical validation. The notes' claim that a generic hydrosphere implementation and specific test suites were complete is retained only as historical reporting; current source and the maintained wiki govern implementation status.
+
+No unique canonical wiki content was required. The historical notes remain unchanged.
+
+Documentation review only. No code, specs, tests, material data, sphere models, mission profiles, economy, portals, wormholes, or runtime behavior changed.
