@@ -118,17 +118,17 @@ This view is not the same thing as a surface movement map or a settlement manage
 
 The initial surface view is a strategic, map-based view inspired by **Freeciv / Civilization II**. It is intended to make planetary-scale surface geography and movement legible at a higher level: units and equipment can be represented on the surface and moved between surface locations using a simplified strategic model.
 
-This is an initial direction only. It is not a commitment to the final surface simulation, exact tile rules, or a recreation of either reference game. The movement model should be proportionate to the initial gameplay need and may evolve.
+This is an initial direction only. It is not a commitment to the final surface simulation, exact tile rules, or a recreation of either reference game. The movement model should be proportionate to the initial gameplay need and may evolve. **Current implementation status: only a crude, partial version of the surface view exists.** It should be treated as an early starting point, not as a completed strategic surface experience.
 
 ### Settlement view — SimCity-inspired
 
 The settlement view operates at a more detailed, local scale and is inspired by **SimCity**. It focuses on a settlement and its immediate operational environment: buildings, infrastructure, facilities, units, equipment, construction, logistics, and local activity.
 
-It is not a second strategic planetary map. It provides a richer view of what is happening within a settlement and its local area.
+It is not a second strategic planetary map. It provides a richer view of what is happening within a settlement and its local area. **Current implementation status: no settlement view exists in any form.** This is a future view/design direction, not an existing interface awaiting refinement.
 
 ### Shared world state and boundaries
 
-The surface and settlement views are two scales onto the **same underlying surface environment**, not separate movement systems. A unit's authoritative surface location and movement state must remain coherent when viewed at either scale. The views may aggregate or present detail differently, but must not invent conflicting positions or duplicate movement authority.
+The surface and future settlement views are intended to become two scales onto the **same underlying surface environment**, not separate movement systems. A unit's authoritative surface location and movement state must remain coherent when represented at either scale. The views may aggregate or present detail differently, but must not invent conflicting positions or duplicate movement authority. This is a future integration constraint; it does not imply that a settlement view or shared cross-view implementation exists today.
 
 Surface Operations uses the **celestial location** to establish which body is the operational context (for example, Luna or Mars). Celestial location identifies the body; it does not represent a unit's position on that body's surface. Surface movement is a separate capability that describes how units and equipment move across that surface.
 
@@ -137,9 +137,9 @@ Keep the following domains distinct:
 - **Spacecraft transit:** manufactured craft travelling between orbital, planetary, and other space destinations.
 - **Surface movement:** deployed units and equipment moving across the surface of a specific celestial body.
 
-The planetary/celestial view may present the larger body context; the surface view presents strategic surface movement; the settlement view presents detailed local operations. Surface Operations provides the operational context and consumes the appropriate surface capabilities; it should not be treated as the movement engine merely because it selects a celestial location.
+The planetary/celestial view may present the larger body context; the partially existing surface view is intended to present strategic surface movement; the not-yet-existing settlement view is intended to present detailed local operations. Surface Operations provides the operational context and consumes the appropriate surface capabilities; it should not be treated as the movement engine merely because it selects a celestial location.
 
-The `galaxy-game-ui` project must eventually connect these view contexts to authoritative backend state. The SimEarth-inspired planetary/celestial design is largely written but its UI implementation is incomplete. Do not assume that a planned view, mockup, or existing partial screen proves full integration.
+The `galaxy-game-ui` project must eventually connect these view contexts to authoritative backend state. The SimEarth-inspired planetary/celestial design is largely written but its UI implementation is incomplete; only a crude, partial surface view currently exists; and there is no settlement view in any form. Do not assume that a planned view, mockup, or existing partial screen proves full integration.
 
 ## 7. Open questions for the consolidated review
 
