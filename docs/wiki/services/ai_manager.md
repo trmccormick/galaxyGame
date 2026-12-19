@@ -537,6 +537,13 @@ AIManager::Manager (275 lines)
 | `DecisionTree` | Decision-tree based AI reasoning | 🟢 Yes |
 | `StrategicEvaluator` | Strategic evaluation logic | 🟢 Yes |
 
+
+**StateAnalyzer — source-verified current contract (2026-12-19):**
+
+`AIManager::StateAnalyzer#analyze_state` returns the settlement's open buy orders (oldest first), `inventory`, `surface_storage`, calculated available power, and a cost-analysis summary. Power is summed from operational units using `UnitLookupService` `power_output_kw`. Cost analysis takes the unique resource names from the open buy-order queue and delegates each comparison to `Settlements::CostAnalyzer`; it returns whether any comparisons were viable, the ratio of import recommendations as cost pressure, and resources recommended for local production. Missing/failed comparisons are skipped or converted to safe defaults.
+
+The former invented `resource_profile`, hardcoded atmospheric-composition, and extraction-complexity fields are not part of the current result contract. The current keys are `inventory` and `surface_storage`, not the old task's proposed `inventory_snapshot`. StateAnalyzer itself does not calculate geosphere yields or read live atmosphere composition; those responsibilities belong to the appropriate resource/ISRU services. Do not interpret the old task's statement that the AI Manager's only role is to read buy orders as the complete current AI Manager architecture.
+
 ### 2.8 Expansion & Colonization
 
 | Class | Responsibility | Verified? |
