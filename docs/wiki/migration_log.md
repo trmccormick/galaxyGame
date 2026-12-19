@@ -1,3 +1,13 @@
+### 2026-12-19 — Early agent-folder planetary-view intent reviewed
+
+Reviewed `docs/agent/planning/PLANETARY_VIEW_INTENT.md` against the current [Player View Architecture](ui/02_player_view_architecture.md), [Admin Celestial Body View](ui/05_admin_celestial_body_view.md), and terrain/surface-data documentation. The March 2026 source describes a narrowly scoped strategic planet selector with a fixed 4096 × 2048 canvas, no zoom, NASA bathtub-fill/biome layers, and a Cuba/Florida visibility acceptance check. Its scope and fixed rendering assumptions are historical and superseded by the current separation of Planetary, Surface, and Settlement player views, plus the distinct Admin Celestial Body View and Map Studio responsibilities.
+
+No unique current design requirement was found that needs to be copied into the wiki. The current pages already establish the broader view purposes, celestial-body coverage, presentation/data ownership boundaries, and open layer/zoom details. The old canvas dimensions, no-zoom constraint, layer recipe, and geographic pixel checks are not current product requirements. The historical source remains unchanged.
+
+Documentation only. No application code, UI prototype, terrain data, or runtime behavior changed.
+
+---
+
 ### 2026-12-19 — Early agent-folder precursor capability plan reviewed
 
 Reviewed `docs/agent/planning/PRECURSOR_CAPABILITY_SERVICE.md` against the current `AIManager::PrecursorCapabilityService`, its specs, `MissionPlannerService`, and the active sphere/ISRU wiki. The durable local-first sourcing strategy and world-dependent resource assessment are already represented in current precursor, logistics, and ISRU design material. The service is implemented as a data-driven assessment of body-level potential from atmosphere, geosphere, hydrosphere, and solid-surface data; it does not track precursor phase completion, deployed equipment, facility readiness, actual extraction, or inventory delivery. Added that boundary and the source/spec references to [Geosphere Materials & Stored Volatile Reservoirs](technical/geosphere_materials_and_volatile_reservoirs.md), and added phase/readiness verification to its open questions.
