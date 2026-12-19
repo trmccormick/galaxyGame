@@ -122,6 +122,13 @@ This principle applies consistently to market listings and transactions, asset a
 - Duplicate copies may arrive by different routes. Delivery handling must avoid executing the same command more than once; the exact transactional and ordering rules remain an implementation detail.
 - Packet expiration, stale-command handling, retry policy, and detailed delivery guarantees remain open.
 
+
+### Historical proposal reviewed — not adopted as requirements
+
+The early `docs/agent/planning/courier_network_plan.md` proposed a much more prescriptive implementation: a dedicated `Manifest` table, `AckReceipt` records, hash-chain validation, recursive taint propagation, reputation penalties, station broadcast buffers, and mission-driven spoofing / EM-leakage mechanics. These were exploratory implementation proposals, not owner-confirmed design requirements. They must not be treated as the communications architecture or as a commitment to add those models, migrations, gameplay systems, or security mechanics.
+
+The durable ideas that remain relevant are already captured above: asynchronous store-and-forward delivery, origin-side packet retention until acknowledgment, duplicate-delivery protection, and the distinction between receipt, execution, and acknowledgment. The exact persistence model, integrity mechanism, retry / ordering behavior, and delivery guarantees remain open and should be designed proportionately to the established gameplay intent. In particular, do not infer that every packet requires a cryptographic hash chain or that ordinary duplicate delivery implies spoofing, reputation, or taint gameplay.
+
 ---
 
 ## DIRECTION — implementation and balancing details remain open
