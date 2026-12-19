@@ -516,6 +516,17 @@ AIManager::Manager (275 lines)
 
 **ISRUEvaluator unit inventory — source-verified behavior (2026-12-19):** `ISRUEvaluator#inventory_isru_units` counts only settlement units for which `operational?` is true, resolves each unit type through `Lookup::UnitLookupService`, excludes records that are not processing-capable, and returns counts grouped by `unit_type`. Its current specs cover excluding offline units and unit types without a matching operational-data record. This count is the operational processing-capable inventory used by the evaluator; it is not a count of every installed ISRU-tagged unit.
 
+**ISRUEvaluator resource and power inputs — source-verified behavior (2026-12-19):**
+
+- It reads unit inputs, outputs, processing capabilities, efficiencies, and power values through `Lookup::UnitLookupService`; the former `ISRU_UNITS` and `GAS_COMPOSITION` constants are absent.
+- Raw regolith availability comes from the settlement's `surface_storage.material_piles` entry for `raw_regolith`.
+- Atmospheric composition is read from `CelestialBody#atmosphere.gases` (the live gas records), not the baseline `composition` snapshot.
+- Regolith volatile estimates come from `Geosphere#stored_volatiles`, not `crust_composition`. Do not substitute the latter without a separate schema/source decision.
+- Operational-data outputs with a positive `amount` are treated as fixed output ratios. Zero-amount outputs are resolved from world resource fractions and the relevant geosphere/atmospheric efficiency.
+- Power is a hard gate: when calculated processing demand exceeds the sum of operational units' `power_generation_kw`, assessment returns `status: :blocked` with `reason: :insufficient_power`.
+
+**Approximation boundary:** the evaluator still defines `DEFAULT_VOLATILE_FRACTION = 0.02`. It uses this fallback when stored volatile survey data is missing/empty and for the generic `mixed_volatiles` output. Its `geosphere_output?` helper also classifies `O2`, `CO`, and `CH4` as atmospheric outputs by identifier. These are current implementation heuristics, not a fully surveyed world-specific mass balance. In particular, the 2% default must not be reported as a measured deposit or universal planetary composition.
+
 ### 2.7 Strategic Planning & Decision-Making
 
 | Class | Responsibility | Verified? |
