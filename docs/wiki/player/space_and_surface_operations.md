@@ -176,6 +176,24 @@ Communications and data updates can be delayed. The player interface must not im
 
 The exact communication protocol, command lifecycle, autonomy limits, and reporting cadence remain implementation/design details to be resolved against the authoritative game systems.
 
+## Planetary, surface, and settlement view scales
+
+**OWNER-CONFIRMED DESIGN DIRECTION — 2026-12-19**
+
+Planetary Surface Operations and its views should be understood at three related scales. The comparisons below are references for the kind of experience and level of detail, not requirements to reproduce another game's mechanics or final presentation.
+
+- **Planetary / celestial view — SimEarth-inspired:** the broad planetary-scale context, including the celestial body, its environment, and large-scale planetary systems and change. Much of this concept is already written in GalaxyGame design documentation, but it has not yet been fully implemented in the separate `galaxy-game-ui` project. Written design intent must not be mistaken for completed UI integration.
+- **Surface view — Freeciv / Civilization II-inspired:** the initial strategic surface view. It presents planetary geography and unit/equipment movement at a simplified, map-based scale. This is an initial implementation direction and may change; it does not prescribe final tile mechanics or fidelity.
+- **Settlement view — SimCity-inspired:** a more detailed local view of an individual settlement and its surroundings, including buildings, infrastructure, facilities, units, equipment, construction, logistics, and local activity.
+
+These are different views/scales over one coherent planetary and surface world model, not independent simulations. In particular, the surface and settlement views must refer to the same underlying surface locations and movement state. They may display different levels of detail, but must not create separate authoritative positions or movement systems.
+
+**Celestial location and surface location are not interchangeable.** Surface Operations uses celestial location to identify the body on which the operation takes place. Surface movement determines where a unit or vehicle is on that body's surface and how it moves between surface locations. The surface view and settlement view consume that surface state at their respective scales.
+
+Keep this separate from both natural celestial-body motion and spacecraft transit. A planet's orbit, a spacecraft's transfer between destinations, and a rover's movement across a planetary surface are three different movement domains.
+
+The planetary/celestial view is a broader world/planet context; it is not the same as the Freeciv/Civ II-style surface map. The SimCity-style settlement view is the more detailed local layer within that surface environment.
+
 ## Relationship to Player interfaces
 
 **ESTABLISHED INTERFACE DIRECTION — 2026-11-21**
