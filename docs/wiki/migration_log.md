@@ -1754,3 +1754,7 @@ Reviewed `docs/agent/archive/CURRENT_WORK.md`. This March 2, 2026 status report 
 ### 2026-12-19 — Archived Phase 3 README backup reviewed
 
 Reviewed `docs/agent/archive/README_phase3_backup_2026-02-09.md`. This file explicitly identifies itself as a backup of the project README before a later Phase 4 update and directs readers to the current root README. Its short product summary is historical and does not add unique design or technical knowledge beyond current project documentation. No canonical wiki content change was needed. The original backup remains intact. No application code, README, project configuration, or runtime behavior changed.
+
+### 2026-12-19 — Archived Grok quick-reference rules reviewed
+
+Reviewed `docs/agent/archive/RULES.md`. This is a historical one-page summary of the older Grok planner/executor workflow and repeats the role restrictions, Docker/RSpec commands, host/container boundaries, task hierarchy, and safety recipes already reviewed in the archived playbook, environment-boundaries document, and task protocol. Its commands and role permissions are not current policy and should not be copied forward. Its durable general principles—scoped Git changes, test-environment isolation, explicit task ownership, and asking rather than guessing—are already represented in current project workflow guidance. No unique canonical wiki content change was needed. The original source remains intact. No code, tests, database, agent rules, or runtime behavior changed.
