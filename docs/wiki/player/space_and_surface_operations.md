@@ -194,6 +194,20 @@ Keep this separate from both natural celestial-body motion and spacecraft transi
 
 The planetary/celestial view is a broader world/planet context; it is not the same as the Freeciv/Civ II-style surface map. The SimCity-style settlement view is the more detailed local layer within that surface environment.
 
+
+
+## Current implementation status of planetary views
+
+**OWNER-CONFIRMED STATUS — 2026-12-19**
+
+Keep design direction separate from what currently exists in `galaxy-game-ui`:
+
+- **Planetary / celestial view (SimEarth-inspired):** substantial design is already written, but the view is not yet fully implemented/integrated in `galaxy-game-ui`.
+- **Surface view (Freeciv / Civilization II-inspired):** a crude, partial version exists. It is an early starting point only; it is not yet the complete strategic surface experience described above.
+- **Settlement view (SimCity-inspired):** no settlement view exists in any form. It is a future design direction, not an existing screen or feature to refine.
+
+The future surface and settlement views should present different scales of the same authoritative surface environment and movement state. That is an architectural requirement for their eventual integration, not a claim that this shared presentation or settlement interface has already been built.
+
 ## Relationship to Player interfaces
 
 **ESTABLISHED INTERFACE DIRECTION — 2026-11-21**
