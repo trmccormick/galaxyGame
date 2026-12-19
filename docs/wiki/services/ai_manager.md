@@ -640,6 +640,16 @@ service_coordinator.start_mission(mission_data)
 
 🟡 **Source path present; state contract is inconsistent.** `StateAnalyzer` currently returns inventory, surface storage, power availability, and cost analysis. `StrategySelector` expects additional keys such as `resource_needs`, `scouting_opportunities`, `expansion_readiness`, and capability scores; the existing StrategySelector specs stub those keys rather than obtaining them from the real analyzer. The decision path therefore needs reconciliation before it is treated as a reliable autonomous loop.
 
+
+#### 3.3.1 Scoring calibration and critical-resource precedence — source audit (2026-12-19)
+
+A focused review of `MissionScorer`, `StrategySelector`, and the current StrategySelector specs found two boundaries that must remain explicit:
+
+- **Mission value versus state opportunity:** `MissionScorer#calculate_value_analysis` scores a `:system_scouting` option from its `mission_option[:systems]` list and estimated values. Separately, `calculate_scouting_score` scores state-derived `scouting_opportunities`, exploration readiness, knowledge gaps, and strategic position. The mission-value calculation does not currently gate its system list on the state opportunity list. Therefore a scouting option containing systems can retain positive mission-value score even when the state analyzer reports no scouting opportunities. The current expansion-priority spec uses `systems: []`; it does not cover the populated-systems/empty-state-opportunities case described in the older scoring task.
+- **Critical-resource precedence:** `MissionScorer#determine_optimal_focus` applies a score-difference threshold and can return `:balanced_approach` when adjusted scores are close; it has no direct critical-resource override. `StrategySelector#break_tie_with_state` does prioritize `:resource_focus` when critical resource needs exist and the focus-vote counts are tied. This is a tie-break, not a global guarantee that critical resources override every possible scoring result.
+
+The current specs cover expansion over scouting when the mission's systems list is empty and cover critical-resource tie-breaking. They do not establish the stronger guarantees in every scenario. Keep the scoring/state contract reconciliation open; do not copy the old task's proposed 0.3 opportunity factor or unconditional critical-resource override as approved formulas without a separate calibration decision and regression analysis.
+
 ### 3.4 PriorityArbitrator (Priority Conflicts)
 
 🟡 **Class present; policy execution is partial.** Priority levels and grouping exist, but resource limits are hardcoded, the grant check is not used by the main arbitration path, and the allocator is not backed by authoritative inventory or reservations.
