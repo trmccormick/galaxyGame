@@ -1605,3 +1605,18 @@ The transcript's Gemini-generated mechanisms and figures are not adopted as requ
 No unique current requirement needed to be added to the canonical wiki. The historical discussion remains useful as rationale and provenance, while current active pages carry the reconciled design. The source remains unchanged.
 
 Documentation only. No application code, TerraSim parameters, mission data, blueprints, operational data, system JSON, database records, or runtime behavior changed. No tasks were created or dispatched.
+
+
+### 2026-12-19 — Early agent-folder Mars legacy-organics handover reviewed
+
+Reviewed `docs/agent/planning/HANDOVER_GROK_EXPANSION_v13.md` against the current Mars settlement, precursor discovery, Geosphere, Biosphere, terraforming-seed, and Worldhouse documentation and the corresponding models/services.
+
+The durable concept is already preserved in the current Mars settlement development page: legacy-organics assessment is a possible scientific survey opportunity for Gale Crater, Jezero Crater, and Valles Marineris. The page explicitly says the discovery framing, thresholds, and proposed gameplay effects require independent validation. The current biology direction separately establishes the working assumption that simple life will be found and used in Mars's initial terraforming, but does not connect that direction to ancient Martian organics or promise that such organics are viable organisms or a biological advantage. Worldhouses and seed programs are also correctly modeled as distinct structure and biological-program concepts; a Worldhouse does not automatically become an open planetary biosphere.
+
+The handover's proposed 0–100 fatty-acid-density resource, fixed +20% biomass-production bonus, specific site rankings, AI landing-site preference, 120 ppm scan sensitivity, radiation-shielding factor, and geological hotspot map are not approved mechanics or verified scientific values. Its statements that Curiosity findings establish dormant biological residue or support “resurrecting” an ancient Martian biosphere overstate what organic-molecule detections establish; organic compounds are not evidence by themselves of past or present life. The proposed regional associations and sedimentary analogies also need independent planetary-science sourcing before becoming canonical site data. The handover's reference to a February 2026 Curiosity discovery is retained only as source wording, not adopted as a verified event citation. Its proposed Ceres nutrient-catalyst enhancement is outside the evidence and scope of this Mars-specific concept.
+
+Code inspection confirms that the current Geosphere and Biosphere models provide general material/composition and biosphere attributes, and that `AIManager::PrecursorCapabilityService` evaluates resource/process potential from existing sphere data. The inspected precursor mission profile is for Luna and does not implement the proposed Mars organic-scanning workflow. No dedicated fatty-acid/organic-density field, organic scan type, regional hotspot dataset, or biomass bonus was established by this review. Existing general-purpose geology and biology support must not be mistaken for implementation of this proposal.
+
+No canonical wiki change was needed: the existing Mars settlement page already preserves the concept with the correct evidence and approval boundary. The source's specific mechanics, scientific claims, site bonuses, and task checklist remain historical proposals requiring separate validation and owner approval. The source remains unchanged.
+
+Documentation only. No application code, schema, mission profiles, Mars regional data, blueprints, biosphere parameters, or runtime behavior changed. No implementation tasks were created or dispatched.
