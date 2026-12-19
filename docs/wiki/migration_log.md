@@ -1632,3 +1632,15 @@ The current canonical [Admin Dashboard and AI Manager](ui/03_admin_and_ai_manage
 The historical proposal's exact routes, JSON payloads, status codes, admin-authentication assumptions, Redis/memory storage, ActiveJob processing, caching, WebSocket progress, fixed 100:1 acceleration ratio, and manifest v1.1 export are not established implementation or approved API requirements. Any future API work should be designed against the current owner-confirmed workflows and actual service contracts rather than copying this endpoint list.
 
 The historical source remains unchanged. Documentation review only; no routes, controllers, services, specs, API schemas, mission data, or runtime behavior changed. No implementation tasks were created or dispatched.
+
+### 2026-12-19 — Early agent-folder D3 resource-flow research reviewed
+
+Reviewed `docs/agent/planning/PHASE_4_D3_RESEARCH.md` against the current Admin resource-flow controller, view, routes, Gemfile, API reference, and resource-flow service code.
+
+The January 2026 source is research/prototyping material, not an approved visualization or frontend implementation contract. Its D3.js v7, Sankey/force-directed/chord alternatives, d3-sankey, d3-zoom, d3-tip, time slider, resource filters, node detail panel, tooltips, Canvas rendering, export, and Rails asset-pipeline integration are proposals. The inspected application has no D3 dependency in its Gemfile and no corresponding resource-flow visualization implementation.
+
+The current Admin resource-flow page is a placeholder: `ResourcesController#flows` supplies an empty collection and zero total; the view displays a “COMING SOON” message. `flows_api` contains hard-coded sample nodes/links and is not routed by the inspected `config/routes.rb`. The API reference's generic `GET /admin/resources/flows` entry describes the page-level resource-flow area, not proof of a working JSON endpoint or the research document's proposed system-specific API. The separate `AIManager::ResourceFlowSimulator` is a planning/timeline service with hard-coded Luna-oriented resource chains; it is not the trade-record aggregation or Admin visualization data pipeline described in the research.
+
+The current [Admin Dashboard and AI Manager](ui/03_admin_and_ai_manager.md) wiki already includes resource-flow inspection in the Admin capability scope. No additional canonical design requirement or implementation detail from this research needed to be added. The exact visualization choice, D3 dependency/version, data contract, aggregation source, time-series semantics, filtering, export, rendering strategy, and performance thresholds remain undecided and should be selected only after the authoritative resource/trade data and intended Admin workflow are audited.
+
+The historical source remains unchanged. Documentation review only; no frontend assets, dependencies, routes, controllers, services, tests, API contracts, or runtime behavior changed. No implementation tasks were created or dispatched.
