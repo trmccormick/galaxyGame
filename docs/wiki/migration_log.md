@@ -1,3 +1,15 @@
+### 2026-12-19 — Early agent-folder settlement-view plan reviewed
+
+Reviewed `docs/agent/planning/PHASE_3_SETTLEMENT_VIEW_PLAN.md` against the current [Player View Architecture](ui/02_player_view_architecture.md) and settlement architecture references. The historical plan proposes a high-resolution settlement canvas, fixed 65,536 × 32,768 dimensions at 10 m/pixel, a structure sprite atlas, a worldhouse placement grid with snapping, and construction previews with valid/invalid placement feedback.
+
+The current Player architecture establishes the Settlement view's purpose as management of one inhabited/developed settlement, including buildings and structures, population, services, utilities, production, inventory, logistics, and development. The settlement architecture also distinguishes a settlement as an administrative/economic/population entity from the physical structures it contains or occupies; settlements may be planetary, hosted in natural or artificial structures, or orbital. These boundaries are more authoritative than the older plan's assumption of a single high-resolution canvas. The current Player architecture explicitly leaves detailed Settlement workflows and planetary/orbital variants open.
+
+The old canvas dimensions, pixel scale, sprite-atlas dimensions/content, grid/snap behavior, and placement-preview interactions remain historical proposals, not approved UI or implementation requirements. No unique owner-confirmed interaction detail from this source needed to be added to the canonical wiki. The historical source remains unchanged.
+
+Documentation only. No application code, UI prototype, settlement data, sprites, or runtime behavior changed.
+
+---
+
 ### 2026-12-19 — Early agent-folder regional-view plan reviewed
 
 Reviewed `docs/agent/planning/PHASE_2_REGIONAL_VIEW_PLAN.md` against the current [Player View Architecture](ui/02_player_view_architecture.md) and the retained three-layer rendering architecture. The March 2026 plan describes a Civ4-style regional surface canvas with fixed 16,384 × 8,192 dimensions, a 100 m/pixel assumption, a nine-sprite terrain sheet, NASA-biome sprite mapping, viewport culling, unit-movement previews, and city-placement zones.
