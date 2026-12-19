@@ -74,7 +74,7 @@ Even advanced technology should feel **manufactured**, not magical.
 - Evidence of production (tool marks, welding, casting patterns)
 - Materials are honest (don't pretend plastic is metal)
 - Wear is visible on older equipment
-- Manufacturing origin shows (Earth-cast vs. Luna-printed vs. bootstrap-welded)
+- Manufacturing method and capability show (casting, precision machining, additive printing, or bootstrap fabrication); geographic origin alone does not determine the method or finish.
 
 **Players see engineering, not fantasy.**
 
@@ -113,16 +113,18 @@ Visuals **communicate gameplay**, not decorate it.
 The same asset works on Luna, Mars, Venus, Titan, and beyond.
 
 Location affects:
-- Resource availability (where it's found)
-- Extraction difficulty (how hard to get)
-- Performance output (equipment efficiency varies)
-- Formation method (what process creates it)
+- Resource availability (where it is found)
+- Extraction difficulty (how hard it is to obtain)
+- Local operating conditions and performance
+- Which facilities, materials, manufacturing processes, and technical training are available at the site
 
-Location does **NOT** affect:
-- The asset itself
+Location does **NOT** by itself determine:
+- The asset's identity or blueprint design
+- Manufacturing method or quality
 - Visual appearance
-- Material characteristics
 - Fundamental design
+
+The same blueprint can be manufactured at different locations when the required facilities, materials, processes, and technical knowledge are available. Its visible manufacturing character follows the actual process/capability and selected materials, not the planet or settlement name.
 
 **Same icon = same resource everywhere.**
 
