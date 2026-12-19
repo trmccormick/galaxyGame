@@ -104,7 +104,44 @@ At minimum, consumers need to distinguish:
 
 The UI/API readiness work for Space Operations is downstream of reliable simulation state. It must reuse the authoritative game contract and must not calculate movement to fill missing backend data. See the [Space Operations live API and spatial-data readiness draft](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxy-game-ui/tasks/hold_for_review/2026-12-12-HIGH-SPACE-OPERATIONS-LIVE-API-AND-SPATIAL-DATA-READINESS.md).
 
-## 6. Open questions for the consolidated review
+## 6. Three connected planetary scales and views
+
+GalaxyGame's planetary experience has three distinct scales. These are presentation and interaction contexts over one coherent world model, not three independent simulations. The named games below are **design references for scale and interaction only**, not commitments to reproduce their rules or final appearance.
+
+### Planetary / celestial view — SimEarth-inspired
+
+The planetary or celestial view is the broadest of these three contexts. Its reference is **SimEarth**: a planet-scale view concerned with the celestial body, its environment, and large-scale planetary systems and change. Much of this concept is already documented in the GalaxyGame design material, but it has **not yet been fully built into the separate `galaxy-game-ui` project**. Treat the existing design as substantial written intent, not as evidence of complete UI implementation.
+
+This view is not the same thing as a surface movement map or a settlement management view. It establishes the larger planetary context within which surface activity and settlements exist.
+
+### Surface view — Freeciv / Civilization II-inspired
+
+The initial surface view is a strategic, map-based view inspired by **Freeciv / Civilization II**. It is intended to make planetary-scale surface geography and movement legible at a higher level: units and equipment can be represented on the surface and moved between surface locations using a simplified strategic model.
+
+This is an initial direction only. It is not a commitment to the final surface simulation, exact tile rules, or a recreation of either reference game. The movement model should be proportionate to the initial gameplay need and may evolve.
+
+### Settlement view — SimCity-inspired
+
+The settlement view operates at a more detailed, local scale and is inspired by **SimCity**. It focuses on a settlement and its immediate operational environment: buildings, infrastructure, facilities, units, equipment, construction, logistics, and local activity.
+
+It is not a second strategic planetary map. It provides a richer view of what is happening within a settlement and its local area.
+
+### Shared world state and boundaries
+
+The surface and settlement views are two scales onto the **same underlying surface environment**, not separate movement systems. A unit's authoritative surface location and movement state must remain coherent when viewed at either scale. The views may aggregate or present detail differently, but must not invent conflicting positions or duplicate movement authority.
+
+Surface Operations uses the **celestial location** to establish which body is the operational context (for example, Luna or Mars). Celestial location identifies the body; it does not represent a unit's position on that body's surface. Surface movement is a separate capability that describes how units and equipment move across that surface.
+
+Keep the following domains distinct:
+- **Natural celestial motion:** movement/evolution of planets, moons, and other natural bodies.
+- **Spacecraft transit:** manufactured craft travelling between orbital, planetary, and other space destinations.
+- **Surface movement:** deployed units and equipment moving across the surface of a specific celestial body.
+
+The planetary/celestial view may present the larger body context; the surface view presents strategic surface movement; the settlement view presents detailed local operations. Surface Operations provides the operational context and consumes the appropriate surface capabilities; it should not be treated as the movement engine merely because it selects a celestial location.
+
+The `galaxy-game-ui` project must eventually connect these view contexts to authoritative backend state. The SimEarth-inspired planetary/celestial design is largely written but its UI implementation is incomplete. Do not assume that a planned view, mockup, or existing partial screen proves full integration.
+
+## 7. Open questions for the consolidated review
 
 1. Which launch, mission, cycler, and arrival paths create persistent execution state, and which only return hashes, update a percentage, or print scenario progress?
 2. Which transit and movement processors are actually scheduled/called, and which clock do they use?
@@ -115,7 +152,7 @@ The UI/API readiness work for Space Operations is downstream of reliable simulat
 7. What is the smallest API/UI contract for current position, last-known position, destination, route, progress, and event history?
 8. Which defects block the HLT demonstration, and which can be deferred without confusing deployment, travel, landing, or AI Manager takeover?
 
-## 7. Related documentation and work
+## 8. Related documentation and work
 
 - [Space and Surface Operations](../player/space_and_surface_operations.md) — owner-confirmed activity-model boundary and remote-command intent.
 - [Game Time and Simulation Loop](./game_time_and_simulation_loop.md) — shared clock direction; implementation remains to be verified.
