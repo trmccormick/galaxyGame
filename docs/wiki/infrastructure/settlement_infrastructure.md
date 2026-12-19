@@ -170,6 +170,11 @@ Related design: [Station Construction Options](../engineering/station_constructi
 | `SpaceStation`, `OrbitalDepot` | Both `Settlement::` classes are marked **RETIRED 2026-04-10** in code ("kept for git history only. Do not use this class."). Replacement: `Settlement::OrbitalSettlement` with `Structures::OrbitalStructure`. Stations and depots still exist in the game as structures: the construction service reads space station blueprints from a `structures/space_stations` data path, and the AI foothold planner has an `orbital_depot` pattern. A structure's `settlement` link is optional in the model, so a structure can exist without belonging to a settlement. |
 | Structure types | Under `Structures::BaseStructure`: `CraterDome`, `HabitationFacility`, `Hangar`, `ManufacturingFacility`, `OrbitalStructure`, `PowerStation`, `SolarArray`, `StorageFacility`, `Worldhouse` (`ConvertedBase` extends `Worldhouse`). There is no `Structures::SpaceStation` or `Structures::OrbitalDepot`. |
 
+
+**Orbital structure concern composition — source-verified (2026-12-19):** The current `Structures::OrbitalStructure` includes `Structures::Shell`, `HasUnits`, `EnergyManagement`, `AtmosphericProcessing`, `Docking`, and `SpinGravity`. Its `settlement` association targets `Settlement::OrbitalSettlement` and is optional. The current class does **not** include the historical task's proposed `LifeSupport` concern; do not describe that concern as integrated merely because life-support-capable units or an artificial Atmosphere may be present. The actual life-support behavior must be traced through the installed units and Atmosphere paths.
+
+---
+
 ---
 
 ## ESTABLISHED INTENT — NPC footholds and player businesses without private settlements (2026-11-02)
