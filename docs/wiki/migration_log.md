@@ -1,3 +1,15 @@
+### 2026-12-19 — Early agent-folder regional-view plan reviewed
+
+Reviewed `docs/agent/planning/PHASE_2_REGIONAL_VIEW_PLAN.md` against the current [Player View Architecture](ui/02_player_view_architecture.md) and the retained three-layer rendering architecture. The March 2026 plan describes a Civ4-style regional surface canvas with fixed 16,384 × 8,192 dimensions, a 100 m/pixel assumption, a nine-sprite terrain sheet, NASA-biome sprite mapping, viewport culling, unit-movement previews, and city-placement zones.
+
+The current Player architecture already establishes the Surface view's strategic responsibility: civilization-level activity across a celestial body's surface, including territories, settlements, resource development, infrastructure, transportation, moving units, and surface operations. The older plan's broad gameplay concepts are therefore already represented. Its fixed canvas/resolution, sprite-sheet dimensions and composition, performance target, and specific layer implementation are not current approved requirements. The retained July 2026 three-layer architecture documents a later rendering approach and historical implementation snapshot, but its implementation status and assumptions should not be mistaken for current product design authority. Detailed Surface rendering, data-source, and layer decisions remain open in the current UI architecture.
+
+No unique current design requirement needed to be copied into the canonical wiki. The historical source remains unchanged.
+
+Documentation only. No application code, UI prototype, terrain data, sprites, or runtime behavior changed.
+
+---
+
 ### 2026-12-19 — Early agent-folder planetary-view intent reviewed
 
 Reviewed `docs/agent/planning/PLANETARY_VIEW_INTENT.md` against the current [Player View Architecture](ui/02_player_view_architecture.md), [Admin Celestial Body View](ui/05_admin_celestial_body_view.md), and terrain/surface-data documentation. The March 2026 source describes a narrowly scoped strategic planet selector with a fixed 4096 × 2048 canvas, no zoom, NASA bathtub-fill/biome layers, and a Cuba/Florida visibility acceptance check. Its scope and fixed rendering assumptions are historical and superseded by the current separation of Planetary, Surface, and Settlement player views, plus the distinct Admin Celestial Body View and Map Studio responsibilities.
