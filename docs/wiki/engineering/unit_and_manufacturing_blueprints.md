@@ -341,6 +341,24 @@ total_thrust = container.units.sum { |u| u.operational_data['performance']['nomi
 | `settlement` | Settlement::BaseSettlement | Associated settlement |
 | `blueprint` | Blueprint (optional) | Associated blueprint definition |
 
+
+#### JobProcessorWorker — pending promotion and capacity (source-verified 2026-12-19)
+
+The current `JobProcessorWorker#perform` runs two steps in order:
+
+1. Process `Job` records already `in_progress`; when `completes_at <= Time.current`, update the status to `ready_to_claim`.
+2. Promote eligible `pending` jobs into `in_progress` according to settlement capacity.
+
+Promotion is grouped by settlement and `job_type`:
+
+- Find settlement units whose `supports_job_type?(job_type)` is true.
+- Sum their `max_concurrent_jobs` values to obtain capacity for that job type.
+- Subtract the number of same-type jobs already `in_progress` at the settlement.
+- Promote the oldest pending jobs first (FIFO), up to the available slot count.
+- Set `start_date` and calculate `completes_at` from `operational_data['production_time_hours']`; missing, invalid, or nonpositive values fall back to one hour.
+
+This is a **settlement/job-type capacity calculation**, not an explicit assignment of each job to a particular production unit. The `Job` model currently has no required `production_unit` association. Do not infer unit reservation, per-unit queues, resource locking, or parallel execution guarantees beyond the inspected count-based capacity check. The worker spec covers completion, FIFO promotion, capacity limits, timestamp calculation, fallback duration, and the no-capacity case.
+
 ### 4.2 `BuildQueue` - Job Dispatch Queue
 
 ```ruby
