@@ -1,3 +1,11 @@
+### 2026-12-19 — Early agent-folder courier proposal reviewed
+
+Reviewed `docs/agent/planning/courier_network_plan.md` against the owner-confirmed [Interstellar Communications](engineering/interstellar_communications.md) design. Preserved the still-relevant principles—store-and-forward delivery, origin-side packet retention until acknowledgment, duplicate-delivery protection, and distinct receipt / execution / acknowledgment states. The early proposal's dedicated Manifest and AckReceipt tables, mandatory hash chains, recursive taint propagation, reputation penalties, station broadcast buffers, spoofing missions, and EM-leakage mechanics were exploratory implementation suggestions, not approved requirements; they were explicitly marked as not adopted in the canonical page. The current design remains intentionally simpler and leaves persistence, integrity, retry, ordering, and delivery-guarantee details open for proportionate engineering design.
+
+Documentation only. No application code, tests, mission data, schema, or runtime behavior changed. The historical source file remains unchanged.
+
+---
+
 ### 2026-12-08 — HLT Prototype surveyor requirement
 
 Updated [HLT Prototype Demonstration](engineering/hlt_prototype_demonstration.md) and [Generic Settlement Deployment](technical/generic_settlement_deployment.md): the SMR-500 surveyor is required in the Prototype demonstration payload. Its work begins with surveying the landing area to select a suitable landing-pad location, then continues with lava-tube exploration and mapping. The HRV-400 resource harvester is not required for this limited demonstration.
