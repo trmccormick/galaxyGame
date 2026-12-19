@@ -527,6 +527,8 @@ AIManager::Manager (275 lines)
 
 **Approximation boundary:** the evaluator still defines `DEFAULT_VOLATILE_FRACTION = 0.02`. It uses this fallback when stored volatile survey data is missing/empty and for the generic `mixed_volatiles` output. Its `geosphere_output?` helper also classifies `O2`, `CO`, and `CH4` as atmospheric outputs by identifier. These are current implementation heuristics, not a fully surveyed world-specific mass balance. In particular, the 2% default must not be reported as a measured deposit or universal planetary composition.
 
+**TEU/PVE dependency semantics — unresolved code/design conflict (2026-12-19):** `AIManager::ResourceFlowSimulator::RESOURCE_CHAINS` models `processed_regolith_production` as requiring a `teu_unit`, then `water_production` as requiring a `pve_unit` and consuming processed regolith. The current ISRUEvaluator comments instead say PVE can operate standalone on raw regolith and TEU only improves its efficiency; however, `pve_capable?` checks the PVE unit's first operational-data input ID for `processed_regolith`. These sources do not establish one consistent operational rule. Treat ResourceFlowSimulator's chain as a planner-side static assumption and the evaluator comment as unverified until the actual TEU/PVE operational-data records and intended material flow are reconciled. Do not encode TEU as a universal hard prerequisite or declare PVE independently capable of raw-regolith processing based only on these conflicting sources.
+
 ### 2.7 Strategic Planning & Decision-Making
 
 | Class | Responsibility | Verified? |
