@@ -609,6 +609,20 @@ The repository has a persisted AI decision-log path, but it is narrower than the
 
 Treat this as a source-verified partial implementation snapshot, not proof that the full audit-trail design is complete. Any expansion should first define the required coverage, event/outcome semantics, authority and privacy boundaries, and how recorded decisions feed training or operator review.
 
+
+### Legacy AI Manager test sandbox is not the Digital Twin
+
+The repository contains an experimental `AIManager::Testing::SandboxEnvironment` under `app/services/ai_manager/testing/`, with separate specs under `spec/services/ai_manager/testing/`. It is not the Digital Twin service and should not be used as evidence that the Phase 4 Digital Twin workflow exists.
+
+A source review (2026-12-19) found:
+
+- The sandbox class has no direct reference from other application Ruby files in the current code search. The Admin AI Manager testing routes/controller render testing, validation, and performance views, but the inspected controller does not instantiate `SandboxEnvironment`.
+- Loading the class file does not itself monkey-patch ActiveRecord. The overrides occur only if `activate_sandbox` is called.
+- On activation, the sandbox dynamically overrides methods on `Net::HTTP`, `File`, `FileUtils`, and `ActiveRecord::Base.transaction`. Its mock `Net::HTTP.start` implementation calls RSpec's `double()`, which is not a normal application-runtime API.
+- The inspected current file does not monkey-patch `ActiveRecord::Base.create` and does not contain the older task's claimed `setup_mock_database` implementation.
+
+This remains experimental test infrastructure in the application autoload tree, with potentially unsafe global overrides if activated outside a controlled spec context. The April 4, 2026 task proposing to move the files to `spec/support` has no completion report and the files remain under `app/services`; do not assume that move occurred. Any future cleanup should first decide whether the Admin testing UI is intended to expose this sandbox and then remove or isolate the RSpec-only behavior. This concern is separate from the Digital Twin's mock/cache-backed Rails scaffolding and its unimplemented TerraSim projection boundary.
+
 ## 6. Open details
 
 The exact dashboard navigation, grouping, page count, layouts, permission matrix, and implementation order remain OPEN. The detailed behavior of some StarSim, TerraSim, Spawning System, template-versioning, and account-administration operations must be audited against existing code before screens are specified. Do not silently convert this capability inventory into a finalized screen list.
