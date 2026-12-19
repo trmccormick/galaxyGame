@@ -47,6 +47,17 @@ The visual system is shared across GalaxyGame objects, while each object retains
 
 Do not copy RH-400 tracks, hull geometry, hazard markings, or other object-specific features onto unrelated objects. RH-400 is a coordinated presentation and package reference; its particular design language is inherited only where an applicable approved Visual Profile says so.
 
+
+## Manufacturing appearance is capability-driven, not location-driven
+
+**OWNER-CONFIRMED VISUAL DIRECTION**
+
+Do not give an object an “Earth,” “Luna,” “Mars,” or other location-specific manufacturing style merely because it is built at that location. The same blueprint design can be manufactured anywhere that has the required facilities, materials, processes, and technical knowledge/training. Its visible manufacturing character should reflect the actual process/capability and selected materials—not the planet or settlement name.
+
+Keep **blueprint generation** (the design revision, such as Mk1 or Mk2) separate from **industrial technology level/manufacturing capability** (the processes, precision, tooling, and quality a facility can achieve). A higher-capability facility can produce an older blueprint generation to a more refined manufacturing standard without changing that blueprint into a newer design. Material choice and grade may also affect visible texture and finish where the blueprint permits alternatives.
+
+Use verified blueprint, operational, manufacturing-capability, and material data to determine those visual differences. Do not invent technology-level tiers, manufacturing methods, or material substitutions from a location name. If the required production information is absent, preserve the approved object design and applicable Visual Profile, and flag the missing visual input rather than assuming a geographic style. See [Unit & Manufacturing Blueprints](../engineering/unit_and_manufacturing_blueprints.md) for the underlying manufacturing-capability and design-generation distinction.
+
 ## Owner-confirmed catalog presentation
 
 **ESTABLISHED PRESENTATION RULE — 2026-12-11**
