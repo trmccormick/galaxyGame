@@ -19,6 +19,19 @@ More advanced ecosystem development, genetic engineering, hybrid organisms, and 
 
 This owner-confirmed direction does not validate the detailed stage thresholds, adaptation rates, liquid-water gates, or quantitative effects elsewhere on this page. Those remain subject to implementation review and further design confirmation.
 
+
+## Owner-confirmed distinction — atmospheric and biological resource requirements (2026-02-12)
+
+Developing a breathable atmosphere and establishing a productive biosphere are separate objectives. Phosphorus is relevant to biological growth, food production, and nutrient cycling; it is not a required constituent of a breathable atmosphere. Do not make atmospheric terraforming progress depend on a phosphorus threshold merely because phosphorus is important to plants, organisms, or an eventual open biosphere. The planned nitrogen sources and atmospheric-resource strategy are established separately and are not reopened by this distinction.
+
+The initial engineered biological system is expected to be contained within the first surface settlement: a lava tube or a suitably enclosed small valley developed using Worldhouse concepts. That Worldhouse can serve as the initial terraforming seed. Its phosphorus requirement is therefore the amount needed to establish and support the selected contained biological and food-production systems, not a speculative planet-wide inventory for an open biosphere. The contained seed can be developed and maintained while atmospheric and other planetary work proceeds; any later interaction with or release into the external environment is a separate decision and operation.
+
+Determine phosphorus requirements from the actual biological program, growing area, population and food throughput, selected organisms/crops, usable substrate, inventory, recycling efficiency, and unavoidable losses. Distinguish the initial nutrient inventory needed to establish a closed or substantially recycled system from any replenishment needed during operation. Do not adopt generic per-capita quantities, fixed planetary reserves, or a mandatory Ceres/Phobos/Psyche import chain without a separately validated mass-balance and source assessment.
+
+For Mars, assess native phosphorus abundance, mineral form, accessibility, and the processing needed to make it biologically available before assuming that large external imports are necessary. The February 2026 Gemini discussion in `docs/agent/archive/gemni-chats/gemini-chat-02-12-26.md` contains speculative abundance claims, proposed resource classes, and numerical population requirements; those figures and mechanisms are not validated game requirements or scientific ground truth.
+
+This distinction does not imply that natural and engineered biospheres have identical nutrient needs, nor does it require full planetary terraforming to be completed. It keeps the initial contained Worldhouse program proportionate to its actual biological scope while preserving later open-biosphere development as a separate, optional progression.
+
 ## Framing note — stages vs initial simple-life use
 
 The Stage 1–5 table below is historical/candidate design, not a required progression or campaign track. The initial simple-life contribution has value without completing all stages, and full planetary terraforming is not guaranteed or required. **OPEN:** whether the current Stage 1 definition, or any single stage, fully captures the intended initial simple-life use; do not assume Stage 1 is sufficient. Detailed rates, gates, and costs remain unverified design proposals unless separately confirmed against code and owner direction.
