@@ -385,6 +385,23 @@ If local production is confirmed, pricing routes to local cost model via `Econom
 
 For settlements not on Earth or Luna, `calculate_extraction_floor()` is used as the base cost instead of Earth import cost. This prevents overcharging deep-space locations based on distant Earth pricing.
 
+
+### VERIFIED — AI Manager Acquisition Strategy Evaluation
+
+`Market::NpcPriceCalculator.evaluate_strategy(material:, location:, context: {})` is an implemented public class method for AI Manager acquisition decisions. It returns a structured `OpenStruct` containing the selected `strategy_type`, `reference_cost`, a `breakdown` of all three strategies, `feasible?`, and explanatory notes.
+
+The evaluator calculates:
+
+- **EAP:** Earth Anchor Price, including transport to the destination where available.
+- **Extraction floor:** a local-production estimate where the material's legacy `pricing.lunar_production.cost_per_kg` override exists or the celestial body reports local production capability.
+- **CapEx amortization:** an estimate derived from EAP and the configured `capex_amortization.factor`.
+
+It evaluates all three alternatives, then selects the primary reference according to location: Earth/Luna prefer EAP when available and otherwise fall back to extraction; deep-space locations prefer a feasible extraction estimate and otherwise use CapEx amortization. This is a pricing-strategy evaluation, not a procurement or transaction executor.
+
+The API is used by AI Manager acquisition/decision paths and special-mission handling. Its existence does **not** establish that the complete local-production cost model is finished. In particular, the current extraction estimate still has a legacy material-data override and a capability-based `EconomicConfig.local_production_cost` fallback; it does not yet prove complete feedstock sufficiency, imported-input landed costs, operating costs, maintenance, or production losses. Those remain governed by the open local-production valuation direction below and the focused **Market Local Production Capability and Landed-Cost Reconciliation** draft.
+
+**Code reference:** [`Market::NpcPriceCalculator`](https://github.com/trmccormick/galaxyGame/blob/main/galaxy_game/app/services/market/npc_price_calculator.rb).
+
 ---
 
 ## 4. Market Layer — Order Lifecycle & Matching
