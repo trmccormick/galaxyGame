@@ -1620,3 +1620,15 @@ Code inspection confirms that the current Geosphere and Biosphere models provide
 No canonical wiki change was needed: the existing Mars settlement page already preserves the concept with the correct evidence and approval boundary. The source's specific mechanics, scientific claims, site bonuses, and task checklist remain historical proposals requiring separate validation and owner approval. The source remains unchanged.
 
 Documentation only. No application code, schema, mission profiles, Mars regional data, blueprints, biosphere parameters, or runtime behavior changed. No implementation tasks were created or dispatched.
+
+### 2026-12-19 — Early agent-folder Digital Twin API design reviewed
+
+Reviewed `docs/agent/planning/PHASE_4_API_DESIGN.md` against the current Admin/Digital Twin and mission-profile wiki pages, the Rails controllers and service, and `config/routes.rb`.
+
+The January 2026 document is explicitly a pre-implementation proposal. Its Digital Twin clone/status/delete, accelerated simulation/job tracking, results, and manifest-export endpoints; resource-flow JSON endpoint; and mission-template/profile/validation endpoints are not a current API contract. The inspected routes do not expose the proposed Digital Twin or mission-builder endpoints, and the proposed resource-flow API route is also absent. The existing resource-flow controller action returns hard-coded sample data; its page action supplies an empty collection. The mission controller actions and simulation run/export/apply actions are placeholders that raise `NotImplementedError`. The Digital Twin controller contains mock/cache-backed behavior, while the service methods for cloning, projection, manifest export, cleanup, and status remain unimplemented.
+
+The current canonical [Admin Dashboard and AI Manager](ui/03_admin_and_ai_manager.md) page already records the owner-confirmed Digital Twin responsibility, the shared TerraSim projection boundary, separate visual Admin and structured AI Manager workflows, open API/service contracts, and the source-verified implementation limitations. The [Mission Profiles, Templates, Tasks, and Execution](ui/07_mission_profiles_tasks_and_execution.md) page already records the intended template/profile model and explicitly notes that the editor, API, and execution integration are not yet a complete workflow. No additional canonical wiki change was needed.
+
+The historical proposal's exact routes, JSON payloads, status codes, admin-authentication assumptions, Redis/memory storage, ActiveJob processing, caching, WebSocket progress, fixed 100:1 acceleration ratio, and manifest v1.1 export are not established implementation or approved API requirements. Any future API work should be designed against the current owner-confirmed workflows and actual service contracts rather than copying this endpoint list.
+
+The historical source remains unchanged. Documentation review only; no routes, controllers, services, specs, API schemas, mission data, or runtime behavior changed. No implementation tasks were created or dispatched.
