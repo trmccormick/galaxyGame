@@ -93,6 +93,13 @@ The current code supports this separation in part: `Lookup::UnitLookupService` l
 
 The current project is early enough that the immediate migration burden is small, but the compatibility model should be established now so later hardware generations can introduce new metadata without breaking older equipment. Specific template proposals (including operational-data v1.5) remain proposals until reviewed against current records and code; do not treat a proposed template as an approved global conversion.
 
+
+### JSON data path root — source-verified convention (2026-12-19)
+
+`GalaxyGame::Paths::JSON_DATA` is already the JSON data root: it resolves to `GALAXY_JSON_DATA_PATH` when that environment variable is set, otherwise to `Rails.root/app/data`. Named descendants such as `TEMPLATE_PATH`, `UNITS_PATH`, `CRAFTS_PATH`, and `STRUCTURES_PATH` are built from that root.
+
+When constructing a path from `JSON_DATA`, join the relative child directories directly (for example, `JSON_DATA.join('blueprints', 'crafts', ...)`). Do **not** append another `'json-data'` segment; that duplicates a directory already represented by the configured root. Prefer the most specific existing `GalaxyGame::Paths` constant, and inspect the initializer/current environment before changing a path. A previous OrbitalShipyardService fix corrected exactly this duplicated-segment error.
+
 ### Current robot-template migration boundary — verified source snapshot (2026-12-11)
 
 `transform_component.rb` uses `unit_blueprint_v1.3.json` as the default template for new unit blueprints. That does not by itself require every existing robot blueprint to be converted immediately. Follow the compatibility rules above: migrate a record when an active deployment, required field, or verified code consumer needs it, not merely because a newer default template exists.
