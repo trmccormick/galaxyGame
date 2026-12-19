@@ -90,6 +90,11 @@ It uses the stored-volatile hash to estimate world-dependent processing fraction
 
 The evaluator's production-rate calculation is driven by unit JSON inputs/outputs and processing efficiencies. It estimates possible output rates; it does not itself remove material from the Geosphere or add produced material to settlement inventory.
 
+The separate `AIManager::PrecursorCapabilityService` evaluates whether a body appears to offer resource or process potential from its current sphere data. It reads atmospheric gas percentages, geosphere crust composition and stored volatiles, hydrosphere water-body presence, and whether the body has a solid surface. Its public methods expose a resource list, a capability summary, and checks for oxygen, water, fuel, metals, and regolith processing. The service is data-driven rather than keyed to named worlds, and `MissionPlannerService` uses it when evaluating local production.
+
+Treat these results as **body-level capability estimates**, not proof of an operational precursor phase. The service does not establish that equipment has landed, a facility is online, a deposit has been surveyed, a resource is being extracted, or a settlement inventory has received output. In particular, `precursor_enables?` is a test of potential from available body data; it is not a persisted phase-completion record. The historical service plan's local-first sourcing rule is a strategic planning policy, not a guarantee enforced by this capability query. Phase completion, operational readiness, physical extraction, and inventory transfer require their own evidence and call-path verification.
+
+
 ## 5. Material-processing path and current limitations
 
 `Manufacturing::MaterialProcessingService#complete_job` removes the declared input from settlement inventory and processes output definitions from unit operational data.
@@ -136,8 +141,9 @@ These are the accounting semantics the implementation and operational workflows 
 3. Identify the intended authoritative use of `GeologicalMaterial.mass` versus polymorphic `Material.amount`; map which current operations write each representation.
 4. Trace callers of `Geosphere#extract_material` and determine whether callers separately update the corresponding material record and persist the Geosphere.
 5. Trace the actual ISRU job lifecycle from input stock through output claim. Determine where physical reservoir depletion should occur and whether it is currently represented by a different, already-existing operation.
-6. Verify whether `stored_volatiles` values are aggregate reservoir estimates, survey-derived accessible quantities, or both in each source dataset. Keep that distinction explicit in the data contract.
-7. Verify mass updates and transaction boundaries for cross-sphere and off-body transfers before describing a path as mass-conserving.
+6. Verify whether precursor phase completion and deployed-facility readiness are represented independently of `PrecursorCapabilityService`'s body-level potential checks.
+7. Verify whether `stored_volatiles` values are aggregate reservoir estimates, survey-derived accessible quantities, or both in each source dataset. Keep that distinction explicit in the data contract.
+8. Verify mass updates and transaction boundaries for cross-sphere and off-body transfers before describing a path as mass-conserving.
 
 These are targeted consistency and caller-tracing questions around the existing sphere and material architecture. They do not call for another inventory model or a replacement Geosphere.
 
@@ -148,6 +154,8 @@ These are targeted consistency and caller-tracing questions around the existing 
 - `galaxy_game/app/models/concerns/geosphere_concern.rb`
 - `galaxy_game/app/models/concerns/material_transferable.rb`
 - `galaxy_game/app/models/celestial_bodies/materials/geological_material.rb`
+- `galaxy_game/app/services/ai_manager/precursor_capability_service.rb`
+- `galaxy_game/spec/services/ai_manager/precursor_capability_service_spec.rb`
 - `galaxy_game/app/services/ai_manager/isru_evaluator.rb`
 - `galaxy_game/app/services/manufacturing/material_processing_service.rb`
 
