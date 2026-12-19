@@ -1579,3 +1579,16 @@ Recorded the current working concepts across [Settlement Infrastructure](infrast
 Clarified the supply and logistics pattern intended to generalize across worlds: local industry produces the bulk materials and components that local resources and capabilities allow; items that cannot be produced locally are imported. In the initial Sol pattern, Luna supplies bulk materials and large structural components, while Earth supplies fine electronics and specialized precision components. Shipyards are assembly and repair structures using storage, robots, and common supporting hardware; they assemble craft from supplied components and repair existing craft, but do not manufacture the parts. Depots separately store and supply spacecraft fuel. A station may accommodate these capabilities or they may be separate structures; the LEO and L1 deployments will help validate the arrangement.
 
 The earlier wording that labeled the shared facility and operational-fit concepts as established intent was too definitive. The revised pages now identify them as working design concepts and explicitly leave nesting, operational-fit relationships, and runtime support open to validation. No application code, mission data, blueprints, operational data, or runtime behavior changed.
+
+
+### 2026-12-19 — Early agent-folder settlement sprite-sheet prompt reviewed
+
+Reviewed `docs/agent/planning/PHASE_3_SPRITE_SHEET_PROMPT.md` against the current [Player View Architecture](ui/02_player_view_architecture.md), [Visual Bible & Blueprint-Driven Image Production](technical/visual_asset_generation_and_image_bible.md), [Catalog, Blueprint & Visual Assets](ui/06_catalog_blueprint_and_visual_assets.md), and the retained asset-generation and tileset references.
+
+The historical prompt specifies a fixed 640 × 64, ten-cell atlas of 64 × 64 isometric Mars-settlement structures, intended for the older high-resolution Settlement canvas and proposed worldhouse placement/construction-preview workflow. Those atlas dimensions, fixed sprite inventory, SimCity-style art direction, Mars-specific treatment, and assumed placement workflow are not current approved requirements.
+
+The active Visual Bible now defines a blueprint-driven asset package: separate catalog sheet, engineering blueprint, 64 × 64-target inventory icon, and an isolated game sprite composed for its intended Surface, Settlement, or Space view. Object identity and engineering properties come from the blueprint; visual profiles and definitions govern appearance where applicable. The sprite's camera and scale are view-specific, not inherited from this old atlas prompt. The repository also contains a JSON-based terrain tileset path, which is a separate map-terrain concern and does not validate the old settlement-structure atlas.
+
+No unique current requirement from the historical prompt needed to be added to the canonical wiki. Its fixed atlas and art-direction choices remain historical proposals; future structure assets should follow the current blueprint-driven Visual Bible and the applicable view requirements. The historical source remains unchanged.
+
+Documentation only. No application code, sprites, tilesets, blueprints, visual definitions, or runtime behavior changed.
