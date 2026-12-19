@@ -27,6 +27,7 @@ The Space and Surface Operations design keeps the player-facing activity models 
 - Previously authorized craft work may continue during communication gaps. New remote instructions are not effective until delivered and acted upon.
 - Surface vehicles and mobile units belong to Planetary Surface Operations, not the Space Fleet Manager.
 - The UI presents GalaxyGame's authoritative state. It must not invent authoritative craft trajectories, surface movement, or position updates.
+- **Space Operations presentation reference:** The GalaxyGame Space Operations views draw presentation/interaction inspiration from the separate EVE Dashboard application. Selected JavaScript modules are being ported/adapted as examples to tune those views against a working GalaxyGame API. This is a separate UI reference from the SimEarth-inspired planetary/celestial view, Freeciv/Civ II-inspired initial surface view, and future SimCity-inspired settlement view. EVE code is an interaction/presentation reference only; GalaxyGame API/backend state remains authoritative. See the [GalaxyGame UI JavaScript reuse and porting plan](https://github.com/trmccormick/galaxy-game-ui/blob/main/docs/wiki/javascript-reuse-and-porting-plan.md).
 - Current craft-reported state, a player's last-known information and its age, and projected future events are different facts and must remain distinguishable.
 - Launch/deployment, travel, arrival/landing, and subsequent AI Manager operation are separate readiness gates.
 
