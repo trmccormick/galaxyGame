@@ -513,6 +513,9 @@ AIManager::Manager (275 lines)
 | `AtmosphericExtractionService` | Atmospheric extraction logic | 🟢 Yes |
 | `AtmosphericHarvesterService` | Atmospheric harvesting operations | 🟢 Yes |
 
+
+**ISRUEvaluator unit inventory — source-verified behavior (2026-12-19):** `ISRUEvaluator#inventory_isru_units` counts only settlement units for which `operational?` is true, resolves each unit type through `Lookup::UnitLookupService`, excludes records that are not processing-capable, and returns counts grouped by `unit_type`. Its current specs cover excluding offline units and unit types without a matching operational-data record. This count is the operational processing-capable inventory used by the evaluator; it is not a count of every installed ISRU-tagged unit.
+
 ### 2.7 Strategic Planning & Decision-Making
 
 | Class | Responsibility | Verified? |
