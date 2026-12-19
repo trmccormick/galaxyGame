@@ -394,6 +394,10 @@ This is the **primary player-facing manufacturing entry point**. Called via `Man
 2. **License check** - if owner is a Player, checks `blueprints.find_by(name).can_manufacture?(count)`; returns error if exhausted
 3. **Access check** - verifies settlement ownership or accessibility
 4. **Cost calculation** - uses BOM from `required_materials`; computes via `NpcPriceCalculator.calculate_ask(settlement, material_name)` and `settlement.calculate_construction_cost(bom_cost)`
+
+**OWNER-CONFIRMED COST AUTHORITY (2026-04-04):** Blueprint `cost_data` is a display/reference hint only; it is not the runtime manufacturing-cost source and does not need manual maintenance for each blueprint. Runtime construction cost is derived from the blueprint's `required_materials` BOM: price each material quantity using `Market::NpcPriceCalculator.calculate_ask(settlement, material_name)`, sum the BOM, then apply `settlement.calculate_construction_cost(bom_cost)`. This allows local production and current settlement-market conditions to affect the cost of the same design.
+
+**Current implementation caveat:** `ManufacturingService` currently converts a nil ask price to `0.0` for that BOM line. This is a code fallback, not an economic rule that an unpriced material is free. `NpcPriceCalculator` normally falls back from market-based pricing to cost-based/Earth-import pricing when it has material data, but can still return nil when no defensible price is available. Missing-price behavior should be reconciled rather than silently treating an unpriced BOM input as zero cost.
 5. **Affordability check** - `owner.can_afford?(construction_cost)`
 6. **Job creation** - creates Job with `job_type: :unit_assembly`, status in_progress, `completes_at` set from blueprint's `production_data.time_hours`
 7. **Material availability** - checks via `check_materials(settlement, required_materials, count, is_player)`
