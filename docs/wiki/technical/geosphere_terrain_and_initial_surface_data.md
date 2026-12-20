@@ -89,6 +89,8 @@ Surface terrain and biome artwork must be reusable across Sol and procedurally g
 
 A tile-based Surface renderer is a presentation choice; it does not make the underlying geographic data a tile-generated simulation or replace the stored terrain/elevation source. Visual assets should represent the authoritative terrain and environmental state, not invent or overwrite it. The exact asset-family taxonomy, division between geological base and feature overlays, and ownership of hydrosphere/biosphere imagery remain subject to focused design and renderer review; proposals in historical chat logs are not by themselves approved asset contracts.
 
+**Owner clarification from the July 2026 Surface View discussion:** the Surface map uses a top-down 32×32 base-tile presentation; do not switch its unit/terrain art to isometric without an explicit redesign decision. The biome layer is conditional, not universal: it applies to Earth, terraformed worlds, and modeled domed biospheres. Luna has no biome layer; its Surface presentation uses the applicable geological/terrain representation without biome tiles. More generally, do not generate or render biome artwork for a body that has no modeled biosphere/biome state. This is a rendering/data-eligibility distinction, not a claim that the underlying terrain itself is absent.
+
 **Current code snapshot — `galaxy_game/app/assets/javascripts/surface_view.js`, inspected 2026-12-19:**
 
 - The Surface View uses a 32-pixel base tile size and retains an elevation/color rendering path, liquid coloring, biome color mapping, and a separate biome PNG-renderer path.
