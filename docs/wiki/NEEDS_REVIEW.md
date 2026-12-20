@@ -331,3 +331,73 @@ The August 21 user design note is now represented in docs/wiki/engineering/mars_
 **Still unresolved:** The game tick duration and game-time-to-real-time/processing relationship are not decided. A tick might represent a minute, an hour, or another interval; do not infer or hard-code one from the 24-hour accounting convention. Real-world elapsed time should not become the basis for mining output, battery behavior, robot usage, or other simulation outcomes unless the owner explicitly chooses a real-time mechanic.
 
 **Review timing and scope:** Revisit this cross-cutting design question with Claude as the project approaches integrated Rake and game-loop testing, when the actual advancement/caller path can be evaluated. This is future simulation-time design work, **not a numbered phase task and not an HLT Prototype phase deliverable**. Do not create a duplicate implementation task or block current backend-readiness planning on choosing the tick now. The HLT backend-readiness notes may use the 24-hour game-day accounting target while keeping tick duration and real-time conversion open.
+
+## 24. Travel, movement, and authoritative position lifecycle — architecture decisions open (2026-12-20)
+
+The December 19 travel-and-movement capability review compared the current Rails 8 branch (`upgrade/rails-8.2`, commit `a5e511e900c39f03af2c8c4c3e7ca3c9b444097d`) with the existing wiki and related drafts. It found useful but disconnected or incomplete foundations: StarSim system/body generation and initial spatial records; `Mission::TransitEngine` transfer planning; craft and spatial-location associations; legacy cycler scheduling/progress; isolated robot task methods; game-time processors; and fixture-backed Space Operations UI. The source review did not establish a coherent runtime path for natural orbital evolution, persistent craft transit, physical surface-unit movement, or live movement API/UI state.
+
+**Important status:** The related travel-and-transit documents are draft/review material. The options and questions below are deliberately unresolved. Their inclusion here does not approve a schema, algorithm, fidelity level, implementation sequence, or task dispatch. Preserve the distinction between established owner intent, source observations, and decisions still requiring owner review.
+
+### Established boundaries to preserve
+
+- Natural celestial-body orbital evolution, manufactured spacecraft transit, and surface-unit movement are separate movement domains. They may share useful lifecycle concepts, but should not be forced into one movement algorithm.
+- Keep the existing `Mission::TransitEngine` as the transfer-planning foundation and retain its focused orbital-data repair as a separate workstream. Transfer estimates and arrival helpers are not proof of persistent transit execution or position updates.
+- GalaxyGame owns authoritative simulation state. The UI consumes that state; it must not invent trajectories, physical positions, or movement progress.
+- Space Operations and Planetary Surface Operations remain distinct activity models.
+- The planetary/celestial view is SimEarth-inspired and substantially documented but not fully integrated; the strategic surface view is Freeciv/Civilization II-inspired and only a crude, partial implementation exists; no SimCity-inspired settlement view exists. These are different scales over a future coherent world model, not three separate simulations.
+- Space Operations has a separate EVE Dashboard presentation/interaction inspiration. Reusable JavaScript examples do not establish GalaxyGame APIs or authorize EVE-specific domain assumptions.
+- The HLT workstream owns the scenario-specific question of post-landing AI Manager responsibility. Do not duplicate its bootstrap/Manager handoff review here.
+
+### Review needed — natural celestial motion and spatial semantics
+
+- What is the minimum initial-position and orbital-evolution behavior needed for the next gameplay milestone? Which bodies need dynamic positions first, and which can remain static?
+- Which existing orbital elements and StarSim calculations are sufficiently authoritative for position calculation? What source, epoch, units, and parent-body relationship define each initial state?
+- What minimum spatial context is required to interpret a position (coordinate frame/reference body, units, and time/epoch)? How should a valid position at the origin be distinguished from an uninitialized placeholder or unavailable position?
+- Should natural-body positions be calculated on demand from persisted orbital inputs, advanced through controlled simulation updates, or use a hybrid of deterministic calculation and persisted snapshots/events? The historical linear velocity-vector proposal is not an approved choice.
+- What position precision and update cadence are justified by gameplay? Do not assume full N-body simulation, per-tick writes, or a universal coordinate-transformation framework.
+
+### Review needed — spacecraft transit and execution
+
+- What is the minimum honest spacecraft travel model for the next scenario: which launch/departure, transit, progress/position reporting, arrival, rendezvous, docking, and landing states must be represented?
+- Which parts of the existing craft/location/docking models can support that lifecycle, and which persistent execution record or event information is actually missing?
+- Should craft position be calculated from persisted trajectory/movement inputs, updated as controlled snapshots, or represented with a hybrid? Determine how the choice handles game-time jumps, fractional time, pause/resume, route changes, retries, and worker failure.
+- What is the minimum trajectory fidelity required for gameplay? Which calculations can be simplified while remaining explicit about what is estimated versus physically simulated?
+- How should cycler scheduling and cargo-progress code relate to the canonical craft transit lifecycle? Its current wall-clock progress behavior should not silently become the authoritative game-time or physical-position model.
+
+### Review needed — surface-unit orders and physical movement
+
+- What is the minimum expected surface mobility for the first strategic surface experience: direct point-to-point movement, waypoint routes, terrain-aware pathing, or another deliberately simplified model?
+- What location representation identifies the celestial body, and what separate authoritative coordinates identify the unit's position on that body's surface? What units, local frame, terrain/map reference, and validity semantics are required?
+- Should unit orders be stored as a queue, a current assignment plus history, or another minimal representation? Existing `Units::Robot` task methods, generic `BaseUnit` records, and settlement-bound jobs do not yet establish a complete unit-order contract.
+- What persisted state and observable effects prove that a movement order was executed rather than merely assigned or copied into `operational_data['last_location']`?
+- Which unit types are mobile, and how should active-unit specialization be established when inventory deployment currently creates generic `BaseUnit` records in some paths?
+
+### Review needed — simulation clock and runtime ownership
+
+- What is the canonical game-time advancement entry point, and which normal runtime component owns recurring processing for StarSim, craft transit, cyclers, surface movement, settlements, and AI Manager decisions?
+- How should manual time jumps, scheduled advancement, and ordinary ticks share one processing contract? The existing wiki's coordinated-clock principles are design direction, not proof that the inspected Rails 8 code currently implements them.
+- What is the intended relationship between game-time duration, tick size, processing cadence, and real-world elapsed time? The existing 24-hour game-day accounting direction does not decide tick duration or real-time conversion.
+- What idempotency, ordering, concurrency, and recovery guarantees are required when a worker retries or a large time jump crosses multiple movement/arrival events?
+- Which existing job/scheduler paths are genuinely invoked in the deployed runtime, including the initial enqueue/start path? Do not infer recurring operation from a job class or self-rescheduling code alone.
+
+### Review needed — AI Manager and HLT boundary
+
+- At the HLT landing/settlement-initialization boundary, what exact persisted conditions indicate that local operations are ready for Manager responsibility?
+- Is `AIManager::Manager` expected to select and orchestrate deployment through `TaskExecutionEngineV2`, use it as a lower-level execution service, or coordinate another existing path? The current relationship is not established by class presence.
+- What is the smallest Manager-owned deployment and robot-operation loop required by the HLT demonstrator, without reopening the broader AI Manager strategy/teaching workstream?
+- What normal runtime owns Manager ticks after the finite bootstrap Rake exits?
+- Which post-landing decisions can execute locally at Luna, and which reports/commands must traverse the intended delayed/store-forward satellite communications path?
+- Reconcile the observed V2 inventory metadata mismatch, generic unit creation, task-dispatch gap, and demonstrator Rake interface mismatch in the existing HLT handoff review. Do not turn this section into a duplicate HLT implementation task.
+
+### Review needed — API, reporting, and view integration
+
+- What minimum API contract exposes authoritative current position, origin, destination, route/active leg, movement state, game-time timestamp, provenance/validity, and last-known information without conflating physical coordinates with map-layout coordinates?
+- Which state is calculated on demand, persisted as a snapshot, or emitted as an event? How should remote clients distinguish current, last-known, stale, unavailable, and merely projected positions?
+- What movement/operational events must be exposed for the UI to show departure, progress, arrival, landing, unit movement, worksite arrival, and subsequent work?
+- How should the same authoritative surface-unit position support both the strategic surface map and the future detailed settlement view while preserving their different scales and interactions?
+- Which EVE Dashboard JavaScript modules are actual adapted code versus reference-only examples, and what concrete GalaxyGame API data do they require? Keep the existing UI/API readiness draft as the downstream consumer workstream.
+
+### Scope and sequencing guardrails
+
+The Rails 8 stabilization priority remains unchanged. After stabilization, the owner may choose bounded work based on dependencies and gameplay need. The existing TransitEngine orbital-data repair, StarSim natural-body evolution, persistent craft transit, surface-unit movement, HLT Manager handoff, and UI/API integration are distinct scopes; they may have dependencies, but should not be merged into a universal movement-engine task. No follow-up implementation task is approved or created by this review entry.
+
