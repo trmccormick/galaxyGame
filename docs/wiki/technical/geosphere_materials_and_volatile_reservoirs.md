@@ -94,6 +94,8 @@ The separate `AIManager::PrecursorCapabilityService` evaluates whether a body ap
 
 Treat these results as **body-level capability estimates**, not proof of an operational precursor phase. The service does not establish that equipment has landed, a facility is online, a deposit has been surveyed, a resource is being extracted, or a settlement inventory has received output. In particular, `precursor_enables?` is a test of potential from available body data; it is not a persisted phase-completion record. The historical service plan's local-first sourcing rule is a strategic planning policy, not a guarantee enforced by this capability query. Phase completion, operational readiness, physical extraction, and inventory transfer require their own evidence and call-path verification.
 
+**Spatial deposit spawning remains an ON-HOLD proposal:** `AIManager::PrecursorCapabilityService` assesses body-level resource/process potential; it does not identify a mineable deposit location or persist a discovered deposit. The May 1 `AI Manager Resource Spawning System` task proposes survey-triggered creation of spatial deposit records from body properties, stored volatiles, crust composition, and geological features, with confirmed deposits distinguished from undiscovered/inferred locations. No `ResourceSpawnerService` or deposit-spawn schema is present in the inspected source. If developed, spawning must reveal/localize existing planetary mass rather than add mass, and must remain world-neutral. Do not describe the proposed survey/deposit loop as implemented.
+
 
 ## 5. Material-processing path and current limitations
 
