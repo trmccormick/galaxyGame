@@ -241,6 +241,8 @@ Variant operational data may provide a recommended NPC or player starting fit. T
 
 **Database:** `blueprints` table (belongs_to :player).
 
+**Blueprint ownership boundary — source-verified (2026-12-19):** `Blueprint` currently belongs to `Player` through `player_id`; no polymorphic `owner_type`/`owner_id` association exists. `Player` currently declares `has_many :blueprints` twice (one explicit `foreign_key: :player_id`, one default association), so the inverse association fix is present but duplicated. A March 14 task proposed future ownership by players, corporations, and settlements through a polymorphic owner, but explicitly marked that as separate backlog work. Do not describe corporate/settlement blueprint ownership as implemented or introduce it without a new approved migration/design.
+
 | Attribute | Type | Requirement | Description |
 |-----------|------|-------------|-------------|
 | `name` | String | **Required** | Blueprint identifier / name |
