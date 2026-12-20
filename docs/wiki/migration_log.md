@@ -2824,3 +2824,23 @@ Reviewed all nine files in `docs/agent/tasks/archive/` and all four files in `do
 - **backlog/2026-05-06-MEDIUM-DATA-UNIT-OPERATIONAL-DATA-TEMPLATE-V14.md** — Remains open/on hold and depends on the `job_types` reader work. The v1.4 template and unit JSON updates are not present; current operational-data remains v1.3 in the inspected source/data. The proposed `job_types`, `processing_type`, and `resources` blocks are future schema changes, not current unit capabilities.
 
 All thirteen task files remain untouched. The archive dispositions are preserved; the four backlog tasks remain backlog. No code, tests, terrain data, mission files, or unit JSON were changed.
+
+
+### 2026-12-19 — Deprecated task records harvested (12 files)
+
+Reviewed all twelve files in `docs/agent/tasks/deprecated/`. These are retained as historical task versions; duplicate or superseded files do not establish current completion.
+
+- **2026-05-01-HIGH-SPEC-LUNA-SETTLEMENT-INTEGRATION-MVP-ACCEPTANCE.md** — Explicitly superseded by the May 12 API-fix task. Its claim that `luna_settlement_profile_v1.json` exists is contradicted by the current GitHub main snapshot and the later AI Manager source audit. It is not a Luna MVP acceptance result.
+- **2026-05-02-LOW-CLEANUP-TERRESTRIAL-PLANET-ZOMBIE-AND-GAS-QUANTITIES-RESTORE.md** — Alternate copy of the May 2 cleanup task, with contradictory status: header says COMPLETED while its May 8 progress section says the legacy case and dead gas_quantities code remain. Current source contains the correct nested class `CelestialBodies::Planets::Rocky::TerrestrialPlanet`; the obsolete top-level `CelestialBodies::TerrestrialPlanet` class is absent. `gas_quantities` survives only in commented/legacy seed-copy and view artifacts, not as the active atmosphere storage model. Do not delete the nested TerrestrialPlanet class or reintroduce gas_quantities; current CelestialBody/Sphere and atmosphere wiki govern.
+- **2026-05-12-HIGH-BUGFIX-LUNA-SETTLEMENT-INTEGRATION-SPEC-API-FIXES.md** — Duplicate of the completed-folder version. It says the spec/profile API was corrected but leaves acceptance checkboxes and completion report blank; current source still has the missing profile, legacy path, wrong settlement identifier, and non-executing Rake loop. Treat as a superseded task draft, not verified completion.
+- **2026-05-12-HIGH-BUGFIX-MISSION-PLANNER-PATTERN-SPECIFIC-KEYS.md** — Duplicate/alternate version of the completed task. Its Mars/Venus/Titan-specific result keys belong to the legacy MissionPlannerService spec, not the V2 task-profile contract; current AI Manager wiki governs.
+- **2026-05-12-LOW-BUGFIX-GAME-DATA-GENERATOR-MISSING-FIXTURE.md** — Duplicate of the completed fixture repair. No new game-data generation behavior.
+- **2026-05-12-MEDIUM-BUGFIX-BIOSPHERE-MOISTURE-DIFFERENTIATION.md** — Duplicate of the completed moisture test/code correction. The current service's 0.9/0.2/0.5 multipliers are implementation heuristics, not validated scientific constants.
+- **2026-05-12-MEDIUM-BUGFIX-CONTROLLER-SPEC-COUNT-MISMATCHES.md** — Parent task for the A/B/C decomposition. The completed-folder copy and current specs supersede its old failure counts; the deprecated folder retains the original parent version.
+- **2026-05-12-MEDIUM-BUGFIX-MATERIAL-LOOKUP-SERVICE-JSON-ERROR-LOGGING.md** — Duplicate of the completed diagnostic logging fix. No new lookup or parsing contract.
+- **2026-05-12-MEDIUM-BUGFIX-WORMHOLE-CONSORTIUM-CORPORATION-VALIDATION.md** — Duplicate of the completed factory/spec correction. The model's corporation validation remains the rule; this task changes test data, not consortium membership architecture.
+- **2026-05-12-TASK-A-INVESTIGATION-CONTROLLER-SPEC-COUNT-MISMATCHES.md** — Investigation template with placeholder findings and no populated completion report. It does not provide a reproducible root-cause report.
+- **2026-05-12-TASK-B-SYNTHESIS-CONTROLLER-SPEC-COUNT-MISMATCHES.md** — Synthesis template whose report fields and approval status remain placeholders (`PENDING APPROVAL`) despite the header saying COMPLETED. No approved fix strategy is evidenced.
+- **2026-05-12-TASK-C-IMPLEMENTATION-CONTROLLER-SPEC-COUNT-MISMATCHES.md** — Implementation template with placeholder instructions, blank completion report, and no file/commit/test evidence. It does not prove the four controller specs were fixed.
+
+All twelve deprecated task files remain untouched. Their useful technical details are already represented by the corresponding completed-task dispositions and current wiki; the contradictory status fields and blank completion reports are explicitly not treated as evidence of work. Documentation-only; no code, tests, model classes, migrations, or data were changed.
