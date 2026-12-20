@@ -15,7 +15,7 @@ Owner-confirmed option to preserve: in-place conversion may excavate the moon, r
 The missions_v2 planning boundary is unchanged: these wiki options are inputs for future mission decomposition and AI Manager evaluation, not authorization to create mission/task definitions or blueprints now. Evaluate Phobos and Deimos independently; one may be mined, converted, left undeveloped, or developed differently from the other. The AI Manager may eventually compare or combine paths based on survey findings, technology, transport capability, local resources, cost, risk, and mission objectives.
 
 Commits:
-- Mars settlement path: 59a4bd1a1b44f404923b9cbac6fe6116ed0f99b4
+- Mars settlement path: 59a4bd1a1b44f404923b9cbac6fe6116ed0f99b4 (initial correction); db614023dedea7d67931655aedce3d658e51b94b (follow-up removal of an implied locked method).
 - Station construction options: cfd024c4c05df2b67bea785e0e499b0ba7eff15f
 - Player View architecture: 8e301b0502524e1a16961bfe82d6bf99df9be48d
 - Orbital body conversion options: 645a43721144df91caecc566ed6e64d72ca9acb2
