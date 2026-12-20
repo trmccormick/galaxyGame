@@ -147,6 +147,8 @@ The robots are performing the rigging and installation work; that does not turn 
 - **Artificial:** space stations, depots, worldhouses.
 - Both attach to a settlement through its structures.
 
+**Direct geological-feature settlement association — source-verified (2026-12-19):** The `adapted_features` table already has `settlement_id` and `settlement_type`, and `CelestialBodies::Features::BaseFeature` declares a polymorphic optional `settlement` association. However, `LavaTube` and `ExcavatedCavity` currently override that association with `class_name: 'Settlement::BaseSettlement'`, so those subclasses cannot directly associate an `OrbitalSettlement`. `BaseFeature#establish_settlement!` also writes `settlement_id` without setting `settlement_type`. The April 12 task proposing polymorphic subclass associations was marked BACKLOG despite being stored under `completed/`; it was not implemented in the inspected source. This is an unresolved direct-association gap for orbital settlements inhabiting converted geological features. It does not prevent a settlement from linking to a `Worldhouse` structure, so keep the feature's direct host association distinct from the structure's settlement association. No code or schema change was made.
+
 ### Orbital Settlements
 
 An orbital settlement (e.g., the L1 Gateway) is one Settlement grouping its associated structures. It may contain several peer structures—such as a station, shipyard/repair structure, and cargo/refueling structure—or it may consist of a single space station. A single station can therefore be a valid orbital settlement; multiple stations or peer structures are not required.
