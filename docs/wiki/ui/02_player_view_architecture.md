@@ -115,7 +115,7 @@ The maps should carry the selected craft, its reported current location, destina
 
 **Visual-reference boundary:** EVE Dashboard's Fleet View is a reference for useful map presentation and interaction behavior (scope, marker hierarchy, selective labels, pan/zoom, selection, and route display). Its source JavaScript is not the current GalaxyGame implementation and is not the EVE Online client. The task is to adapt the original dashboard JavaScript to GalaxyGame and add GalaxyGame-specific JavaScript where needed. The current GalaxyGame UI has drifted from the original source in places; neither the current rough UI nor the reference dashboard is a finished specification. The dashboard does not supply GalaxyGame's planetary/orbital navigation view, which must be developed for GalaxyGame.
 
-**Unresolved decisions:** exact map density/range rules, zoom-dependent label policy, node color/overlay encoding, orbital layout scaling, and the final interaction between direct orders and mission authoring are tracked in the project-wide register at `agent-tasks/projects/galaxyGame/NEEDS_REVIEW.md`. 
+**Unresolved decisions:** exact map density/range rules, zoom-dependent label policy, node color/overlay encoding, orbital layout scaling, and the final interaction between direct orders and mission authoring are tracked in the project-wide register at the separate project review process. 
 
 ### Stellar classification in system-node colors
 
@@ -192,7 +192,7 @@ The UI does not need bulk catalog ingestion to support this model. A small, cura
 
 This is a data/presentation rule, not a commitment to a specific catalog provider, ingestion volume, matching algorithm, or main-app schema.
 
-**Current integration status — 2026-11-29:** Provider client classes for SIMBAD and the NASA Exoplanet Archive now exist in the main application, with isolated unit specifications, but live provider behavior has not yet been validated and the inspected clients are not yet wired into StarSim or the system-lookup path. The prototype's derived catalog/display data must therefore remain a separate presentation aid; it is not proof that a reusable, provenance-aware main-app astronomy catalog is available. See [Astronomy Shared Services](../astronomy/shared_services_integration_boundaries.md) and the project-wide review register at `agent-tasks/projects/galaxyGame/NEEDS_REVIEW.md`.
+**Current integration status — 2026-11-29:** Provider client classes for SIMBAD and the NASA Exoplanet Archive now exist in the main application, with isolated unit specifications, but live provider behavior has not yet been validated and the inspected clients are not yet wired into StarSim or the system-lookup path. The prototype's derived catalog/display data must therefore remain a separate presentation aid; it is not proof that a reusable, provenance-aware main-app astronomy catalog is available. See [Astronomy Shared Services](../astronomy/shared_services_integration_boundaries.md) and the project-wide review register at the separate project review process.
 
 **ESTABLISHED NAVIGATION INTENT — 2026-11-24**
 
