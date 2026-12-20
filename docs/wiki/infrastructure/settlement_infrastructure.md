@@ -173,6 +173,8 @@ Related design: [Station Construction Options](../engineering/station_constructi
 
 **Orbital structure concern composition — source-verified (2026-12-19):** The current `Structures::OrbitalStructure` includes `Structures::Shell`, `HasUnits`, `EnergyManagement`, `AtmosphericProcessing`, `Docking`, and `SpinGravity`. Its `settlement` association targets `Settlement::OrbitalSettlement` and is optional. The current class does **not** include the historical task's proposed `LifeSupport` concern; do not describe that concern as integrated merely because life-support-capable units or an artificial Atmosphere may be present. The actual life-support behavior must be traced through the installed units and Atmosphere paths.
 
+**SpinGravity implementation boundary — source-verified (2026-12-19):** `SpinGravity` stores `rotation_rpm` and contains a centripetal-acceleration calculation plus `spin_for_gravity(target_g: 0.95)`. However, its methods call `location` and `diameter_m`. The inspected `OrbitalStructure` exposes `celestial_location` but does not define either of those methods, and `BaseStructure` defines neither. `Structures::ConvertedBase` also does not include `SpinGravity` in the current source. Therefore concern inclusion is not proof of a working artificial-gravity feature: the location/diameter interface and model coverage remain unresolved, and no operational artificial-gravity capability should be assumed until those gaps are addressed and tested.
+
 ---
 
 ---
