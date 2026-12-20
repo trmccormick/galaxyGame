@@ -183,6 +183,12 @@ Related design: [Station Construction Options](../engineering/station_constructi
 
 **SpinGravity implementation boundary — source-verified (2026-12-19):** `SpinGravity` stores `rotation_rpm` and contains a centripetal-acceleration calculation plus `spin_for_gravity(target_g: 0.95)`. However, its methods call `location` and `diameter_m`. The inspected `OrbitalStructure` exposes `celestial_location` but does not define either of those methods, and `BaseStructure` defines neither. `Structures::ConvertedBase` also does not include `SpinGravity` in the current source. Therefore concern inclusion is not proof of a working artificial-gravity feature: the location/diameter interface and model coverage remain unresolved, and no operational artificial-gravity capability should be assumed until those gaps are addressed and tested.
 
+### Orbital shipyard service handoff — source-verified (2026-12-19)
+
+`Construction::OrbitalShipyardService` is structure-facing: it is initialized with an `OrbitalStructure`, resolves `structure.settlement` for the `OrbitalConstructionProject.station` association, queries projects through that owning OrbitalSettlement, and docks a completed craft at the shipyard structure (or falls back to the settlement's first structure when no explicit structure is supplied). Keep the physical worksite and owning settlement distinct: the structure performs the shipyard role; the settlement owns the construction project.
+
+The same service file also contains a separate top-level `OrbitalShipyardService.create_shipyard_project` stub before the namespaced implementation. It logs that its implementation intent is unknown and creates a minimal project only when the argument responds to `settlement`. This is not the same as the namespaced instance service and should not be treated as the authoritative shipyard workflow. The April 18 task remains marked ACTIVE despite being stored in `completed/`; current source behavior, including this duplicate stub, takes precedence over its folder placement.
+
 ---
 
 ---
