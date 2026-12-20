@@ -111,13 +111,13 @@ The retained `mars_settlement` archive is the source for a complete long-term Ma
 
 That path includes a Mars orbital/logistics foundation, scientific assessment, a protected surface foothold, industrial ISRU and tank farms, advanced mining and stockpiling, CNT/composite manufacturing, planetary protection, the Valles Marineris Worldhouse, atmospheric enrichment, human settlement, and long-horizon warming/terraforming. These are related development strands in one optional vision; they are not a required scripted sequence or a guaranteed AI Manager outcome.
 
-**The Mars-moon strategy is the part currently being reconsidered.** The archive's Phobos hybrid manufacturing/resource-processing station, Deimos fuel depot/crew-staging hub, and dual-station network are retained as historical concepts for comparison, not approved fixed roles or prerequisites. Do not discard the broader Mars plan when revising the moon concepts.
+**No Phobos/Deimos development architecture or fixed moon role has been selected.** The archive's Phobos hybrid manufacturing/resource-processing station, Deimos fuel depot/crew-staging hub, and dual-station network are historical concepts for comparison, not approved roles or prerequisites. Mining outposts, in-place moon conversion, and separately built Mars-orbit facilities remain options; assess each moon independently. Do not discard the broader Mars plan when revising the moon concepts.
 
 The archive also contains inconsistent legacy phase labels, profile coverage, filenames, and mission metadata. Preserve the concepts and intended relationships; do not infer the canonical design from old phase numbers or filenames. Its resource figures, production targets, and technology claims require validation. Venus/Titan long-range harvesting remains deferred until HLT Mk2/Mk3 and supporting logistics are available.
 
 This is documentation only. No `missions_v2` task or profile design is being built now. If the optional path is selected for future implementation, the Mars development page is the maintained design source.
  
-**Dry moon:** structural feedstock may still be valid early; propellant stays imported (or from another known source) until a deliberate later path is chosen. Do not assume that a dry body automatically implies a slag-drive or hollowing program; fusion and other propulsion systems have their own material and infrastructure requirements.
+**Dry moon:** structural feedstock may still be valid early; propellant stays imported (or from another known source) until a deliberate later path is chosen. A dry body does not automatically imply a slag-drive or hollowing program. However, an in-place conversion concept may deliberately excavate material and use suitable slag as reaction mass for station-mounted slag drives. This is a proposal to evaluate, not an established capability or a validated propulsion design; fusion and other propulsion systems have separate material and infrastructure requirements.
 
 ### Other options the AI Manager may score
 
@@ -127,8 +127,8 @@ This is documentation only. No `missions_v2` task or profile design is being bui
 2. **Import complete (or major) stations from L1 → assemble in Martian orbit**  
    Use existing L1 industry to build station units, ship them, final assembly at Mars. High import mass and fuel/time cost; useful bootstrap or parallel top-up when local feed is slow.
 
-3. **Heavier in-place work on a moon**  
-   Hollow and fit out a moon as station/depot in natural orbit (still no relocation under Mk-I). Different intent from lean mining outpost; more mass and time.
+3. **In-place moon conversion with station-mounted slag drives**  
+   Excavate and fit out a moon as station/depot infrastructure while it remains in its natural orbit. A leading feasibility proposal is to use suitable excavated slag as reaction mass and install slag drives on the converted station. Those drives could provide station-keeping and, if the propulsion system and orbital mechanics support it, make very gradual orbital adjustments over long periods. This does not require the current Mk1 Tug to relocate the moon. The concept remains unvalidated: excavation throughput, usable slag properties, drive design, power, thrust, attitude control, structural loads, orbital safety, and achievable adjustment rates all need engineering study. It is a candidate path, not a locked architecture.
 
 4. **Small-asteroid capture → hollow → station**  
    Requires an asteroid relocation tug. The Mk1 tug can relocate suitable smaller asteroids; for example, a suitable belt asteroid may be moved to Venus and converted into a station shell or structural foundation. The slag-engine / hollowing loop belongs to the tug's own relocation operations. Do not infer that Mk1 can relocate Phobos or Deimos.
@@ -258,7 +258,8 @@ The same first-principles scoring travels outside Sol. Different systems will pr
 ## Open Questions / Future Work
 
 - Exact data structures for scoring material source + fuel cost + craft class together.
-- How non-slag station-keeping is modeled for early lean outposts on natural moon orbits.
+- Compare non-slag station-keeping for lean outposts with the proposed in-place conversion path using station-mounted slag drives.
+- Whether slag drives on a converted moon-station can provide only station-keeping or also controlled, very gradual orbital adjustment; determine feasible thrust, timescale, propellant supply, power, and safety constraints.
 - Thresholds at which the AI Manager prefers small-body relocation (tug) over lean cycler + outpost or pure orbital assemble.
 - Parameterization of the same options for moonless vs moon-rich targets beyond Sol.
 - Numeric propellant seed sizes and cycler multi-trip cadence for the lean Mars path (remain OPEN; do not invent).
