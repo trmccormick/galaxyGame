@@ -360,6 +360,12 @@ Conventional tugs can relocate suitable smaller asteroids, including asteroid-be
 
 Atlas is the vehicle's name; Moon Mover describes its intended role. It is much larger than cyclers and conventional tugs and is intended to move large bodies beyond tug capability, with Phobos and Deimos as planned example applications. Atlas remains in design; do not treat its propulsion architecture, performance, limits, build requirements, or deployment window as finalized. Earlier Atlas target-installed propulsion concepts remain candidate engineering approaches, not a settled specification.
 
+### Legacy Tug construction guide — superseded and not validated (2026-12-19)
+
+`docs/architecture/stations/asteroid_relocation_tug_guide.md` contains an older, overconfident Tug implementation narrative and must not be used as the current construction or performance specification. It misstates Phobos/Deimos masses by roughly six orders of magnitude, treats a roughly 10¹⁰ kg small-asteroid scale as “Phobos-sized,” and describes Tug capture/relocation of the natural Mars moons. The current owner-confirmed capability boundary is that Tug Mk1 can relocate suitable smaller asteroids within an as-yet-undefined capability limit, but cannot relocate Phobos or Deimos; those are Atlas-scale intended applications.
+
+The guide also claims that the full Tug construction workflow and integration test are validated. That claim conflicts with the current repository: `spec/integration/tug_construction_integration_spec.rb` still has four pending examples, and the guide's named `l1_tug_construction_profile_v1.json`, `l1_tug_construction_manifest_v1.1.json`, and `asteroid_relocation_tug_bp.json` are absent at the paths the guide specifies. The Tug's current design/operational role must be kept distinct from a verified in-game construction pipeline. Do not rely on the guide's mass thresholds, mission-selection logic, Venus artificial-moon plan, cost/ROI figures, or claim of comprehensive integration validation.
+
 After both depots are operational and methane production is ramping up, Luna's primary focus shifts to L1 shipyards while Earth develops HLT Mk3/Titan harvesting. After shipyards are complete, the production focus shifts to cyclers and tugs, with Atlas as a later large-body capability.
 
 
