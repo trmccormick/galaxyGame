@@ -235,6 +235,8 @@ Variant operational data may provide a recommended NPC or player starting fit. T
 - `Units::Robot` - mobile autonomous actor (see section 2.5)
 - Plus all concrete subclasses: Habitat, Extractor, etc.
 
+**Unit-model refactor status — source-verified (2026-12-19):** The May 6 refactor task remains marked ACTIVE, and the May 11 implementation task's completion claims should not be read as proof that every unit class is fully operational-data-only. `BaseUnit#job_types`, `max_concurrent_jobs`, `processing_type`, and `population_capacity` do read operational data, but other paths still use the separately loaded `@unit_info` catalog payload (including `input_resources`/`output_resources` and fallback values). `Units::Habitat` itself contains a comment documenting unresolved overlap with `PopulationManagement`: Habitat reads `operational_data['habitat_systems']`, while the concern expects direct `population_capacity`/`current_population` attributes. Habitat also retains legacy `consume_resources`/`produce_resources` methods that call global `Resource` helpers and print to stdout. The old `LunarRegolithProcessor` and `MoxieUnit` model files are absent in the inspected tree; do not assume those specialized Ruby subclasses exist or are instantiated by deployment. The current runtime trace remains the authority for which class and data path actually executes.
+
 ### 2.2 `Blueprint` - Blueprint ORM Backbone
 
 **Database:** `blueprints` table (belongs_to :player).
