@@ -16,7 +16,7 @@ How material and cargo move between settlements, stations, and markets — and h
 - [Financial engine](financial_engine.md) — GCC/USD, fees, ledgers  
 - [Atmospheric harvesting](../infrastructure/atmospheric_harvesting.md) — off-world gas/volatile sourcing costs  
 
-**Deep reference (not this page):** `docs/architecture/` logistics / organizations / financial system docs; agent-tasks status for what is implemented *now*.
+**Deep reference (not this page):** `docs/architecture/` logistics / organizations / financial system docs; current source and tests for what is implemented *now*.
 
 ---
 
@@ -27,7 +27,7 @@ Galaxy Game treats logistics as a **first-class loop**, not background magic:
 1. **Distance and capacity matter** — moving mass between bodies has cost, delay, and risk; local production competes with import.  
 2. **Player agency on the route** — courier-style and contract-style work should be available to players; NPCs fill gaps when players do not.  
 3. **Markets and warehouses couple to transport** — saturated storage and local production change whether hauling a load is worth it (see Resource and market logistics).  
-4. **AI Manager is a participant** — autonomous construction and resupply should eventually post or take logistics demand through the same market/contract ideas, not a parallel invisible pipe (integration often still partial — check agent-tasks / code).
+4. **AI Manager is a participant** — autonomous construction and resupply should eventually post or take logistics demand through the same market/contract ideas, not a parallel invisible pipe (integration often still partial — check current source and tests).
 
 Exact numbers (delta-v tables, hull types, insurance tiers) belong here or in linked pages only after they are confirmed against current code or explicitly listed as **options**.
 
