@@ -82,6 +82,12 @@ In the inspected source, `StarSim::SystemBuilderService` reads explicit `geosphe
 
 **Remaining world-specific exception:** the current ocean-reservoir warning exempts a body when `body.name.downcase == 'earth'`, alongside type checks for `ocean_planet`, `water_world`, and `hycean`. This is a hardcoded name exception inside a general validator and conflicts with the broader data-driven/world-neutral direction. Future cleanup should replace it with explicit body classification/properties, but no code change is authorized by this documentation note.
 
+### World-neutral terrain assets and composited rendering — preserved design direction
+
+The July 15, 2026 Surface View discussion establishes a reusable asset direction: select terrain families from physical/geological properties, not from named-world identity. Sol is the initial reference system, not the full universe; procedurally generated systems must be able to reuse the same visual families whenever their underlying conditions match. Named-world datasets may supply evidence and source-specific terrain data, but a body name must not determine a generic terrain material, biome, or visual style.
+
+The discussion also proposes compositing reusable layers at render time rather than creating a separate sprite for every combination: an opaque base terrain tile (for example, regolith or basalt), optional geological-feature overlays (craters, boulders, fractures), optional biosphere/ecology overlays, and optional settlement/civilization overlays. This is a design direction, not a finalized renderer contract. The exact classification of categories such as desert/tundra between terrain and biome, the canonical tile list, and the final overlay order remain subject to the current Geosphere/Biosphere data model and Player View architecture. Do not silently adopt the older chat's provisional tile counts or named-world assumptions.
+
 ### Terrain source selection and Mars color classification — source-verified (2026-12-19)
 
 `AutomaticTerrainGenerator#generate_sol_world_terrain` now checks `nasa_geotiff_available?(body_name)` before its body-specific fallback branches, so the older task claiming Titan and other non-listed Sol bodies bypass GeoTIFF data is superseded by the current source order. The later Mars-specific terrain-processing branch remains a specialized known-world pipeline, separate from generic body classification.
