@@ -187,6 +187,8 @@ The V2 data layout, executor, Luna integration test, and Rake harness must be de
 
 There are additional path and data mismatches in this harness: the task-based inventory pre-seeding helper joins each `task_ref` against the older `MISSIONS_PATH`, even when the profile/phase reference is intended to be V2. The Rake's expected Luna profile and manifest filenames are not present in the current `missions_v2` tree. The checked-in `precursor_mission_profile_v1.json` is a different example, with its own inline phase list and a Venus arrival task reference. These inconsistencies should be reconciled before treating the Rake as proof of a working, general V2 data pipeline.
 
+**Legacy CargoManifestLoader check (2026-12-19):** The April 17 completed-task record says `CargoManifestLoader` was created for the older `app/data/json-data/missions` path. The current `app/services/cargo_manifest_loader.rb` exists, but its `MISSIONS_PATH.join(...)` argument contains a literal control character before `{manifest_name}` instead of Ruby interpolation. As written, it does not resolve the requested manifest filename correctly. This loader is part of the legacy manifest path and must not be confused with the separate `missions_v2`/EngineV2 data pipeline. Its presence in the completed folder does not prove it works; repair and test it only in a separately authorized task.
+
 **Execution and verification boundaries**
 
 - `TaskExecutionEngineV2` has a real effect-dispatch implementation for a set of actions, and its environment loader reads the target celestial body and delegates capability discovery to `PrecursorCapabilityService`. This supports the intended world-aware direction.
