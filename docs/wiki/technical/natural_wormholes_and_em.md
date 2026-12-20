@@ -197,9 +197,9 @@ The natural wormhole itself is the source of the gravitational disturbance that 
 
 ### Early wormhole satellites and stations
 
-**OWNER-CONFIRMED DESIGN INTENT — 2026-12-19**
+**OWNER-CONFIRMED DESIGN INTENT — 2026-12-19** for the station and supplemental-support points below. The satellite-class bullet is a **PLANNING NOTE**, not a confirmed rule.
 
-- The wormhole satellite line is the **early** technology. Three platforms are planned: Mk3 observes and characterizes a newly discovered natural wormhole, Mk4 is an experimental stabilization satellite, and Mk5 is an early satellite that harvests EM at a natural wormhole. All three are satellites (crafts).
+- **PLANNING NOTE:** The wormhole satellite line is the **early** technology. Satellite classes (Mk1 to Mk5) are options in a catalog from which the AI manager chooses the chassis and fit that best suit a mission; a satellite's job comes from its fit, not its Mk number. Mk1 is small and Mk2 is large. Mk3 to Mk5 are planned further classes with no roles assigned yet. A stabilization-capable class, most likely Mk3, is expected later, once the stabilizer equipment is defined. The first run may use whichever option fits best, for example a Mk2 for initial observation. All are satellites (crafts); Mk5 stays a satellite.
 - **Stations** house and operate the mature stabilization and EM-harvesting technology that manages the rift: the artificial wormhole station and the natural wormhole anchor. Stations are structures, not crafts. A satellite is not a station and does not replace one. If a larger deployed asset is wanted, it is a different asset type, not a bigger satellite.
 - Satellites may later serve as **supplemental support** to a station, for example when a station has a fault or needs repair or an upgrade.
 - A separate **servicing craft** that can be deployed to a station for repairs and upgrades is a possible future asset. It is **OPEN** and not scoped.
