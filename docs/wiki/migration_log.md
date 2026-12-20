@@ -2638,3 +2638,10 @@ Reviewed fifteen more records covering mission-planner/scorer specs, biomass and
 - **resume_test_suite_grinding.md** — Duplicate handoff to resume RSpec grinding. Historical workflow pointer only.
 
 All fifteen task files remain untouched. The current wiki now distinguishes bulk gas inventory from local pressurization state; the rest are test fixes, superseded architecture, or unimplemented proposals. Documentation-only; no application code, model, inventory, mission data, tests, or runtime behavior changed.
+
+
+### 2026-12-19 — Correction: SettlementCore provides orbital? and GCC account helpers
+
+A follow-up source inspection found that the earlier disposition of `logistics_spec_fixes.md` incorrectly reported `orbital?` as missing because the audit checked only the concrete BaseSettlement/OrbitalSettlement files. Both include `Settlement::SettlementCore`, which defines `orbital?` as `is_a?(Settlement::OrbitalSettlement)`. `Logistics::InventoryManager` therefore has the predicate it expects and can distinguish the two settlement types. The current settlement wiki has been corrected; the earlier “orbital predicate gap” is withdrawn.
+
+The same shared concern defines `gcc_account` and supports multiple currency accounts (`has_many :accounts`) alongside a legacy `has_one :account`. The current test factory defaults to Player ownership, while `:independent` clears only colony membership and preserves the owner. The March 14 task proposing a Development Corporation factory default is not the current fixture behavior and must not be treated as a game-wide owner rule. The settlement wiki now records the current source/factory state. No code or test files were changed.
