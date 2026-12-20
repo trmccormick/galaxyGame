@@ -317,17 +317,20 @@ module AtmosphereConcern
 
   def increase_dust(amount = 0, properties = "Mainly composed of silicates and sulfates.")
     return unless amount > 0
-    self.dust ||= {}
-    self.dust['concentration'] = (self.dust['concentration'] || 0.0) + amount
-    self.dust['concentration'] = 0.0 if self.dust['concentration'] < 0.0
-    self.dust['properties'] = properties if properties
+    d = self.dust.dup
+    d['concentration'] = (d['concentration'] || 0.0) + amount
+    d['concentration'] = 0.0 if d['concentration'] < 0.0
+    d['properties'] = properties if properties
+    self.dust = d
     save!
   end
 
   def decrease_dust(amount)
-    return unless self.dust.present? && self.dust.is_a?(Hash) && self.dust.any?
-    self.dust['concentration'] = (self.dust['concentration'] || 0.0) - amount
-    self.dust['concentration'] = 0.0 if self.dust['concentration'] < 0.0
+    return unless self.dust.is_a?(Hash) && self.dust.any?
+    d = self.dust.dup
+    d['concentration'] = (d['concentration'] || 0.0) - amount
+    d['concentration'] = 0.0 if d['concentration'] < 0.0
+    self.dust = d
     save!
   end
 
@@ -356,6 +359,7 @@ module AtmosphereConcern
     self.composition = {} if composition.nil?
     self.total_atmospheric_mass ||= calculate_total_mass
     self.pollution ||= 0
+    self.dust = {} if self[:dust].nil?
   end
 
   def calculate_total_mass

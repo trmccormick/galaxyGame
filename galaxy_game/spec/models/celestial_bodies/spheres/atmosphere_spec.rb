@@ -346,5 +346,68 @@ RSpec.describe CelestialBodies::Spheres::Atmosphere, type: :model do
       end
     end
   end
+
+  describe 'dust json column coercion' do
+    let(:celestial_body) { create(:celestial_body) }
+
+    it 'coerces a Hash on create! and survives reload' do
+      atm = CelestialBodies::Spheres::Atmosphere.create!(
+        celestial_body: celestial_body,
+        dust: { concentration: 0.5, particle_size: 10 }
+      )
+      expect(atm.dust).to be_a(Hash)
+      expect(atm.dust['concentration']).to eq(0.5)
+      atm.reload
+      expect(atm.dust).to be_a(Hash)
+      expect(atm.dust['concentration']).to eq(0.5)
+    end
+
+    it 'coerces nil to {}' do
+      atm = CelestialBodies::Spheres::Atmosphere.create!(
+        celestial_body: celestial_body,
+        dust: nil
+      )
+      expect(atm.dust).to eq({})
+    end
+
+    it 'extracts concentration from a YAML string via dust=' do
+      yaml_str = "---\nconcentration: 0.75\nparticle_size: 20\n"
+      atm = CelestialBodies::Spheres::Atmosphere.create!(
+        celestial_body: celestial_body,
+        dust: yaml_str
+      )
+      expect(atm.dust['concentration']).to eq(0.75)
+      expect(atm.dust['particle_size']).to eq(20)
+    end
+
+    it 'coerces malformed string to {}' do
+      atm = CelestialBodies::Spheres::Atmosphere.create!(
+        celestial_body: celestial_body,
+        dust: "not valid yaml or hash"
+      )
+      expect(atm.dust).to eq({})
+    end
+
+    it 'coerces array to {}' do
+      atm = CelestialBodies::Spheres::Atmosphere.create!(
+        celestial_body: celestial_body,
+        dust: [1, 2, 3]
+      )
+      expect(atm.dust).to eq({})
+    end
+
+    it 'increase_dust works after YAML string assignment' do
+      yaml_str = "---\nconcentration: 0.5\nparticle_size: 10\n"
+      atm = CelestialBodies::Spheres::Atmosphere.create!(
+        celestial_body: celestial_body,
+        dust: yaml_str
+      )
+      expect(atm.dust['concentration']).to eq(0.5)
+
+      atm.increase_dust(0.25)
+
+      expect(atm.dust['concentration'].to_f).to eq(0.75)
+    end
+  end
 end
 

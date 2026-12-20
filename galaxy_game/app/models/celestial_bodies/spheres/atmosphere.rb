@@ -20,6 +20,23 @@ module CelestialBodies
 
       store_accessor :dust, :concentration, :particle_size
 
+      #---------------------------------------------------------------------------
+      # Dust JSON coercion — prevents legacy YAML-string / scalar values from
+      # silently breaking callers that expect Hash semantics.
+      #---------------------------------------------------------------------------
+
+      before_validation :coerce_dust_attribute
+
+      # Public accessor overrides that always normalize to a Hash.
+      def dust
+        normalize_dust_value(read_attribute(:dust))
+      end
+
+      def dust=(value)
+        write_attribute(:dust, normalize_dust_value(value))
+      end
+
+      #---------------------------------------------------------------------------
       # Validations
       validates :pressure, :temperature, presence: true
       validates :pressure, numericality: { greater_than_or_equal_to: 0 }
@@ -207,6 +224,41 @@ module CelestialBodies
         if celestial_body.respond_to?(:validate_mass_conservation)
           celestial_body.validate_mass_conservation
         end
+      end
+
+      #---------------------------------------------------------------------------
+      # Dust JSON coercion helpers
+      #---------------------------------------------------------------------------
+
+      # Normalize a raw dust value to a Hash with string keys.
+      # Called by the public dust= setter and before_validation callback.
+      def normalize_dust_value(value)
+        case value
+        when Hash
+          value.transform_keys(&:to_s)
+        when String
+          return {} if value.empty?
+          begin
+            loaded = Psych.safe_load(value, permitted_classes: [], aliases: false)
+            return loaded.is_a?(Hash) ? loaded.transform_keys(&:to_s) : {}
+          rescue Psych::SyntaxError
+            # Not valid YAML — try JSON.parse as fallback
+            parsed = JSON.parse(value)
+            return parsed.is_a?(Hash) ? parsed.transform_keys(&:to_s) : {}
+          rescue JSON::ParserError
+            return {}
+          end
+        else
+          # nil, Array, numeric, or anything else → empty Hash
+          {}
+        end
+      end
+
+      # before_validation callback: ensure self[:dust] is a JSON object (not a string).
+      def coerce_dust_attribute
+        raw = read_attribute(:dust)
+        coerced = normalize_dust_value(raw)
+        write_attribute(:dust, coerced) if raw != coerced
       end
     end
   end
