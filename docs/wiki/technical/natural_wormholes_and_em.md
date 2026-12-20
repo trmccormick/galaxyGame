@@ -337,6 +337,8 @@ Related source paths inspected:
 
 This is a focused source snapshot, not a complete audit of every wormhole-related class, job, seed, or integration. The broader physical model and AI Manager integration still require a dedicated implementation review and tuning. Do not treat the current endpoint-shift behavior or passing model specs as evidence that the historical Snap model is implemented or scientifically validated.
 
+**EM harvesting service status — source-verified (2026-12-19):** `EmHarvestingService` exists, but the current implementation is only a small skeleton. It infers infrastructure type by regex-matching `@infra.id`, treats missing `operational?` and `positioned?` methods as `true`, and uses the same `efficiency × capacity × target.flux × dual_connection_bonus` formula for satellite, NWA, AWS, and mid-skimmer paths. It does not implement the April 17 task's broader capture/storage/export/logistics/event integration or the required return-of-EM stabilization loop. Do not describe the generic EM economy or the proposed three-method harvesting network as implemented; yields and recovery requirements remain open.
+
 ## 9. Open questions
 
 - Numerical aperture size, sustaining-power requirements, and the relationship between aperture scale/power and mass throughput.
