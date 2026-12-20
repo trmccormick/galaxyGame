@@ -252,7 +252,7 @@ Until that work is explicitly started, this remains a maintained design referenc
 
 ## Owner-confirmed Mars transport and buildout options (2026-12-04)
 
-Conventional tugs can move suitable smaller asteroids from the belt up to a size/mass limit that remains to be defined. They cannot move Phobos or Deimos. Their Mars uses may include supporting orbital construction or bringing suitable smaller asteroids into the system for conversion; they are not part of the selected Phobos/Deimos development method.
+Conventional tugs can move suitable smaller asteroids from the belt up to a size/mass limit that remains to be defined. They cannot move Phobos or Deimos. Their Mars uses may include supporting orbital construction or bringing suitable smaller asteroids into the system for conversion; they are not prescribed by any selected Phobos/Deimos development method.
 
 Cyclers are reusable transportation vehicles, not permanent stations. They can deliver mining and construction equipment and temporarily stage near Phobos or Deimos while the mining outposts are established. A temporary cycler foothold may support the transition to dedicated facilities, but it does not replace permanent infrastructure.
 
