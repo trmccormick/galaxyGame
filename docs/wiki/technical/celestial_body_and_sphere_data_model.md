@@ -108,6 +108,12 @@ Some sphere models retain base-state attributes for reset or comparison behavior
 
 These are sphere-specific mechanisms, not a single universal snapshot service. Their exact population and reset coverage depend on the loader and model path. A field or reset method alone is not proof that every initial attribute is captured or restored; verify the relevant code path before relying on it.
 
+### Body-level `properties` versus sphere `base_values` — source-verified
+
+Use `CelestialBody.properties` (JSONB) for extensible attributes that describe the body as a whole, such as `standard_orbital_altitude_km`, `major_moon`, or other classification/physical flags. Keep `base_values` on Atmosphere, Hydrosphere, Geosphere, or Biosphere for sphere-specific initial-state snapshots and reset behavior. Do not put body-level attributes into a sphere's `base_values`, and do not add a dedicated schema column for every new body-specific property when the extensible `properties` field is the intended location.
+
+**World-neutral classification remains incomplete in source:** `SystemBuilderService` uses `properties.major_moon` or a physical mass threshold in one grouping path, but a separate `is_major_moon?` helper still contains a hardcoded list of named Sol moons. The April 14 handoff/task claimed the name-list refactor was complete, but the current source retains this second list. Treat `properties` plus physical criteria as the intended reusable pattern; named-world lists in generic classification services remain cleanup, not a supported extension mechanism.
+
 ## 4. Material inventories and transfers
 
 GalaxyGame uses domain-specific material records and polymorphic material associations to represent inventories associated with a body or sphere. These are persistent records, not merely display summaries.
