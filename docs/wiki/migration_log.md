@@ -1,3 +1,23 @@
+### 2026-12-19 — Mars moon options and Atlas reconstruction history clarified
+
+Following owner clarification, corrected the Mars design references to preserve the actual open option set. **There is no final Phobos/Deimos plan.** The current Asteroid Relocation Tug Mk1 cannot relocate either moon; this is a craft capability limit, not a strategic decision about the moons.
+
+Options to preserve, which may be combined or applied differently to Phobos and Deimos:
+- **Luna-pattern mining and local construction:** establish a mining/industrial outpost on either or both moons; extract and process local materials; manufacture bulk components such as 3D-printed I-beams, panels, trusses, shielding, and tanks; then build a depot and station from those materials, broadly copying the Earth–L1 setup but adapted to Mars.
+- **In-place moon conversion:** hollow and fit out one or both moons as station/depot infrastructure in their existing orbits. One proposal uses suitable excavated slag as reaction mass and installs slag drives on the converted station for station-keeping and potentially very gradual orbital adjustment. This remains unvalidated.
+- **Atlas whole-moon relocation:** use a proposed new craft substantially larger than the Asteroid Relocation Tug Mk1 to relocate Phobos and/or Deimos. Atlas is a distinct craft concept, not a Mk1 Tug variant.
+- **Independent Mars-orbit assembly:** build depot/station infrastructure in Mars orbit from imported materials, other local feedstock, or a combination.
+
+**Atlas source/reconstruction history:** The surviving `atlas_mars_prototype_data.json` operational-data record (last updated 2026-04-09) was found; the original Atlas chassis blueprint was not. The data records a Phobos-pattern prototype fit with eight slag propulsion engines, two hollowing lasers, four attachment clamps, twelve precision orbit-control units, 750,000 kg chassis bus capacity, 4,500 m/s maximum delta-v, 25,000 kW thermal headroom, and 500 m³ base cargo capacity, plus supporting modules and rigs. A provisional reconstruction, `atlas_prototype_bp.json` (created 2026-11-28), was attempted from the operational data. It explicitly states that it is not construction-ready and leaves dimensions, dry mass, volume, crew capacity, mounting geometry, storage arrangement, structural load paths, costs, and manufacturing/maintenance details unresolved. The source's label "Atlas Tug - Phobos Pattern Prototype" is retained as provenance; it does not override the owner's distinction between Atlas and the smaller Asteroid Relocation Tug Mk1. Operational data is not the missing original craft blueprint, and the reconstruction is not a validated physical design.
+
+Updated:
+- `docs/wiki/engineering/mars_settlement_development_path.md` — Added the Luna-pattern local-material construction option, clarified Atlas as the distinct larger craft, and recorded the recovered operational-data / missing-blueprint / provisional-reconstruction history. Commit: `d126f13ce659535f013ddecd0345068ddd1a422e`.
+- `docs/wiki/ui/02_player_view_architecture.md` — Updated the Phobos/Deimos option set to include Luna-pattern mining, local fabrication and Earth–L1-style depot/station construction, in-place conversion, Atlas relocation, and independent orbital assembly. Commit: `7fdcc714690bef2ab552de3737a13132d2b09c63`.
+
+No option is selected; Phobos and Deimos should be evaluated independently. Documentation only: no `missions_v2` definitions, task files, blueprints, application code, tests, or runtime behavior changed. The two uploaded Atlas JSON files were used as evidence and were not modified.
+
+---
+
 ### 2026-12-19 — Mars Phobos/Deimos architecture clarified as OPEN
 
 Following owner clarification, corrected wiki passages that had overstated in-place mining outposts and separate Mars-orbit stations as a selected/locked architecture. **No Phobos/Deimos development path has been locked in.** The current Asteroid Relocation Tug Mk1 cannot reposition either moon; that vehicle limitation must not be mistaken for a decision about the moons' ultimate use.
