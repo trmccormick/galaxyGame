@@ -84,7 +84,7 @@ The active `spatial_locations` table stores X/Y/Z values and polymorphic `spatia
 
 The existing `Mission::TransitEngine` provides orbital calculations for transit planning, with current approximations. Review whether it or the existing orbital elements are sufficient for the local System View and gameplay needs before proposing a separate position service. Galaxy-scale placement, AWS targeting precision, and more advanced multi-star dynamics should be addressed only to the extent that an actual feature requires them.
 
-See [System Blueprints](../astronomy/system_blueprints.md), [Astronomy Shared Services](../astronomy/shared_services_integration_boundaries.md), [Player View Architecture](../ui/02_player_view_architecture.md), and [Needs Review](../NEEDS_REVIEW.md).
+See [System Blueprints](../astronomy/system_blueprints.md), [Astronomy Shared Services](../astronomy/shared_services_integration_boundaries.md), [Player View Architecture](../ui/02_player_view_architecture.md), and the project-wide review register at `agent-tasks/projects/galaxyGame/NEEDS_REVIEW.md`.
 
 ### Initial-state construction from known reality — ESTABLISHED INTENT (owner, 2026-11-24)
 
