@@ -122,7 +122,7 @@ The staged preparation idea may be worth comparing with other construction or pr
 
 ### E. Conventional orbital assembly or imported infrastructure
 
-A system may instead assemble a station from delivered modules, import a complete or partial facility, or use a cycler as a mobile construction base. These alternatives can be slower or more transport-intensive than local-body conversion, but may be preferable where no suitable body exists, conversion is unsafe, or early infrastructure is needed before local industry can operate.
+A system may instead assemble a station from delivered modules, import a complete or partial facility, or use a cycler as a mobile construction base. For Mars, the owner also retains a standing fallback of importing both station facilities, using bulk components manufactured on Luna and high-technology/specialized parts supplied by Earth. This avoids depending on successful moon conversion or Mars-side fabrication, but is expected to be more expensive; no comparative cost or transport-mass estimate has been established. These alternatives can be slower or more transport-intensive than local-body conversion, but may be preferable where no suitable body exists, conversion is unsafe, or early infrastructure is needed before local industry can operate.
 
 The active [Station Construction Options](station_construction_options.md) page retains conventional orbital assembly, imports, and other Mars-specific alternatives for comparison.
 
