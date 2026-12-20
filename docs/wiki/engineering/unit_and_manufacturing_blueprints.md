@@ -376,6 +376,8 @@ Promotion is grouped by settlement and `job_type`:
 
 This is a **settlement/job-type capacity calculation**, not an explicit assignment of each job to a particular production unit. The `Job` model currently has no required `production_unit` association. Do not infer unit reservation, per-unit queues, resource locking, or parallel execution guarantees beyond the inspected count-based capacity check. The worker spec covers completion, FIFO promotion, capacity limits, timestamp calculation, fallback duration, and the no-capacity case.
 
+**Construction-job processing gap — source-verified (2026-12-19):** `JobProcessorWorker#perform` currently calls `process_jobs(Job)` and `promote_pending_jobs`; it does not call `advance!` on `ConstructionJob` or process `OrbitalConstructionProject`. The `ConstructionJob` example in `job_processor_worker_spec.rb` is commented out. The canonical Job System Mechanics Spec defines a separate progress/advance lifecycle for ConstructionJob, so do not infer that this worker currently advances surface construction jobs or orbital projects. A separate scheduled path would need to be located and verified before claiming those categories are processed automatically.
+
 ### 4.2 `BuildQueue` - Job Dispatch Queue
 
 ```ruby
