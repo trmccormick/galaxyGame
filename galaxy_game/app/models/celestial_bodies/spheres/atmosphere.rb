@@ -29,7 +29,10 @@ module CelestialBodies
 
       # Public accessor overrides that always normalize to a Hash.
       def dust
-        normalize_dust_value(read_attribute(:dust))
+        raw = read_attribute(:dust)
+        return raw if raw.is_a?(Hash)
+        write_attribute(:dust, normalize_dust_value(raw))
+        read_attribute(:dust)
       end
 
       def dust=(value)
@@ -234,24 +237,27 @@ module CelestialBodies
       # Called by the public dust= setter and before_validation callback.
       def normalize_dust_value(value)
         case value
-        when Hash
-          value.transform_keys(&:to_s)
-        when String
-          return {} if value.empty?
-          begin
-            loaded = Psych.safe_load(value, permitted_classes: [], aliases: false)
-            return loaded.is_a?(Hash) ? loaded.transform_keys(&:to_s) : {}
-          rescue Psych::SyntaxError
-            # Not valid YAML — try JSON.parse as fallback
-            parsed = JSON.parse(value)
-            return parsed.is_a?(Hash) ? parsed.transform_keys(&:to_s) : {}
-          rescue JSON::ParserError
-            return {}
-          end
-        else
-          # nil, Array, numeric, or anything else → empty Hash
-          {}
+        when Hash   then value.to_hash.transform_keys(&:to_s)
+        when String then parse_dust_string(value)
+        else {}
         end
+      end
+
+      def parse_dust_string(str)
+        return {} if str.strip.empty?
+        loaded =
+          begin
+            Psych.safe_load(str,
+                            permitted_classes: [Symbol, ActiveSupport::HashWithIndifferentAccess],
+                            aliases: false)
+          rescue Psych::SyntaxError, Psych::Exception  # SyntaxError is not a Psych::Exception subclass
+            begin
+              JSON.parse(str)
+            rescue JSON::ParserError
+              nil
+            end
+          end
+        loaded.is_a?(Hash) ? loaded.to_hash.transform_keys(&:to_s) : {}
       end
 
       # before_validation callback: ensure self[:dust] is a JSON object (not a string).

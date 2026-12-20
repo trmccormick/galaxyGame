@@ -408,6 +408,34 @@ RSpec.describe CelestialBodies::Spheres::Atmosphere, type: :model do
 
       expect(atm.dust['concentration'].to_f).to eq(0.75)
     end
+
+    it 'normalizes a legacy string that is already stored in the database' do
+      atm = CelestialBodies::Spheres::Atmosphere.create!(celestial_body: celestial_body)
+      CelestialBodies::Spheres::Atmosphere.where(id: atm.id)
+        .update_all(dust: "---\nconcentration: 0.4\nparticle_size: 15\n")
+
+      atm = CelestialBodies::Spheres::Atmosphere.find(atm.id)
+      expect(atm.read_attribute(:dust)).to be_a(String)   # proves the row really is the legacy shape
+      expect(atm.dust).to eq('concentration' => 0.4, 'particle_size' => 15)
+    end
+
+    it 'returns {} for unparseable flow syntax without raising' do
+      atm = CelestialBodies::Spheres::Atmosphere.create!(celestial_body: celestial_body)
+      CelestialBodies::Spheres::Atmosphere.where(id: atm.id).update_all(dust: '{a: [')
+
+      expect { CelestialBodies::Spheres::Atmosphere.find(atm.id).dust }.not_to raise_error
+      expect(CelestialBodies::Spheres::Atmosphere.find(atm.id).dust).to eq({})
+    end
+
+    it 'persists in-place changes to dust' do
+      atm = CelestialBodies::Spheres::Atmosphere.create!(
+        celestial_body: celestial_body, dust: { 'concentration' => 0.1 }
+      )
+      atm.dust['concentration'] += 0.5
+      atm.save!
+
+      expect(atm.reload.dust['concentration']).to eq(0.6)
+    end    
   end
 end
 

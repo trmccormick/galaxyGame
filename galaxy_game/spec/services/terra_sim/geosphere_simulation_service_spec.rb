@@ -125,4 +125,17 @@ RSpec.describe TerraSim::GeosphereSimulationService, type: :service do
       }.to change { atmosphere.reload.gases.count }
     end
   end
+
+  describe '#increase_dust' do
+    it 'persists the increased dust concentration' do
+      atmosphere = create(:atmosphere, celestial_body: celestial_body,
+                          dust: { 'concentration' => 0.1 })
+      allow(celestial_body).to receive(:atmosphere).and_return(atmosphere)
+
+      service = TerraSim::GeosphereSimulationService.new(celestial_body)
+      service.send(:increase_dust, 0.5)
+
+      expect(atmosphere.reload.dust['concentration']).to eq(0.6)
+    end
+  end  
 end
