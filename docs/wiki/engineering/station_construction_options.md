@@ -76,7 +76,7 @@ Outside the origin system the preferred pattern flips: start with orbital presen
 
 ## Mars Option Set
 
-Mars follows the default **orbital-first** pattern (unlike Earth). Phobos and Deimos are available low-gravity orbital sources. **No single path is correct.** The owner's current preference is to convert one or both moons in place, but this may exceed the available technology level or be impractical at the moons' scale. A distinct alternative is to use the Mk1 Tug to relocate suitably sized asteroids into useful Mars orbits and convert them. Other options include Luna-pattern mining and local construction, Atlas whole-moon relocation, and independent orbital assembly. The AI Manager scores local mass, fuel, craft class, survey results, technology, and timeline, then chooses (or mixes) options.
+Mars follows the default **orbital-first** pattern (unlike Earth). Phobos and Deimos are available low-gravity orbital sources. **No single path is correct.** The owner's current preference is to convert one or both moons in place, but this may exceed the available technology level or be impractical at the moons' scale. A distinct alternative is to use the Mk1 Tug to relocate suitably sized asteroids into useful Mars orbits and convert them. Other options include Luna-pattern mining and local construction, Atlas whole-moon relocation, and independent orbital assembly. A final standing fallback is to import both station facilities to Mars: Luna supplies the bulk components it can manufacture, while Earth supplies high-technology and specialized parts. The owner expects this imported-station path to be more expensive, but no comparative estimate has been established. The AI Manager scores local mass, fuel, craft class, survey results, technology, import/transport requirements, and timeline, then chooses (or mixes) options.
 
 ### Off-world fabrication as an interplanetary supply network
 
@@ -87,7 +87,7 @@ The lunar industrial pattern can inform Mars and later Venus without requiring e
 - **Venus** may supply its own orbital network and interplanetary customers through its atmospheric and materials industries, including CNT-based panels and composites where the feedstocks and processes support them. This complements rather than automatically replaces metal and other structural-material supply.
 - **Earth** remains the source for high-technology components and specialized systems that off-world industry cannot yet manufacture economically; it is not the intended source of bulk station mass.
 
-This is a distributed industrial capability, not a fixed three-world supply contract. Each location's production mix, export capacity, and economic advantage should be evaluated independently.
+This is a distributed industrial capability, not a fixed three-world supply contract. Each location's production mix, export capacity, and economic advantage should be evaluated independently. For the Mars imported-station fallback, the intended division is Luna for bulk components and Earth for high-tech parts; importing the two station facilities is expected to be the higher-cost path, but that expectation still needs an actual mass, transport, and cost comparison.
 
 ### Mars-specific settlement design: reuse capabilities, not Luna's mission sequence
 
