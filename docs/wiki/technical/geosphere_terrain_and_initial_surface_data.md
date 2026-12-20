@@ -70,6 +70,12 @@ This confirms that Map Studio can explicitly update the Geosphere's persisted in
 
 The current Map Studio controller flow and its broader limitations are also recorded in [Admin Dashboard and AI Manager](../ui/03_admin_and_ai_manager.md).
 
+### StarSim geosphere-data validation — source-verified (2026-12-19)
+
+`StarSim::SystemBuilderService#create_geosphere` calls `validate_geosphere_data` before creating the Geosphere. The validator emits debug-only warnings (it does not reject or repair the JSON) for atmosphere gases placed in `stored_volatiles` on vacuum bodies, hydrosphere locations (`oceans`, `groundwater`, `lakes`, `rivers`) when the body has no Hydrosphere, and ocean reservoirs on bodies not classified as ocean worlds. This is intentionally non-blocking data-integrity feedback; clean source JSON and separate sphere ownership remain the primary safeguards.
+
+**Remaining world-specific exception:** the current ocean-reservoir warning exempts a body when `body.name.downcase == 'earth'`, alongside type checks for `ocean_planet`, `water_world`, and `hycean`. This is a hardcoded name exception inside a general validator and conflicts with the broader data-driven/world-neutral direction. Future cleanup should replace it with explicit body classification/properties, but no code change is authorized by this documentation note.
+
 ## 3. Stored terrain versus surface-view payload
 
 The current Admin Surface action reads `@celestial_body.geosphere&.terrain_map` and passes it to `TerrainDataBuilder#build`.
