@@ -201,7 +201,12 @@ The older proposal to defer PSR mining until after a Venus harvester return is s
 
 ## 3. Planetary Umbilical Hub: Routing Concept
 
-An older Luna architecture describes the Planetary Umbilical Hub as a shared surface connection point for power, gas, and data. Surface units register their ports with the hub, and the hub routes transfers rather than requiring every unit to connect directly to every other unit.
+The current Ruby model represents the Planetary Umbilical Hub as a deployable **unit**, `Units::PlanetaryUmbilicalHub < Units::BaseUnit`, not as a `Structures::*` building. `Resource::Transfer` finds it through `settlement.units.where(type: 'Units::PlanetaryUmbilicalHub')`. The unit tracks active craft connections in `operational_data['umbilical_connections']`; `Resource::Transfer.establish_umbilical_link` writes a shared connection ID to both the craft and hub, and `umbilical_link_active?` verifies that both records agree before continuous craft-to-settlement resource transfer. This supports the owner's surface-hub concept: a settlement may deploy a shared connection unit so landed craft and surface operations can exchange resources without every craft needing a direct connection to every unit.
+
+**Scope boundary:** the inspected implementation establishes craft/hub connection tracking and resource-transfer gating. It does not demonstrate a general routed network for all surface power, gas, and data/control traffic, nor routing arbitration among arbitrary surface units. Keep the hub's shared resource-transfer role distinct from each craft/unit's blueprint-defined physical ports and from any future generalized power/data bus.
+
+
+**Current source/data check (2026-12-19):** `Units::PlanetaryUmbilicalHub` and the `Resource::Transfer` unit lookup are present in the current source. However, the task's claimed blueprint and operational-data files at `data/json-data/blueprints/units/infrastructure/planetary_umbilical_hub_bp.json` and `data/json-data/operational_data/units/infrastructure/planetary_umbilical_hub_data.json` are absent at those paths in the inspected GitHub main snapshot. The model's existence therefore does not prove a complete JSON-driven mission-deployment path or a configured power-grid unit. The May 18 task's claim that the hub was fully implemented, documented, and operational is too broad; verify the active data path and operational configuration before relying on it in a mission manifest.
 
 This is a useful architectural pattern to retain as design intent:
 
