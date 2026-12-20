@@ -1,3 +1,18 @@
+### 2026-12-19 — Early agent-folder rules reviewed
+
+Reviewed the four files in `docs/agent/rules/` against the live wiki, current GalaxyGame session guidance, and the cross-project `agent-tasks/rules/GUARDRAILS.md`. The old source directory remains unchanged.
+
+- `TASK_PROTOCOL.md` — **Superseded historical process guidance.** Its March 2026 planner/executor role split, task locations, agent roster/cost tiers, mandatory references, and handoff checklist are not current workflow authority. Current task creation and execution use the active `agent-tasks` templates, global guardrails, and GalaxyGame project guidance. Its useful safety reminders (especially database-environment isolation and specific acceptance evidence) are covered by current guidance; no unique current design knowledge needs migration.
+- `ENVIRONMENT_BOUNDARIES.md` — **Superseded operational instructions; retain as historical source.** Its old `docker-compose ... exec` prescriptions conflict with the current GalaxyGame Docker/RSpec procedure, which uses `docker exec` and explicitly unsets `DATABASE_URL` for test commands. The host/container boundary and log-location mapping are already represented in current project guidance. Do not reuse its stale commands or its obsolete nightly-grinder workflow.
+- `GUARDRAILS.md` — **Historical migration index, not an active rule source.** Its July 2026 index points to the then-current cross-project guardrails and records two proposed gaps as awaiting human review. That status is historical and must not override the current global guardrails or current project guidance. The old index's listed architecture/wiki destinations are legacy paths; the live wiki front door identifies `docs/wiki/` as the design authority and older architecture/task material as harvest sources. No edits to the old index were made.
+- `PHASE2_CANVAS_COMMIT.md` — **Historical implementation snapshot.** Its 16K regional canvas and sprite-atlas details are not current approved requirements. The live Player View Architecture and current rendering references govern the regional/surface experience; the old fixed dimensions and atlas implementation are not promoted.
+
+No unique, owner-confirmed design or architecture requirement from these four files required a new wiki addition. Where old instructions conflict with current guidance, the current wiki/project guidance and active cross-project guardrails take precedence; uncertain or consequential design conflicts remain subject to human review.
+
+Documentation consolidation only. All four files under `docs/agent/rules/` remain untouched. No application code, UI prototype, assets, mission data, blueprints, operational data, tests, or runtime behavior changed.
+
+---
+
 ### 2026-12-19 — Early agent-folder settlement-view plan reviewed
 
 Reviewed `docs/agent/planning/PHASE_3_SETTLEMENT_VIEW_PLAN.md` against the current [Player View Architecture](ui/02_player_view_architecture.md) and settlement architecture references. The historical plan proposes a high-resolution settlement canvas, fixed 65,536 × 32,768 dimensions at 10 m/pixel, a structure sprite atlas, a worldhouse placement grid with snapping, and construction previews with valid/invalid placement feedback.
