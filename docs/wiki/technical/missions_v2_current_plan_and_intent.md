@@ -103,7 +103,7 @@ Spacecraft primarily operate in space and move cargo/resources between orbital l
 
 Use one common resource model across these contexts: hardware performs configured operations where it is located; harvesting collects material into inventory; processing consumes inputs and produces outputs; and source, destination, route, throughput, power, heat, and operating constraints determine the result. Ground versus space is an operating context, not a reason to track physical material movement or create name-specific systems. HLT is a game-world craft family, not a code-level engine dependency.
 
-This is the intended gameplay contract. The 2026-12-09 focused RH/runtime trace found gaps between this intent and current craft/unit execution paths; see [Unit & Manufacturing Blueprints](../engineering/unit_and_manufacturing_blueprints.md) and the single project review log in the agent-tasks repository at `projects/galaxyGame/NEEDS_REVIEW.md`. Do not treat the intended operations as implemented merely because they are documented.
+This is the intended gameplay contract. The 2026-12-09 focused RH/runtime trace found gaps between this intent and current craft/unit execution paths; see [Unit & Manufacturing Blueprints](../engineering/unit_and_manufacturing_blueprints.md) and the separate project review process. Do not treat the intended operations as implemented merely because they are documented.
 
 ## Development and validation sequence
 
