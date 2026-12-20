@@ -1,3 +1,27 @@
+### 2026-12-19 — Mars in-place conversion preference and Tug-relocated asteroid option clarified
+
+Owner clarification preserves a preference without selecting a final architecture: **the preferred concept is to convert Phobos and/or Deimos in place**, potentially turning the moons themselves into station/depot infrastructure. The owner is concerned this may be beyond the current technology level or impractical because of the moons' size. This is an open feasibility question, not a decision to abandon the concept.
+
+A distinct alternative is to use the **Asteroid Relocation Tug Mk1** to identify appropriately sized smaller asteroids, relocate them into useful Mars orbits, and then hollow, reinforce, and convert those bodies into station/depot infrastructure. This is within the Tug's intended smaller-body role, subject to its still-to-be-defined actual size/mass envelope and target-specific orbital/engineering assessment. It must not be conflated with Atlas or treated as evidence that the Mk1 can move Phobos or Deimos.
+
+The option set now explicitly preserves:
+- Luna-pattern mining/industrial outposts on either or both moons, local fabrication of structural components (e.g. 3D-printed I-beams and panels), and construction of an Earth–L1-style depot/station from local materials.
+- Preferred but technically uncertain in-place conversion of Phobos and/or Deimos.
+- Mk1 Tug relocation of suitably sized asteroids into useful Mars orbits, followed by conversion.
+- Atlas, the proposed much larger craft, for possible whole-moon relocation.
+- Independent Mars-orbit assembly from imported or other local materials.
+
+Updated:
+- `docs/wiki/engineering/mars_settlement_development_path.md` — Preserved in-place conversion as the owner's preference, added its scale/technology feasibility concern, and documented the Mk1 Tug asteroid-relocation-and-conversion alternative alongside Luna-pattern construction and Atlas. Commit: `a182bd197af60ca93bb9858f866fe28123e48fd5`.
+- `docs/wiki/engineering/station_construction_options.md` — Added the owner's in-place-conversion preference and the smaller-asteroid Tug alternative. Commit: `93c5f20b5acec6b550515b201983246b61a58f2d`.
+- `docs/wiki/engineering/orbital_body_conversion_and_positioning_options.md` — Added the Mars-specific Tug-relocated asteroid conversion path and the owner's preference/feasibility caveat. Commit: `fca08767dc17b8e8c499cc5a2b3bf1355ba14316`.
+- `docs/wiki/ui/02_player_view_architecture.md` — Added the smaller-asteroid alternative to the Player View option set. Commit: `3647df39d5b358b826a611e8b08809f134a5cc3f`.
+
+No Mars path is selected. No target asteroid, size/mass limit, destination orbit, transfer profile, or mission sequence is established. Documentation only: no `missions_v2` definitions, mission/task files, blueprints, application code, tests, or runtime behavior changed.
+
+---
+
+
 ### 2026-12-19 — Mars moon options and Atlas reconstruction history clarified
 
 Following owner clarification, corrected the Mars design references to preserve the actual open option set. **There is no final Phobos/Deimos plan.** The current Asteroid Relocation Tug Mk1 cannot relocate either moon; this is a craft capability limit, not a strategic decision about the moons.
