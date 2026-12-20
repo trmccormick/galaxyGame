@@ -1,3 +1,30 @@
+### 2026-12-19 — Mars Phobos/Deimos architecture clarified as OPEN
+
+Following owner clarification, corrected wiki passages that had overstated in-place mining outposts and separate Mars-orbit stations as a selected/locked architecture. **No Phobos/Deimos development path has been locked in.** The current Asteroid Relocation Tug Mk1 cannot reposition either moon; that vehicle limitation must not be mistaken for a decision about the moons' ultimate use.
+
+Updated the following maintained references:
+
+- docs/wiki/engineering/mars_settlement_development_path.md — Replaced statements presenting mining outposts in both moons' existing orbits plus a separate Mars-orbit depot/station as the selected architecture. The page now treats survey-led mining outposts, in-place moon conversion, and separately built orbital infrastructure as open, potentially combinable options. It explicitly distinguishes the current Mk1 Tug capability limit from a strategic no-relocation decision and removes the claim that Mars has a locked no-relocation/mining-outpost baseline. Historical precursor sequencing and the Ceres/Belt reflector-support sourcing option remain preserved.
+- docs/wiki/engineering/station_construction_options.md — Clarified that no fixed moon roles or development architecture are approved. Added the in-place conversion proposal: excavate the moon, use suitable slag as reaction mass, and install slag drives on the converted station for station-keeping and potentially very gradual orbital adjustment. Marked it as an unvalidated leading feasibility proposal, not an established propulsion capability. Added the separate engineering questions and retained mining outposts, separate orbital assembly, small-body relocation, and Atlas as distinct options.
+- docs/wiki/engineering/orbital_body_conversion_and_positioning_options.md — Added a reusable OPEN proposal for in-place moon conversion with station-mounted slag drives. It distinguishes station-keeping from changing the orbit, lists unresolved propulsion/structural/orbital questions, and makes clear that the current Mk1 Tug is not the means for whole-moon relocation.
+- docs/wiki/ui/02_player_view_architecture.md — Corrected the mistaken “Mk1 cycler” phrasing to the current Asteroid Relocation Tug Mk1 capability boundary. The UI design now represents mining outposts, in-place conversion, separate orbital assembly, and future higher-capability whole-body movement as options, with no fixed Mars sequence.
+- docs/wiki/infrastructure/artificial_magnetosphere.md — Removed the implication that lean mining outposts are the selected moon-development sequence. Clarified that the L1 magnetosphere does not require whole-moon relocation and can be supplied by suitable local feedstock, orbital industry, and imports regardless of which moon-development option is later selected.
+
+Owner-confirmed option to preserve: in-place conversion may excavate the moon, retain suitable slag as reaction mass, and install slag drives on the resulting station. The proposed drives may provide station-keeping and perhaps make very gradual controlled orbital adjustments over long periods. This is a feasibility proposal only; station-keeping capability, orbit-change capability, drive design, thrust, power, reaction-mass handling, structural loads, orbital safety, and useful timescales all remain to be evaluated. Do not imply the option is proven, selected, or ready for mission implementation.
+
+The missions_v2 planning boundary is unchanged: these wiki options are inputs for future mission decomposition and AI Manager evaluation, not authorization to create mission/task definitions or blueprints now. Evaluate Phobos and Deimos independently; one may be mined, converted, left undeveloped, or developed differently from the other. The AI Manager may eventually compare or combine paths based on survey findings, technology, transport capability, local resources, cost, risk, and mission objectives.
+
+Commits:
+- Mars settlement path: 59a4bd1a1b44f404923b9cbac6fe6116ed0f99b4
+- Station construction options: cfd024c4c05df2b67bea785e0e499b0ba7eff15f
+- Player View architecture: 8e301b0502524e1a16961bfe82d6bf99df9be48d
+- Orbital body conversion options: 645a43721144df91caecc566ed6e64d72ca9acb2
+- Artificial magnetosphere: e1718e39b5acc73d343b8c397345f37a507c6d65
+
+Documentation only. No mission JSON, blueprint, operational data, application code, tests, assets, or runtime behavior changed.
+
+---
+
 ### 2026-12-19 — Early agent-folder archive reviewed (16 files)
 
 Reviewed all 16 files recursively under `docs/agent/archive/` against the current `docs/wiki/`, current mission/vehicle intent, and the source-backed status recorded in the wiki. The archive remains read-only; every original file and folder was left in place.
