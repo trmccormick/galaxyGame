@@ -13,9 +13,11 @@ The option set now explicitly preserves:
 
 Updated:
 - `docs/wiki/engineering/mars_settlement_development_path.md` — Preserved in-place conversion as the owner's preference, added its scale/technology feasibility concern, and documented the Mk1 Tug asteroid-relocation-and-conversion alternative alongside Luna-pattern construction and Atlas. Commit: `a182bd197af60ca93bb9858f866fe28123e48fd5`.
+- `docs/wiki/engineering/mars_settlement_development_path.md` — Follow-up correction removed remaining statements implying a separate depot/station or mining-outpost baseline and made clear that the Tug-relocated asteroid route is a Mars infrastructure option. Commit: `3b9c53c2ca47fc06a0dc69bc523a01f340e5437a`.
 - `docs/wiki/engineering/station_construction_options.md` — Added the owner's in-place-conversion preference and the smaller-asteroid Tug alternative. Commit: `93c5f20b5acec6b550515b201983246b61a58f2d`.
 - `docs/wiki/engineering/orbital_body_conversion_and_positioning_options.md` — Added the Mars-specific Tug-relocated asteroid conversion path and the owner's preference/feasibility caveat. Commit: `fca08767dc17b8e8c499cc5a2b3bf1355ba14316`.
 - `docs/wiki/ui/02_player_view_architecture.md` — Added the smaller-asteroid alternative to the Player View option set. Commit: `3647df39d5b358b826a611e8b08809f134a5cc3f`.
+- `docs/wiki/ui/02_player_view_architecture.md` — Consolidated the Player View Mars option paragraph to state the in-place-conversion preference and feasibility concern once, alongside the Luna-pattern, Mk1 asteroid, Atlas, and independent assembly alternatives. Commit: `c1c762d1b301c5b33d6f1e25658eb52218cbfc15`.
 
 No Mars path is selected. No target asteroid, size/mass limit, destination orbit, transfer profile, or mission sequence is established. Documentation only: no `missions_v2` definitions, mission/task files, blueprints, application code, tests, or runtime behavior changed.
 
