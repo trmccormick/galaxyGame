@@ -74,6 +74,12 @@ The current Map Studio controller flow and its broader limitations are also reco
 
 `StarSim::SystemBuilderService#create_geosphere` calls `validate_geosphere_data` before creating the Geosphere. The validator emits debug-only warnings (it does not reject or repair the JSON) for atmosphere gases placed in `stored_volatiles` on vacuum bodies, hydrosphere locations (`oceans`, `groundwater`, `lakes`, `rivers`) when the body has no Hydrosphere, and ocean reservoirs on bodies not classified as ocean worlds. This is intentionally non-blocking data-integrity feedback; clean source JSON and separate sphere ownership remain the primary safeguards.
 
+### Known versus unknown geosphere data — current seed boundary and future initializer proposal
+
+The March 15 GeosphereInitializer architecture note preserves a useful data-confidence principle: populate a body from supported observations and explicit source data; leave unknown geosphere properties absent rather than inventing Earth-like values. For example, a newly introduced exoplanet with only measured mass/orbit should not receive fabricated crust, mantle, core, regolith, or volatile values. `data_confidence` was proposed as a future geosphere-level field, but it is not present in the current schema and is not an implemented confidence model.
+
+In the inspected source, `StarSim::SystemBuilderService` reads explicit `geosphere_attributes` from the body JSON and builds the Geosphere from those values. `TerraSim::GeosphereInitializer` exists as a legacy/future procedural concept but is not called by the current seeding path. Do not wire it into `SystemBuilderService` or let a procedural initializer overwrite explicit JSON observations without a separate approved design. Keep the distinction between known source data, inferred/procedural estimates, and absent/unknown fields visible in future work.
+
 **Remaining world-specific exception:** the current ocean-reservoir warning exempts a body when `body.name.downcase == 'earth'`, alongside type checks for `ocean_planet`, `water_world`, and `hycean`. This is a hardcoded name exception inside a general validator and conflicts with the broader data-driven/world-neutral direction. Future cleanup should replace it with explicit body classification/properties, but no code change is authorized by this documentation note.
 
 ### Terrain source selection and Mars color classification — source-verified (2026-12-19)
