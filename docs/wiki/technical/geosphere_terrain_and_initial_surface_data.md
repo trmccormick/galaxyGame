@@ -76,6 +76,12 @@ The current Map Studio controller flow and its broader limitations are also reco
 
 **Remaining world-specific exception:** the current ocean-reservoir warning exempts a body when `body.name.downcase == 'earth'`, alongside type checks for `ocean_planet`, `water_world`, and `hycean`. This is a hardcoded name exception inside a general validator and conflicts with the broader data-driven/world-neutral direction. Future cleanup should replace it with explicit body classification/properties, but no code change is authorized by this documentation note.
 
+### Terrain source selection and Mars color classification — source-verified (2026-12-19)
+
+`AutomaticTerrainGenerator#generate_sol_world_terrain` now checks `nasa_geotiff_available?(body_name)` before its body-specific fallback branches, so the older task claiming Titan and other non-listed Sol bodies bypass GeoTIFF data is superseded by the current source order. The later Mars-specific terrain-processing branch remains a specialized known-world pipeline, separate from generic body classification.
+
+The Mars color classification is **not yet fully world-neutral**. `AutomaticTerrainGenerator#analyze_planet_properties` sets the rust-red `surface_color_hint` when iron oxide is high **or** `body.name.downcase == 'mars'`; `monitor.js#getTerrainColorScheme` uses crust composition and `surface_color_hint` but still also checks `name === 'mars'`, and its grid-sizing logic has a Mars-name branch. The task `fix_mars_terrain_color_scheme_monitor.md` is stored under `completed/` but its embedded path points back to `backlog/`, and the name checks remain in current source. Keep this as unresolved cleanup: visual classification should use composition/properties, while named NASA data files and genuinely world-specific generation inputs may remain tied to the known body datasets.
+
 ## 3. Stored terrain versus surface-view payload
 
 The current Admin Surface action reads `@celestial_body.geosphere&.terrain_map` and passes it to `TerrainDataBuilder#build`.
