@@ -1,3 +1,19 @@
+### 2026-12-19 — Mars station-import and Tug asteroid options identified as reuse of Venus options
+
+Owner clarification: **importing stations and relocating suitable asteroids with the Asteroid Relocation Tug are not new Mars-specific options**. Both already appear in the Venus deployment option set. The Mars references now explicitly describe them as existing cross-world approaches adapted to Mars, rather than as concepts newly introduced for the Mars plan.
+
+For Mars, the imported-station fallback remains to import both station facilities using bulk components manufactured on Luna and high-technology/specialized parts supplied by Earth. It is expected to be more expensive, but no comparative cost estimate has been established. The Tug path remains limited to suitably sized smaller asteroids within the Tug's actual capability; the target, destination orbit, and conversion approach must be evaluated for Mars. Neither option implies that the Mk1 Tug can relocate Phobos or Deimos.
+
+Updated:
+- `docs/wiki/engineering/mars_settlement_development_path.md` — Explicitly linked both options to the existing Venus option set and retained imported stations as the more expensive standing fallback. Commit: `e04a55a975d511c2d6062e4119ddb44db367381b`.
+- `docs/wiki/engineering/station_construction_options.md` — Clarified that Mars station imports and smaller-asteroid Tug relocation reuse Venus deployment options, adapted to Mars. Commit: `bb8ffb8fc7793fc525687d495b2537d3f356fea3`.
+- `docs/wiki/engineering/orbital_body_conversion_and_positioning_options.md` — Clarified cross-world reuse for both Mars options. Commit: `ba99bcab2410d4f4d56bde4a331637cd27a72e6c`.
+- `docs/wiki/ui/02_player_view_architecture.md` — Updated the Mars option descriptions to identify both as existing Venus options adapted to Mars. Commit: `485515b373512695ccd942720412341f2116c4dd`.
+
+The Venus option set remains the source context; no Venus strategy was changed. This was documentation-only. No mission definitions, task files, blueprints, application code, tests, assets, or runtime behavior changed.
+
+---
+
 ### 2026-12-19 — Mars in-place conversion preference and Tug-relocated asteroid option clarified
 
 Owner clarification preserves a preference without selecting a final architecture: **the preferred concept is to convert Phobos and/or Deimos in place**, potentially turning the moons themselves into station/depot infrastructure. The owner is concerned this may be beyond the current technology level or impractical because of the moons' size. This is an open feasibility question, not a decision to abandon the concept.
