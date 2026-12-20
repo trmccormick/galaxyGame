@@ -18,7 +18,7 @@ This folder is the **live wiki** — the front door for players, contributors, a
 | **`docs/wiki_reorganization/`** | Planning / archaeology archive — not day-to-day navigation |
 | **`docs/architecture/`, `docs/developer/`, etc.** | Retired reference and harvest sources; extract useful, verified intent into the wiki, but do not maintain or synchronize these documents |
 
-**Rule:** Topic pages hold durable design intent, rationale, and verified code context. Unresolved project decisions, investigation findings, and actionable gaps are tracked in the single project register at `agent-tasks/projects/galaxyGame/NEEDS_REVIEW.md`. Work orders reference the relevant topic pages. Older task piles are ore to harvest, not a second documentation tree.
+**Rule:** Topic pages hold durable design intent, rationale, and verified code context. Unresolved project decisions, investigation findings, and actionable gaps are managed through the project's separate work-review process. Work orders reference the relevant topic pages. Older task piles are ore to harvest, not a second documentation tree.
 
 ---
 
@@ -135,12 +135,12 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 
 ## Technical
 
-Agent and implementer reference for **continuing work** — status, conventions, and operational orientation inside this repo. The project-wide review queue is maintained only in `agent-tasks/projects/galaxyGame/NEEDS_REVIEW.md`.
+Agent and implementer reference for **continuing work** — status, conventions, and operational orientation inside this repo. This wiki is for durable project knowledge, not work tracking.
 
 | Page | Notes |
 |------|--------|
 | [Status and gaps](status_and_gaps.md) | In-repo documentation posture, known gaps, where to dig (no external status repo) |
-| **Project review register** | All unresolved project decisions, investigation findings, and actionable gaps are tracked in the single external register: `agent-tasks/projects/galaxyGame/NEEDS_REVIEW.md`. No in-repository `NEEDS_REVIEW.md` is maintained. |
+| **Work review** | Work tracking and unresolved-item triage are maintained separately from this project wiki. |
 | [Migration log](migration_log.md) | Which legacy documents have been absorbed into the wiki |
 | [AI Manager logic](logistics/ai_manager_logic.md) | Canonical front door for AI priority loops, ACM boundaries, and system behavior |
 | [System commands](technical/system_commands.md) | Console / simulation command reference (re-verify names before relying on them) |
