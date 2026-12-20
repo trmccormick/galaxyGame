@@ -81,7 +81,7 @@ The frozen Tug documents describe a capture-and-relocation craft using grapples,
 
 The old Tug material contains conflicting or obsolete claims, including a mass threshold that labels approximately (10^{10}) kg objects as Phobos-sized, and historical examples that assign Phobos/Deimos-scale work to the Tug. Those claims must not override the corrected reference masses or current craft-role boundary. Do not use the old mission duration, fuel, cost, ROI, mass thresholds, or technology progression as validated performance data.
 
-A small-body relocation option may still be useful where the target is within the actual craft's capability and the destination offers a clear benefit. A belt asteroid used as a station shell is one historical example; the suitability of any specific body and destination remains to be evaluated.
+A small-body relocation option may be useful where the target is within the actual craft's capability and the destination offers a clear benefit. For Mars, one candidate path is to identify appropriately sized asteroids, use the Mk1 Tug to move them into useful Mars orbits, and then hollow, reinforce, and convert them into station/depot infrastructure. This differs from converting Phobos or Deimos in place and from using Atlas to relocate an entire moon. No particular target body, mass range, destination orbit, or transfer profile has been selected. Target suitability, composition, structural integrity, capture/anchoring, relocation energy, orbital insertion, and conversion economics require assessment.
 
 ### C. Atlas Moon Mover — large-body movement (DESIGN OPEN)
 
@@ -108,7 +108,7 @@ This proposal is distinct from:
 - **whole-body relocation**, which the current Tug Mk1 cannot perform for Phobos or Deimos and would require a separate higher-capability architecture;
 - **separate orbital assembly**, which builds a station without converting the moon.
 
-No Phobos/Deimos development path has been selected. These options may be combined or pursued differently for each moon as survey results and missions_v2 planning clarify the actual requirements.
+The owner's current preference is in-place conversion of Phobos and/or Deimos, but this may exceed the available technology level or be impractical given the moons' size. This is a feasibility concern, not a final rejection. The Luna-pattern local-construction path and the Mk1 Tug relocation/conversion of suitably sized smaller asteroids are alternatives. Atlas whole-moon relocation and independent orbital assembly also remain options. No Phobos/Deimos or Mars orbital development path has been selected; options may be combined or pursued differently for each moon as surveys and missions_v2 planning clarify requirements.
 
 ### D. Staged mining and reaction-mass preparation
 
