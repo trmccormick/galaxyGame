@@ -180,6 +180,8 @@ An intermediate gas buffer decouples extraction timing from downstream separatio
 
 The exact tank types, pressure limits, capacities, thermal behavior, transfer rates, and control rules remain subject to the relevant unit and structure definitions. Do not treat the older reference's example tank inventory or assumed gas composition as a current blueprint specification.
 
+**Current gas-accounting source boundary — source-verified (2026-12-19):** Bulk gas feedstock and mining byproducts are represented as `Item` records in `settlement.inventory` with `material_type: :gas`. `StructurePressurizationService.source_gases_from_depot_tanks` (legacy method name) aggregates those inventory items; `ByproductManufacturingService` adds extracted gas byproducts to the same inventory. After pressurization, the service also writes the resulting local gas mixture to the target structure's `operational_data['gas_storage']`. Keep these two layers distinct: settlement inventory is the bulk transferable supply; the structure's `gas_storage` is the current local pressurization/atmosphere state. The old pressurization task's blanket statement that no gas quantities belong in structure operational data is broader than the current code behavior.
+
 ### Solid byproduct reuse
 
 The older lunar flow identifies depleted or oxide-rich regolith as a potential feedstock for printed shells, beams, panels, construction fill, and other structural products. This is consistent with the current ISRU design direction that depleted regolith is a useful material stream rather than automatically waste. Actual acceptance depends on composition, processing, and the target fabrication blueprint.
