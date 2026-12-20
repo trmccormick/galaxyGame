@@ -89,6 +89,27 @@ Atlas is the much larger Moon Mover intended to move bodies beyond conventional 
 
 Earlier concepts in which Atlas prepares a target and establishes propulsion infrastructure integrated directly into the moon remain exploratory engineering approaches. They are not a finalized Atlas architecture or a settled requirement. Vehicle architecture, propulsion, target interface, anchoring, power, reaction-mass processing/feed, thermal management, thrust vectoring, construction/commissioning, relocation objective, and economics remain open.
 
+### C1. In-place moon conversion with station-mounted slag drives — OPEN PROPOSAL
+
+For a large natural moon such as Phobos or Deimos, whole-body relocation is not the only way to make use of hollowing and slag propulsion. A separate proposal is to **convert the moon in its existing orbit**:
+
+1. Survey the body and select a suitable site and conversion scale.
+2. Excavate usable internal volume and process suitable excavated material.
+3. Retain and manage suitable slag as reaction mass.
+4. Install propulsion units on the converted station/body, rather than relying on the current Mk1 Tug to move the whole moon.
+5. Use the installed drives for station-keeping and, if the propulsion and orbital mechanics support it, potentially make very gradual, controlled orbital adjustments over long periods.
+
+This approach could turn the moon itself into a depot, industrial station, or other infrastructure while avoiding an initial whole-moon transfer. The orbital-adjustment aspect is a proposal, not a demonstrated capability or a commitment to move either moon. Station-keeping and changing the orbit are different requirements and must be analyzed separately.
+
+Open engineering questions include excavation and processing throughput; slag composition, handling, storage and feed characteristics; drive architecture, power and thrust; mass flow and achievable acceleration; attitude control and structural loads; orbital perturbations and navigation; collision/debris and long-term orbital safety; and whether any desired orbit change is worth its timescale and risk. No propulsion performance, schedule, or mission requirement is established here.
+
+This proposal is distinct from:
+- a **lean mining outpost**, which may extract and process resources without converting the whole moon;
+- **whole-body relocation**, which the current Tug Mk1 cannot perform for Phobos or Deimos and would require a separate higher-capability architecture;
+- **separate orbital assembly**, which builds a station without converting the moon.
+
+No Phobos/Deimos development path has been selected. These options may be combined or pursued differently for each moon as survey results and missions_v2 planning clarify the actual requirements.
+
 ### D. Staged mining and reaction-mass preparation
 
 The historical `asteroid_relocation_phobos_demois_task_v2.json` records two exploratory alternatives:
