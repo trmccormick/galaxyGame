@@ -2315,3 +2315,14 @@ Reviewed the final ten files in `docs/agent/tasks/session-handoffs/`, completing
 - **handoff_note_job_processor_worker_2026-04-20.md** — Short execution note for the first JobProcessorWorker proposal, based on nine separate job models and `process_tick(hours_elapsed)`. It duplicates the superseded April 20 daytime worker design and is superseded by the unified Job / ConstructionJob / OrbitalConstructionProject architecture in `docs/architecture/systems/job_system_mechanics_spec.md`. No separate wiki update is needed.
 
 All ten source files remain untouched. The 47-file handoff folder is now fully reviewed, including the duplicate Session D export and the separate JobProcessorWorker note. Current owner clarifications, canonical architecture documents, and the December 2026 source audits supersede the handoffs' early Luna resource assumptions, temporary worker designs, mission counts, and test/status claims. No additional wiki changes were required in this final batch. Documentation-only; no application code, missions, blueprints, operational data, tests, or runtime behavior changed.
+
+
+### 2026-12-19 — Task-tracking root documents harvested
+
+Reviewed the three non-folder files under `docs/agent/tasks/` individually:
+
+- **TASK_OVERVIEW.md** — A 2,783-line centralized task/status log last updated 2026-05-03. It aggregates earlier backlog items, active work, historical RSpec counts, phase plans, and links to task documents. Its May 1–7 Luna plan and older AI Manager/terrain/UI statuses are snapshots, not current project state. The durable direction it repeats—Luna as the first operational benchmark, AI Manager resource decisions grounded in real inventory/market data, and the need to distinguish planning from execution—is already represented in current AI Manager, ISRU, and settlement wiki pages. Do not use its failure counts, active-task list, agent budget, old paths, or planned milestones as current authority.
+- **VALIDATED_FOLDER_AUDIT_2026-05-15.md** — Administrative audit of the then-30-file `validated/` folder, including task renames, migration-entry repairs, and target-file creation. It records a completed migration operation, not gameplay or engineering requirements. Its counts and path references are historical; the current `validated/` directory contains 28 files and will be reviewed directly. No wiki update needed.
+- **run_baseline_rspec_after_cleanups.md** — A short, unexecuted RSpec-baseline task expecting roughly 203–206 failures after March/April cleanups. Its test count, Docker paths, and proposed manufacturing test target are stale. Current testing must use the present environment and actual source state; this task is not an implementation requirement.
+
+All three source files remain untouched. No canonical wiki changes were needed. Documentation-only harvest; no application code, tests, mission data, blueprints, or runtime behavior changed.
