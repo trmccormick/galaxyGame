@@ -105,6 +105,12 @@ The AI Manager tracks **import frequency** at Step 6 to identify chronic supply 
 
 ---
 
+### 2.1 Logistics Provider Records and Contract Selection — source-verified (2026-12-19)
+
+`Logistics::Provider` is the operational transport-capability record linked to an `Organizations::BaseOrganization`; it is distinct from the shipment/contract record. Provider data includes reliability rating, `base_fee_per_kg`, speed multiplier, capabilities, cost modifiers, and time modifiers. Current seeds create provider records for AstroLift, Zenith Orbital, and Vector Hauling. `Logistics::ContractService.find_provider` filters providers by `normalized_capabilities` for the requested transport method and chooses the highest reliability rating. `Logistics::InternalTransferService` can also create a low-cost settlement-specific provider record for internal transfers.
+
+Do not copy the old March task's example fee values (150/175/120 per kg) into current pricing: the current seeds use different values, and the provider's base fee is only one input to route/cargo cost. The `Logistics::Provider#can_handle_route?` helper currently indexes `capabilities` as a hash, while current provider data is stored as arrays and normalized by `normalized_capabilities`; `ContractService.find_provider` uses the normalized method, but the helper itself is inconsistent and should not be treated as a reliable route-validation API. `Logistics::Contract` is the current shipment record; `ImportOrder` remains design intent only in the current source snapshot.
+
 ## 3. ImportOrder Data Schema
 
 ### What It Is
