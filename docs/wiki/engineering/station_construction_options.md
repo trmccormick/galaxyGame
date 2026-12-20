@@ -76,7 +76,7 @@ Outside the origin system the preferred pattern flips: start with orbital presen
 
 ## Mars Option Set
 
-Mars follows the default **orbital-first** pattern (unlike Earth). Phobos and Deimos are available low-gravity orbital sources. **No single path is correct.** The AI Manager scores local mass, fuel, craft class, survey results, and timeline, then chooses (or mixes) options.
+Mars follows the default **orbital-first** pattern (unlike Earth). Phobos and Deimos are available low-gravity orbital sources. **No single path is correct.** The owner's current preference is to convert one or both moons in place, but this may exceed the available technology level or be impractical at the moons' scale. A distinct alternative is to use the Mk1 Tug to relocate suitably sized asteroids into useful Mars orbits and convert them. Other options include Luna-pattern mining and local construction, Atlas whole-moon relocation, and independent orbital assembly. The AI Manager scores local mass, fuel, craft class, survey results, technology, and timeline, then chooses (or mixes) options.
 
 ### Off-world fabrication as an interplanetary supply network
 
@@ -130,8 +130,8 @@ This is documentation only. No `missions_v2` task or profile design is being bui
 3. **In-place moon conversion with station-mounted slag drives**  
    Excavate and fit out a moon as station/depot infrastructure while it remains in its natural orbit. A leading feasibility proposal is to use suitable excavated slag as reaction mass and install slag drives on the converted station. Those drives could provide station-keeping and, if the propulsion system and orbital mechanics support it, make very gradual orbital adjustments over long periods. This does not require the current Mk1 Tug to relocate the moon. The concept remains unvalidated: excavation throughput, usable slag properties, drive design, power, thrust, attitude control, structural loads, orbital safety, and achievable adjustment rates all need engineering study. It is a candidate path, not a locked architecture.
 
-4. **Small-asteroid capture → hollow → station**  
-   Requires an asteroid relocation tug. The Mk1 tug can relocate suitable smaller asteroids; for example, a suitable belt asteroid may be moved to Venus and converted into a station shell or structural foundation. The slag-engine / hollowing loop belongs to the tug's own relocation operations. Do not infer that Mk1 can relocate Phobos or Deimos.
+4. **Small-asteroid capture → relocate → convert**  
+   Requires an asteroid relocation tug. The Mk1 Tug can relocate suitable smaller asteroids within its actual capability envelope. For Mars, an appropriate asteroid could be moved into a useful Mars orbit, then hollowed, reinforced, and converted into a station shell, depot, or industrial platform. Target mass, composition, structural suitability, transfer delta-v, destination orbit, and conversion cost require assessment. The slag-engine / hollowing loop belongs to the tug's own relocation operations. Do not infer that Mk1 can relocate Phobos or Deimos.
 
 5. **Atlas large-body movement**  
    Atlas is the much larger Moon Mover intended to move bodies beyond conventional tug capability, with Phobos and Deimos as intended applications. The craft and its propulsion/target interface remain under design. Earlier concepts in which Atlas establishes propulsion engines integrated into the target moon are exploratory engineering options, not a finalized architecture.
