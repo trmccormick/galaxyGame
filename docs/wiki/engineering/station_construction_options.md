@@ -33,6 +33,13 @@ Generated systems will not match Sol. Different moons, no moons, dry rock, ice, 
 9. Early controlled-Sol runs and missions_v2 / profile rake testing exercise the option set; they do not lock a single sequence beyond the required Sol bootstrap.
 10. **Atlas is a separate large-body movement capability.** Atlas is the much larger Moon Mover, intended to reposition bodies beyond conventional tug capability, with Phobos and Deimos as intended applications. Its architecture, propulsion, target interface, performance, and whether propulsion is carried by the craft or installed on the target remain under design. Earlier target-installed propulsion concepts are exploratory options, not a finalized specification.
 
+
+### Fixed bootstrap, flexible expansion
+
+The Luna, LEO, and Earth–Moon L1 infrastructure buildout is the constrained Sol-system bootstrap, not merely one candidate among equally practical alternatives. The owner-confirmed sequence remains Luna foothold → L1 Depot → second depot near LEO → main station / shipyard infrastructure. There are few practical alternatives for establishing this initial industrial and transportation foundation, so the AI Manager should treat the bootstrap dependencies and required locations as fixed planning constraints rather than freely score them away.
+
+Once that foundation is established, development beyond it becomes substantially more flexible. The AI Manager should evaluate and score the reusable options at each subsequent destination, considering local resources, technology, existing infrastructure, transport and fuel, cost, schedule, and craft capability. It may choose one approach or combine approaches; the owner's preference is an input/context, not a predetermined AI Manager selection. This applies across locations, not only Mars or Venus. Luna/LEO/L1 establish the foundation; they do not prescribe the architecture or sequence for every later settlement.
+
 ---
 
 ## Working orbital structure and logistics concepts — under validation
