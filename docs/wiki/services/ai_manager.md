@@ -204,7 +204,7 @@ A further source review identified a discrepancy between the historical Hub Bus 
 - The July 1–2, 2026 Hub Bus Routing task records an engine action, a gas-separator task migration, six targeted specs, 19 examples with 0 failures, and a 13/13 Luna Rake result. The historical task and its test results describe that earlier revision; they do not prove the current branch still behaves the same way.
 - In the current source, `register_to_bus_from_effect` writes registration metadata to the hub's `operational_data['bus_routing_table']`, records direction as `in`, and does not appear to invoke `register_bus_routing_rules`. Some skipped-port or missing-settlement paths also appear capable of returning success. These observations do not establish whether the registration table is consumed by a live routing path or whether actual power, gas, or data flow occurs.
 - Do not treat bus registration metadata as proof of functioning topology. Before relying on blueprint port names, directions, or hub connections, trace the table's consumers, compare the historical implementation and tests with current source, and verify a real persisted flow.
-- The current reconciliation is tracked in the agent-tasks draft `projects/galaxyGame/tasks/drafts/missions-v2-profile-loading/2026-12-10-HIGH-ARCHITECTURE-TASK-EXECUTION-ENGINE-V2-READINESS-AUDIT.md` and `projects/galaxyGame/NEEDS_REVIEW.md`. The audit is read-only and must stop with evidence and a proposed small task split. Do not reimplement `LegacyPortAdapter`, assume a regression, or modify the owner's in-progress local blueprints/operational data as part of this review.
+- The current reconciliation is tracked through the separate work-review process. The audit is read-only and must stop with evidence and a proposed small task split. Do not reimplement `LegacyPortAdapter`, assume a regression, or modify the owner's in-progress local blueprints/operational data as part of this review.
 
 This note qualifies the implementation status only. It does not change the owner-confirmed mission/task design or define a new port or bus schema.
 
@@ -659,7 +659,7 @@ The current source does **not** satisfy the multi-settlement/multi-system coordi
 - **Wormhole and transport inputs:** `Mission::TransitEngine` deliberately handles intra-system transit and rejects cross-system routes. `WormholeNavigator` queries fields that do not match the current `Wormhole` model. `WormholeCoordinator` has prototype routing with fixed cost/time estimates and is not integrated into logistics. Current route-cost helpers do not provide a usable wormhole-aware delivery estimate.
 - **Contracts and finance:** Multiple contract/fulfillment paths coexist, but no verified end-to-end provider reservation → cargo movement → arrival → settlement/payment flow was found. The virtual-ledger service records entries; it does not itself settle balances or move goods.
 
-The current design direction remains: system-wide coordination sits **above** reliable per-settlement acquisition and transport. It must consume those decisions and capabilities rather than create a parallel acquisition system. The 2026-11-23 source audit and detailed file evidence are recorded in [the multi-system resource coordination research report](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/summaries/2026-11-23-ARCHITECTURE-MULTI-SYSTEM-RESOURCE-COORDINATION.md).
+The current design direction remains: system-wide coordination sits **above** reliable per-settlement acquisition and transport. It must consume those decisions and capabilities rather than create a parallel acquisition system. The 2026-11-23 source audit and detailed file evidence are preserved in the project's research records.
 
 ---
 
@@ -990,7 +990,7 @@ The AI Manager's intended responsibility is broader than selecting task names. I
 
 ### Required implementation direction
 
-The follow-on AI Manager execution work is tracked in `agent-tasks/projects/galaxyGame/tasks/drafts/ai-manager/03-luna-task-execution.md`. The task is to inventory the effects used by the Luna-selected task set, connect each supported operation to existing authoritative game services/models, implement or explicitly reject unsupported effects, and add persistence-backed verification and targeted tests. The Luna Rake remains the benchmark harness and must not become the permanent hardcoded AI operating script.
+The follow-on AI Manager execution work is tracked in `the separate work-tracking system/projects/galaxyGame/tasks/drafts/ai-manager/03-luna-task-execution.md`. The task is to inventory the effects used by the Luna-selected task set, connect each supported operation to existing authoritative game services/models, implement or explicitly reject unsupported effects, and add persistence-backed verification and targeted tests. The Luna Rake remains the benchmark harness and must not become the permanent hardcoded AI operating script.
 
 This audit is limited to the inspected Rake and V2 executor paths. It does not claim that no other game services already implement the missing operations; the implementation task must locate and reuse those services before adding new logic.
 
