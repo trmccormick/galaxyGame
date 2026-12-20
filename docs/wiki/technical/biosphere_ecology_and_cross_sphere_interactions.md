@@ -45,6 +45,8 @@ The model's `biome_distribution` JSON and the relational `planet_biomes` associa
 
 Validations constrain area percentage to 0–100, vegetation cover and moisture level to 0–1, and latitude to −90–90. A Biosphere cannot have duplicate association rows for the same biome. Create/destroy callbacks recalculate the Biosphere biodiversity index.
 
+**Legacy duplicate model warning — source/schema-verified (2026-12-19):** The canonical runtime model is `CelestialBodies::PlanetBiome`, whose association is `belongs_to :biosphere` and whose table stores `biosphere_id` plus `biome_id`. The schema has no `celestial_body_id` column. A legacy top-level `PlanetBiome` class still exists at `app/models/planet_biome.rb` and declares `belongs_to :celestial_body`; it is incompatible with the current table and must not be used for new code or confused with the namespaced model. The April 2026 cleanup tasks proposed retiring that legacy relationship and skipping old specs, but their blanket `xdescribe` instructions are superseded by the active namespaced model and its current specs. The old class remains a cleanup hazard, not a second supported PlanetBiome architecture.
+
 ### Life forms
 
 `Biology::LifeForm` inherits from `Biology::BaseLifeForm`, stored in `biology_life_forms`, and belongs to a Biosphere. Life-form records include:
