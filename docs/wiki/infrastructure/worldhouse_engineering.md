@@ -69,6 +69,17 @@ A sealed lava tube is one Worldhouse configuration. Sealing the openings and con
 
 A Worldhouse is not itself planetary terraforming. Conditions inside the enclosure remain local unless a deliberate external connection or release operation is separately undertaken.
 
+## Geological Feature vs. Structure — Classification Rule
+
+This distinction is durable: it does not change based on how much human work is done to a feature.
+
+- **Geological feature** — A place in the body of a celestial object. Examples: natural opening, sealed opening, pressurized volume, mined cavity, or excavated habitat volume. A geological feature exists independently of human activity; human surveying or characterization does not change its classification.
+- **Adapted geological feature** — A geological feature that has been enclosed, sealed, pressurized, excavated further, or otherwise modified by humans. It remains a geological feature; the adaptation does not change its category.
+- **Structure** — Human-built hardware that attaches to, occupies, or modifies a geological feature. Examples: airlocks, seals, hangars, connector tunnels, life-support packages, structural supports, panels, and similar construction elements.
+- **Mining and excavation do not create structures** — Creating a cavity by mining or excavation does not turn the cavity into a "structure"; it remains a geological feature (specifically, a mined cavity or excavated habitat volume).
+
+This rule applies across all worlds and all settlement contexts, not only to lunar lava tubes or Worldhouse enclosures.
+
 ## Worldhouse Forms
 
 ### Sealed Lava Tube
