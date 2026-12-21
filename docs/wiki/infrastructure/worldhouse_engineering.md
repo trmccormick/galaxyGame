@@ -2,7 +2,7 @@
 title: Worldhouse Engineering
 category: Infrastructure
 status: DESIGN INTENT
-last_updated: 2026-12-07
+last_updated: 2026-12-21
 ---
 
 # Worldhouse Engineering
