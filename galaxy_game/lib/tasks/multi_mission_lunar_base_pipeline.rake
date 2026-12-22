@@ -550,8 +550,9 @@ namespace :lunar_base do
       { name: "Regolith Shell Printer Mk1", count: 1 },
       { name: "Planetary Volatiles Extractor Mk1", count: 1 },
       { name: "Planetary I-Beam Printing Unit", count: 1 },
-      { name: "Thermal Extraction Unit", count: 1 },
-      { name: "Surface Preparation Unit", count: 1 }
+      { name: "Thermal Extraction Unit", count: 1 }
+      # The former Surface Preparation Unit was a placeholder, not deployable cargo.
+      # RS-100 and its optional microwave-sintering attachment are not yet implemented.
     ]
 
     # Simulate loading (don't create actual Item records to avoid validation issues)

@@ -121,7 +121,7 @@ These are intentional limitations of the thin skeleton, not bugs. They are docum
    Each pattern uses its own heuristic scale. Sorting by raw score means a body with many local resources can outrank a strategically better `captured_asteroid` option. Acceptable for this skeleton. Future ranking should normalize axes or apply context boosts (e.g. prefer `captured_asteroid` when `system_context[:moons]` is empty) rather than relying on raw score alone.
 
 2. **v2 task sequences are vocabulary references, not registry lookups**
-   Phase/task ids (`site_prep_foundation`, `deploy_lspu`, `power_comms`, etc.) match v2 naming but are hardcoded Ruby arrays, not loaded via `task_ref` from the JSON registry. Correct for a thin skeleton. Future work should resolve sequences from v2 task/phase data so composition stays data-driven.
+   Phase/task ids (for example, `site_prep_foundation` and `power_comms`) are hardcoded Ruby arrays, not loaded via `task_ref` from the JSON registry. The former `deploy_lspu` entry was a placeholder for equipment that was never built and has been removed from the sequence. Do not restore it or invent an RS-100 task id until the modular chassis and optional microwave-sintering attachment are designed and integrated. Future work should resolve supported sequences from v2 task/phase data so composition stays data-driven.
 
 3. **Reserved system_context keys**
    `distance_from_sun`, `parent_body`, and `nearby_nodes` are documented in the input contract but not yet read by scoring. Intentional until transport-cost estimation exists; do not treat as bugs.
