@@ -281,7 +281,10 @@ class AIManager::FootholdPlanner
     [
       { phase: "site_prep_foundation", tasks: ["deploy_regolith_harvester_rover"] },
       { phase: "power_comms", tasks: ["deploy_solar_rig", "deploy_puh_and_ppmu", "deploy_comms_equipment"] },
-      { phase: "isru_deployment", tasks: ["deploy_lspu", "deploy_gas_separator", "deploy_pve_unit"] }
+      # The former deploy_lspu entry was a placeholder, not a built unit or executable task.
+      # Do not add an RS-100 task until its modular chassis and optional microwave-sintering
+      # attachment have been designed and integrated.
+      { phase: "isru_deployment", tasks: ["deploy_gas_separator", "deploy_pve_unit"] }
     ]
   end
 
