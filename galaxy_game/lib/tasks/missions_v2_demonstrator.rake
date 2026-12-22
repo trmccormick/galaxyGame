@@ -204,11 +204,12 @@ namespace :missions_v2 do
     puts "\n10. Executing mission tasks..."
     
     # TaskExecutionEngineV2 loads mission_plan → phases → tasks
-    # For demonstrator, it orchestrates:
+    # The intended demonstrator sequence includes:
     #   - Robot deployment
-    #   - Landing pad sintering
     #   - Comms relay activation
-    #   - etc.
+    #   - Landing-pad sintering is NOT implemented yet. The current direction is an
+    #     RS-100 modular chassis with an optional microwave-sintering attachment;
+    #     both require design and integration before that phase can be executed.
     
     task_count = 0
     begin
