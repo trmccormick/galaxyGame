@@ -21,18 +21,26 @@ A mission is a repeatable operational flow toward an outcome—often establishin
 
 **Example:** A Venus atmospheric-harvesting mission is a repeatable flow: dispatch a suitably configured harvester, collect the atmosphere's current composition, return to the receiving location, offload into available storage, assess turnaround requirements, and repeat when operational conditions permit. Individual tasks implement reusable actions; the mission profile expresses the larger repeatable objective and operating guidance.
 
-## 2. Admin and Player responsibilities
+### Parameterized, reusable task execution
 
-**ESTABLISHED INTENT — OWNER-CONFIRMED 2026-11-23**
+A task definition describes a reusable operation; a mission plan supplies the values for a particular execution. The task system must support passing parameters from the mission profile/plan, manifest, target, assigned craft, and validated outputs of prerequisite tasks. A task must not hardcode a particular equipment model when the operation is shared by a family of variants.
 
-Admin and Player are different audiences and permission scopes over shared game capabilities and authoritative resources. They must not become duplicate applications with separate copies of the same domain logic or game views.
+For example, one generic inflatable-tank deployment task receives the tank unit identifier from the manifest, along with the deployment site and applicable configuration. It resolves the supplied unit/blueprint and performs the common deployment routine: validate site and infrastructure prerequisites, deploy and connect the tank, partially inflate it, then arrange protective-shell printing. Mk1, Mk2, and Mk3 variants use the same task routine with their own manifest identity and supported parameters. The task engine must expose and validate the parameters and prerequisites needed by both NPC AI and future Player plan authoring.
 
-- **Shared views:** Where Admin and Player inspect the same game object or operation, reuse the same underlying view and data contract. Admin may see broader context, additional telemetry, diagnostics, cross-player/global scope, and additional authorized controls. Player sees the subset relevant to their own assets, settlements, missions, and permissions.
-- **Admin-only capabilities:** Admin manages the shared Task Library and predefined Mission Template Library; creates, edits, validates, tests, and maintains reusable definitions; and has global operational oversight and administrative diagnostics.
-- **Player capabilities:** Players create and manage their own mission profiles to guide the shared AI Manager's deployment and operation of their assets. Players do not edit shared task definitions or administer the shared template catalog. They select from existing tasks and templates and configure their own objectives, preferences, constraints, target scope, and delegated authority.
-- **AI Manager:** One shared autonomous-management system handles NPC and player-directed operations. The source of direction, asset scope, and delegated authority differ; task planning and execution capabilities are shared.
+Tasks may depend on operational services as well as physical equipment. A connected planetary umbilical hub is a common connection point through which compatible craft and equipment can exchange power, data, gases, and fluids. The task must verify that the required services are actually available; the mere presence of a hub is not sufficient. Cargo is different: connection does not teleport or merge inventories. Physical cargo movement belongs to logistics operations.
 
-Admin mission tooling has two connected responsibilities: authoring shared reusable tasks/templates and observing live/recent mission runs. Authoring screens do not replace operational monitoring.
+## 2. Admin, NPC AI, and Player responsibilities
+
+**ESTABLISHED INTENT — OWNER-CONFIRMED 2026-12-22; extends the shared mission architecture confirmed 2026-11-23**
+
+All participants use the same mission-plan definitions, reusable task library, parameter contract, and execution system. There is no separate NPC mission engine and no separate Player mission engine. The difference is who authors and manages a plan, whose assets it governs, and what authority applies.
+
+- **NPC AI:** The AI creates, selects, and adjusts mission plans for NPC-controlled assets under NPC objectives, standing policies, simulation rules, and its delegated authority. NPC plans are the initial practical use cases while the task and mission-plan system is being developed.
+- **Players:** Players will eventually create, customize, save, and assign plans for their own assets through a straightforward UI. They assemble plans from available reusable tasks and configure supported parameters, destinations, conditions, and policies; they do not need to write JSON or create a second execution system. The Player UI follows once the underlying tasks and plan capabilities are ready.
+- **Admin:** Admin pages provide access to NPC mission plans and their execution. Authorized Admins can inspect plans and runs, install or select custom missions, and adjust NPC plans or behavior where permitted. Changing an NPC's standing behavior policy is distinct from editing one individual mission plan. Admin does not replace the NPC AI or create a parallel execution engine.
+- **Shared capabilities:** Task definitions, mission-plan representation, parameter validation, prerequisite evaluation, scheduling/execution, and operational outcomes are shared. Interfaces apply role-, ownership-, and authority-aware views and actions over the same underlying system.
+
+Admin mission tooling therefore has three connected responsibilities: maintaining the shared task/template catalog, managing or configuring NPC mission plans and behavior, and observing live/recent mission runs. These responsibilities remain distinct from one another; authoring screens do not replace operational monitoring.
 
 ## 3. Template-first Player profile creation
 
@@ -116,6 +124,16 @@ The operational workspace should support, as available from authoritative execut
 Player operational views are scoped to the Player's own missions and assets. Admin may inspect broader/global operations and additional diagnostics using the same underlying records and, where appropriate, shared view components.
 
 Clearly distinguish reusable mission definitions from mission runs. Editing a profile must not mutate an already-running execution; a run should retain the profile/template/task versions or equivalent provenance used to create it.
+
+### Plans assigned to craft, communications, and logistics
+
+A mission plan may be loaded or assigned to a craft for execution. Once a craft has received a plan and has the onboard capabilities, resources, and authority to continue, it can carry out that plan without requiring a live connection to the player or NPC decision-maker for every step. New remote instructions, plan changes, and status/acknowledgment messages remain subject to the established communications network and its delivery delays. A command's delivery, its execution, and the return of confirmation are separate events; remote state must not be presented as instant or necessarily current. See [Interstellar Communications](../engineering/interstellar_communications.md).
+
+The plan may include routine multi-step operations such as: land at a named base → transfer a specified cargo list → refuel if needed (including an authorized purchase where a supplier and funds are available) → verify readiness → proceed to the next location. These are compositions of reusable tasks and conditions, not hardcoded mission types.
+
+Inventory inspection and physical cargo movement are separate. The UI should make it practical to inspect inventory across the player's accessible/connected crafts and base storage and request transfers between them, while preserving each inventory's actual location and ownership. A transfer request is not an instantaneous inventory move: logistics robots must be available, cargo must fit in the source/destination and transport capacity, and physical movement takes time. The hub's shared power/data/gas/fluid connections do not themselves move solid cargo. When communication is delayed, remote inventory/status information and transfer requests may also be delayed.
+
+Exact logistics throughput, transfer-time formulas, queue priorities, communications presentation, and the amount of automation exposed to the player remain gameplay-tuning questions. Keep the model capable of representing these constraints without locking premature balance values; tune them against actual play once the systems are exercised together.
 
 ## 7. Shared API and domain boundary
 
