@@ -30,11 +30,10 @@
 - **Fix needed**: Implement tank stage advancement logic
 - **Impact**: Phase 3 cannot complete
 
-**BLOCKER #3 — Landing Pad Not Sequenced** 🟡 MEDIUM
-- Task `task_surface_preparation_unit_operations.json` exists but not referenced in phase files
-- Needed before Mission 2 resupply (second HLT landing)
-- **Fix needed**: Add landing pad task to Phase 3 sequence
-- **Impact**: Resupply missions cannot land
+**HISTORICAL ITEM — Landing-Pad Sintering Placeholder (retrospective correction 2026-12-22; not an active blocker)**
+- The former `task_surface_preparation_unit_operations.json` / Surface Preparation Unit was a placeholder; the equipment and executable capability were never built.
+- Do not add the placeholder task to a phase or treat it as a landing-readiness requirement.
+- Current direction: RS-100 is a modular craft chassis with microwave sintering as an optional attachment. Both remain unfinished and require design, implementation, and integration before landing-pad sintering can be demonstrated.
 
 ### Test Run Results
 - **Status**: 1 passed / 7 failed (8 total)
