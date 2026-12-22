@@ -606,19 +606,13 @@ namespace :luna_mission do
     puts "      written yet — see phase6+/2026-06-27-MEDIUM-FEATURE-SHELL-STATUS-THICKNESS-FIELD.md for remaining work."
     gaps_found = true
 
-    # [3d] Landing pad sequencing check (uses same phase_path_for lambda as rest of rake)
-    phase3_def = (profile["phases"] || []).find { |p| p["phase_id"] == "gas_processing" }
-    if phase3_def
-      phase3_path = phase_path_for.call(phase3_def)
-      if phase3_path && File.exist?(phase3_path)
-        phase3 = JSON.parse(File.read(phase3_path))
-        has_landing_pad = (phase3.dig("tasks") || []).any? { |t| t["task_ref"]&.include?("surface_preparation_unit_operations") }
-        unless has_landing_pad
-          puts "[3d] Landing pad task remains unsequenced in current v2 phase order."
-          gaps_found = true
-        end
-      end
-    end
+    # [3d] Landing-pad sintering is not an executable capability yet.
+    # The former Surface Preparation Unit/LSPU task was a placeholder, not a built unit.
+    # Current direction: RS-100 is a modular chassis; microwave sintering is an optional
+    # attachment. Do not treat this capability as deployable until both are designed,
+    # implemented, and integrated into the demonstration workflow.
+    puts "[3d] Landing-pad sintering remains unimplemented: the former Surface Preparation Unit/LSPU was a placeholder; RS-100 and its optional microwave-sintering attachment still require design and integration."
+    gaps_found = true
 
     puts "(none)" unless gaps_found
 
