@@ -7,6 +7,8 @@
 > **Cross-link:** For terraforming demand financing through GCC budgets, Seed vs. Brute-Force contracts, and player economic participation, see **[Terraforming Economic Integration](../logistics/terraforming_economic_integration.md)**.
 > 
 > **Cross-link:** For the planet-class map, bootstrap peg, NPC price calculator, and order-matching models the AI Manager consumes, see **[Market & AI Bootstrapping](../logistics/market_and_ai_bootstrapping.md)**.
+> 
+> **Cross-link:** For network-wide resource supply planning, protected settlement reserves, delivered-cost comparison, and the planning/execution boundary, see **[Multi-Settlement Resource Coordination](./multi_settlement_resource_coordination.md)**.
 
 ---
 
