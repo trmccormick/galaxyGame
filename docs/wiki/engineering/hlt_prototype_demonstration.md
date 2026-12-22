@@ -1,7 +1,7 @@
 # HLT Prototype Demonstration
 
 > **Code Alignment Status:** `DESIGN INTENT`
-> *Last Updated:* 2026-12-12
+> *Last Updated:* 2026-12-22
 > *Page Role:* Owner-confirmed scope and design boundary for the experimental HLT Prototype demonstration. This page does not define the operational HLT Mk1 or the full Luna precursor program.
 
 ## Purpose and scope — ESTABLISHED INTENT (2026-12-04)
@@ -138,15 +138,14 @@ The integrated demonstration should be able to prove, using persisted state and 
 
 Do not claim the full demonstrator is complete because a Rake prints success, an asset appears in inventory, a report is locally generated, or a UI fixture renders. Each stage needs evidence from its actual application path.
 
-## Manifest review — current working draft (2026-12-09)
+## Manifest review — historical working draft and current correction (2026-12-22)
 
-The latest Claude working copy located in the session handoff is `hlt_prototype_manifest_v2`, version `2.3`. It describes a limited Phase 03 demonstration payload with **10 inventory entries representing 14 physical units**:
+The latest Claude working copy located in the session handoff is `hlt_prototype_manifest_v2`, version `2.3`. It describes a limited Phase 03 demonstration payload. The earlier draft count of 10 inventory entries representing 14 physical units included a Surface Preparation Unit Mk1 placeholder; that placeholder is not a built asset and is excluded from the corrected deployable list below (**9 inventory entries representing 13 physical units**):
 
 | Item | Quantity | Demonstration role |
 |---|---:|---|
 | GCC mining/communications satellite Mk1 | 1 | Early orbital GCC generation and communications; deployed before the lunar landing portion |
 | CAR-300 deployment robot | 2 | Landing-area preparation and deployment support |
-| Surface preparation unit Mk1 | 1 | Regolith sintering / landing-pad preparation |
 | Surface communications relay Mk1 | 1 | Local communications support for robots and equipment |
 | Robot charging port Mk1 | 1 | Charging interface for deployed robots |
 | SMR-500 surveyor Mk1 | 1 | Landing-site survey and subsequent lava-tube exploration/mapping |
@@ -155,7 +154,7 @@ The latest Claude working copy located in the session handoff is `hlt_prototype_
 | Solar support frame (passive component) | 1 | Physical frame with four panel mounting points; not a unit, module, or rig |
 | Standard Mk1 solar panel | 4 | Separate power-generating panels mounted to the frame and electrically connected to the HLT |
 
-The v2.3 manifest has 10 entries and 14 physical units: 10 distinct line items with the CAR-300 ×2 and solar panel ×4 quantities. The satellite is deployed before the lunar landing/deployment portion; the mission fit review must therefore distinguish initial launch mass from the mass retained by the HLT after satellite release and from the equipment later deployed on Luna. The v2.3 file is a Claude working artifact; confirm that this is the current local JSON before treating it as the active manifest.
+The corrected deployable list above has 9 entries and 13 physical units: 9 distinct line items with the CAR-300 ×2 and solar panel ×4 quantities. The former Surface Preparation Unit Mk1/LSPU entry was only a placeholder; no such equipment was built or implemented. The current direction is an RS-100 modular craft chassis with microwave sintering as one optional attachment. Neither the RS-100 nor that attachment is complete or included as deployable manifest inventory. If landing-pad sintering remains in the demonstration scope, the RS-100 chassis and optional attachment must be designed, implemented, and integrated before that phase. The satellite is deployed before the lunar landing/deployment portion; the mission fit review must therefore distinguish initial launch mass from the mass retained by the HLT after satellite release and from the equipment later deployed on Luna. The v2.3 file is a Claude working artifact; confirm that this is the current local JSON before treating it as the active manifest.
 
 ### Solar support frame and panels — established design intent
 
