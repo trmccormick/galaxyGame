@@ -40,7 +40,7 @@ The Stage 1–5 table below is historical/candidate design, not a required progr
 
 ## 1. Structure, Use, and Terraforming-Seed Programs
 
-A **Worldhouse is a physical structure**: an engineered, pressurized environmental volume built around or within a suitable geological feature. A **terraforming seed is a planned biological use or program**, not a competing structure type. It describes what people intend to do with suitable infrastructure and biological systems to contribute to a world's biosphere.
+A **Worldhouse is a physical structure**: an engineered, pressurized environmental volume built around or within a suitable geological feature. A **Terraforming Seed is the selected biological biome/program hosted within a suitable structure**. In GalaxyGame, a Worldhouse is the physical structure; it can be configured to contain and support a Terraforming Seed. The Seed and Worldhouse are related but distinct: not every Worldhouse hosts a Seed, and the Seed is not itself the Worldhouse.
 
 **ESTABLISHED INTENT — 2026-11-26:** A Worldhouse can itself host or serve a terraforming-seed program and can be mixed use. However, human habitation is not an inherent Worldhouse requirement. A Worldhouse is a sealed environmental volume whose atmospheric composition is selected for its intended operating environment.
 
@@ -91,6 +91,35 @@ A Bio-Nursery describes a biological incubation/adaptation capability and may be
 Structural shell, power, environmental control, life support, and containment are infrastructure capabilities that may be shared or separated according to the actual uses and risks. The exact equipment packages, zoning, facility taxonomy, costs, and boundaries remain unresolved.
 
 For contamination and containment principles, see [Contamination & Biosafety](../../infrastructure/contamination_and_biosafety.md). For the structural and environmental boundary of Worldhouses, retain the distinction between local enclosed conditions and planetary-scale sphere changes.
+
+
+
+## Owner-Confirmed Gameplay Direction — Terraforming Seeds and Worldhouses
+
+**ESTABLISHED INTENT — 2026-12-21:** In GalaxyGame, a **Worldhouse is a physical structure**. It can be configured to contain and support a Terraforming Seed, but the two concepts are not interchangeable.
+
+- **Worldhouse:** The constructed, enclosed structure and controlled environmental volume. It may support habitation, research, industry, biological work, or other configured functions.
+- **Terraforming Seed:** The selected biological biome/program hosted within a suitable structure. It defines the biome being developed and the organisms, ecological relationships, environmental requirements, adaptation work, and possible later external establishment.
+- **Configuration:** A Worldhouse supports a Seed when it is designed and operated for that biological function. Not every Worldhouse contains a Seed, and a Seed is not itself the Worldhouse structure.
+
+The player selects the biome to be developed in the Seed. The contained biome can be supported under controlled conditions and expanded as the supporting structure and its environmental systems are expanded. The Seed is not a ready-made open-surface biome that can simply be placed anywhere regardless of local conditions.
+
+The selected biome is a biological development target, not a claim that the outside region already supports it. Planetary conditions determine whether organisms can survive outside the controlled structure. Temperature alone is insufficient: pressure, atmospheric composition, liquid-water availability, temperature variability, radiation, substrate, nutrients, and organism-specific requirements all matter.
+
+### Adaptation, testing, and external establishment
+
+A Seed-supported biome can be used to develop organisms toward anticipated future planetary conditions:
+
+1. Maintain the selected biome within the controlled environment, supplying the resources and conditions it requires.
+2. Expand the contained biome by expanding or adding suitable Worldhouse space and supporting infrastructure.
+3. Support natural adaptation through heritable variation, reproduction, and selection under controlled environmental changes.
+4. Where appropriate, use human-directed selection or bioengineering to develop traits for anticipated conditions, while accounting for trade-offs and biological limits.
+5. Test organisms against progressively more demanding conditions inside the controlled environment.
+6. Assess the actual external environment and, when appropriate, conduct a deliberate and staged introduction outside the Worldhouse.
+
+Internal success does not guarantee external survival. Organisms must be evaluated against the actual combination of local conditions and demonstrate the ability to survive and reproduce outside. Different components of a biome may become suitable for release at different times. Any external introduction is a separate operation; contained biological activity does not automatically alter the planetary biosphere or atmosphere.
+
+The Seed provides a controlled biological development capability that can contribute to planetary terraforming without bypassing planetary suitability. It is not a biome generator and does not create organisms, matter, or a functioning open-surface ecosystem from nothing.
 
 ## 2. Staged Progression — Seed Payload Lifecycle
 
