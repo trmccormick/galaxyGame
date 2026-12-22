@@ -385,6 +385,23 @@ If local production is confirmed, pricing routes to local cost model via `Econom
 
 For settlements not on Earth or Luna, `calculate_extraction_floor()` is used as the base cost instead of Earth import cost. This prevents overcharging deep-space locations based on distant Earth pricing.
 
+
+### VERIFIED — AI Manager Acquisition Strategy Evaluation
+
+`Market::NpcPriceCalculator.evaluate_strategy(material:, location:, context: {})` is an implemented public class method for AI Manager acquisition decisions. It returns a structured `OpenStruct` containing the selected `strategy_type`, `reference_cost`, a `breakdown` of all three strategies, `feasible?`, and explanatory notes.
+
+The evaluator calculates:
+
+- **EAP:** Earth Anchor Price, including transport to the destination where available.
+- **Extraction floor:** a local-production estimate where the material's legacy `pricing.lunar_production.cost_per_kg` override exists or the celestial body reports local production capability.
+- **CapEx amortization:** an estimate derived from EAP and the configured `capex_amortization.factor`.
+
+It evaluates all three alternatives, then selects the primary reference according to location: Earth/Luna prefer EAP when available and otherwise fall back to extraction; deep-space locations prefer a feasible extraction estimate and otherwise use CapEx amortization. This is a pricing-strategy evaluation, not a procurement or transaction executor.
+
+The API is used by AI Manager acquisition/decision paths and special-mission handling. Its existence does **not** establish that the complete local-production cost model is finished. In particular, the current extraction estimate still has a legacy material-data override and a capability-based `EconomicConfig.local_production_cost` fallback; it does not yet prove complete feedstock sufficiency, imported-input landed costs, operating costs, maintenance, or production losses. Those remain governed by the open local-production valuation direction below and the focused **Market Local Production Capability and Landed-Cost Reconciliation** draft.
+
+**Code reference:** [`Market::NpcPriceCalculator`](https://github.com/trmccormick/galaxyGame/blob/main/galaxy_game/app/services/market/npc_price_calculator.rb).
+
 ---
 
 ## 4. Market Layer — Order Lifecycle & Matching
@@ -895,11 +912,3 @@ Do not require or add a material-level `pricing.lunar_production.available` flag
 The existing `Market::NpcPriceCalculator` behavior must be reviewed and reconciled with this direction: absence of the legacy `lunar_production` block must not automatically mean local production is impossible. Preserve or replace any useful explicit local-cost override only if it can be expressed without making material availability world-specific and without bypassing capability, supply, inventory, and landed-feedstock-cost evaluation. Do not silently retain a legacy override that produces a misleading price.
 
 This is established design direction. The current calculator/spec reconciliation remains an implementation task; verify the actual supply, inventory, production, and logistics code paths before selecting implementation details. No application code or material JSON was changed as part of this decision.
-
-### Earth supply assumptions (ESTABLISHED DIRECTION)
-
-- **Earth industrial capacity is not simulated.** If an item has a defined record (blueprint or catalog entry) and its cost is paid, Earth can supply it. Do not model Earth factories, build queues, tooling lead times, or any other production constraint on the home world.
-- **Soft limits are already in force:** when local capability and feedstocks exist, prefer local production. Transport *time* and transport *cost* (landed price / EAP-style path) make remote Earth supply worse than viable local supply in most economically interesting situations.
-- The EAP / Earth-import price is a **reference ceiling** only — it must not be treated as proof that unlimited mass flow from Earth is available in practice.
-- A future optional **hard limit** may be **Earth-departure / launch throughput** (pad count, heavy-lift cadence, departure mass per time window). That is a logistics constraint, not an Earth-industry model; do not implement it until the work is explicitly assigned by the owner.
-- Reverse trade (e.g. LDC-style sales to Earth for USD) is a separate economy track and does not require simulating Earth's factories.

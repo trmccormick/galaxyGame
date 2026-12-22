@@ -51,6 +51,21 @@ The older dual-economy reference describes USD as the currency for NPC and insti
 
 The exact rule that players never transact directly in USD is retained here as **DIRECTION from the legacy source**, not promoted to a fully confirmed universal restriction. The supported player starting contexts and any future Earth-side player activity should be reconciled before treating this as a hard rule.
 
+
+## Consortium profit distribution — source-verified transaction mapping (2026-12-19)
+
+The current `Organizations::BaseOrganization#distribute_consortium_profits(consortium)` computes net profit, then iterates active member relationships and calculates each member's share from `ownership_percentage`. For each share it creates a `Financial::Transaction` with:
+
+- `account: consortium.account` — the consortium's source/debit account;
+- `recipient: membership.member` — the member organization receiving this share through the polymorphic recipient association;
+- `amount: member_share`;
+- `transaction_type: :transfer`;
+- `currency_id: consortium.account.currency_id`.
+
+The transactions table/model has no `from_organization` attribute. Do not set `recipient: consortium`: the consortium is the source account, while the member is the recipient. The archived task draft that suggested mapping the consortium itself to `recipient` reverses the direction of the distribution.
+
+**Implementation boundary:** the method returns without creating transactions when net profit is nonpositive. The base `calculate_revenue` and `calculate_costs` methods currently return `0.0`; a functioning distribution therefore depends on the relevant organization subtype/implementation supplying meaningful values. The method's presence alone does not establish that all consortium revenue/cost sources or payout scheduling are operational.
+
 ## Open options
 
 | Topic | Notes |

@@ -2,7 +2,7 @@
 title: Worldhouse Engineering
 category: Infrastructure
 status: DESIGN INTENT
-last_updated: 2026-12-21
+last_updated: 2026-12-07
 ---
 
 # Worldhouse Engineering
@@ -21,21 +21,8 @@ last_updated: 2026-12-21
 - `Structures::WorldhouseSegment` has its own construction status (`planned`, `materials_requested`, `under_construction`, `enclosed`, `operational`), construction jobs, and segment components. The covering service schedules jobs against individual coverable segments. This is existing segment-level progress tracking for the Worldhouse enclosure.
 - `Structures::BaseStructure` is the shared model for individual structures. It supports settlement membership, a parent `container_structure` and contained structures, and a structure-associated atmosphere. This is the existing model foundation for treating internal facilities as individual structures rather than making them part of one monolithic Worldhouse building.
 - Geological features are modeled separately under `CelestialBodies::Features`. The inspected feature models include lava tubes, valleys, and canyons; the Worldhouse links to the natural feature rather than replacing the feature model.
-
-## AccessPoint and Engineered Entrance Lifecycle
-
-A natural lava-tube opening and the hardware used to control or close it are different domain concepts and must remain separate in the model:
-
-- **Natural geological opening:** Represent the opening as `CelestialBodies::Features::AccessPoint`, associated with its host geological feature (such as a `CelestialBodies::Features::LavaTube`). It describes a natural opening in the geology, including its location and geological characteristics. It is not itself a manufactured access structure.
-- **Feature lifecycle:** The opening's geological/feature condition belongs to the feature lifecycle. Use the feature's status and feature-specific attributes for states such as natural, surveyed, enclosed, or pressurized where those transitions are supported by the feature domain. Do not recreate the legacy `conversion_status` enum as the feature's lifecycle.
-- **Engineered structures:** Airlocks, hangars, seals, connector tunnels, access-control hardware, supports, and other built components are structures. Represent and construct them through the existing structure, blueprint, construction-job, and service architecture. Associate them with the relevant geological feature where the relationship is needed.
-- **Construction operations:** Survey, installation, sealing, inspection, repair, pressure testing, and commissioning are work performed through jobs/services and their operational state. They do not require a second AccessPoint model.
-- **Worldhouse boundary:** The natural lava-tube geology supplies the primary enclosing volume. Engineered work focuses on skylights, entrances, openings, penetrations, geological interfaces, defects, and demonstrated reinforcement needs. Do not assume the whole tube requires a newly built artificial shell.
-- **Crew-readiness boundary:** Initial crew habitats remain independently life-supported and pressurized. The wider tube may be developed and sealed incrementally after crew arrival while robotic work proceeds under suitable access and work-zone controls. Tube sealing is established design intent, but it is not a prerequisite for initial crew arrival or a requirement to make the shared tube immediately breathable.
-- **Development-stage migration:** The intended architecture retires the legacy `Structures::AccessPoint` model and its separate `access_points` table after all code consumers have moved to the feature/structure boundary. GalaxyGame is in development; this is a code and schema migration, not a persisted production-data conversion or backfill. Reconcile actual development-only factories, fixtures, seeds, and operational-data references if they exist. Do not add a compatibility enum column merely to preserve the legacy model.
-
-This mapping is the durable domain boundary. Exact construction sequencing, supported status transitions, and code-level service behavior must be verified against the current implementation; historical `conversion_status` values are not an authoritative state machine.
-
+- `CelestialBodies::Features::AdaptedFeature` is a separate record for mutable gameplay/adaptation state associated with a geological feature. It stores the celestial-body association, feature identity (`feature_id` and `feature_type`), a status defaulting to `natural`, and optional adaptation/discovery/settlement references. Its `static_data`, `name`, `coordinates`, and `feature_specific_data` methods resolve the underlying feature through `Lookup::PlanetaryGeologicalFeatureLookupService`. This supports keeping the underlying geological feature description separate from its changing gameplay state; it does not by itself prove that every lifecycle transition or settlement integration is implemented.
+- `CelestialBodies::Features::AccessPoint` is a distinct feature model that can optionally belong to a parent `BaseFeature`. It exposes opening type, dimensions, and location from its own static data or the parent's `natural_openings` data (excluding skylights in the fallback lookup), and its `sealed?` predicate reflects the inherited enclosed/pressurized state. This establishes a separate representation for geological openings, not a complete access-point installation workflow or proof of integrated airlock, cargo-lift, or emergency-exit operations.
 - Construction code includes `Manufacturing::Construction::SegmentCoveringService` and the shared covering workflow. A lava-tube-specific pressurization service also exists, and the construction documentation describes a broader pressurization service that calculates gas requirements and consumes available gases.
 
 **Important implementation boundaries and inconsistencies found during this inspection:**
@@ -83,17 +70,6 @@ The Worldhouse is the enclosed site or environmental volume, not one giant build
 A sealed lava tube is one Worldhouse configuration. Sealing the openings and controlling access to a natural underground void can establish a Worldhouse without constructing a roof over the entire landscape. An enclosed valley is another configuration, but requires a much larger engineered boundary around an open geological feature.
 
 A Worldhouse is not itself planetary terraforming. Conditions inside the enclosure remain local unless a deliberate external connection or release operation is separately undertaken.
-
-## Geological Feature vs. Structure — Classification Rule
-
-This distinction is durable: it does not change based on how much human work is done to a feature.
-
-- **Geological feature** — A place in the body of a celestial object. Examples: natural opening, sealed opening, pressurized volume, mined cavity, or excavated habitat volume. A geological feature exists independently of human activity; human surveying or characterization does not change its classification.
-- **Adapted geological feature** — A geological feature that has been enclosed, sealed, pressurized, excavated further, or otherwise modified by humans. It remains a geological feature; the adaptation does not change its category.
-- **Structure** — Human-built hardware that attaches to, occupies, or modifies a geological feature. Examples: airlocks, seals, hangars, connector tunnels, life-support packages, structural supports, panels, and similar construction elements.
-- **Mining and excavation do not create structures** — Creating a cavity by mining or excavation does not turn the cavity into a "structure"; it remains a geological feature (specifically, a mined cavity or excavated habitat volume).
-
-This rule applies across all worlds and all settlement contexts, not only to lunar lava tubes or Worldhouse enclosures.
 
 ## Worldhouse Forms
 

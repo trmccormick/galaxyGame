@@ -1,4 +1,4 @@
-> **Wiki section:** Player · **Status:** scenario / test-bench reference — useful stress narrative; not a substitute for agent-tasks status
+> **Wiki section:** Player · **Status:** scenario / test-bench reference — useful stress narrative; not a substitute for the separate work-tracking system status
 
 # Scenario: Super-Mars
 

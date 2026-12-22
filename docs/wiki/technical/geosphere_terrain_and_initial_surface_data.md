@@ -70,6 +70,30 @@ This confirms that Map Studio can explicitly update the Geosphere's persisted in
 
 The current Map Studio controller flow and its broader limitations are also recorded in [Admin Dashboard and AI Manager](../ui/03_admin_and_ai_manager.md).
 
+### StarSim geosphere-data validation — source-verified (2026-12-19)
+
+`StarSim::SystemBuilderService#create_geosphere` calls `validate_geosphere_data` before creating the Geosphere. The validator emits debug-only warnings (it does not reject or repair the JSON) for atmosphere gases placed in `stored_volatiles` on vacuum bodies, hydrosphere locations (`oceans`, `groundwater`, `lakes`, `rivers`) when the body has no Hydrosphere, and ocean reservoirs on bodies not classified as ocean worlds. This is intentionally non-blocking data-integrity feedback; clean source JSON and separate sphere ownership remain the primary safeguards.
+
+### Known versus unknown geosphere data — current seed boundary and future initializer proposal
+
+The March 15 GeosphereInitializer architecture note preserves a useful data-confidence principle: populate a body from supported observations and explicit source data; leave unknown geosphere properties absent rather than inventing Earth-like values. For example, a newly introduced exoplanet with only measured mass/orbit should not receive fabricated crust, mantle, core, regolith, or volatile values. `data_confidence` was proposed as a future geosphere-level field, but it is not present in the current schema and is not an implemented confidence model.
+
+In the inspected source, `StarSim::SystemBuilderService` reads explicit `geosphere_attributes` from the body JSON and builds the Geosphere from those values. `TerraSim::GeosphereInitializer` exists as a legacy/future procedural concept but is not called by the current seeding path. Do not wire it into `SystemBuilderService` or let a procedural initializer overwrite explicit JSON observations without a separate approved design. Keep the distinction between known source data, inferred/procedural estimates, and absent/unknown fields visible in future work.
+
+**Remaining world-specific exception:** the current ocean-reservoir warning exempts a body when `body.name.downcase == 'earth'`, alongside type checks for `ocean_planet`, `water_world`, and `hycean`. This is a hardcoded name exception inside a general validator and conflicts with the broader data-driven/world-neutral direction. Future cleanup should replace it with explicit body classification/properties, but no code change is authorized by this documentation note.
+
+### World-neutral terrain assets and composited rendering — preserved design direction
+
+The July 15, 2026 Surface View discussion establishes a reusable asset direction: select terrain families from physical/geological properties, not from named-world identity. Sol is the initial reference system, not the full universe; procedurally generated systems must be able to reuse the same visual families whenever their underlying conditions match. Named-world datasets may supply evidence and source-specific terrain data, but a body name must not determine a generic terrain material, biome, or visual style.
+
+The discussion also proposes compositing reusable layers at render time rather than creating a separate sprite for every combination: an opaque base terrain tile (for example, regolith or basalt), optional geological-feature overlays (craters, boulders, fractures), optional biosphere/ecology overlays, and optional settlement/civilization overlays. This is a design direction, not a finalized renderer contract. The exact classification of categories such as desert/tundra between terrain and biome, the canonical tile list, and the final overlay order remain subject to the current Geosphere/Biosphere data model and Player View architecture. Do not silently adopt the older chat's provisional tile counts or named-world assumptions.
+
+### Terrain source selection and Mars color classification — source-verified (2026-12-19)
+
+`AutomaticTerrainGenerator#generate_sol_world_terrain` now checks `nasa_geotiff_available?(body_name)` before its body-specific fallback branches, so the older task claiming Titan and other non-listed Sol bodies bypass GeoTIFF data is superseded by the current source order. The later Mars-specific terrain-processing branch remains a specialized known-world pipeline, separate from generic body classification.
+
+The Mars color classification is **not yet fully world-neutral**. `AutomaticTerrainGenerator#analyze_planet_properties` sets the rust-red `surface_color_hint` when iron oxide is high **or** `body.name.downcase == 'mars'`; `monitor.js#getTerrainColorScheme` uses crust composition and `surface_color_hint` but still also checks `name === 'mars'`, and its grid-sizing logic has a Mars-name branch. The task `fix_mars_terrain_color_scheme_monitor.md` is stored under `completed/` but its embedded path points back to `backlog/`, and the name checks remain in current source. Keep this as unresolved cleanup: visual classification should use composition/properties, while named NASA data files and genuinely world-specific generation inputs may remain tied to the known body datasets.
+
 ## 3. Stored terrain versus surface-view payload
 
 The current Admin Surface action reads `@celestial_body.geosphere&.terrain_map` and passes it to `TerrainDataBuilder#build`.
@@ -79,6 +103,27 @@ The current Admin Surface action reads `@celestial_body.geosphere&.terrain_map` 
 One implementation detail to keep distinct from the persisted terrain dimensions: the inspected `extract_unit_grid` currently initializes a fixed 100 × 100 unit grid rather than deriving its dimensions from the terrain map. This is a presentation-coordinate concern to verify when reviewing the Surface View; it does not change the dimensions or contents of `geosphere.terrain_map`.
 
 The existing [Titan elevation data page](titan_elevation_data_generation.md) records Titan-specific source files, conversion history, runtime rendering evidence, and unresolved source/consumer provenance. That history should remain separate from the generic generation contract.
+
+
+### Surface visual assets — condition-driven and world-agnostic
+
+**OWNER-CONFIRMED VISUAL DIRECTION — 2026-07-15**
+
+Surface terrain and biome artwork must be reusable across Sol and procedurally generated systems. Do not create asset families keyed to named worlds such as Mars or Titan. Sol is the initial content/test set, not the boundary of the asset library. Select visual families from the body's actual physical conditions and the tile's terrain/geographic data so different bodies with comparable conditions can reuse the same assets.
+
+A tile-based Surface renderer is a presentation choice; it does not make the underlying geographic data a tile-generated simulation or replace the stored terrain/elevation source. Visual assets should represent the authoritative terrain and environmental state, not invent or overwrite it. The exact asset-family taxonomy, division between geological base and feature overlays, and ownership of hydrosphere/biosphere imagery remain subject to focused design and renderer review; proposals in historical chat logs are not by themselves approved asset contracts.
+
+**Owner clarification from the July 2026 Surface View discussion:** the Surface map uses a top-down 32×32 base-tile presentation; do not switch its unit/terrain art to isometric without an explicit redesign decision. The biome layer is conditional, not universal: it applies to Earth, terraformed worlds, and modeled domed biospheres. Luna has no biome layer; its Surface presentation uses the applicable geological/terrain representation without biome tiles. More generally, do not generate or render biome artwork for a body that has no modeled biosphere/biome state. This is a rendering/data-eligibility distinction, not a claim that the underlying terrain itself is absent.
+
+**Current code snapshot — `galaxy_game/app/assets/javascripts/surface_view.js`, inspected 2026-12-19:**
+
+- The Surface View uses a 32-pixel base tile size and retains an elevation/color rendering path, liquid coloring, biome color mapping, and a separate biome PNG-renderer path.
+- A property-driven terrain-family selector exists. It reads surface temperature, atmospheric pressure, crust iron-oxide percentage, geological activity, biosphere presence, and hydrosphere liquid type; it does not select a family by celestial-body name.
+- Terrain type selection uses biome/elevation hints, and variant selection is deterministic from the world seed and tile coordinates.
+- The image lookup remains scaffolding in the inspected source: `KNOWN_ASSETS` is empty, the configured family/type variant counts are all one, and `_terrainTileRef` is defined but has no call site in the inspected file. Therefore the property-driven terrain-image selection is not established as an active rendering path yet.
+- The July 2026 chat includes a local filesystem listing of biome/terrain PNGs, but that dated listing does not establish their current presence, paths, or integration in the repository. Verify the actual asset library before relying on those files.
+
+Keep the distinction clear between a property-driven design direction, helper code that has been added, an asset file that exists, and an image path that is actually loaded and rendered. Do not describe the terrain-family image pipeline as complete until its asset inventory, lookup contract, and render-loop integration are verified.
 
 ## 4. Relationship to Geosphere and TerraSim
 
@@ -102,6 +147,8 @@ Map Studio's initial-data role and TerraSim's ongoing-evolution role are complem
 - Populated terrain data is stored on the body's Geosphere as `terrain_map`.
 - Existing populated terrain is skipped by the automatic generator.
 - The generator supports NASA elevation loading, body-specific paths, generic map-based fallback, and AI/procedural fallback.
+- `StarSim::AutomaticTerrainGenerator#generate_hybrid_biomes` returns `nil` when the celestial body has no Biosphere record. This keeps the hybrid biome-generation path from assigning biosphere biome grids to bodies without a modeled Biosphere; it does not prevent those bodies from having geological terrain, elevation, or hydrosphere data.
+- `calculate_biome_density` has no Earth-name override in the inspected source. It derives density from surface temperature, hydrosphere water coverage, atmospheric pressure, and magnetic-field strength, then clamps the result to `0.0..0.8`. The adjacent code comment says “Earth gets 1.0,” which contradicts the actual clamp; do not treat 1.0 as the current method's output ceiling. Correcting that stale comment is a separate code-maintenance action, not part of this documentation harvest.
 - The persistence payload includes source and generation metadata alongside terrain layers and quality information.
 - The Admin Surface action consumes the stored map through `TerrainDataBuilder`.
 - `EarthMapProcessor` is used by `MapLayerService#generate_earth_layers`, a distinct layer-import path.

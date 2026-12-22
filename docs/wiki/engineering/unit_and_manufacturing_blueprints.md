@@ -40,6 +40,16 @@ Use the following evidence layers when turning a mission or game requirement int
 - **The active wiki** records established design intent, architecture, and open options. When it conflicts with code, distinguish a stale implementation note from a possible design change and record the discrepancy for owner review.
 - **Blueprints** describe the proposed or selected equipment/platform design, its composition, and build requirements. **Operational data** describes the operating characteristics and configuration that the application consumes. Neither should be filled in merely to make a task appear complete.
 
+### Physical connection-port definitions — OWNER-CONFIRMED DIRECTION (2026-03-30)
+
+Connection-port counts and types are part of the host platform's physical design and belong in its **blueprint**, not in operational data. Operational data describes runtime state and the generic/recommended starting configuration; NPCs may use that recommended fit, while players may customize installed equipment subject to the blueprint's actual physical interfaces and capacities.
+
+A port is a finite physical connection. **Zero means zero capacity**, not unlimited capacity. Missing port definitions must not be replaced by generic default counts or an assumed docking port; an incomplete/missing blueprint definition should be surfaced for correction rather than silently granting installation or connection capacity. The blueprint lookup must use the actual host craft's blueprint identity/category, not a hardcoded unrelated craft blueprint.
+
+Settlements also need physical connection capacity for installed surface units. A surface hub/umbilical may provide the shared physical connection and routing point where direct host-blueprint ports are not the appropriate representation. That hub/routing architecture is distinct from the craft's own blueprint-defined ports; topology, compatibility, routing, and live transfer behavior require separate verification.
+
+**Current source snapshot — 2026-12-19:** `HasBlueprintPorts#get_ports_data` still checks `operational_data['ports']` before looking up blueprint data, contrary to the owner-confirmed source-of-truth direction. It now uses `default_blueprint_id`/`blueprint_category` rather than the former hardcoded `generic_satellite` lookup, and logs/returns `nil` if no blueprint ports are found rather than granting generic counts. Separately, `Craft::BaseCraft#blueprint_ports` still assumes a `default_port` when `operational_data['blueprint_ports']` is absent or empty, and `has_available_docking_port?` uses that result. These are distinct remaining implementation mismatches; this documentation records them but does not authorize code changes.
+
 Recommended workflow: interpret the mission/task intent; locate the relevant Rake task and test path; inspect the actual code path; inspect the applicable templates and existing JSON examples; map existing, incomplete, missing, and conflicting capabilities; research or calculate engineering values with traceable sources; then propose the blueprint and operational-data changes. Label findings as verified, owner-reported, proposed, or unresolved. Do not invent numbers, silently convert a proposal into an established design, or edit runtime code/data during a planning-only review.
 
 ### 1.2 Simplified simulation, realistic starting values, and game-scale design
@@ -93,6 +103,13 @@ The current code supports this separation in part: `Lookup::UnitLookupService` l
 
 The current project is early enough that the immediate migration burden is small, but the compatibility model should be established now so later hardware generations can introduce new metadata without breaking older equipment. Specific template proposals (including operational-data v1.5) remain proposals until reviewed against current records and code; do not treat a proposed template as an approved global conversion.
 
+
+### JSON data path root — source-verified convention (2026-12-19)
+
+`GalaxyGame::Paths::JSON_DATA` is already the JSON data root: it resolves to `GALAXY_JSON_DATA_PATH` when that environment variable is set, otherwise to `Rails.root/app/data`. Named descendants such as `TEMPLATE_PATH`, `UNITS_PATH`, `CRAFTS_PATH`, and `STRUCTURES_PATH` are built from that root.
+
+When constructing a path from `JSON_DATA`, join the relative child directories directly (for example, `JSON_DATA.join('blueprints', 'crafts', ...)`). Do **not** append another `'json-data'` segment; that duplicates a directory already represented by the configured root. Prefer the most specific existing `GalaxyGame::Paths` constant, and inspect the initializer/current environment before changing a path. A previous OrbitalShipyardService fix corrected exactly this duplicated-segment error.
+
 ### Current robot-template migration boundary — verified source snapshot (2026-12-11)
 
 `transform_component.rb` uses `unit_blueprint_v1.3.json` as the default template for new unit blueprints. That does not by itself require every existing robot blueprint to be converted immediately. Follow the compatibility rules above: migrate a record when an active deployment, required field, or verified code consumer needs it, not merely because a newer default template exists.
@@ -128,6 +145,21 @@ Hardware performs work at the location where it is operating, subject to its cap
 - **Craft and unit names are not runtime capability contracts.** The engine should use configured capabilities, inputs, outputs, power, heat, throughput, location, and available connections. Labels such as rover, harvester, or HLT may describe game-world designs, but should not by themselves select bespoke runtime behavior.
 
 This is the shared gameplay model for ground units and spacecraft. It does not claim that every listed operation is currently implemented or connected to EngineV2; runtime support must be verified separately.
+
+
+### 1.2.3 Portable manufacturing capability and independent design progression — OWNER-CONFIRMED DIRECTION
+
+Manufacturing capability is not tied to a planet, settlement, or manufacturing origin. A design can be built at any location that has the required facilities, materials, manufacturing processes, technical knowledge/training, and supporting infrastructure. A colony does not need to manufacture everything on Earth or import finished equipment solely because it is away from Earth. Local production is limited by what that location can actually support; items or processes beyond its capability must be obtained elsewhere until the necessary capability is developed.
+
+Keep three concepts separate:
+
+- **Blueprint generation / design revision (for example, Mk1, Mk2, Mk3):** describes the engineering design itself—its geometry, performance, interfaces, materials/specifications, and capabilities. A newer generation represents an improved or changed design when the corresponding blueprint exists and is available.
+- **Industrial technology level and manufacturing capability:** describes the processes, facilities, tooling, automation, skills/training, tolerances, and quality that a location can support. It affects which designs and processes can be manufactured and how well the selected process can realize them; it does not silently change the underlying blueprint revision.
+- **Material selection and quality:** describes the actual materials and grades available and permitted by the blueprint/process. Material source may affect composition, finish, and physical properties where the design allows alternatives; geographic origin alone is not a manufacturing method or quality rating.
+
+The same Mk1 blueprint can therefore be manufactured at different locations and at different levels of process capability. A more capable facility may produce that same Mk1 design with better process control or finish, but it has not thereby turned the design into Mk2. Conversely, a newer blueprint does not become locally manufacturable merely because the location wants it; the required facilities, materials, technology, and training must be available.
+
+For visual production, do not assign an “Earth style,” “Luna style,” or “Mars style” based only on manufacturing location. The object's appearance should reflect the actual blueprint, manufacturing process/capability, and selected materials. Exact technology-level tiers, process unlocks, quality modifiers, allowed material substitutions, and their quantitative effects remain OPEN; do not adopt historical chat examples as fixed levels or values.
 
 ### 1.3 Inventory items, capacity, and aggregate assemblies
 
@@ -203,9 +235,13 @@ Variant operational data may provide a recommended NPC or player starting fit. T
 - `Units::Robot` - mobile autonomous actor (see section 2.5)
 - Plus all concrete subclasses: Habitat, Extractor, etc.
 
+**Unit-model refactor status — source-verified (2026-12-19):** The May 6 refactor task remains marked ACTIVE, and the May 11 implementation task's completion claims should not be read as proof that every unit class is fully operational-data-only. `BaseUnit#job_types`, `max_concurrent_jobs`, `processing_type`, and `population_capacity` do read operational data, but other paths still use the separately loaded `@unit_info` catalog payload (including `input_resources`/`output_resources` and fallback values). `Units::Habitat` itself contains a comment documenting unresolved overlap with `PopulationManagement`: Habitat reads `operational_data['habitat_systems']`, while the concern expects direct `population_capacity`/`current_population` attributes. Habitat also retains legacy `consume_resources`/`produce_resources` methods that call global `Resource` helpers and print to stdout. The old `LunarRegolithProcessor` and `MoxieUnit` model files are absent in the inspected tree; do not assume those specialized Ruby subclasses exist or are instantiated by deployment. The current runtime trace remains the authority for which class and data path actually executes.
+
 ### 2.2 `Blueprint` - Blueprint ORM Backbone
 
 **Database:** `blueprints` table (belongs_to :player).
+
+**Blueprint ownership boundary — source-verified (2026-12-19):** `Blueprint` currently belongs to `Player` through `player_id`; no polymorphic `owner_type`/`owner_id` association exists. `Player` currently declares `has_many :blueprints` twice (one explicit `foreign_key: :player_id`, one default association), so the inverse association fix is present but duplicated. A March 14 task proposed future ownership by players, corporations, and settlements through a polymorphic owner, but explicitly marked that as separate backlog work. Do not describe corporate/settlement blueprint ownership as implemented or introduce it without a new approved migration/design.
 
 | Attribute | Type | Requirement | Description |
 |-----------|------|-------------|-------------|
@@ -326,6 +362,28 @@ total_thrust = container.units.sum { |u| u.operational_data['performance']['nomi
 | `settlement` | Settlement::BaseSettlement | Associated settlement |
 | `blueprint` | Blueprint (optional) | Associated blueprint definition |
 
+
+#### JobProcessorWorker — pending promotion and capacity (source-verified 2026-12-19)
+
+The current `JobProcessorWorker#perform` runs two steps in order:
+
+1. Process `Job` records already `in_progress`; when `completes_at <= Time.current`, update the status to `ready_to_claim`.
+2. Promote eligible `pending` jobs into `in_progress` according to settlement capacity.
+
+Promotion is grouped by settlement and `job_type`:
+
+- Find settlement units whose `supports_job_type?(job_type)` is true.
+- Sum their `max_concurrent_jobs` values to obtain capacity for that job type.
+- Subtract the number of same-type jobs already `in_progress` at the settlement.
+- Promote the oldest pending jobs first (FIFO), up to the available slot count.
+- Set `start_date` and calculate `completes_at` from `operational_data['production_time_hours']`; missing, invalid, or nonpositive values fall back to one hour.
+
+This is a **settlement/job-type capacity calculation**, not an explicit assignment of each job to a particular production unit. The `Job` model currently has no required `production_unit` association. Do not infer unit reservation, per-unit queues, resource locking, or parallel execution guarantees beyond the inspected count-based capacity check. The worker spec covers completion, FIFO promotion, capacity limits, timestamp calculation, fallback duration, and the no-capacity case.
+
+**Operational-data blocker — source-verified (2026-12-19):** The `BaseUnit#job_types`, `#max_concurrent_jobs`, `#supports_job_type?`, and `#processing_type` readers are implemented, and the worker's pending-promotion logic is present. However, the current repository search finds `job_types` only in the model/spec and this documentation, not in the v1.3 template or production unit operational-data JSON files. The methods therefore default to `[]` for real units; `supports_job_type?` returns false, so no real unit contributes capacity and pending Jobs cannot be promoted by this path. The May 6 worker-capacity task is partially implemented; the v1.4 template/unit-data update remains an actual blocker. Do not describe pending-job promotion as operationally available until unit JSON declares supported job types and concurrency.
+
+**Construction-job processing gap — source-verified (2026-12-19):** `JobProcessorWorker#perform` currently calls `process_jobs(Job)` and `promote_pending_jobs`; it does not call `advance!` on `ConstructionJob` or process `OrbitalConstructionProject`. The `ConstructionJob` example in `job_processor_worker_spec.rb` is commented out. The canonical Job System Mechanics Spec defines a separate progress/advance lifecycle for ConstructionJob, so do not infer that this worker currently advances surface construction jobs or orbital projects. A separate scheduled path would need to be located and verified before claiming those categories are processed automatically.
+
 ### 4.2 `BuildQueue` - Job Dispatch Queue
 
 ```ruby
@@ -354,6 +412,10 @@ This is the **primary player-facing manufacturing entry point**. Called via `Man
 2. **License check** - if owner is a Player, checks `blueprints.find_by(name).can_manufacture?(count)`; returns error if exhausted
 3. **Access check** - verifies settlement ownership or accessibility
 4. **Cost calculation** - uses BOM from `required_materials`; computes via `NpcPriceCalculator.calculate_ask(settlement, material_name)` and `settlement.calculate_construction_cost(bom_cost)`
+
+**OWNER-CONFIRMED COST AUTHORITY (2026-04-04):** Blueprint `cost_data` is a display/reference hint only; it is not the runtime manufacturing-cost source and does not need manual maintenance for each blueprint. Runtime construction cost is derived from the blueprint's `required_materials` BOM: price each material quantity using `Market::NpcPriceCalculator.calculate_ask(settlement, material_name)`, sum the BOM, then apply `settlement.calculate_construction_cost(bom_cost)`. This allows local production and current settlement-market conditions to affect the cost of the same design.
+
+**Current implementation caveat:** `ManufacturingService` currently converts a nil ask price to `0.0` for that BOM line. This is a code fallback, not an economic rule that an unpriced material is free. `NpcPriceCalculator` normally falls back from market-based pricing to cost-based/Earth-import pricing when it has material data, but can still return nil when no defensible price is available. Missing-price behavior should be reconciled rather than silently treating an unpriced BOM input as zero cost.
 5. **Affordability check** - `owner.can_afford?(construction_cost)`
 6. **Job creation** - creates Job with `job_type: :unit_assembly`, status in_progress, `completes_at` set from blueprint's `production_data.time_hours`
 7. **Material availability** - checks via `check_materials(settlement, required_materials, count, is_player)`

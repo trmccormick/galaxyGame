@@ -176,4 +176,4 @@ The current production game loop, TerraSim job paths, Admin/operator controls, a
 
 The next review should establish the authoritative production entry point, resolve the duplicate `Game` definitions, and reconcile elapsed-time propagation and sphere-service orchestration. Do not select a replacement architecture, add a scheduler, change the `calc_current` signature, or tune process rates as part of this review.
 
-The source snapshot was inspected statically on 2026-12-09. No application code or tests were changed or run. The focused planning tasks are in `agent-tasks/projects/galaxyGame/tasks/drafts/terrasim/`.
+The source snapshot was inspected statically on 2026-12-09. No application code or tests were changed or run. The focused planning tasks are in `the separate work-tracking system/projects/galaxyGame/tasks/drafts/terrasim/`.

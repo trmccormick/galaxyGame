@@ -18,7 +18,7 @@ This folder is the **live wiki** — the front door for players, contributors, a
 | **`docs/wiki_reorganization/`** | Planning / archaeology archive — not day-to-day navigation |
 | **`docs/architecture/`, `docs/developer/`, etc.** | Retired reference and harvest sources; extract useful, verified intent into the wiki, but do not maintain or synchronize these documents |
 
-**Rule:** Design intent and open options live in these wiki pages. Work orders reference the wiki. Older task piles are ore to harvest, not a second documentation tree.
+**Rule:** Topic pages hold durable design intent, rationale, and verified code context. Unresolved project decisions, investigation findings, and actionable gaps are managed through the project's separate work-review process. Work orders reference the relevant topic pages. Older task piles are ore to harvest, not a second documentation tree.
 
 ---
 
@@ -34,7 +34,6 @@ This folder is the **live wiki** — the front door for players, contributors, a
 | [Worldhouse Engineering](infrastructure/worldhouse_engineering.md) | Geological enclosures, incremental construction and occupancy, atmospheric establishment and conditioning |
 | [Settlement Thermal Management](infrastructure/settlement_thermal_management.md) | Settlement-level heat recovery, distribution, heat pumps, thermal storage, and heat rejection |
 | [**engineering/**](engineering/) | Station construction, expansion protocols, and post-snap reconnection |
-| [Travel, Transit, and Mobile-Entity Movement](engineering/travel_and_movement.md) | Movement-domain boundaries, planetary/surface/settlement view scales, and current travel/movement evidence |
 | [**technical/**](technical/) | System commands, ISRU fabrication, precursor missions and research possibilities, biology & terraforming, and ballistic corridors |
 | [**ui/**](ui/) | Interface design intent, visual identity, and reviewed user experiences |
 
@@ -101,7 +100,6 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 |------|-------|
 | [StarSim architecture](design/starsim_and_protection_classes.md) | Canonical StarSim generation, unit boundaries, CelestialBody contracts, code reality. PPC/radiation detail: [Starsim & Protection Classes](astronomy/starsim_and_protection_classes.md). |
 | [Gameplay Principles](design/gameplay_principles.md) | GalaxyGame identity and high-level principles for science-grounded, strategic, exploratory, long-horizon, and automated gameplay |\n| [Operational and economic feedback loop](design/operational_and_economic_feedback_loop.md) | Cross-system model connecting infrastructure requirements, AI Manager coordination, missions and ships, industrial production, markets, and player activity |
-| [Travel, Transit & Mobile-Entity Movement](engineering/travel_and_movement.md) | Existing transit planning, cycler progress, craft/surface movement boundaries, spatial reporting, and open execution gaps |
 
 ---
 
@@ -124,6 +122,7 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [Unit & Manufacturing blueprints](engineering/unit_and_manufacturing_blueprints.md) | Canonical wiki entry for crafted equipment JSON schemas, build pipelines, and operational data roles (design intent only) |
 | [Material data and reference pricing](engineering/material_data_and_pricing.md) | Material template direction, provenance, reference-price hierarchy, and BOM mass consistency |
 | [HLT Prototype demonstration](engineering/hlt_prototype_demonstration.md) | Experimental HLT Prototype scope, data-first preparation, reuse, and mission-validation boundary |
+| [Lunar Construction Equipment](engineering/lunar_construction_equipment.md) | Construction equipment family intent: RH earthmoving, RS microwave sintering, and candidate hauling/excavation/loading/grading capabilities |
 | [HLT Mk1 early variant reference](engineering/hlt_mk1_early_variant_reference.md) | Historical Starship-named HLT Mk1 standard, landing, lunar, cargo, and landing-cargo fitting suggestions to preserve and reconcile with current manifests |
 | [Small satellite platforms](engineering/small_satellite_platforms.md) | New reusable small Mk1 GCC-mining/communications platform and alternate fits |
 | [System B expansion protocol](engineering/02_system_b_expansion_protocol.md) | System B expansion protocol design |
@@ -137,12 +136,12 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 
 ## Technical
 
-Agent and implementer reference for **continuing work** — status, conventions, and operational orientation inside this repo.
+Agent and implementer reference for **continuing work** — status, conventions, and operational orientation inside this repo. This wiki is for durable project knowledge, not work tracking.
 
 | Page | Notes |
 |------|--------|
 | [Status and gaps](status_and_gaps.md) | In-repo documentation posture, known gaps, where to dig (no external status repo) |
-| [Needs Review](NEEDS_REVIEW.md) | Open cross-cutting architecture and implementation questions requiring investigation; not a task tracker |
+| **Work review** | Work tracking and unresolved-item triage are maintained separately from this project wiki. |
 | [Migration log](migration_log.md) | Which legacy documents have been absorbed into the wiki |
 | [AI Manager logic](logistics/ai_manager_logic.md) | Canonical front door for AI priority loops, ACM boundaries, and system behavior |
 | [System commands](technical/system_commands.md) | Console / simulation command reference (re-verify names before relying on them) |

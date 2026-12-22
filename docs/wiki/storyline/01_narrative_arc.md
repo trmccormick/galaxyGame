@@ -10,7 +10,7 @@ GalaxyGame's universe is already active before the player takes part. The AI Man
 
 The pre-Snap period is the long buildout of Sol. The AI Manager develops and manages settlements, industry, logistics, and resource networks using patterns that can be evaluated and reused across different worlds. Luna is an important early industrial foothold; later Sol development can include orbital infrastructure, shipyards, Mars and Venus operations, cyclers, and optional resource branches.
 
-This is a living-world backstory, not a promise that every possible settlement or branch must be built in one fixed order. The current development plan is separately maintained in agent-tasks and the relevant technical wiki pages. Frozen storyline phase numbers are historical and must not be used as today's task map.
+This is a living-world backstory, not a promise that every possible settlement or branch must be built in one fixed order. The current development plan is separately maintained in the separate work-tracking system and the relevant technical wiki pages. Frozen storyline phase numbers are historical and must not be used as today's task map.
 
 ## 2. Eden and the natural connection
 

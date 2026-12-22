@@ -159,6 +159,18 @@ The prototype's Admin Task Library, Mission Library, Player My Missions, Player 
 
 Before implementation, inspect the current main-game source and data files again. Code wins for current behavior; owner-confirmed design intent in this page wins over stale placeholder comments or older proposed workflows when defining the target. Record unresolved schema and loader conflicts rather than silently choosing one.
 
+
+### Legacy Luna Rake pipeline prototypes — source-verified snapshot (2026-12-19)
+
+The two checked-in Luna pipeline Rake files remain prototypes rather than a verified V2 execution path:
+
+- `lunar_base_pipeline.rake` and `lunar_base_with_isru_pipeline.rake` both instantiate the legacy `AIManager::TaskExecutionEngine`, read its internal `@task_list`, and use instance-variable mutation to attach settlement/mission state.
+- Both scripts contain manual Earth/Luna creation fallbacks instead of relying solely on the canonical seeded Luna record.
+- The non-ISRU script creates a `ConstructionJob` directly and manually fulfills material requests and marks the job/feature complete rather than exercising a verified construction-service lifecycle.
+- The ISRU script defines a `LunarBaseProductionService` inside the Rake file. Its own comments identify database operations as stubs, although the script also performs direct inventory/material-pile mutations for demonstration.
+
+These scripts are useful historical smoke-test prototypes, but they do not prove that the V2 task engine, mission profile, manufacturing services, construction services, inventory accounting, and settlement lifecycle work together end to end. The May 1, 2026 backlog task proposes replacing the legacy engine and direct service/model calls; its suggested constructor signature and service substitutions must be checked against the current APIs and data before any implementation. Do not treat the archived Rake scripts or the old task's proposed calls as a canonical execution contract.
+
 ## 9. Open implementation details
 
 - Exact canonical template directories and the relationship between legacy mission templates, mission profiles, the Luna test fixtures under `data/json-data/missions_v2/`, and the broader draft task library under `missions/tasks_v2`.
