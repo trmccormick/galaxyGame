@@ -39,10 +39,10 @@ Across the three iterations, the cargo inventory includes the following baseline
 - Solar Expansion Rig ×1 and Compact Solar Panel ×10.
 - Inflatable Pressure Tank ×1 and Inflatable Cryogenic Tank ×3.
 - 3D Regolith Shell Printer ×1; Planetary Volatiles Extractor Mk1 ×1; Planetary I-Beam Printing Unit ×1; Thermal Extraction Unit ×1.
-- Mining Harvester ×1; Surface Preparation Unit ×1; Robot Charging Port ×2.
+- Mining Harvester ×1; Surface Preparation Unit ×1 (historical placeholder only); Robot Charging Port ×2.
 - Inflatable Habitat Unit ×2.
 
-These are the historical common cargo records. Their suitability and quantities must be adapted to the target world's data and current equipment definitions.
+These are historical common cargo records. The Surface Preparation Unit entry was a placeholder, not a built or deployable asset; do not treat it as a generic settlement requirement or carry it into a current manifest. The current landing-pad sintering direction is an RS-100 modular chassis with an optional microwave-sintering attachment, neither of which is designed or implemented yet. Equipment suitability and quantities must be adapted to the target world's data and current equipment definitions.
 
 ### Differences between the iterations
 
