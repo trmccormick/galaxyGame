@@ -64,10 +64,15 @@ Settlement-level recovery, distribution, heat pumps, thermal storage, heat rejec
 
 ---
 
+## Worldhouse and Settlement Gameplay Intent
+
+→ [`worldhouse_settlement_gameplay_intent.md`](./worldhouse_settlement_gameplay_intent.md)  
+Owner-confirmed gameplay intent for persistent, player-directed settlement development; flexible Worldhouse purposes and environmental conditions; nested containment and gas recovery; local industry; automation; remote operations; and the Settlement management context.
+
 ## Worldhouse Engineering
 
 → [`worldhouse_engineering.md`](./worldhouse_engineering.md)  
-Worldhouse forms, geological enclosure, in-situ construction, incremental occupancy, and the separate atmospheric establishment and conditioning program.
+Structural and geological-feature engineering, enclosure segments, construction, and atmospheric establishment. This page records code-alignment findings separately from the broader gameplay intent.
 
 ## Regolith Construction and Printed Enclosures
 
