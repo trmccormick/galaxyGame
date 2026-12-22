@@ -47,6 +47,17 @@ The visual system is shared across GalaxyGame objects, while each object retains
 
 Do not copy RH-400 tracks, hull geometry, hazard markings, or other object-specific features onto unrelated objects. RH-400 is a coordinated presentation and package reference; its particular design language is inherited only where an applicable approved Visual Profile says so.
 
+
+## Manufacturing appearance is capability-driven, not location-driven
+
+**OWNER-CONFIRMED VISUAL DIRECTION**
+
+Do not give an object an “Earth,” “Luna,” “Mars,” or other location-specific manufacturing style merely because it is built at that location. The same blueprint design can be manufactured anywhere that has the required facilities, materials, processes, and technical knowledge/training. Its visible manufacturing character should reflect the actual process/capability and selected materials—not the planet or settlement name.
+
+Keep **blueprint generation** (the design revision, such as Mk1 or Mk2) separate from **industrial technology level/manufacturing capability** (the processes, precision, tooling, and quality a facility can achieve). A higher-capability facility can produce an older blueprint generation to a more refined manufacturing standard without changing that blueprint into a newer design. Material choice and grade may also affect visible texture and finish where the blueprint permits alternatives.
+
+Use verified blueprint, operational, manufacturing-capability, and material data to determine those visual differences. Do not invent technology-level tiers, manufacturing methods, or material substitutions from a location name. If the required production information is absent, preserve the approved object design and applicable Visual Profile, and flag the missing visual input rather than assuming a geographic style. See [Unit & Manufacturing Blueprints](../engineering/unit_and_manufacturing_blueprints.md) for the underlying manufacturing-capability and design-generation distinction.
+
 ## Owner-confirmed catalog presentation
 
 **ESTABLISHED PRESENTATION RULE — 2026-12-11**
@@ -253,7 +264,7 @@ These sources remain relevant and should be read according to their actual scope
 - [Asset Generation Pipeline Validation](../../reference/asset-generation/ASSET_GENERATION_PIPELINE_VALIDATION.md) — distinguishes validated architecture/practice from experimental findings.
 - [Catalog, Blueprint & Visual Asset Architecture](../ui/06_catalog_blueprint_and_visual_assets.md) — Player-facing Catalog/Blueprint intent and RH-400 reference package.
 
-**Important historical distinction:** the file named `2026-07-19-HIGH-DESIGN-GALAXYGAME_ICON_BIBLE.md` is not present as an approved canonical document in the current repository. Its legacy proposal was moved to the agent-tasks reference archive and explicitly marked unapproved on 2026-12-11. Do not silently treat its proposed color/shape semantics, lighting, material library, tech-level appearances, manufacturing-origin treatments, animation/damage rules, complexity levels, or prompt templates as owner-approved canon. The owner-directed Image Bible / Visual Bible and Gemini consistency work remains active working material and should be continued and reconciled deliberately; it was not abandoned or superseded.
+**Important historical distinction:** the file named `2026-07-19-HIGH-DESIGN-GALAXYGAME_ICON_BIBLE.md` is not present as an approved canonical document in the current repository. Its legacy proposal was moved to the the separate work-tracking system reference archive and explicitly marked unapproved on 2026-12-11. Do not silently treat its proposed color/shape semantics, lighting, material library, tech-level appearances, manufacturing-origin treatments, animation/damage rules, complexity levels, or prompt templates as owner-approved canon. The owner-directed Image Bible / Visual Bible and Gemini consistency work remains active working material and should be continued and reconciled deliberately; it was not abandoned or superseded.
 
 This page records the current production entry point and the owner-confirmed presentation rules above. It does not silently promote every historical proposal or experimental result into a universal standard.
 

@@ -195,16 +195,6 @@ The exact numerical mass limit is **not yet determined**. The equations governin
 
 The natural wormhole itself is the source of the gravitational disturbance that creates the counterbalance problem. A suitable natural mass arrangement can oppose that disturbance; alternatively, opening an artificial wormhole at an appropriately opposing location creates an artificial gravitational anchor through the artificial rift itself. The rift—not the AWS station—provides that artificial counterbalance. The station is infrastructure that houses and operates the technology required to open and maintain the artificial connection. Likewise, a Wormhole Station (WS) is infrastructure housing and operating natural-wormhole stabilization and EM-recovery technology; the station does not itself create the stabilizing gravitational effect. Better counterbalance reduces the natural aperture's instability and associated stabilization burden and EM drain/loss, but does not remove the separate EM costs of opening or closing a connection or eliminate all stabilization requirements. Exact geometry, equations, thresholds, and quantitative effects remain OPEN.
 
-### Early wormhole satellites and stations
-
-**OWNER-CONFIRMED DESIGN INTENT — 2026-12-19** for the station and supplemental-support points below. The satellite-class bullet is a **PLANNING NOTE**, not a confirmed rule.
-
-- **PLANNING NOTE:** The wormhole satellite line is the **early** technology. Satellite classes (Mk1 to Mk5) are options in a catalog from which the AI manager chooses the chassis and fit that best suit a mission; a satellite's job comes from its fit, not its Mk number. Mk1 is small and Mk2 is large. Mk3 to Mk5 are planned further classes with no roles assigned yet. A stabilization-capable class, most likely Mk3, is expected later, once the stabilizer equipment is defined. The first run may use whichever option fits best, for example a Mk2 for initial observation. All are satellites (crafts); Mk5 stays a satellite.
-- **Stations** house and operate the mature stabilization and EM-harvesting technology that manages the rift: the artificial wormhole station and the natural wormhole anchor. Stations are structures, not crafts. A satellite is not a station and does not replace one. If a larger deployed asset is wanted, it is a different asset type, not a bigger satellite.
-- Satellites may later serve as **supplemental support** to a station, for example when a station has a fault or needs repair or an upgrade.
-- A separate **servicing craft** that can be deployed to a station for repairs and upgrades is a possible future asset. It is **OPEN** and not scoped.
-- **OPEN:** dimensions, ports, power source and thermal rejection for the Mk3 to Mk5 platforms, how a station calls for supplemental support, and what a servicing craft would carry. The Mk3 to Mk5 blueprints are drafts with placeholder values only. See [Small Satellite Platforms](../engineering/small_satellite_platforms.md) for the Mk1 platform and the satellite numbering.
-
 ## 5. Shifting, snapping, and the Hammer Protocol
 
 A natural exit can shift as part of the natural wormhole lifecycle. A snap is a failure event when accumulated mass throughput reaches the wormhole's modeled limit without adequate counterbalance/stabilization. The historical Eden-side Snap happened before the later EM stabilization technology existed. Its timing is driven by traffic history and modeled conditions, including AI Manager decisions that affect system development; it is not an operator-scheduled event.
@@ -346,6 +336,8 @@ Related source paths inspected:
 - `galaxy_game/db/migrate/20250127144534_create_wormholes.rb`
 
 This is a focused source snapshot, not a complete audit of every wormhole-related class, job, seed, or integration. The broader physical model and AI Manager integration still require a dedicated implementation review and tuning. Do not treat the current endpoint-shift behavior or passing model specs as evidence that the historical Snap model is implemented or scientifically validated.
+
+**EM harvesting service status — source-verified (2026-12-19):** `EmHarvestingService` exists, but the current implementation is only a small skeleton. It infers infrastructure type by regex-matching `@infra.id`, treats missing `operational?` and `positioned?` methods as `true`, and uses the same `efficiency × capacity × target.flux × dual_connection_bonus` formula for satellite, NWA, AWS, and mid-skimmer paths. It does not implement the April 17 task's broader capture/storage/export/logistics/event integration or the required return-of-EM stabilization loop. Do not describe the generic EM economy or the proposed three-method harvesting network as implemented; yields and recovery requirements remain open.
 
 ## 9. Open questions
 

@@ -4,7 +4,7 @@
 
 This section records the intended user experience and visual design of Galaxy Game's interface. It is part of the main `galaxyGame` repository because the interface is a product feature of Galaxy Game, even when a separate repository is used to prototype its implementation.
 
-The wiki is the design authority. The `galaxy-game-ui` repository is an implementation/prototype workspace; its current appearance does not independently establish approved product design. Work orders in `agent-tasks` should reference these pages rather than restating design discussions.
+The wiki is the design authority. The `galaxy-game-ui` repository is an implementation/prototype workspace; its current appearance does not independently establish approved product design. Work orders should reference these pages rather than restating design discussions.
 
 ## Current scope
 

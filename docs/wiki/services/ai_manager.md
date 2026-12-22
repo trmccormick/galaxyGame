@@ -187,6 +187,8 @@ The V2 data layout, executor, Luna integration test, and Rake harness must be de
 
 There are additional path and data mismatches in this harness: the task-based inventory pre-seeding helper joins each `task_ref` against the older `MISSIONS_PATH`, even when the profile/phase reference is intended to be V2. The Rake's expected Luna profile and manifest filenames are not present in the current `missions_v2` tree. The checked-in `precursor_mission_profile_v1.json` is a different example, with its own inline phase list and a Venus arrival task reference. These inconsistencies should be reconciled before treating the Rake as proof of a working, general V2 data pipeline.
 
+**Legacy CargoManifestLoader check (2026-12-19):** The April 17 completed-task record says `CargoManifestLoader` was created for the older `app/data/json-data/missions` path. The current `app/services/cargo_manifest_loader.rb` exists, but its `MISSIONS_PATH.join(...)` argument contains a literal control character before `{manifest_name}` instead of Ruby interpolation. As written, it does not resolve the requested manifest filename correctly. This loader is part of the legacy manifest path and must not be confused with the separate `missions_v2`/EngineV2 data pipeline. Its presence in the completed folder does not prove it works; repair and test it only in a separately authorized task.
+
 **Execution and verification boundaries**
 
 - `TaskExecutionEngineV2` has a real effect-dispatch implementation for a set of actions, and its environment loader reads the target celestial body and delegates capability discovery to `PrecursorCapabilityService`. This supports the intended world-aware direction.
@@ -202,7 +204,7 @@ A further source review identified a discrepancy between the historical Hub Bus 
 - The July 1–2, 2026 Hub Bus Routing task records an engine action, a gas-separator task migration, six targeted specs, 19 examples with 0 failures, and a 13/13 Luna Rake result. The historical task and its test results describe that earlier revision; they do not prove the current branch still behaves the same way.
 - In the current source, `register_to_bus_from_effect` writes registration metadata to the hub's `operational_data['bus_routing_table']`, records direction as `in`, and does not appear to invoke `register_bus_routing_rules`. Some skipped-port or missing-settlement paths also appear capable of returning success. These observations do not establish whether the registration table is consumed by a live routing path or whether actual power, gas, or data flow occurs.
 - Do not treat bus registration metadata as proof of functioning topology. Before relying on blueprint port names, directions, or hub connections, trace the table's consumers, compare the historical implementation and tests with current source, and verify a real persisted flow.
-- The current reconciliation is tracked in the agent-tasks draft `projects/galaxyGame/tasks/drafts/missions-v2-profile-loading/2026-12-10-HIGH-ARCHITECTURE-TASK-EXECUTION-ENGINE-V2-READINESS-AUDIT.md` and `projects/galaxyGame/NEEDS_REVIEW.md`. The audit is read-only and must stop with evidence and a proposed small task split. Do not reimplement `LegacyPortAdapter`, assume a regression, or modify the owner's in-progress local blueprints/operational data as part of this review.
+- The current reconciliation is tracked through the separate work-review process. The audit is read-only and must stop with evidence and a proposed small task split. Do not reimplement `LegacyPortAdapter`, assume a regression, or modify the owner's in-progress local blueprints/operational data as part of this review.
 
 This note qualifies the implementation status only. It does not change the owner-confirmed mission/task design or define a new port or bus schema.
 
@@ -217,6 +219,10 @@ The codebase contains more than Rake examples, but the sources have different au
 - Completed agent tasks, the Luna MVP blocker checklist, and session handoffs preserve implementation history and test observations. They are useful historical evidence, but dated completion labels and earlier file counts must not override the current tree and code.
 
 **Current conclusion:** the repository contains the beginnings of the intended V2 model, a real but prototype task-effect executor, separate mission/profile examples, and mission-specific Rake integration. It does not yet contain a verified, unified path from the supplied templates and examples through generic task discovery, mission-plan/phase resolution, flexible task composition, execution evidence, and AI Manager learning. Keep the intended architecture documented as intent; describe the current implementation as partial and identify the wiring gaps above rather than silently treating the templates as a completed schema or the Rake as the architecture.
+
+**Luna MVP profile/spec reconciliation — GitHub main snapshot (2026-12-19):** The checked-in `spec/services/ai_manager/luna_settlement_integration_spec.rb` still has four examples, but its `before` block skips the group when `LUNA-01` is absent from the test database. Its `profile_path` is `luna_base_establishment/luna_settlement_profile_v1.json`, which the V2 engine resolves under legacy `MISSIONS_PATH`. In the inspected repository snapshot, `data/json-data/missions/` and that Luna profile directory/file are absent. The separate `missions_v2/` tree contains only `profiles/precursor_mission_profile_v1.json` and two task examples (`task_titan_harvest_arrival_v2.json`, `task_venus_harvest_arrival_v2.json`); it contains no Luna settlement profile or Luna phase/task set. The May 13/15 task/handoff claims of a complete Luna profile and 4/4 integration pass therefore do not establish a current, non-skipped, profile-backed Luna V2 path. Reconcile the local/in-progress mission artifacts and test database before changing or declaring this path ready; do not recreate or overwrite mission files based only on this GitHub snapshot.
+
+**`ai_manager:settle_luna` is currently a planning/output demonstration, not an execution proof — source-verified (2026-12-19):** In the inspected Rake task, Luna is first found by `name`, but the engine target is then set to the literal string `"luna"`; `TaskExecutionEngineV2#load_environment` looks up `CelestialBody.identifier`, so it will not resolve `LUNA-01` from that value. The task checks the manifest under legacy `MISSIONS_PATH` and exits if it is absent. If the profile is supplied, the Rake task calls `engine.plan_tasks` and then only prints phase names/objectives and “complete” messages; it never calls `engine.settle`, `execute_tasks`, or `execute_task`, and does not deploy units, create jobs, or change inventory. There is also a contract mismatch inside the engine: `plan_tasks` returns phase hashes (`phase_name`, `location`, `objectives`), while `execute_tasks` expects each entry to be a task with `task['metadata']['name']`. Therefore the May 18 completion report's claim that the Rake task executes all three phases and is production-ready is not supported by current source. Treat its output as planning/formatting only until target identifier, V2 profile path, task-plan/executor contract, and observable world effects are reconciled and tested. No code changes were made.
 
 #### Earlier OperationalManager, teaching, and performance history (source review and supplied records — 2026-12-12)
 
@@ -513,6 +519,41 @@ AIManager::Manager (275 lines)
 | `AtmosphericExtractionService` | Atmospheric extraction logic | 🟢 Yes |
 | `AtmosphericHarvesterService` | Atmospheric harvesting operations | 🟢 Yes |
 
+
+**ISRUEvaluator unit inventory — source-verified behavior (2026-12-19):** `ISRUEvaluator#inventory_isru_units` counts only settlement units for which `operational?` is true, resolves each unit type through `Lookup::UnitLookupService`, excludes records that are not processing-capable, and returns counts grouped by `unit_type`. Its current specs cover excluding offline units and unit types without a matching operational-data record. This count is the operational processing-capable inventory used by the evaluator; it is not a count of every installed ISRU-tagged unit.
+
+**ISRUEvaluator resource and power inputs — source-verified behavior (2026-12-19):**
+
+- It reads unit inputs, outputs, processing capabilities, efficiencies, and power values through `Lookup::UnitLookupService`; the former `ISRU_UNITS` and `GAS_COMPOSITION` constants are absent.
+- Raw regolith availability comes from the settlement's `surface_storage.material_piles` entry for `raw_regolith`.
+- Atmospheric composition is read from `CelestialBody#atmosphere.gases` (the live gas records), not the baseline `composition` snapshot.
+- Regolith volatile estimates come from `Geosphere#stored_volatiles`, not `crust_composition`. Do not substitute the latter without a separate schema/source decision.
+- Operational-data outputs with a positive `amount` are treated as fixed output ratios. Zero-amount outputs are resolved from world resource fractions and the relevant geosphere/atmospheric efficiency.
+- Power is a hard gate: when calculated processing demand exceeds the sum of operational units' `power_generation_kw`, assessment returns `status: :blocked` with `reason: :insufficient_power`.
+
+**Approximation boundary:** the evaluator still defines `DEFAULT_VOLATILE_FRACTION = 0.02`. It uses this fallback when stored volatile survey data is missing/empty and for the generic `mixed_volatiles` output. Its `geosphere_output?` helper also classifies `O2`, `CO`, and `CH4` as atmospheric outputs by identifier. These are current implementation heuristics, not a fully surveyed world-specific mass balance. In particular, the 2% default must not be reported as a measured deposit or universal planetary composition.
+
+
+**IsruOptimizer — source-verified current behavior and limits (2026-12-19):**
+
+- `optimize_isru_priorities(settlement)` queries `Market::Order.where(base_settlement: settlement).buy`, then excludes orders for which `fulfilled?` or `expired?` is true. This matches the current `Market::Order` model: the association is `base_settlement`, `buy` is the enum scope, and `status` is a computed method rather than a stored `:open` enum. Do not copy the older task's `where(settlement:, order_type: :buy, status: :open)` query.
+- It delegates capability assessment to `ISRUEvaluator`, passes through a blocked-power result, and otherwise returns no-orders, all-satisfied, or a deployment phase list.
+- The current `DEPLOYMENT_CHAIN` is a Ruby constant, not a dynamically loaded operational-data graph. It selects raw-regolith supply when stock is below 100 kg, TEU when `teu_present` is false, PVE when `regolith_processing` is false, and a combined gas-conversion phase for CH4/O2 orders when `methane_generation` is false.
+- The current optimizer does **not** read `ResourceFlowSimulator::RESOURCE_CHAINS` or map each demanded resource to producer units through UnitLookupService. ResourceFlowSimulator has separate TEU, PVE, CO2-splitter, and Sabatier-reactor entries; the optimizer's single GCU gas-conversion phase is not the same chain. This is a planning-logic divergence that remains OPEN.
+- The optimizer's `all_satisfied` result means none of its phase predicates fired. It does not establish that current production rates meet the quantity or delivery-time requirements of every open order. Its specs use doubles and validate phase selection, not the complete persisted-order-to-production fulfillment path.
+
+Treat the current optimizer as a working settlement/order-driven phase planner with hardcoded phase predicates, not a fully data-driven dependency planner or verified demand-satisfaction engine.
+
+**PrecursorCapabilityService resource-ID boundary — source-verified (2026-12-19):** This older world-capability service is separate from `ISRUEvaluator`. Its `can_produce_locally?` comparison is case-insensitive, but the service does not yet normalize every resource identifier to one canonical form: atmospheric resources use chemical formulas (`CO2`, `N2`, `CH4`, `O2`, `Ar`); surface resources may return `chemical_formula`, `chemical_symbol`, or raw material keys; subsurface resources return values such as `H2O`/`subsurface_ocean`; and regolith composition returns `regolith`/`He3`. Its helper also falls back from `Geosphere#stored_volatiles` to `crust_composition['stored_volatiles']` when the primary field is empty. The May 2 chemical-formula-consistency task remains marked ACTIVE despite its `completed/` location, and this mixed output shape remains visible in current source. Do not assume a universal resource-ID contract or replace the compatibility fallback without a separately verified data/schema migration.
+
+### Planning versus post-landing ISRU management — OWNER-CONFIRMED BOUNDARY (2026-04-07)
+
+Expansion planning and operating a settlement are separate lifecycle stages. Before a destination has a real landed settlement, the AI Manager evaluates the system, selects or prepares a foothold/deployment plan, and identifies required resources and infrastructure. It must not invoke `IsruOptimizer` against a fabricated or placeholder settlement, inventory, or buy-order state. `IsruOptimizer` is a post-landing management capability: it evaluates an actual settlement's installed/operational ISRU units, surface stock, power, and unfilled market buy orders to identify local capability gaps.
+
+**Current code check (2026-12-19):** `IsruOptimizer#optimize_isru_priorities` requires a settlement argument and queries its real `Market::Order` records. `ExpansionService#expand_with_intelligence` accepts an optional settlement but does not currently call `IsruOptimizer`; its planning/execution methods also contain legacy placeholders and hardcoded example estimates. The owner-confirmed lifecycle boundary remains the design rule, but the current ExpansionService is not evidence of a complete production planning workflow. Keep pre-landing site/foothold evaluation separate from post-landing resource operations, and do not create synthetic state to bridge the two.
+
+**TEU/PVE dependency semantics — unresolved code/design conflict (2026-12-19):** `AIManager::ResourceFlowSimulator::RESOURCE_CHAINS` models `processed_regolith_production` as requiring a `teu_unit`, then `water_production` as requiring a `pve_unit` and consuming processed regolith. The current ISRUEvaluator comments instead say PVE can operate standalone on raw regolith and TEU only improves its efficiency; however, `pve_capable?` checks the PVE unit's first operational-data input ID for `processed_regolith`. These sources do not establish one consistent operational rule. Treat ResourceFlowSimulator's chain as a planner-side static assumption and the evaluator comment as unverified until the actual TEU/PVE operational-data records and intended material flow are reconciled. Do not encode TEU as a universal hard prerequisite or declare PVE independently capable of raw-regolith processing based only on these conflicting sources.
+
 ### 2.7 Strategic Planning & Decision-Making
 
 | Class | Responsibility | Verified? |
@@ -522,6 +563,13 @@ AIManager::Manager (275 lines)
 | `MissionScorer` | Mission option scoring | 🟢 Yes |
 | `DecisionTree` | Decision-tree based AI reasoning | 🟢 Yes |
 | `StrategicEvaluator` | Strategic evaluation logic | 🟢 Yes |
+
+
+**StateAnalyzer — source-verified current contract (2026-12-19):**
+
+`AIManager::StateAnalyzer#analyze_state` returns the settlement's open buy orders (oldest first), `inventory`, `surface_storage`, calculated available power, and a cost-analysis summary. Power is summed from operational units using `UnitLookupService` `power_output_kw`. Cost analysis takes the unique resource names from the open buy-order queue and delegates each comparison to `Settlements::CostAnalyzer`; it returns whether any comparisons were viable, the ratio of import recommendations as cost pressure, and resources recommended for local production. Missing/failed comparisons are skipped or converted to safe defaults.
+
+The former invented `resource_profile`, hardcoded atmospheric-composition, and extraction-complexity fields are not part of the current result contract. The current keys are `inventory` and `surface_storage`, not the old task's proposed `inventory_snapshot`. StateAnalyzer itself does not calculate geosphere yields or read live atmosphere composition; those responsibilities belong to the appropriate resource/ISRU services. Do not interpret the old task's statement that the AI Manager's only role is to read buy orders as the complete current AI Manager architecture.
 
 ### 2.8 Expansion & Colonization
 
@@ -611,7 +659,7 @@ The current source does **not** satisfy the multi-settlement/multi-system coordi
 - **Wormhole and transport inputs:** `Mission::TransitEngine` deliberately handles intra-system transit and rejects cross-system routes. `WormholeNavigator` queries fields that do not match the current `Wormhole` model. `WormholeCoordinator` has prototype routing with fixed cost/time estimates and is not integrated into logistics. Current route-cost helpers do not provide a usable wormhole-aware delivery estimate.
 - **Contracts and finance:** Multiple contract/fulfillment paths coexist, but no verified end-to-end provider reservation → cargo movement → arrival → settlement/payment flow was found. The virtual-ledger service records entries; it does not itself settle balances or move goods.
 
-The current design direction remains: system-wide coordination sits **above** reliable per-settlement acquisition and transport. It must consume those decisions and capabilities rather than create a parallel acquisition system. The 2026-11-23 source audit and detailed file evidence are recorded in [the multi-system resource coordination research report](https://github.com/trmccormick/agent-tasks/blob/main/projects/galaxyGame/summaries/2026-11-23-ARCHITECTURE-MULTI-SYSTEM-RESOURCE-COORDINATION.md).
+The current design direction remains: system-wide coordination sits **above** reliable per-settlement acquisition and transport. It must consume those decisions and capabilities rather than create a parallel acquisition system. The 2026-11-23 source audit and detailed file evidence are preserved in the project's research records.
 
 ---
 
@@ -639,6 +687,16 @@ service_coordinator.start_mission(mission_data)
 ### 3.3 StrategySelector (Autonomous Decision-Making)
 
 🟡 **Source path present; state contract is inconsistent.** `StateAnalyzer` currently returns inventory, surface storage, power availability, and cost analysis. `StrategySelector` expects additional keys such as `resource_needs`, `scouting_opportunities`, `expansion_readiness`, and capability scores; the existing StrategySelector specs stub those keys rather than obtaining them from the real analyzer. The decision path therefore needs reconciliation before it is treated as a reliable autonomous loop.
+
+
+#### 3.3.1 Scoring calibration and critical-resource precedence — source audit (2026-12-19)
+
+A focused review of `MissionScorer`, `StrategySelector`, and the current StrategySelector specs found two boundaries that must remain explicit:
+
+- **Mission value versus state opportunity:** `MissionScorer#calculate_value_analysis` scores a `:system_scouting` option from its `mission_option[:systems]` list and estimated values. Separately, `calculate_scouting_score` scores state-derived `scouting_opportunities`, exploration readiness, knowledge gaps, and strategic position. The mission-value calculation does not currently gate its system list on the state opportunity list. Therefore a scouting option containing systems can retain positive mission-value score even when the state analyzer reports no scouting opportunities. The current expansion-priority spec uses `systems: []`; it does not cover the populated-systems/empty-state-opportunities case described in the older scoring task.
+- **Critical-resource precedence:** `MissionScorer#determine_optimal_focus` applies a score-difference threshold and can return `:balanced_approach` when adjusted scores are close; it has no direct critical-resource override. `StrategySelector#break_tie_with_state` does prioritize `:resource_focus` when critical resource needs exist and the focus-vote counts are tied. This is a tie-break, not a global guarantee that critical resources override every possible scoring result.
+
+The current specs cover expansion over scouting when the mission's systems list is empty and cover critical-resource tie-breaking. They do not establish the stronger guarantees in every scenario. Keep the scoring/state contract reconciliation open; do not copy the old task's proposed 0.3 opportunity factor or unconditional critical-resource override as approved formulas without a separate calibration decision and regression analysis.
 
 ### 3.4 PriorityArbitrator (Priority Conflicts)
 
@@ -932,7 +990,7 @@ The AI Manager's intended responsibility is broader than selecting task names. I
 
 ### Required implementation direction
 
-The follow-on AI Manager execution work is tracked in `agent-tasks/projects/galaxyGame/tasks/drafts/ai-manager/03-luna-task-execution.md`. The task is to inventory the effects used by the Luna-selected task set, connect each supported operation to existing authoritative game services/models, implement or explicitly reject unsupported effects, and add persistence-backed verification and targeted tests. The Luna Rake remains the benchmark harness and must not become the permanent hardcoded AI operating script.
+The follow-on AI Manager execution work is tracked in `the separate work-tracking system/projects/galaxyGame/tasks/drafts/ai-manager/03-luna-task-execution.md`. The task is to inventory the effects used by the Luna-selected task set, connect each supported operation to existing authoritative game services/models, implement or explicitly reject unsupported effects, and add persistence-backed verification and targeted tests. The Luna Rake remains the benchmark harness and must not become the permanent hardcoded AI operating script.
 
 This audit is limited to the inspected Rake and V2 executor paths. It does not claim that no other game services already implement the missing operations; the implementation task must locate and reuse those services before adding new logic.
 

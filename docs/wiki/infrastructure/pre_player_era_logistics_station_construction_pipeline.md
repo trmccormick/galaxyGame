@@ -81,6 +81,18 @@ Technology available at the time (cycler-only vs tug class, fusion, etc.) change
   * **Pure Orbital Builds (e.g., LEO/L1 Depots):** Assembled directly in vacuum from Luna-sourced components and fuel networks without planetary body alteration.
   * **Planetary/Asteroid-Anchored Conversions:** Require heavy tug capture, laser hollowing, and slag reinforcement to establish permanent structural foundations.
 
+
+## 4. Orbital shipyard project creation — source-verified implementation boundary (2026-12-19)
+
+The repository contains an `OrbitalConstructionProject` model and an `OrbitalShipyardService`, but the inspected project-creation path is still partial:
+
+- `OrbitalConstructionProject` belongs to a `Settlement::OrbitalSettlement` through `station`; it stores `craft_blueprint_id`, status, progress, and JSON-backed `required_materials`, `delivered_materials`, and `project_metadata`.
+- The file also defines a top-level `OrbitalShipyardService.create_shipyard_project(station, blueprint_id)` stub outside the `Construction` namespace. It logs that implementation intent is unknown and creates a minimally populated project only when the argument responds to `settlement`; otherwise it returns `nil`. Do not treat this as the authoritative service entry point.
+- The namespaced `Construction::OrbitalShipyardService#initialize(structure)` and instance `create_shipyard_project(blueprint_id)` load the craft blueprint and create a project associated with `@structure.settlement`, with `materials_pending` status and zero progress. The inspected method does not use the loaded blueprint to populate `required_materials` or call the existing `initialize_material_tracking` helper.
+- The current service spec exercises the instance method. Its creation assertions check the project association, blueprint ID, initial status, zero progress, and that `delivered_materials` is a hash with zero values; they do not establish that required materials were derived from the blueprint or that the top-level class-method stub is a complete path.
+
+The March 30 archived validation task refers to a generic `Project` model and older service assumptions. The current model is `OrbitalConstructionProject`. Treat shipyard project creation/material initialization as partially implemented until the authoritative entry point, blueprint-derived requirements, delivered-material initialization, and service call path are reconciled. The presence of a passing creation spec alone does not prove a complete physical shipyard construction workflow.
+
 ## Owner-confirmed economic purpose and post-depot transition (2026-12-04)
 
 The L1 Depot, identical near-LEO Depot, and lunar methane-production program are intended to reduce the cost of Earth exports and the wider cislunar logistics chain. They do not eliminate Earth exports: Earth continues to fill deficits in materials, components, and resources that Luna or remote harvesting cannot yet supply, with the associated procurement and transportation cost. Local production and remote harvesting become valuable by reducing the quantity and cost of those imports.

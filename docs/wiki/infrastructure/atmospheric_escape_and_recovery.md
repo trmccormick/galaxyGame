@@ -111,6 +111,8 @@ The following is a static source review of the current implementation. It update
 - The StarSim magnetosphere calculation and the completed parent-influence work are generation-time heuristics. The parent influence is a static bonus for qualifying moons, not an orbital-position- or time-varying model of a parent's magnetosphere.
 - The source tree contains multiple TerraSim update paths. The production game-time review has not yet established a single regular cadence for planetary simulation. A service implementation must not be mistaken for proof that every body receives a predictable atmospheric-loss tick.
 
+- The April 17, 2026 `Atmospheric Evaluator` task proposed a separate `AtmosphericEvaluatorService` for retention metrics and seasonal/dust-storm triggers, but the current source tree has no such service file. The existing runtime loss path remains `TerraSim::AtmosphereSimulationService#simulate_atmospheric_loss`; the StarSim generator has a separate generation-time approximation. The old task's proposed service and event integration were not implemented and should not be treated as an existing subsystem or duplicated without a fresh design review.
+
 See [Atmosphere Gas Inventories & Evolution](../technical/atmosphere_gas_inventories_and_evolution.md) for the detailed source and orchestration audit, and [TerraSim](../technical/terrasim.md) for the unresolved elapsed-time contract.
 
 ### Design implications and options

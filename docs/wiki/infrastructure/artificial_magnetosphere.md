@@ -28,7 +28,7 @@ This page records the recovered design intent, preferred placement and construct
 
 ## Sequencing (DIRECTION — owner 2026-11)
 
-1. **Orbital / moon industrial presence first** — lean mining outposts on Phobos/Deimos (or equivalent), local stations, and depot capacity using established construction techniques (see station construction options).
+1. **Orbital / moon industrial presence first** — establish useful orbital industry and access infrastructure. For Phobos/Deimos, survey-led mining outposts, in-place moon conversion, and separate orbital facilities remain alternatives; no single moon-development sequence is locked in (see station construction options).
 2. **Magnetosphere next** — dedicated L1 station/structure, built largely from local (moon and orbital) feedstock plus imports where necessary.
 3. **High-throughput atmospheric modification only after the shield is active.**
 4. **Heavy Mars surface operations** may wait until after the shield (or at least until orbital presence is real); first access footholds do not require the magnetosphere.
@@ -41,13 +41,13 @@ The shield is progressive capital infrastructure, not a day-one requirement for 
 
 **What it is:** A dedicated station or capital structure at (or near) Mars–Sun L1 that hosts the superconducting dipole and its power systems — **not** a relocated moon.
 
-**Why not move Phobos/Deimos for this (preferred early/baseline):**
-- Mk-I cannot reposition those bodies; relocation needs a later heavy-tug class and multi-year effort.
-- The moons’ best early role is local feedstock and lean outposts in natural orbit.
-- Coupling the shield schedule to moon relocation delays both access industry and atmospheric work.
-- A dedicated L1 structure can be fed by moon mines + local construction + selective imports without sacrificing the moons as production nodes.
+**Why the magnetosphere does not depend on moving Phobos/Deimos to L1:**
+- The current Asteroid Relocation Tug Mk1 cannot reposition either moon.
+- The magnetosphere is a separate L1 structure and can be built using suitable local feedstock, orbital industry, and selective imports.
+- A moon may be mined or converted in place without moving it to L1; an in-place slag-drive concept is a separate, still-open proposal for station-keeping and potentially very gradual orbital adjustment.
+- Coupling the shield schedule to a whole-moon relocation would add a major dependency that the L1 structure does not require.
 
-**Moon relocation toward L1** remains a possible **later optional** path if it clearly scores better under higher-tier capability. It is not the baseline or preferred path for the magnetosphere.
+**Moon relocation toward L1** remains a possible later option under a separately developed higher-capability architecture. It is not required for the magnetosphere. In-place conversion and station-mounted propulsion are separate options and do not imply relocation toward L1.
 
 **Blueprint / classification:** No dedicated blueprint or operational-data file is known yet. Until one exists, treat the magnetosphere platform as a **station-class capital structure** for planning and AI Manager scoring. Exact structure type and ports remain OPEN for review after this page.
 
@@ -172,7 +172,7 @@ Session discussion has left open the possibility that both Mars and Venus may ev
 ## Construction Notes
 
 - **Preferred build path:** After moon mines and local stations/depot exist, construct the L1 magnetosphere platform as a station-class structure using local feedstock and established techniques, plus imports for specialty components.  
-- **Phobos/Deimos:** Remain in natural orbit as production nodes for this path. Long-duration drift of a moon toward L1 is **not** the preferred approach; it is retained only as a possible later option under higher-tier tug capability.  
+- **Phobos/Deimos:** Their development remains open: mining outposts, in-place conversion, or other production roles may be evaluated independently. Long-duration drift of a moon toward L1 is not required for this magnetosphere path; any such movement would need a separate higher-capability architecture and mission assessment.  
 - Field pre-charge and curvature-ramp timelines appear in system-expansion protocol material (hours to days for coil energization).  
 - Full multi-phase construction sequence, labor/AI Manager tasking, ownership (e.g. local Development Corporation vs specialized authority), and depot roles at L1 remain incomplete.  
 - **No blueprint / operational data** for this structure is known in-repo yet; classify as station-class capital structure until a blueprint review says otherwise.
@@ -208,7 +208,7 @@ Before specifying degraded operation, establish the reactor and magnet system's 
 - **Modular orbital panel swarms** — complementary (insolation, optional energy beaming); not a replacement.  
 - **Cycler logistics** — outer-system hydrogen and feedstock still required for early terraforming chemistry; the shield does not remove that need.  
 - **Local production preference** — once the atmosphere is retained, continuous emergency imports can stop; local chemical loops become sustainable.  
-- **Station construction options** — lean moon outposts and local stations are the preferred industrial base that later feeds magnetosphere construction; moon relocation is not required.
+- **Station construction options** — moon outposts, in-place conversion, and local orbital stations are candidate industrial bases that may feed magnetosphere construction; no single Phobos/Deimos development option is locked in, and moon relocation is not required.
 
 ---
 

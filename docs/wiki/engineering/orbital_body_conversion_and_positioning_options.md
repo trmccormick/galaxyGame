@@ -81,13 +81,34 @@ The frozen Tug documents describe a capture-and-relocation craft using grapples,
 
 The old Tug material contains conflicting or obsolete claims, including a mass threshold that labels approximately (10^{10}) kg objects as Phobos-sized, and historical examples that assign Phobos/Deimos-scale work to the Tug. Those claims must not override the corrected reference masses or current craft-role boundary. Do not use the old mission duration, fuel, cost, ROI, mass thresholds, or technology progression as validated performance data.
 
-A small-body relocation option may still be useful where the target is within the actual craft's capability and the destination offers a clear benefit. A belt asteroid used as a station shell is one historical example; the suitability of any specific body and destination remains to be evaluated.
+A small-body relocation option may be useful where the target is within the actual craft's capability and the destination offers a clear benefit. For Mars, one candidate path reuses the small-body relocation option already present in the Venus deployment set: identify appropriately sized asteroids, use the Mk1 Tug to move them into useful Mars orbits, and then hollow, reinforce, and convert them into station/depot infrastructure. This is an existing cross-world approach adapted to Mars, not a new Mars-specific capability. This differs from converting Phobos or Deimos in place and from using Atlas to relocate an entire moon. No particular target body, mass range, destination orbit, or transfer profile has been selected. Target suitability, composition, structural integrity, capture/anchoring, relocation energy, orbital insertion, and conversion economics require assessment.
 
 ### C. Atlas Moon Mover — large-body movement (DESIGN OPEN)
 
 Atlas is the much larger Moon Mover intended to move bodies beyond conventional tug capability. Phobos and Deimos are intended applications, but neither a deployment schedule nor a decision to move either or both is established. Atlas is not a Tug operating mode and is not simply a larger Tug; it is a distinct large-body movement vehicle that remains under design.
 
 Earlier concepts in which Atlas prepares a target and establishes propulsion infrastructure integrated directly into the moon remain exploratory engineering approaches. They are not a finalized Atlas architecture or a settled requirement. Vehicle architecture, propulsion, target interface, anchoring, power, reaction-mass processing/feed, thermal management, thrust vectoring, construction/commissioning, relocation objective, and economics remain open.
+
+### C1. In-place moon conversion with station-mounted slag drives — OPEN PROPOSAL
+
+For a large natural moon such as Phobos or Deimos, whole-body relocation is not the only way to make use of hollowing and slag propulsion. A separate proposal is to **convert the moon in its existing orbit**:
+
+1. Survey the body and select a suitable site and conversion scale.
+2. Excavate usable internal volume and process suitable excavated material.
+3. Retain and manage suitable slag as reaction mass.
+4. Install propulsion units on the converted station/body, rather than relying on the current Mk1 Tug to move the whole moon.
+5. Use the installed drives for station-keeping and, if the propulsion and orbital mechanics support it, potentially make very gradual, controlled orbital adjustments over long periods.
+
+This approach could turn the moon itself into a depot, industrial station, or other infrastructure while avoiding an initial whole-moon transfer. The orbital-adjustment aspect is a proposal, not a demonstrated capability or a commitment to move either moon. Station-keeping and changing the orbit are different requirements and must be analyzed separately.
+
+Open engineering questions include excavation and processing throughput; slag composition, handling, storage and feed characteristics; drive architecture, power and thrust; mass flow and achievable acceleration; attitude control and structural loads; orbital perturbations and navigation; collision/debris and long-term orbital safety; and whether any desired orbit change is worth its timescale and risk. No propulsion performance, schedule, or mission requirement is established here.
+
+This proposal is distinct from:
+- a **lean mining outpost**, which may extract and process resources without converting the whole moon;
+- **whole-body relocation**, which the current Tug Mk1 cannot perform for Phobos or Deimos and would require a separate higher-capability architecture;
+- **separate orbital assembly**, which builds a station without converting the moon.
+
+The owner's current preference is in-place conversion of Phobos and/or Deimos, but this may exceed the available technology level or be impractical given the moons' size. This is a feasibility concern, not a final rejection. The Luna-pattern local-construction path and the Mk1 Tug relocation/conversion of suitably sized smaller asteroids are alternatives. Atlas whole-moon relocation and independent orbital assembly also remain options. No Phobos/Deimos or Mars orbital development path has been selected; options may be combined or pursued differently for each moon as surveys and missions_v2 planning clarify requirements.
 
 ### D. Staged mining and reaction-mass preparation
 
@@ -101,7 +122,7 @@ The staged preparation idea may be worth comparing with other construction or pr
 
 ### E. Conventional orbital assembly or imported infrastructure
 
-A system may instead assemble a station from delivered modules, import a complete or partial facility, or use a cycler as a mobile construction base. These alternatives can be slower or more transport-intensive than local-body conversion, but may be preferable where no suitable body exists, conversion is unsafe, or early infrastructure is needed before local industry can operate.
+A system may instead assemble a station from delivered modules, import a complete or partial facility, or use a cycler as a mobile construction base. For Mars, the owner also retains a standing fallback that reuses the Venus option of importing station facilities, adapted to the Mars supply network: bulk components manufactured on Luna and high-technology/specialized parts supplied by Earth. This avoids depending on successful moon conversion or Mars-side fabrication, but is expected to be more expensive; no comparative cost or transport-mass estimate has been established. These alternatives can be slower or more transport-intensive than local-body conversion, but may be preferable where no suitable body exists, conversion is unsafe, or early infrastructure is needed before local industry can operate.
 
 The active [Station Construction Options](station_construction_options.md) page retains conventional orbital assembly, imports, and other Mars-specific alternatives for comparison.
 
