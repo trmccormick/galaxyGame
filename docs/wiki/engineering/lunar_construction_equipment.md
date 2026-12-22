@@ -71,3 +71,12 @@ Do not assume every part of a lava-tube floor must be sintered or mechanically c
 - [Robots](robots.md) — existing robotic construction and lava-tube equipment context.
 - [Unit & Manufacturing blueprints](unit_and_manufacturing_blueprints.md) — equipment blueprint and operational-data conventions.
 - [Logistics and hauling](../logistics/logistics_and_hauling.md) — general transport and hauling intent.
+
+## Real-world basis and practical gameplay scope
+
+Real-world construction and mining equipment should inform the design by revealing practical functions, material flows, and operational constraints that a lunar settlement or worksite may need. This is a reference model for sound worldbuilding and coherent equipment roles, not a requirement to reproduce a complete terrestrial construction fleet in GalaxyGame.
+
+Gameplay should determine the level of detail. Evaluate each capability against its value to the player's decisions and the game's core loops: whether it creates a meaningful logistics or construction choice, supports a distinct operation, or enables a useful progression. Where separate real-world machines would add little gameplay, simplify them into a shared craft, interchangeable attachment, facility process, or abstracted operation. Prefer distinct craft only where their different roles matter in play.
+
+Accordingly, the dump-truck/hauler, excavator, loader, grader, compactor, material handler, screening, and survey roles remain candidates for evaluation. They are not a checklist of vehicles that the game must implement. The design review should recommend a practical subset and an appropriate abstraction level before any individual designs or implementation are authorized.
+
