@@ -68,6 +68,10 @@ The Admin landing dashboard should summarize application and simulation health a
 
 ### AI Manager
 
+**NPC mission-plan administration — ESTABLISHED INTENT (2026-12-22)**
+
+The Admin AI Manager workspace must provide authorized access to NPC mission plans as well as their execution and outcomes. Administrators may inspect the plans NPC AI has created or selected, install/select custom missions for NPC operations, and adjust NPC mission behavior or standing policies where authorized. Editing a standing behavior policy is distinct from changing one mission plan. These controls act on the shared mission-plan and task system; they must not introduce a separate Admin/NPC execution path. NPC AI remains the normal author and operator of NPC plans, while Admin provides oversight and optional intervention. See [Mission Profiles, Templates, Tasks, and Execution](07_mission_profiles_tasks_and_execution.md) for the shared architecture and the Player's later plan-authoring UI.
+
 AI Manager supervision and strategic operations are described in Section 3.
 
 ### Map Studio
