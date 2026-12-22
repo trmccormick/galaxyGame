@@ -122,6 +122,7 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [Unit & Manufacturing blueprints](engineering/unit_and_manufacturing_blueprints.md) | Canonical wiki entry for crafted equipment JSON schemas, build pipelines, and operational data roles (design intent only) |
 | [Material data and reference pricing](engineering/material_data_and_pricing.md) | Material template direction, provenance, reference-price hierarchy, and BOM mass consistency |
 | [HLT Prototype demonstration](engineering/hlt_prototype_demonstration.md) | Experimental HLT Prototype scope, data-first preparation, reuse, and mission-validation boundary |
+| [Lunar Construction Equipment](engineering/lunar_construction_equipment.md) | Construction equipment family intent: RH earthmoving, RS microwave sintering, and candidate hauling/excavation/loading/grading capabilities |
 | [HLT Mk1 early variant reference](engineering/hlt_mk1_early_variant_reference.md) | Historical Starship-named HLT Mk1 standard, landing, lunar, cargo, and landing-cargo fitting suggestions to preserve and reconcile with current manifests |
 | [Small satellite platforms](engineering/small_satellite_platforms.md) | New reusable small Mk1 GCC-mining/communications platform and alternate fits |
 | [System B expansion protocol](engineering/02_system_b_expansion_protocol.md) | System B expansion protocol design |
