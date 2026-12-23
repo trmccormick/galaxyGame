@@ -1,3 +1,15 @@
+### 2026-12-23 — Worldhouse and settlement gameplay-intent harvest provenance preserved
+
+Recovered the historical provenance record for the 2026-11-22 Worldhouse and settlement gameplay-intent harvest from the `docs/worldhouse-settlement-gameplay-intent` branch (tip commit `acca7bd9222c4a21b70ff07653ab317066cdf493`). This entry preserves the original documentation-history event; it does not reinstate the branch's obsolete page name or imply that the described capabilities were implemented.
+
+The original harvest drew on the frozen Worldhouse structural, environmental-volume, and Terraforming Seed reference documents and reconciled their design intent with the current wiki and owner discussion. It established flexible Worldhouses as configurable environmental volumes rather than fixed human-rated habitat types, and recorded their relationship to Terraforming Seeds, paraterraforming, and planetary terraforming; nested atmospheric containment and recovery; incremental local construction and industrial development; persistent settlement operation; and player/AI Manager use of robots and delayed remote communications.
+
+The harvest created the gameplay-intent reference now maintained as [Worldhouse and Settlement Gameplay Intent](infrastructure/worldhouse_settlement_gameplay_intent.md). The original branch entry linked to the former page name, `infrastructure/worldhouses.md`; this has been corrected to the current canonical page. Related alignment links were added to [Settlement Infrastructure](infrastructure/settlement_infrastructure.md), [Terraforming Seeds](technical/biology/terraforming_seeds.md), and [Player View Architecture](ui/02_player_view_architecture.md).
+
+The original structural and architecture references remain frozen harvest sources. This record documents the 2026-11-22 design harvest and subsequent canonical-page naming; it is not evidence that environmental simulation, gas recovery, persistent automation, or remote robot operations are fully implemented. Those capabilities remain subject to implementation verification. No application code, simulation data, mission definitions, implementation tasks, tests, or runtime behavior changed as part of this provenance restoration.
+
+---
+
 ### 2026-12-19 — Mars station-import and Tug asteroid options identified as reuse of Venus options
 
 Owner clarification: **importing stations and relocating suitable asteroids with the Asteroid Relocation Tug are not new Mars-specific options**. Both already appear in the Venus deployment option set. The Mars references now explicitly describe them as existing cross-world approaches adapted to Mars, rather than as concepts newly introduced for the Mars plan.
