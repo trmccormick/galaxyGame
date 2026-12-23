@@ -390,8 +390,7 @@ RSpec.describe AIManager::NetworkOptimizer do
       let(:sequence) do
         [
           {
-            project: { target_system: { name: 'Test System' }, 
-            net_annual_benefit: 10000000 },
+            project: { target_system: { name: 'Test System' }, net_annual_benefit: 10000000 },
             phase: 1,
             scheduled_year: 0,
             funding_allocated: 50000000
