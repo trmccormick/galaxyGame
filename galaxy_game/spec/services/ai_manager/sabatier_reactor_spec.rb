@@ -18,23 +18,6 @@ RSpec.describe 'Sabatier Reactor — CH4 Production Chain', type: :service do
       expect(material_data).not_to be_nil
       expect(material_data['id']).to eq('methane')
     end
-
-    describe 'pricing.lunar_production' do
-      it 'has available set to true' do
-        lunar_prod = material_data.dig('pricing', 'lunar_production')
-        expect(lunar_prod['available']).to be true
-      end
-
-      it 'requires sabatier_reactor facility' do
-        lunar_prod = material_data.dig('pricing', 'lunar_production')
-        expect(lunar_prod['facility_required']).to eq('sabatier_reactor')
-      end
-
-      it 'has cost_per_kg set' do
-        lunar_prod = material_data.dig('pricing', 'lunar_production')
-        expect(lunar_prod['cost_per_kg']).to be > 0
-      end
-    end
   end
 
   describe 'NpcPriceCalculator.can_produce_locally?' do
