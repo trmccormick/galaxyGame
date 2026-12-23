@@ -163,7 +163,7 @@ FactoryBot.define do
       planet.surface_area ||= 4 * Math::PI * (planet.radius ** 2) if planet.radius
     end
     
-    before(:build) do |planet|
+    after(:build) do |planet|
       planet.properties ||= {}
       planet.properties = planet.properties.merge({
         "habitability_index" => 0.9, # High habitability for aquatic life
