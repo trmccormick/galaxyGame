@@ -15,7 +15,7 @@ module CelestialBodies
     validates :orbital_period, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
     
     # Attributes that make sense for brown dwarfs
-    store :properties, accessors: [:spectral_type, :luminosity, :effective_temperature]
+    store_accessor :properties, :spectral_type, :luminosity, :effective_temperature
     
     # Default values
     before_validation :set_brown_dwarf_defaults, on: :create

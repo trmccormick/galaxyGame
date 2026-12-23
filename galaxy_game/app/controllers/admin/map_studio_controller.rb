@@ -449,7 +449,7 @@ module Admin
       {
         total_maps: maps.size,
         by_type: maps.group_by { |m| m[:planet_type] }.transform_values(&:size),
-        average_size: maps.empty? ? 0 : maps.sum { |m| m[:size] }.to_f / maps.size,
+        average_size: maps.empty? ? 0 : maps.sum { |m| m[:size].to_i }.to_f / maps.size,
         newest_map: maps.first,
         oldest_map: maps.last
       }
