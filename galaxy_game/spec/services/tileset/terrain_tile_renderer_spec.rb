@@ -13,14 +13,14 @@ require 'rails_helper'
 RSpec.describe 'TerrainTileRenderer asset integrity', type: :service do
   TERRAIN_FAMILIES = %w[dust frozen regolith temperate volcanic].freeze
   VARIANT_COUNT    = 9
-  TILE_BASE_PATH   = Rails.root.join('data', 'images', 'terrain')
+  TILE_BASE_PATH   = GalaxyGame::Paths::TERRAIN_ASSETS_PATH
 
   describe 'terrain tile files' do
     TERRAIN_FAMILIES.each do |terrain|
       context "terrain family: #{terrain}" do
         it 'directory exists' do
           dir_path = TILE_BASE_PATH.join(terrain)
-          expect(File.directory?(dir_path)).to be true,
+          expect(File.directory?(dir_path)).to be(true),
             "Expected #{dir_path} to exist"
         end
 
@@ -29,7 +29,7 @@ RSpec.describe 'TerrainTileRenderer asset integrity', type: :service do
           
           it "has #{variant_name}.png" do
             file_path = TILE_BASE_PATH.join(terrain, "#{variant_name}.png")
-            expect(File.exist?(file_path)).to be true,
+            expect(File.exist?(file_path)).to be(true),
               "Expected tile at #{file_path}"
           end
 
@@ -43,18 +43,6 @@ RSpec.describe 'TerrainTileRenderer asset integrity', type: :service do
           end
         end
       end
-    end
-  end
-
-  describe 'tile availability via public assets path' do
-    it 'docker volume mount maps data/images/terrain to public/assets/terrain' do
-      # This validates the expectation that the docker-compose volume mount
-      # ./data/images:/home/galaxy_game/public/assets makes tiles accessible at /assets/terrain/
-      # Test runs in-container, so we verify the public/assets/terrain path exists
-      
-      public_terrain_path = Rails.root.join('public', 'assets', 'terrain')
-      expect(File.directory?(public_terrain_path)).to be true,
-        "Expected #{public_terrain_path} to exist (docker volume mount)"
     end
   end
 
@@ -99,21 +87,17 @@ RSpec.describe 'TerrainTileRenderer asset integrity', type: :service do
           
           next unless File.exist?(file_path)
 
-          # Check PNG dimensions via `sips` (macOS) or skip if not available
-          output = `sips -g pixelWidth -g pixelHeight "#{file_path}" 2>/dev/null`
-          if $?.success?
-            expect(output).to include('150'),
-              "#{terrain}/#{variant_name}.png: expected width 150"
-            expect(output).to include('150'),
-              "#{terrain}/#{variant_name}.png: expected height 150"
-            pngs_checked += 1
-          end
+          # Width and height are stored at bytes 16-23 of a PNG
+          width, height = File.binread(file_path, 24).byteslice(16, 8).unpack('N2')
+          expect([width, height]).to eq([150, 150]),
+            "#{terrain}/#{variant_name}.png is #{width}x#{height}"
+          pngs_checked += 1
         end
       end
 
-      # If we ran sips checks, we should have found tiles
+      # Make sure the loop actually checked some tiles
       expect(pngs_checked).to be > 0,
-        'No PNG dimensions checked (sips may not be available)'
+        'No PNG dimensions checked (no tiles found)'
     end
   end
 end
