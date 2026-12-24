@@ -39,11 +39,17 @@ module Lookup
     def self.load_json_files_recursively_class(path)
       return [] unless File.directory?(path)
       Dir.glob(File.join(path, "**", "*.json")).map do |file|
-        JSON.parse(File.read(file))
+        JSON.parse(File.read(file)).tap do |data|
+          # Attach source path for folder-based matching (mirrors instance method behavior)
+          data['_source_path'] = file if data.is_a?(Hash)
+        end
       rescue JSON::ParserError, StandardError => e
         Rails.logger.error "Error loading #{file}: #{e.message}"
         nil
       end.compact
+    rescue StandardError => e
+      Rails.logger.error "Error scanning directory #{path}: #{e.message}"
+      []
     end
 
     def self.reset_cache!
