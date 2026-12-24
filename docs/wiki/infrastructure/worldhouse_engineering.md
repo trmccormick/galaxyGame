@@ -104,6 +104,20 @@ Keep these concepts distinct when describing or planning a Worldhouse:
 
 A terraforming-seed program is a possible biological use of suitable infrastructure, not a competing structure type. A Bio-Nursery is an incubation/adaptation capability that may be hosted within a Worldhouse or provided separately. See [Terraforming Seeds](../technical/biology/terraforming_seeds.md) and [Contamination & Biosafety](./contamination_and_biosafety.md).
 
+### Openings and access hardware — domain boundary
+
+The following owner-confirmed boundaries govern how natural geological openings and their associated access hardware are represented in the engine:
+
+1. **Natural openings are geological features only.** `CelestialBodies::Features::AccessPoint` (the feature representation already described on this page) is the durable model for geological openings such as lava-tube entrances, skylights, and other natural cavities that serve as access points into or through a geological host.
+
+2. **Airlocks, hatches, and seal kits are installed hardware at those features.** They are units — construction / installation outputs placed at an AccessPoint — not structures and not a second `AccessPoint` model. Their state (installed, operational, sealed) is independent of the underlying feature's own status.
+
+3. **Built volumes that use an opening are structures associated with the feature, not replacements for the feature.** A hangar, connector tunnel, or similar enclosed volume is a structure occupying space connected to an AccessPoint; it does not replace the geological feature and must not be treated as one.
+
+4. **Legacy `Structures::AccessPoint` is transitional only.** Do not extend it or design a structure-shaped `AccessPoint` or a `conversion_status` lifecycle as the durable model. The durable path is the feature → installed-hardware → associated-structure chain described above.
+
+5. **Feature status and hardware/structure state are separate axes of information.** A feature's status (natural, adapted, sealed) describes the opening/place itself; unit and structure state describe installed hardware and built volumes independently. Do not conflate them.
+
 ## Construction and Enclosure
 
 The frozen construction material describes a generic in-situ structural approach based on locally manufactured supports and panels. Its reusable design direction is:
