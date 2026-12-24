@@ -195,7 +195,8 @@ module Lookup
 
     # Project v1.9 connection_schema to legacy port hash (for backward compatibility queries)
     def project_v1_9_to_legacy(blueprint)
-      schema = blueprint[V1_9_SCHEMA_KEY] || return({})
+      schema = blueprint[V1_9_SCHEMA_KEY]
+      return {} unless schema
       
       ports_hash = {
         mounting_slots: Array(schema['mounting_slots'] || []).size,
