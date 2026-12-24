@@ -553,21 +553,21 @@ module StarSim
           star_for_planets&.type,
           magnetosphere_strength
         )
-        planet_data[:atmosphere] = atmosphere_data
+        planet_data["atmosphere"] = atmosphere_data
         
         # Generate hydrosphere
         hydrosphere_data = @hydrosphere_generator.generate(planet_data)
-        planet_data[:hydrosphere] = hydrosphere_data
+        planet_data["hydrosphere"] = hydrosphere_data
 
         # Generate biosphere attributes (will be used by SystemBuilderService)
         # Create a normalized copy with string keys for the biosphere generator
         planet_data_for_biosphere = planet_data.dup
-        planet_data_for_biosphere['atmosphere'] = planet_data[:atmosphere]
-        planet_data_for_biosphere['hydrosphere'] = planet_data[:hydrosphere]
+        planet_data_for_biosphere["atmosphere"] = planet_data["atmosphere"]
+        planet_data_for_biosphere["hydrosphere"] = planet_data["hydrosphere"]
         
         biosphere_attrs = generate_biosphere_data(planet_data_for_biosphere)
         # Always add biosphere key, even if attrs are nil (will create empty hash)
-        planet_data[:biosphere] = biosphere_attrs || {}
+        planet_data["biosphere"] = biosphere_attrs || {}
 
         # Generate moons for this planet (some planets have moons)
         if rand < 0.6 # 60% of terrestrial planets have moons
@@ -637,21 +637,21 @@ module StarSim
           star["type"] || "G-type",
           magnetosphere_strength
         )
-        planet_data[:atmosphere] = atmosphere_data
+        planet_data["atmosphere"] = atmosphere_data
 
         # Generate hydrosphere
         hydrosphere_data = @hydrosphere_generator.generate(planet_data)
-        planet_data[:hydrosphere] = hydrosphere_data
+        planet_data["hydrosphere"] = hydrosphere_data
 
         # Generate biosphere attributes (will be used by SystemBuilderService)
         # Create a normalized copy with string keys for the biosphere generator
         planet_data_for_biosphere = planet_data.dup
-        planet_data_for_biosphere['atmosphere'] = planet_data[:atmosphere]
-        planet_data_for_biosphere['hydrosphere'] = planet_data[:hydrosphere]
+        planet_data_for_biosphere["atmosphere"] = planet_data["atmosphere"]
+        planet_data_for_biosphere["hydrosphere"] = planet_data["hydrosphere"]
         
         biosphere_attrs = generate_biosphere_data(planet_data_for_biosphere)
         # Always add biosphere key, even if attrs are nil (will create empty hash)
-        planet_data[:biosphere] = biosphere_attrs || {}
+        planet_data["biosphere"] = biosphere_attrs || {}
 
         # Tag as procedural for market
         planet_data["market_status"] = "unclaimed_procedural"
