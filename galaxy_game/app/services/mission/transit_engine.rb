@@ -84,6 +84,12 @@ class Mission::TransitEngine
     end
 
     transit_days = compute_transit_days_dynamic(from_orbitals, to_orbitals, launch_date)
+
+    # If dynamic computation returned 0 (unusable radii), fall back to hardcoded baselines
+    if transit_days.zero?
+      return fallback_transfer_window(from_body, to_body, launch_date)
+    end
+
     phase_angle  = compute_phase_angle(from_orbitals, to_orbitals, launch_date)
     delta_v      = compute_hohmann_delta_v(from_orbitals, to_orbitals)
     synodic      = compute_synodic_period(from_orbitals, to_orbitals)
@@ -220,8 +226,9 @@ class Mission::TransitEngine
     orbitals = body.orbital_elements
     return nil if orbitals.nil? || orbitals.empty?
 
-    # Normalize keys to snake_case for consistency
-    orbitals.transform_keys { |k| k.to_s.gsub(/([A-Z]+)/) { |_| "_\1" }.downcase }
+    # Normalize keys to symbols so downstream readers (orbit_radius_km, etc.)
+    # can use symbol access consistently regardless of how the DB serializes JSONB.
+    orbitals.transform_keys { |k| k.to_s.gsub(/([A-Z]+)/) { |_| "_\1" }.downcase.to_sym }
   end
 
   # ---------------------------------------------------------------------------
@@ -384,6 +391,11 @@ class Mission::TransitEngine
 
     return fallback_transit_days(from_orbitals, to_orbitals) if r1.zero? || r2.zero?
 
+    # Guard against unusable orbital periods (zero/nil) — return 0 so caller falls back to hardcoded baselines
+    p1 = from_orbitals[:orbital_period_days].to_f
+    p2 = to_orbitals[:orbital_period_days].to_f
+    return 0 if p1.zero? || p2.zero?
+
     # Hohmann transfer half-period: t = π * sqrt((r₁ + r₂)³ / (8μ))
     # Result is in seconds; convert to days
     mu_km3s2 = MU_SUN
@@ -399,6 +411,9 @@ class Mission::TransitEngine
 
     if phase_diff > 15.0
       synodic = compute_synodic_period(from_orbitals, to_orbitals)
+      # Guard against infinity when synodic period is unusable
+      return transfer_days.ceil if synodic.infinite?
+
       # Estimate wait time as fraction of synodic period proportional to phase error
       wait_fraction = phase_diff / 180.0
       transfer_days += (synodic * wait_fraction).to_i
@@ -423,7 +438,7 @@ class Mission::TransitEngine
       mu_km3s2 = MU_SUN
       semi_major_sum = (r1 + r2) / 2.0
       transfer_seconds = Math::PI * Math.sqrt((semi_major_sum**3) / (8.0 * mu_km3s2))
-      return [transfer_seconds / (24.0 * 3600.0)].ceil
+      return (transfer_seconds / (24.0 * 3600.0)).ceil
     end
 
     # Ultimate fallback: hardcoded baselines for unknown bodies

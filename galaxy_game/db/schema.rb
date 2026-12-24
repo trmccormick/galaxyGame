@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_20_193334) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -1075,6 +1075,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_20_193334) do
     t.index ["mined_at"], name: "index_mining_logs_on_mined_at"
     t.index ["owner_type", "owner_id"], name: "index_mining_logs_on_owner"
     t.index ["owner_type", "owner_id"], name: "index_mining_logs_on_owner_type_and_owner_id"
+  end
+
+  create_table "mission_contracts", force: :cascade do |t|
+    t.string "mission_id", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.text "requirements"
+    t.text "reward"
+    t.text "manifest"
+    t.text "phases"
+    t.integer "status", default: 0, null: false
+    t.json "operational_data"
+    t.string "offered_by_type", null: false
+    t.bigint "offered_by_id", null: false
+    t.string "accepted_by_type"
+    t.bigint "accepted_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["accepted_by_type", "accepted_by_id"], name: "index_mission_contracts_on_accepted_by"
+    t.index ["mission_id"], name: "index_mission_contracts_on_mission_id", unique: true
+    t.index ["offered_by_type", "offered_by_id"], name: "index_mission_contracts_on_offered_by"
+    t.index ["status"], name: "index_mission_contracts_on_status"
   end
 
   create_table "missions", force: :cascade do |t|
