@@ -221,7 +221,7 @@ RSpec.describe StarSim::BiosphereGeneratorService, type: :service do
 
         # Verify early_solar_system produces lower biodiversity than present_day
         # Use absolute range rather than comparing two random values
-        expect(result[:biodiversity_index]).to be_between(0.015, 0.08)
+        expect(result[:biodiversity_index]).to be_between(0.01, 0.05)
       end
 
       it 'includes atmosphere notes' do
