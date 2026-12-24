@@ -521,9 +521,6 @@ module StarSim
         # Decide whether to use a terraformable template or generate procedurally
         use_template = !@terraformable_templates.empty? && rand < TERRAFORMABLE_CHANCE
         
-        # Decide whether to use a terraformable template or generate procedurally
-        use_template = !@terraformable_templates.empty? && rand < TERRAFORMABLE_CHANCE
-        
         if use_template
           planet_data = generate_from_template(@terraformable_templates.sample, planet_name, planet_identifier, i)
           # Terraformable planets get preferential orbital placement
