@@ -234,7 +234,8 @@ module StarSim
           semi_major = ecosphere * rand(0.8..1.3)
           if !@terraformable_templates.empty?
             tpl = @terraformable_templates.sample
-            planet_id = @name_generator.generate_planet_identifier(identifier, @planet_counter + 1)
+            @planet_counter += 1
+            planet_id = @name_generator.generate_planet_identifier(identifier, @planet_counter)
             planet_name = planet_id
             planet = generate_from_template(tpl, planet_name, planet_id, @planet_counter)
             planet["orbits"] = [{
