@@ -123,19 +123,17 @@ module AIManager
 
         service_name = service_class.name ? service_class.name.demodulize.underscore : 'class'
 
-        # Store original method
-        original_method = service_class.instance_method(method_name) if service_class.instance_methods.include?(method_name)
+        # Remember the class's own singleton method, if it has one
+        singleton = service_class.singleton_class
+        original_method = singleton.instance_method(method_name) if singleton.instance_methods(false).include?(method_name.to_sym)
 
         # Apply override
         service_class.define_singleton_method(method_name, override_proc)
 
-        # Register rollback action
+        # Register rollback action: remove the override, then put back the original
         @rollback_actions << lambda do
-          if original_method
-            service_class.define_singleton_method(method_name, original_method)
-          else
-            service_class.singleton_class.remove_method(method_name) rescue nil
-          end
+          singleton.send(:remove_method, method_name)
+          singleton.send(:define_method, method_name, original_method) if original_method
         end
 
         Rails.logger.debug "[SandboxEnvironment] Overrode method: #{service_name}##{method_name}"
@@ -254,7 +252,7 @@ module AIManager
       # Override database operations
       def override_database_operations
         # Additional database safety measures
-        override_service_method(ActiveRecord::Base, :transaction, lambda { |&block| block.call }) rescue nil
+        override_service_method(ActiveRecord::Base, :transaction, lambda { |*, **, &block| block.call }) rescue nil
       end
 
       # Override API calls

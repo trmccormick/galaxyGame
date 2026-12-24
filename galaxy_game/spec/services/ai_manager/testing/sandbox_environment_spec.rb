@@ -3,6 +3,7 @@ require 'rails_helper'
 
 RSpec.describe AIManager::Testing::SandboxEnvironment, type: :service do
   let(:sandbox) { described_class.new }
+  after { sandbox.deactivate_sandbox }
 
   describe '#activate_sandbox' do
     it 'activates sandbox environment' do
