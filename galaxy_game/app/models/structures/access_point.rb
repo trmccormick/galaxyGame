@@ -3,18 +3,7 @@ module Structures
     self.table_name = 'access_points'
     belongs_to :lava_tube, class_name: 'CelestialBodies::Features::LavaTube', foreign_key: :lavatube_id
     
-    # Maintain the enum from original model
     enum :access_type, { large: 0, medium: 1, small: 2 }
-    enum :conversion_status, { 
-      uncovered: 0, 
-      sealed: 1, 
-      airlock_installed: 2, 
-      hangar_planned: 3,
-      hangar_under_construction: 4,
-      hangar_operational: 5,
-      hangar_built: 6,
-      connector_tunnel: 7 
-    }
     
     # Connection to other structures (for tunnels, hangars, etc.)
     belongs_to :connected_structure, polymorphic: true, optional: true
