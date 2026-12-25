@@ -192,6 +192,10 @@ module StarSim
           case type
           when 'terrestrial', 'super-earth', 'rocky'
             body["from_seed"] = true
+            # Assign identifier from name only when the key exists but is empty
+            if body.key?("identifier") && body["identifier"].to_s.empty?
+              body["identifier"] = body["name"].to_s.upcase.gsub(/\s+/, "-")
+            end
             system_data["celestial_bodies"]["terrestrial_planets"] << body
           when 'gas_giant'
             body["from_seed"] = true
