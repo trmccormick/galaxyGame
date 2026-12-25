@@ -35,13 +35,19 @@ namespace :missions_v2 do
     
     puts "  ✓ Manifest: #{manifest_path}"
     puts "  ✓ Profile: #{profile_path}"
-    puts "  ✓ Mission ID: #{profile['mission_id']}"
-    puts "  ✓ Hardware items: #{manifest['required_hardware'].length}"
+    puts "  ✓ Mission ID: #{profile['profile_id']}"
+    
+    cargo_inventory = manifest['cargo']['inventory'] || []
+    if cargo_inventory.empty?
+      puts "✗ Cargo inventory is missing or empty in manifest."
+      exit 1
+    end
+    puts "  ✓ Cargo items: #{cargo_inventory.length}"
     
     # 2. Initialize TaskExecutionEngineV2
     puts "\n2. Initializing TaskExecutionEngineV2..."
     
-    mission_id = profile['mission_id'] || 'hlt_prototype_demonstration'
+    mission_id = profile['profile_id'] || 'hlt_prototype_demonstration'
     engine = AIManager::TaskExecutionEngineV2.new(mission_id)
     
     puts "  ✓ Engine initialized"
@@ -169,19 +175,23 @@ namespace :missions_v2 do
     puts "\n8. Loading stowed cargo..."
     
     cargo_count = 0
-    (manifest['required_hardware'] || []).each do |item_config|
+    cargo_inventory.each do |item_config|
       count = item_config['count'] || 1
-      item_name = "Unassembled #{item_config['name']}"
       
       heavy_lift.inventory.items.create!(
-        name: item_name,
+        name: item_config['id'],
         amount: count,
         owner: organization,
-        metadata: { 'hardware_type' => item_config['id'], 'source_manifest' => manifest['manifest_id'] }
+        metadata: {
+          'unit_type' => item_config['id'],
+          'role' => item_config['role'],
+          'task_affinity' => item_config['task_affinity'],
+          'source_manifest' => manifest['manifest_id']
+        }
       )
       
       cargo_count += count
-      puts "  ✓ Loaded: #{count}x #{item_config['name']}"
+      puts "  ✓ Loaded: #{count}x #{item_config['id']}"
     end
     
     # 9. Land craft and transfer inventory
@@ -190,11 +200,10 @@ namespace :missions_v2 do
     heavy_lift.update!(deployed: true, docked_at: settlement)
     
     heavy_lift.inventory.items.each do |item|
-      settlement_item = settlement.inventory.items.find_or_create_by!(
-        name: item.name,
-        owner: organization
-      )
-      settlement_item.update!(amount: settlement_item.amount + item.amount)
+      settlement_item = settlement.inventory.items.find_or_initialize_by(name: item.name, owner: organization)
+      settlement_item.metadata = item.metadata
+      settlement_item.amount = settlement_item.new_record? ? item.amount : settlement_item.amount + item.amount
+      settlement_item.save!
     end
     
     puts "  ✓ Craft landed at: #{settlement.name}"
