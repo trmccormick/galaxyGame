@@ -282,26 +282,27 @@ namespace :luna_mission do
       end
     end
 
-    # Prefer explicit v2 execution order for this mission.
-    execution_order = ["power_comms", "isru_deployment", "gas_processing", "robot_logistics"]
-
     # Build phase_index from profile["phases"] (v1) or from mission_plan_v2 (v2).
     phase_index = {}
+    execution_order = nil
     if profile["phases"].is_a?(Array) && !profile["phases"].empty?
-      # v1 profile: phases array at top level
+      # v1 profile: phases array at top level; use hardcoded execution order.
+      execution_order = ["power_comms", "isru_deployment", "gas_processing", "robot_logistics"]
       profile["phases"].each do |phase_def|
         phase_id = phase_def["phase_id"].to_s
         phase_index[phase_id] = phase_def
       end
     elsif profile["mission_plan_ref"].to_s.present?
-      # v2 profile: load mission plan to get phases
-      # mission_plan_ref is relative to MISSIONS_V2_PATH (e.g. "mission_plans/luna_precursor_mission_plan_v2.json")
-      # Strip the "mission_plans/" prefix since we join with MISSIONS_V2_PLANS_PATH
+      # v2 profile: load mission plan to get phases.
+      # mission_plan_ref is relative to MISSIONS_V2_PATH (e.g. "mission_plans/luna_precursor_mission_plan_v2.json").
+      # Strip the "mission_plans/" prefix since we join with MISSIONS_V2_PLANS_PATH.
       plan_filename = profile["mission_plan_ref"].to_s.sub("mission_plans/", "")
       mission_plan_path = GalaxyGame::Paths::MISSIONS_V2_PLANS_PATH.join(plan_filename).to_s
       if File.exist?(mission_plan_path)
         mission_plan = JSON.parse(File.read(mission_plan_path))
-        (mission_plan["phases"] || []).each do |phase_entry|
+        # Use the phases list in the order they appear in the mission plan.
+        execution_order = (mission_plan["phases"] || []).map { |p| p["phase_id"].to_s }
+        mission_plan["phases"].each do |phase_entry|
           phase_id = phase_entry["phase_id"].to_s
           # reference_file in mission plan is "phases/xxx_v2.json" — strip the "phases/" prefix
           # since phase_path_for will join with MISSIONS_V2_PHASES_PATH.
@@ -313,10 +314,10 @@ namespace :luna_mission do
       end
     end
 
-    # Fallback: if still no phases, try success_conditions.complete_phases as last resort
+    # Fallback: if still no phases, try success_conditions.complete_phases as last resort.
     if phase_index.empty? && profile["success_conditions"]["complete_phases"].is_a?(Array)
       puts "WARNING: No phases found in profile or mission plan; using success_conditions.complete_phases as fallback"
-      # Map v2 phase_ids to their actual file names in missions_v2/phases/
+      # Map v2 phase_ids to their actual file names in missions_v2/phases/.
       phase_file_map = {
         "power_comms" => "power_comms_v2.json",
         "isru_deployment" => "isru_deployment_v2.json",
@@ -328,6 +329,9 @@ namespace :luna_mission do
         phase_index[phase_id] = { "task_list_file" => filename }
       end
     end
+
+    # Guard: when phases came from fallback or nothing loaded, execution_order is nil.
+    execution_order ||= phase_index.keys
 
     ensure_deploy_inventory_from_v2_tasks.call(settlement, profile)
     settlement.reload
@@ -493,9 +497,14 @@ namespace :luna_mission do
         # Resolve task_ref: v2 refs start with "tasks_v2/" (relative to MISSIONS_V2_PATH),
         # v1 refs are relative to MISSIONS_PATH. Detect by prefix.
         if task_ref.start_with?("tasks_v2/")
-          # Strip "tasks_v2/" prefix, append "_v2" suffix for actual filename, join with MISSIONS_V2_TASKS_PATH
+          # Strip "tasks_v2/" prefix to get the task filename.
+          # Use as-is if already ends in _v2.json; otherwise append _v2 suffix.
           base_name = task_ref.sub("tasks_v2/", "")
-          v2_filename = base_name.sub(/\.json$/, "_v2.json")
+          v2_filename = if base_name.end_with?("_v2.json")
+            base_name
+          else
+            base_name.sub(/\.json$/, "_v2.json")
+          end
           task_path = GalaxyGame::Paths::MISSIONS_V2_TASKS_PATH.join(v2_filename).to_s
         else
           task_path = GalaxyGame::Paths::MISSIONS_PATH.join(task_ref).to_s
