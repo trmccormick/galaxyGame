@@ -72,21 +72,66 @@ RSpec.describe Market::Marketplace, type: :model do
       )
     end
 
-    context 'when order is a Sell order' do
-      # Note: These tests are difficult to properly mock due to complex dependencies
-      # The functionality is adequately covered by the #place_order integration tests
-      # Skipping these tests for now - consider refactoring find_matching_orders
-      # to be more testable (e.g., dependency injection)
-      
+    context 'when order is a sell order' do
       before do
-        allow(settlement).to receive(:npc_market_bid).and_return(48.0)
-        allow(settlement).to receive(:npc_buy_capacity).and_return(500)
+        allow(Market::NpcPriceCalculator).to receive(:calculate_bid)
+          .with(settlement, 'LOX', demand: 100)
+          .and_return(48.0)
       end
-      
-      it 'calls the settlement NPC methods' do
-        # Just verify the method is callable
-        expect(marketplace).to respond_to(:find_matching_orders)
-        expect { marketplace.find_matching_orders(sell_order) }.not_to raise_error
+
+      it 'returns the synthetic NPC buy order with its expected attributes' do
+        result = marketplace.find_matching_orders(sell_order)
+
+        expect(result).to contain_exactly(
+          an_object_having_attributes(
+            id: -1,
+            orderable: settlement,
+            resource: 'LOX',
+            order_type: 'Buy',
+            quantity: 100,
+            price: 48.0,
+            market_condition: market_condition
+          )
+        )
+      end
+
+      it 'caps the synthetic NPC order quantity at 1000 units' do
+        large_order = Market::Order.create!(
+          market_condition: market_condition,
+          orderable: player,
+          base_settlement_id: settlement.id,
+          resource: 'LOX',
+          quantity: 5000,
+          order_type: 'sell'
+        )
+        allow(Market::NpcPriceCalculator).to receive(:calculate_bid)
+          .with(settlement, 'LOX', demand: 5000)
+          .and_return(48.0)
+
+        result = marketplace.find_matching_orders(large_order)
+
+        expect(result.first.quantity).to eq(1000)
+      end
+
+      it 'returns no synthetic order when the NPC bid is zero' do
+        allow(Market::NpcPriceCalculator).to receive(:calculate_bid)
+          .with(settlement, 'LOX', demand: 100)
+          .and_return(0)
+
+        expect(marketplace.find_matching_orders(sell_order)).to be_empty
+      end
+
+      it 'returns no synthetic order when the NPC bid is nil' do
+        allow(Market::NpcPriceCalculator).to receive(:calculate_bid)
+          .with(settlement, 'LOX', demand: 100)
+          .and_return(nil)
+
+        expect(marketplace.find_matching_orders(sell_order)).to be_empty
+      end
+
+      it 'recognizes the enum-backed sell order and creates a match' do
+        expect(sell_order).to be_sell
+        expect(marketplace.find_matching_orders(sell_order)).not_to be_empty
       end
     end
 
