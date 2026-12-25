@@ -44,16 +44,78 @@ namespace :missions_v2 do
     end
     puts "  ✓ Cargo items: #{cargo_inventory.length}"
     
-    # 2. Initialize TaskExecutionEngineV2
-    puts "\n2. Initializing TaskExecutionEngineV2..."
+    # 2. Find Cape Canaveral location and spaceport settlement (seeded, do not create)
+    puts "\n2. Finding Cape Canaveral launch site..."
+    
+    cape_location = Location::CelestialLocation.find_by(name: "Cape Canaveral, Florida")
+    unless cape_location
+      abort "FAIL Cape Canaveral location 'Cape Canaveral, Florida' not found. Run location seeds."
+    end
+    
+    cape_settlement = Settlement::BaseSettlement.find_by(name: "Cape Canaveral Spaceport")
+    unless cape_settlement
+      abort "FAIL Cape Canaveral Spaceport settlement not found. Run location seeds."
+    end
+    
+    puts "  ✓ Launch site: #{cape_location.name}"
+    puts "  ✓ Launch site celestial body: #{cape_location.celestial_body&.name}"
+    puts "  ✓ Spaceport: #{cape_settlement.name}"
+    
+    # 3. Find or create GCC and USD accounts for LDC and AstroLift
+    puts "\n3. Setting up financial accounts..."
+    
+    ldc = Organizations::BaseOrganization.find_by(name: 'Lunar Development Corporation')
+    astrolift_org = Organizations::BaseOrganization.find_by(name: 'AstroLift')
+    unless ldc && astrolift_org
+      abort "FAIL LDC or AstroLift organization not found. Run seeds first."
+    end
+    
+    gcc_currency = Financial::Currency.find_by(symbol: 'GCC')
+    usd_currency = Financial::Currency.find_by(symbol: 'USD')
+    unless gcc_currency && usd_currency
+      abort "FAIL GCC or USD currency not found. Run seeds first."
+    end
+    
+    ldc_gcc_account = Financial::Account.find_or_create_for_entity_and_currency(accountable_entity: ldc, currency: gcc_currency)
+    ldc_usd_account = Financial::Account.find_or_create_for_entity_and_currency(accountable_entity: ldc, currency: usd_currency)
+    astrolift_gcc_account = Financial::Account.find_or_create_for_entity_and_currency(accountable_entity: astrolift_org, currency: gcc_currency)
+    astrolift_usd_account = Financial::Account.find_or_create_for_entity_and_currency(accountable_entity: astrolift_org, currency: usd_currency)
+    
+    # Seed accounts only if balance is 0 (test values)
+    unless ldc_gcc_account.balance > 0
+      ldc_gcc_account.deposit(100_000.00, "Initial Seed Fund")
+      puts "  ✓ Seeded LDC GCC account: 100,000.00 GCC"
+    end
+    unless ldc_usd_account.balance > 0
+      ldc_usd_account.deposit(50_000.00, "Initial Seed Fund")
+      puts "  ✓ Seeded LDC USD account: 50,000.00 USD"
+    end
+    unless astrolift_gcc_account.balance > 0
+      astrolift_gcc_account.deposit(10_000.00, "Initial Working Capital")
+      puts "  ✓ Seeded AstroLift GCC account: 10,000.00 GCC"
+    end
+    unless astrolift_usd_account.balance > 0
+      astrolift_usd_account.deposit(20_000.00, "Initial Working Capital")
+      puts "  ✓ Seeded AstroLift USD account: 20,000.00 USD"
+    end
+    
+    puts "  ✓ Launch site: #{cape_location.name}"
+    puts "  ✓ Initial Balances:"
+    puts "    - LDC GCC: #{ldc_gcc_account.balance.to_f.round(2)} GCC"
+    puts "    - LDC USD: #{ldc_usd_account.balance.to_f.round(2)} USD"
+    puts "    - AstroLift GCC: #{astrolift_gcc_account.balance.to_f.round(2)} GCC"
+    puts "    - AstroLift USD: #{astrolift_usd_account.balance.to_f.round(2)} USD"
+    
+    # 4. Initialize TaskExecutionEngineV2
+    puts "\n4. Initializing TaskExecutionEngineV2..."
     
     mission_id = profile['profile_id'] || 'hlt_prototype_demonstration'
     engine = AIManager::TaskExecutionEngineV2.new(mission_id)
     
     puts "  ✓ Engine initialized"
     
-    # 3. Setup celestial bodies and locations
-    puts "\n3. Setting up celestial bodies..."
+    # 5. Setup celestial bodies and locations
+    puts "\n5. Setting up celestial bodies..."
     
     earth = CelestialBodies::CelestialBody.find_or_create_by!(name: 'Earth') do |e|
       e.identifier = 'EARTH-01'
@@ -81,8 +143,8 @@ namespace :missions_v2 do
     puts "  ✓ Earth: #{earth.identifier}"
     puts "  ✓ Luna: #{luna.identifier}"
     
-    # 4. Create landing site
-    puts "\n4. Creating landing site..."
+    # 6. Create landing site on Luna
+    puts "\n6. Creating landing site..."
     
     start_location = profile['start_location'] || {}
     site_coords = start_location['coordinates'] || { 'lat' => 14.1, 'lon' => -56.8 }
@@ -97,8 +159,8 @@ namespace :missions_v2 do
     puts "  ✓ Landing site: #{landing_site.name}"
     puts "  ✓ Coordinates: #{landing_site.coordinates}"
     
-    # 5. Create organization and settlement
-    puts "\n5. Creating organization and settlement..."
+    # 7. Create organization and settlement on Luna
+    puts "\n7. Creating organization and settlement..."
     
     org_name = profile['organization'] || 'AstroLift'
     organization = Organizations::BaseOrganization.find_or_create_by!(
