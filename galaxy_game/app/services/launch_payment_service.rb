@@ -218,15 +218,14 @@ class LaunchPaymentService
   def self.create_bond(amount:, currency:, customer:, provider:, payment_config:)
     return nil unless payment_config[:bond_terms]
     
-    game = Game.new
-    game_state = game.game_state
-    currency_obj = Currency.find_by(symbol: currency)
+    game_state = GameState.first_or_create!
+    currency_obj = Financial::Currency.find_by(symbol: currency)
     
     terms = payment_config[:bond_terms]
     issued_at = Date.new(game_state.year, 1, 1) + (game_state.day - 1)
     due_at = issued_at + (terms[:maturity_days] || 180)
     
-    Bond.create!(
+    Financial::Bond.create!(
       issuer: customer,
       holder: provider,
       currency: currency_obj,
