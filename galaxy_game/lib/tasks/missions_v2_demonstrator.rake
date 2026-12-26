@@ -159,28 +159,10 @@ namespace :missions_v2 do
     puts "  ✓ Landing site: #{landing_site.name}"
     puts "  ✓ Coordinates: #{landing_site.coordinates}"
     
-    # 7. Create organization and settlement on Luna
-    puts "\n7. Creating organization and settlement..."
+    # 7. Keep AstroLift as craft owner (already loaded above)
+    # No settlement creation here — step 9 handles landing-site settlement
     
-    org_name = profile['organization'] || 'AstroLift'
-    organization = Organizations::BaseOrganization.find_or_create_by!(
-      name: org_name,
-      identifier: org_name.upcase.gsub(' ', '_'),
-      organization_type: :corporation
-    )
-    
-    settlement = Settlement::BaseSettlement.find_or_create_by!(
-      name: "#{org_name} Demonstrator Base",
-      owner: organization,
-      current_population: 0,
-      location: landing_site
-    )
-    settlement.create_inventory! unless settlement.inventory
-    
-    puts "  ✓ Organization: #{organization.name}"
-    puts "  ✓ Settlement: #{settlement.name}"
-    
-    # 6. Create Heavy Lift Transport and load from manifest
+    # 8. Create Heavy Lift Transport and load from manifest
     puts "\n6. Creating Heavy Lift Transport and loading cargo..."
     
     craft_config = manifest['craft']
@@ -194,10 +176,10 @@ namespace :missions_v2 do
     end
     
     heavy_lift = Craft::Transport::HeavyLander.create!(
-      name: "#{org_name}-HLT-#{SecureRandom.hex(4)}",
+      name: "AstroLift-HLT-#{SecureRandom.hex(4)}",
       craft_name: craft_data['name'] || craft_config['name'],
       craft_type: craft_data['category'] || craft_config['id'],
-      owner: organization,
+      owner: astrolift_org,
       deployed: false,
       operational_data: craft_data || craft_config
     )
@@ -223,7 +205,7 @@ namespace :missions_v2 do
       unit_obj = Units::BaseUnit.create!(
         name: unit_config['name'],
         unit_type: unit_config['id'],
-        owner: organization,
+        owner: astrolift_org,
         identifier: unit_identifier,
         operational_data: unit_data || unit_config
       )
@@ -243,7 +225,7 @@ namespace :missions_v2 do
       heavy_lift.inventory.items.create!(
         name: item_config['id'],
         amount: count,
-        owner: organization,
+        owner: astrolift_org,
         metadata: {
           'unit_type' => item_config['id'],
           'role' => item_config['role'],
@@ -256,20 +238,41 @@ namespace :missions_v2 do
       puts "  ✓ Loaded: #{count}x #{item_config['id']}"
     end
     
-    # 9. Land craft and transfer inventory
+    # 9. Land craft and transfer inventory to landing-site settlement
     puts "\n9. Landing craft and transferring cargo to settlement..."
     
-    heavy_lift.update!(deployed: true, docked_at: settlement)
+    heavy_lift.update!(deployed: true)
     
+    landing_settlement = Settlement::BaseSettlement.find_or_create_by!(name: "LDC Demonstrator Base") do |s|
+      s.settlement_type = :base
+      s.current_population = 0
+      s.owner = ldc
+      s.location = landing_site
+    end
+    landing_settlement.create_inventory! unless landing_settlement.inventory
+    heavy_lift.update!(docked_at: landing_settlement)
+    
+    settlement_item_count = 0
     heavy_lift.inventory.items.each do |item|
-      settlement_item = settlement.inventory.items.find_or_initialize_by(name: item.name, owner: organization)
-      settlement_item.metadata = item.metadata
-      settlement_item.amount = settlement_item.new_record? ? item.amount : settlement_item.amount + item.amount
-      settlement_item.save!
+      settlement_item = landing_settlement.inventory.items.find_by(name: item.name, owner: ldc)
+      if settlement_item
+        settlement_item.amount = item.amount
+        settlement_item.metadata = item.metadata
+        settlement_item.save!
+      else
+        settlement_item = landing_settlement.inventory.items.create!(
+          name: item.name,
+          amount: item.amount,
+          owner: ldc,
+          metadata: item.metadata
+        )
+      end
+      settlement_item_count += 1
     end
     
-    puts "  ✓ Craft landed at: #{settlement.name}"
-    puts "  ✓ Transferred #{cargo_count} cargo items"
+    puts "  ✓ Craft landed at: #{landing_settlement.name}"
+    puts "  ✓ Owner: #{landing_settlement.owner.name}"
+    puts "  ✓ Transferred cargo to: #{settlement_item_count} items"
     
     # 10. Execute mission tasks via TaskExecutionEngineV2
     puts "\n10. Executing mission tasks..."
@@ -303,22 +306,22 @@ namespace :missions_v2 do
     puts "  Installed Units: #{unit_count}"
     
     puts "\nSettlement:"
-    puts "  Name: #{settlement.name}"
-    puts "  Owner: #{settlement.owner.name}"
-    puts "  Location: #{settlement.location.name}"
-    puts "  Inventory Items: #{settlement.inventory.items.count}"
+    puts "  Name: #{landing_settlement.name}"
+    puts "  Owner: #{landing_settlement.owner.name}"
+    puts "  Location: #{landing_settlement.location.name}"
+    puts "  Inventory Items: #{landing_settlement.inventory.items.count}"
     
     puts "\nInventory Summary:"
-    settlement.inventory.items.order(:name).limit(10).each do |item|
+    landing_settlement.inventory.items.order(:name).limit(10).each do |item|
       puts "  - #{item.name}: #{item.amount}"
     end
     
-    if settlement.inventory.items.count > 10
-      puts "  ... and #{settlement.inventory.items.count - 10} more items"
+    if landing_settlement.inventory.items.count > 10
+      puts "  ... and #{landing_settlement.inventory.items.count - 10} more items"
     end
     
     puts "\n✓ Demonstrator Mission Complete!"
-    puts "Profile: #{profile['mission_id']}"
+    puts "Profile: #{profile['profile_id']}"
     puts "Manifest: #{manifest['manifest_id']}"
   end
 end
