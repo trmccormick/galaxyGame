@@ -106,8 +106,82 @@ namespace :missions_v2 do
     puts "    - AstroLift GCC: #{astrolift_gcc_account.balance.to_f.round(2)} GCC"
     puts "    - AstroLift USD: #{astrolift_usd_account.balance.to_f.round(2)} USD"
     
-    # 4. Initialize TaskExecutionEngineV2
-    puts "\n4. Initializing TaskExecutionEngineV2..."
+    # 4. Build satellite at Cape Canaveral (before cargo loading)
+    puts "\n4. Building satellite at Cape Canaveral Spaceport..."
+    
+    cape_craft_lookup = Lookup::CraftLookupService.new
+    cape_blueprint_lookup = Lookup::BlueprintLookupService.new
+    
+    begin
+      craft_data = cape_craft_lookup.find_craft('gcc_mining_comms_satellite_mk1')
+      unless craft_data
+        puts "  ✗ Craft lookup failed: gcc_mining_comms_satellite_mk1 not found"
+        abort "FAIL craft data unavailable"
+      end
+      puts "  ✓ Found craft: gcc_mining_comms_satellite_mk1"
+    rescue => e
+      puts "  ✗ Craft lookup error: #{e.message}"
+      abort "FAIL craft lookup failed"
+    end
+    
+    begin
+      blueprint = cape_blueprint_lookup.find_blueprint('generic_satellite_mk1')
+      unless blueprint
+        puts "  ✗ Blueprint lookup failed: generic_satellite_mk1 not found"
+        abort "FAIL blueprint data unavailable"
+      end
+      puts "  ✓ Found blueprint: generic_satellite_mk1"
+    rescue => e
+      puts "  ✗ Blueprint lookup error: #{e.message}"
+      abort "FAIL blueprint lookup failed"
+    end
+    
+    # Use cape_location for satellite build (not luna_orbit)
+    satellite = Manufacturing::CraftFactory.build_from_blueprint(
+      blueprint_id: 'generic_satellite_mk1',
+      variant_data: { 'id' => 'gcc_mining_comms_satellite_mk1' },
+      owner: astrolift_org,
+      location: cape_location,
+      deployed: false
+    )
+    
+    satellite.update!(
+      craft_name: craft_data['name'] || 'GCC Mining Comm Satellite MK1',
+      operational_data: craft_data
+    )
+    
+    puts "  ✓ Satellite built: #{satellite.name} (id=#{satellite.id})"
+    
+    # Fit the satellite at Cape Canaveral
+    puts "\n5. Fitting satellite at Cape Canaveral Spaceport..."
+    
+    fitting_result = FittingService.fit!(
+      target: satellite,
+      fit_data: satellite.operational_data['recommended_fit'],
+      inventory: nil
+    )
+    
+    if fitting_result.errors.any?
+      puts "  ✗ Fitting errors:"
+      fitting_result.errors.each do |error|
+        puts "    - #{error}"
+      end
+      abort "FAIL Satellite fitting failed"
+    end
+    
+    # Print installed units and modules
+    puts "  ✓ Fitted satellite successfully"
+    puts "  Installed units:"
+    satellite.units.each do |unit|
+      puts "    - #{unit.name} (#{unit.unit_type})"
+    end
+    puts "  Installed modules:"
+    satellite.modules.each do |module|
+      puts "    - #{module.name} (#{module.module_type})"
+    end
+    
+    # 6. Initialize TaskExecutionEngineV2
+    puts "\n6. Initializing TaskExecutionEngineV2..."
     
     mission_id = profile['profile_id'] || 'hlt_prototype_demonstration'
     engine = AIManager::TaskExecutionEngineV2.new(mission_id)
@@ -238,37 +312,9 @@ namespace :missions_v2 do
       puts "  ✓ Loaded: #{count}x #{item_config['id']}"
     end
     
-    # 10. Build, deploy satellite from lunar orbit after cargo is loaded
-    puts "\n10. Building and deploying cargo satellite in lunar orbit..."
+    # 10. Release satellite (already built at Cape) into lunar orbit
+    puts "\n10. Releasing satellite into lunar orbit..."
     
-    craft_lookup = Lookup::CraftLookupService.new
-    blueprint_lookup = Lookup::BlueprintLookupService.new
-    
-    begin
-      craft_data = craft_lookup.find_craft('gcc_mining_comms_satellite_mk1')
-      unless craft_data
-        puts "  ✗ Craft lookup failed: gcc_mining_comms_satellite_mk1 not found"
-        abort "FAIL craft data unavailable"
-      end
-      puts "  ✓ Found craft: gcc_mining_comms_satellite_mk1"
-    rescue => e
-      puts "  ✗ Craft lookup error: #{e.message}"
-      abort "FAIL craft lookup failed"
-    end
-    
-    begin
-      blueprint = blueprint_lookup.find_blueprint('generic_satellite_mk1')
-      unless blueprint
-        puts "  ✗ Blueprint lookup failed: generic_satellite_mk1 not found"
-        abort "FAIL blueprint data unavailable"
-      end
-      puts "  ✓ Found blueprint: generic_satellite_mk1"
-    rescue => e
-      puts "  ✗ Blueprint lookup error: #{e.message}"
-      abort "FAIL blueprint lookup failed"
-    end
-    
-    # Find or create lunar orbit location
     luna_orbit_location = Location::CelestialLocation.find_or_create_by!(
       name: 'Lunar Orbit',
       coordinates: '0.00°N 0.00°E'
@@ -277,20 +323,17 @@ namespace :missions_v2 do
     end
     luna_orbit_location.update!(celestial_body: luna) unless luna_orbit_location.celestial_body == luna
     
-    satellite = Manufacturing::CraftFactory.build_from_blueprint(
-      blueprint_id: 'generic_satellite_mk1',
-      variant_data: { 'id' => 'gcc_mining_comms_satellite_mk1' },
-      owner: ldc,
-      location: luna_orbit_location
-    )
-    
-    satellite.update!(
-      craft_name: craft_data['name'] || 'GCC Mining Comm Satellite MK1',
-      deployed: false
-    )
-    
-    # Deploy in orbital configuration around Luna
+    # Move satellite to lunar orbit location and deploy
+    satellite.update!(location: luna_orbit_location, deployed: true)
     satellite.deploy('orbital', celestial_body: luna)
+    
+    puts "  ✓ Satellite released: #{satellite.name}"
+    puts "  ✓ Craft name: #{satellite.craft_name}"
+    puts "  ✓ Owner: #{satellite.owner&.name || 'unknown'}"
+    puts "  ✓ Orbited body: #{luna.name}"
+    puts "  ✓ Deployed: #{satellite.deployed}"
+    
+    # Remove the gcc_mining_comms_satellite_mk1 from HLT inventory since it's now deployed as satellite
     
     puts "  ✓ Satellite built: #{satellite.name}"
     puts "  ✓ Craft name: #{satellite.craft_name}"
