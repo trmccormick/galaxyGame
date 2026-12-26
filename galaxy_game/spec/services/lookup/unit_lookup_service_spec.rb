@@ -73,18 +73,14 @@ RSpec.describe Lookup::UnitLookupService do
       end
     end
     context 'with robot units' do
-      let(:robot_files) { Dir.glob(GalaxyGame::Paths::ROBOTS_DEPLOYMENT_UNITS_PATH.join('**', '*.json')) }
+      let(:robot_data) { { 'id' => 'test_robot_mk1', 'name' => 'Test Robot Mk1', 'category' => 'robot' } }
+
       before do
-        skip "No robot deployment unit files found" if robot_files.empty?
+        allow(described_class).to receive(:units_cache).and_return([robot_data])
       end
+
       it 'finds robot units by their ID' do
-        unit_data = JSON.parse(File.read(robot_files.first))
-        unit_id = unit_data['id']
-        robot_unit = service.find_unit(unit_id)
-        expect(robot_unit).to be_present,
-          "Robot unit #{unit_id} not found. Check its JSON file in #{GalaxyGame::Paths::ROBOTS_DEPLOYMENT_UNITS_PATH}"
-        expect(robot_unit['id']).to eq(unit_id)
-        expect(robot_unit['category']).to match(/robot/i)
+        expect(service.find_unit('test_robot_mk1')).to eq(robot_data)
       end
     end
     it 'finds units case-insensitively by ID' do
