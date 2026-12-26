@@ -81,20 +81,20 @@ namespace :missions_v2 do
     astrolift_gcc_account = Financial::Account.find_or_create_for_entity_and_currency(accountable_entity: astrolift_org, currency: gcc_currency)
     astrolift_usd_account = Financial::Account.find_or_create_for_entity_and_currency(accountable_entity: astrolift_org, currency: usd_currency)
     
-    # Seed accounts only if balance is 0 (test values)
-    unless ldc_gcc_account.balance > 0
+    # Seed accounts only if they have no prior transactions (test values)
+    if ldc_gcc_account.transactions.none?
       ldc_gcc_account.deposit(100_000.00, "Initial Seed Fund")
       puts "  ✓ Seeded LDC GCC account: 100,000.00 GCC"
     end
-    unless ldc_usd_account.balance > 0
+    if ldc_usd_account.transactions.none?
       ldc_usd_account.deposit(50_000.00, "Initial Seed Fund")
       puts "  ✓ Seeded LDC USD account: 50,000.00 USD"
     end
-    unless astrolift_gcc_account.balance > 0
+    if astrolift_gcc_account.transactions.none?
       astrolift_gcc_account.deposit(10_000.00, "Initial Working Capital")
       puts "  ✓ Seeded AstroLift GCC account: 10,000.00 GCC"
     end
-    unless astrolift_usd_account.balance > 0
+    if astrolift_usd_account.transactions.none?
       astrolift_usd_account.deposit(20_000.00, "Initial Working Capital")
       puts "  ✓ Seeded AstroLift USD account: 20,000.00 USD"
     end
@@ -368,7 +368,25 @@ namespace :missions_v2 do
     end
     puts "\nTotal launch cargo mass: #{total_mass} kg"
     puts "Lines without mass data: #{lines_without_mass.length} (#{lines_without_mass.join(', ')})"
-    
+
+    puts "\nCharging launch cost:"
+    abort "FAIL: cargo mass is incomplete, not charging" if lines_without_mass.any?
+    abort "FAIL: LDC is not an NPC, cannot run a ledger balance" unless ldc.is_npc?
+
+    # PROPOSED price per kg, from gcc_mining_sat_integration_production_2.rb
+    launch_cost = (total_mass * 544.22).round(2)
+    ldc_gcc_account.transfer_funds(launch_cost, astrolift_gcc_account, "HLT launch: cargo mass")
+    Financial::VirtualLedgerService.record_transfer(
+      from_account: ldc_gcc_account,
+      to_account: astrolift_gcc_account,
+      amount: launch_cost,
+      currency: ldc_gcc_account.currency,
+      description: "HLT launch: cargo mass"
+    )
+    puts "  Launch cost: #{launch_cost} GCC"
+    puts "  LDC GCC balance: #{ldc_gcc_account.reload.balance.to_f.round(2)}"
+    puts "  AstroLift GCC balance: #{astrolift_gcc_account.reload.balance.to_f.round(2)}"
+
     # 9. Land craft and transfer inventory to landing-site settlement
     puts "\n9. Landing craft and transferring cargo to settlement..."
     
