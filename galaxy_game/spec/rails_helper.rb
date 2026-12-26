@@ -9,6 +9,10 @@ ENV["RAILS_ENV"] ||= 'test'
 
 require File.expand_path('../../config/environment', __FILE__)
 
+# Database guard: refuse to run specs against a non-test database
+db_name = ActiveRecord::Base.connection_db_config.database
+abort("Refusing to run specs against '#{db_name}': the database name must end in _test") unless db_name.to_s.end_with?('_test')
+
 # RUN RAILS
 abort("The Rails environment is running in production mode!") if Rails.env.production?
 require 'rspec/rails'
