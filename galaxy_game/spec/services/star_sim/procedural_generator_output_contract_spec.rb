@@ -95,10 +95,10 @@ RSpec.describe StarSim::ProceduralGenerator, 'output contract', type: :service d
           { 'name' => 'Proxima Centauri', 'identifier' => 'PROXIMA-CENT', 'r_ecosphere' => 0.041, 'mass' => 2.44e29 }
         ],
         'celestial_bodies' => [
-          { 'name' => 'Proxima Centauri b', 'parent_star' => 'PROXIMA-CENT', 'identifier' => '', 'type' => 'Terrestrial',
+          { 'name' => 'Proxima Centauri b', 'parent_star' => 'PROXIMA-CENT', 'type' => 'Terrestrial',
             'distance_au' => 0.0485, 'mass_earth_relative' => 1.07, 'atmosphere' => { 'N2' => 0.9, 'CO2' => 0.1 },
             'notable_traits' => ['Tidally Locked', 'Habitable Zone', 'Ancient Jumpgate Relic'] },
-          { 'name' => 'Proxima Centauri c', 'parent_star' => 'PROXIMA-CENT', 'identifier' => '', 'type' => 'Super-Earth',
+          { 'name' => 'Proxima Centauri c', 'parent_star' => 'PROXIMA-CENT', 'type' => 'Super-Earth',
             'distance_au' => 1.489, 'mass_earth_relative' => 7.0 }
         ]
       }
@@ -160,10 +160,10 @@ RSpec.describe StarSim::ProceduralGenerator, 'output contract', type: :service d
           { 'name' => 'Proxima Centauri', 'identifier' => 'PROXIMA-CENT', 'r_ecosphere' => 0.041, 'mass' => 2.44e29 }
         ],
         'celestial_bodies' => [
-          { 'name' => 'Proxima Centauri b', 'parent_star' => 'PROXIMA-CENT', 'identifier' => '', 'type' => 'Terrestrial',
+          { 'name' => 'Proxima Centauri b', 'parent_star' => 'PROXIMA-CENT', 'type' => 'Terrestrial',
             'distance_au' => 0.0485, 'mass_earth_relative' => 1.07, 'atmosphere' => { 'N2' => 0.9, 'CO2' => 0.1 },
             'notable_traits' => ['Tidally Locked', 'Habitable Zone', 'Ancient Jumpgate Relic'] },
-          { 'name' => 'Proxima Centauri c', 'parent_star' => 'PROXIMA-CENT', 'identifier' => '', 'type' => 'Super-Earth',
+          { 'name' => 'Proxima Centauri c', 'parent_star' => 'PROXIMA-CENT', 'type' => 'Super-Earth',
             'distance_au' => 1.489, 'mass_earth_relative' => 7.0 }
         ]
       }
@@ -185,9 +185,14 @@ RSpec.describe StarSim::ProceduralGenerator, 'output contract', type: :service d
         output_body = planets.find { |b| b['name'] == seed_body['name'] && b['parent_star'] == seed_body['parent_star'] }
         expect(output_body).not_to be_nil, "Expected to find output body matching seed body #{seed_body['name']}"
 
-        # Remove only the from_seed marker and identifier (expected to be added) before comparing
-        remaining = output_body.except('from_seed', 'identifier')
-        expect(remaining).to eq(seed_body.except('identifier')), "Seed body #{seed_body['name']} field mismatch"
+        # Ignore identifier only when the seed had no identifier key; existing identifiers must still match
+        if seed_body.key?('identifier')
+          remaining = output_body.except('from_seed')
+          expect(remaining).to eq(seed_body), "Seed body #{seed_body['name']} field mismatch"
+        else
+          remaining = output_body.except('from_seed', 'identifier')
+          expect(remaining).to eq(seed_body), "Seed body #{seed_body['name']} field mismatch"
+        end
       end
     end
 
