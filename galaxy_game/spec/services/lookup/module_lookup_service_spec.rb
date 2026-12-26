@@ -53,7 +53,7 @@ RSpec.describe Lookup::ModuleLookupService do
     end
     
     it 'has all expected module categories' do
-      expected_categories = %w[computer defense energy infrastructure life_support production propulsion science sensor storage utility]
+      expected_categories = %w[communication computer defense energy infrastructure life_support production propulsion science sensor storage utility]
       actual_categories = described_class::MODULE_PATHS.keys.map(&:to_s)
       expect(actual_categories).to match_array(expected_categories)
     end

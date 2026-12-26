@@ -105,6 +105,10 @@ module Lookup
         path: -> { GalaxyGame::Paths::STRUCTURE_UNITS_PATH }, # Direct constant usage
         recursive_scan: true
       },
+      thermal: {
+        path: -> { GalaxyGame::Paths::THERMAL_UNITS_PATH },
+        recursive_scan: true
+      },
       specialized: {
         path: -> { GalaxyGame::Paths::SPECIALIZED_UNITS_PATH }, # Direct constant usage
         recursive_scan: true

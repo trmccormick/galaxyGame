@@ -289,6 +289,22 @@ namespace :missions_v2 do
       deployed: false
     )
     
+    # Apply recommended fit from the manifest profile
+    fit_data = craft_data['recommended_fit']
+    abort "FAIL: No recommended_fit in craft_data for #{satellite.craft_name}" if fit_data.nil?
+    result = FittingService.fit!(target: satellite, fit_data: fit_data, inventory: nil)
+    if result.errors.any?
+      result.errors.each { |msg| puts "  ✗ Fit error: #{msg}" }
+      abort "FAIL: FittingService rejected the recommended fit for #{satellite.craft_name}"
+    end
+    satellite.reload
+    
+    # Debug: show units and modules already attached
+    unit_list = satellite.base_units.map(&:name)
+    puts "  - Units (#{satellite.base_units.count}): #{unit_list.join(', ')}"
+    module_list = satellite.base_modules.map { |m| m.name }
+    puts "  - Modules (#{satellite.base_modules.count}): #{module_list.join(', ')}"
+    
     # Deploy in orbital configuration around Luna
     satellite.deploy('orbital', celestial_body: luna)
     

@@ -13,6 +13,7 @@ module Lookup
     
     # ✅ KEEP: Module paths configuration like MATERIAL_PATHS
     MODULE_PATHS = {
+      communication: { path: -> { base_modules_path.join("communication") }, recursive_scan: true },
       computer: {
         path: -> { base_modules_path.join("computer") },
         recursive_scan: true

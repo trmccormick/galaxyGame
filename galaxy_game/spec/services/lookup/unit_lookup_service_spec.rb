@@ -113,7 +113,7 @@ RSpec.describe Lookup::UnitLookupService do
         storage structure specialized communication construction control em_processing
         gravitational_control infrastructure power resource sensors
         robots_deployment robots_construction robots_maintenance robots_exploration 
-        robots_life_support robots_logistics robots_resource
+        robots_life_support robots_logistics robots_resource thermal
       ]
       actual_categories = described_class::UNIT_PATHS.keys.map(&:to_s)
       expect(actual_categories).to match_array(expected_categories)

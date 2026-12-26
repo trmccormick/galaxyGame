@@ -148,35 +148,3 @@ module Units
   end
 end
 
-describe '#overclock' do
-  it 'temporarily increases mining rate' do
-    # Create a computer with operational_data that includes mining rate
-    computer = create(:computer, :with_mining_data)
-    
-    # Reload to get any values loaded from JSON files
-    computer.reload
-    original_rate = computer.mining_rate_value
-    
-    # Mock Thread to avoid actual sleep in tests
-    thread_double = double("Thread")
-    allow(Thread).to receive(:new).and_return(thread_double)
-    
-    # Test that the method increases the mining rate
-    computer.overclock(0.5, 60)
-    
-    # Reload and verify rate was increased in operational_data
-    computer.reload
-    expect(computer.mining_rate_value).to eq(original_rate + 0.5)
-    
-    # Manually reset the operational_data
-    original_data = computer.operational_data
-    if original_data['operational_properties']
-      original_data['operational_properties']['mining_rate'] = original_rate
-    end
-    computer.update_column(:operational_data, original_data)
-    
-    # Reload and verify it was reset
-    computer.reload
-    expect(computer.mining_rate_value).to eq(original_rate)
-  end
-end

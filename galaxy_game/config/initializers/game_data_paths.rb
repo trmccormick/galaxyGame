@@ -77,6 +77,7 @@ module GalaxyGame
 
     # Additional Unit Categories
     COMMUNICATION_UNITS_PATH = UNITS_PATH.join('communication').freeze
+    THERMAL_UNITS_PATH = UNITS_PATH.join('thermal').freeze
     CONSTRUCTION_UNITS_PATH = UNITS_PATH.join('construction').freeze
     CONTROL_UNITS_PATH = UNITS_PATH.join('control').freeze
     EM_PROCESSING_UNITS_PATH = UNITS_PATH.join('em_processing').freeze
