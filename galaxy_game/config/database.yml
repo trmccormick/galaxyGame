@@ -17,13 +17,11 @@ development:
   password: password
 
 # Test database - MUST be separate from development
-# Explicitly set to ignore DATABASE_URL
+# An explicit `url` takes priority over DATABASE_URL, preventing accidental
+# execution against the wrong database.
 test:
   <<: *default
-  database: galaxy_game_test
-  host: db
-  username: postgres
-  password: password
+  url: postgres://postgres:password@db/galaxy_game_test
 
 production:
   <<: *default
