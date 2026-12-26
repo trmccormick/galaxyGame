@@ -104,6 +104,20 @@ Keep these concepts distinct when describing or planning a Worldhouse:
 
 A terraforming-seed program is a possible biological use of suitable infrastructure, not a competing structure type. A Bio-Nursery is an incubation/adaptation capability that may be hosted within a Worldhouse or provided separately. See [Terraforming Seeds](../technical/biology/terraforming_seeds.md) and [Contamination & Biosafety](./contamination_and_biosafety.md).
 
+### Openings and access hardware — domain boundary
+
+The following owner-confirmed boundaries govern how natural geological openings and their associated access hardware are represented in the engine:
+
+1. **Natural openings are geological features only.** `CelestialBodies::Features::AccessPoint` (the feature representation already described on this page) is the durable model for geological openings such as lava-tube entrances, skylights, and other natural cavities that serve as access points into or through a geological host.
+
+2. **Airlocks, hatches, and seal kits are installed hardware at those features.** They are units — construction / installation outputs placed at an AccessPoint — not structures and not a second `AccessPoint` model. Their state (installed, operational, sealed) is independent of the underlying feature's own status.
+
+3. **Built volumes that use an opening are structures associated with the feature, not replacements for the feature.** A hangar, connector tunnel, or similar enclosed volume is a structure occupying space connected to an AccessPoint; it does not replace the geological feature and must not be treated as one.
+
+4. **Legacy `Structures::AccessPoint` is transitional only.** Do not extend it or design a structure-shaped `AccessPoint` or a `conversion_status` lifecycle as the durable model. The durable path is the feature → installed-hardware → associated-structure chain described above.
+
+5. **Feature status and hardware/structure state are separate axes of information.** A feature's status (natural, adapted, sealed) describes the opening/place itself; unit and structure state describe installed hardware and built volumes independently. Do not conflate them.
+
 ## Construction and Enclosure
 
 The frozen construction material describes a generic in-situ structural approach based on locally manufactured supports and panels. Its reusable design direction is:
@@ -158,6 +172,20 @@ An attached **gas tank farm** provides buffer and reserve storage for the condit
 The CO produced by this reaction is a separate coproduct stream, not oxygen and not automatically waste. It may be captured for compatible downstream industrial processes, stored for later use, or vented through a controlled path when there is no useful demand and the receiving environment can accept it. In a human-use Worldhouse, do not release CO into occupied breathable space; route it to storage, processing, or a controlled exhaust destination. The same basic CO₂-splitting reaction and coproduct-handling choices are already part of the Venus HLT harvester design: its CO can be vented to the Venus atmosphere, retained in mixed-volatiles cargo, or stored in an optional dedicated capacity. See [Skimmers & Mixed Volatiles](../logistics/skimmer_and_mixed_volatiles.md). The Venus craft's specific onboard fuel-support configuration is not a requirement for a Worldhouse processor.
 
 The enclosure is not human-ready while its local planetary gas mix remains unsuitable.
+
+## Openings and access hardware — domain boundary
+
+The following domain boundaries apply to Worldhouse enclosure features, their openings, and the hardware installed at those openings. They distinguish geological properties from manufactured assets and prevent conflating feature models with construction outputs.
+
+1. **Natural openings are geological features only.** `CelestialBodies::Features::AccessPoint` (or the equivalent feature representation) describes a geological opening — its type, dimensions, and location within the underlying terrain. It is a property of the planet or moon's geology, not a constructible structure.
+
+2. **Airlocks, hatches, and seal kits are installed hardware at those features.** These are units produced by manufacturing / construction workflows and placed at an AccessPoint or other geological opening. They are **not** structures in their own right, and they do **not** constitute a second AccessPoint model layered on top of the feature.
+
+3. **Built volumes that use an opening are structures associated with the feature.** A hangar bay, connector tunnel, or similar built volume may reference the same geological opening for access but does not replace the feature itself. The structure and the feature remain separate records.
+
+4. **Legacy `Structures::AccessPoint` is transitional and must not be extended.** Do not design a structure-shaped AccessPoint or introduce a `conversion_status` lifecycle as a durable model. Treat existing legacy data only as migration artifacts, not as guidance for new design.
+
+5. **Feature status describes the opening; unit and structure state describe hardware separately.** The sealed / unsealed condition of an AccessPoint is distinct from whether any particular airlock unit is operational, under construction, or in inventory. A Worldhouse segment's `enclosed` or `operational` status does not automatically imply that every installed opening is pressurized, sealed, or even physically present yet.
 
 ## Atmospheric Establishment Is a Separate Program
 

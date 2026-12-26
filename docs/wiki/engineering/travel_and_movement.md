@@ -33,6 +33,32 @@ The Space and Surface Operations design keeps the player-facing activity models 
 
 These are design intentions, not proof that the complete runtime paths are implemented.
 
+## 2A. ESTABLISHED INTENT — Craft transit is date-, orbit-, and technology-dependent (owner, 2026-12-24)
+
+Craft transit duration is a **calculated outcome**, not a fixed property of a destination pair. A value such as "Earth to Venus takes 146 days" may be retained as a historical/reference example, test fixture, or explicitly labelled planning estimate. It must not be treated as the authoritative runtime duration for every departure, and it must not be generalized to procedurally generated systems.
+
+A transit calculation must account for the conditions and capabilities relevant to the proposed journey:
+
+- **Departure epoch and geometry:** the proposed launch date in authoritative game time; the origin and destination bodies' positions and orbital velocities at that epoch; their orbital elements and relevant gravitational environment; and the available departure geometry or launch window.
+- **Craft and mission state:** craft mass and configuration, payload, available propellant/reaction mass, propulsion system, thrust, efficiency/specific impulse, acceleration limits, and available delta-v. The craft's technology and engineering generation affect these capabilities.
+- **Transfer trajectory and maneuvers:** the feasible route/trajectory and its maneuver profile, including departure, cruise/coasting, course corrections, braking, and destination approach. A faster transfer may be possible at a greater propellant, energy, thermal, or structural cost; the planner must not assume that the minimum-energy transfer is the only available option.
+- **Arrival requirement:** the requested arrival condition matters. A high-speed flyby, rendezvous, orbital capture, docking, and powered landing are different mission outcomes. When the order requires orbit or landing, arrival time must include the time and capability needed to reduce destination-relative velocity and satisfy that condition. A craft that cannot meet the required capture/landing conditions has not successfully arrived merely because it reached the destination's vicinity.
+
+The engine should calculate a feasible transit duration and resulting arrival game-time from the launch conditions, selected trajectory, craft capabilities, and required arrival condition. Two departures between the same bodies can therefore have different durations, and two craft departing under the same orbital conditions can have different durations because their propulsion, mass, and braking capabilities differ. A destination pair alone is insufficient to determine an arrival date.
+
+This intent applies to both known and procedurally generated systems. Generated worlds and systems must use their own orbital data and gravitational parameters; Sol-specific constants must not be required for general transit calculation. Technology progression should change the set of feasible trajectories and the attainable travel times as craft designs and propulsion systems improve. Better technology may enable higher acceleration, more efficient propellant use, greater delta-v, improved braking/capture, or new propulsion modes. It does not simply subtract a fixed number of days from a destination's travel-time constant.
+
+**Model fidelity may evolve.** The intended gameplay contract is date-, orbit-, and craft-dependent calculation; it does not require the first implementation to be a complete high-fidelity n-body trajectory optimizer. A staged model may use clearly stated approximations (for example, patched-conic or Lambert-style transfer planning, simplified maneuver/capture models, and bounded search over launch opportunities), provided it uses the actual system/orbital data and craft performance inputs and does not disguise a fixed route-duration table as a physical calculation. The selected fidelity, tolerances, and optimization strategy remain implementation decisions.
+
+The planner must distinguish:
+- **Estimated/planned arrival:** a prediction based on the current launch plan and available data.
+- **Actual arrival:** the simulation event when the craft satisfies its required arrival condition.
+- **Infeasible/unknown:** no valid trajectory or sufficient data/capability is available; do not silently return zero days or fabricate a fixed duration as if it were calculated.
+
+Legacy route constants may temporarily support compatibility or isolated tests while the calculation path is repaired. Such a fallback must be explicit and observable, and must not become the long-term design authority or be presented as date-specific physics. Any test using a fixed number of days must state that it is testing a fixture/baseline rather than asserting a universal physical transit duration.
+
+This is owner-confirmed gameplay intent. It does not assert that the current TransitEngine, cycler scheduler, or runtime movement processor already implements it.
+
 ## 3. Existing travel-related code — what it does and does not establish
 
 ### Transfer planning: `Mission::TransitEngine`
@@ -41,7 +67,7 @@ Source: `galaxy_game/app/services/mission/transit_engine.rb`.
 
 The service contains orbital-data lookup, transfer-window and duration calculations, delta-v/synodic-period helpers, `schedule_departure`, and arrival/day-remaining helpers. Its class documentation describes it as a stateless computation service returning hashes; callers own the state of which craft are in transit. In particular, `schedule_departure` calculates a window and returns a transit-record hash. That method alone does not establish a persisted mission or craft execution record, nor does it advance a craft's spatial coordinates.
 
-The current topology guard is deliberately restrictive. The transportation notes record that the retained dynamic calculation path accepts only a same-system, parentless planet-lineage proxy. Parent-centric moons such as Luna are rejected in this path. The precursor `luna_mission:phase_timing` scenario therefore labels Earth→Luna as a static seven-game-day duration; Earth→Venus remains on the engine path. Passing the proxy is not proof of physically correct transfer planning.
+The current topology guard is deliberately restrictive. The transportation notes record that the retained dynamic calculation path accepts only a same-system, parentless planet-lineage proxy. Parent-centric moons such as Luna are rejected in this path. The precursor `luna_mission:phase_timing` scenario therefore labels Earth→Luna as a static seven-game-day duration; Earth→Venus remains on the engine path. The seven-day value is a legacy scenario fixture/current behavior, not an approved universal transit duration or the intended physics contract established above. Passing the proxy is not proof of physically correct transfer planning.
 
 **Known calculation defect:** `orbital_data` normalizes JSONB keys to strings while downstream helpers such as `orbit_radius_km` read symbol keys. The transportation gap record documents a zero radius and zero-day result for the checked seeded Earth record, with six pre-existing `transit_engine_spec.rb` failures attributed to this mismatch. Treat those as recorded findings to reverify, not as a claim that tests were rerun for this page.
 
