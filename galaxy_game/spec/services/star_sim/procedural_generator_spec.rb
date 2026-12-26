@@ -491,9 +491,9 @@ RSpec.describe StarSim::ProceduralGenerator, type: :service do
         end
 
         # Symbol keys for generated data
-        expect(planet).to have_key(:atmosphere)
-        expect(planet).to have_key(:hydrosphere)
-        expect(planet).to have_key(:biosphere)
+        expect(planet).to have_key('atmosphere')
+        expect(planet).to have_key('hydrosphere')
+        expect(planet).to have_key('biosphere')
 
         # Orbital correctness
         expect(planet["orbits"]).to be_an(Array)

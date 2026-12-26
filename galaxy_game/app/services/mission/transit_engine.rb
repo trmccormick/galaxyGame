@@ -124,6 +124,10 @@ class Mission::TransitEngine
 
     return true if from_orbitals.nil? || to_orbitals.nil? # Unknown bodies — assume open
 
+    # Also assume open when either body lacks orbital_period_days (missing or zero).
+    return true if from_orbitals[:orbital_period_days].to_f.zero? ||
+                   to_orbitals[:orbital_period_days].to_f.zero?
+
     phase_angle = compute_phase_angle(from_orbitals, to_orbitals, date)
     optimal     = compute_optimal_phase_angle(from_orbitals, to_orbitals)
 

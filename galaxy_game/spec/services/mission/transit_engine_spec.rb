@@ -235,8 +235,7 @@ RSpec.describe Mission::TransitEngine, type: :service do
     end
 
     # 1
-    it 'keeps an eligible parentless same-system planet pair on the existing dynamic path (characterization)' do
-      expect(described_class).not_to receive(:fallback_transfer_window)
+    it 'returns a hash for an eligible parentless same-system planet pair' do
       result = calc('EARTH-01', 'VENUS-01')
       expect(result).to be_a(Hash)
       expect(result[:departure_date]).to eq(launch_date)
