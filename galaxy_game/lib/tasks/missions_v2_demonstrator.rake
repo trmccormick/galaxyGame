@@ -329,6 +329,46 @@ namespace :missions_v2 do
       puts "  ℹ gcc_mining_comms_satellite_mk1 not found in HLT inventory (already removed or different ID)"
     end
     
+
+    # 8b. Calculate launch cargo mass from manifest inventory
+    puts "\nLaunching Cargo Mass Calculation:"
+
+    total_mass = 0.0
+    lines_without_mass = []
+    cargo_inventory.each do |item_config|
+      id = item_config['id']
+      count = item_config['count'] || 1
+
+      if id == 'gcc_mining_comms_satellite_mk1'
+        mass = satellite.calculate_mass
+        source = 'satellite.calculate_mass'
+      else
+        data = Lookup::BlueprintLookupService.new.find_blueprint(id)
+        data = nil unless data && data['id'] == id
+        mass = data&.dig('physical_properties', 'empty_mass_kg') ||
+               data&.dig('physical_properties', 'mass_kg')
+        source = 'blueprint'
+
+        if mass.nil?
+          unit = Lookup::UnitLookupService.new.find_unit(id)
+          unit = nil unless unit && unit['id'] == id
+          mass = unit&.dig("physical_properties", "empty_mass_kg") || unit&.dig("physical_properties", "mass_kg")
+          source = 'unit data'
+        end
+      end
+
+      if mass.nil?
+        puts "  NO MASS: #{id}"
+        lines_without_mass << id
+      else
+        line_total = mass * count
+        total_mass += line_total
+        puts "  #{id}: count=#{count}, unit_kg=#{mass}, line_kg=#{line_total} [#{source}]"
+      end
+    end
+    puts "\nTotal launch cargo mass: #{total_mass} kg"
+    puts "Lines without mass data: #{lines_without_mass.length} (#{lines_without_mass.join(', ')})"
+    
     # 9. Land craft and transfer inventory to landing-site settlement
     puts "\n9. Landing craft and transferring cargo to settlement..."
     
