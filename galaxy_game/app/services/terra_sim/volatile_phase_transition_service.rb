@@ -24,28 +24,43 @@ module TerraSim
     private
     
     def add_to_atmosphere(released_volatiles)
+      current_mass = calculate_atmospheric_mass
+      
+      # Skip if no mass (no atmosphere)
+      return if current_mass <= 0
+      
+      # Step 1: Seed hash from ALL existing gases so they are included in the total
+      gas_raw_percentages = {}
+      @atmosphere.gases.each do |gas|
+        gas_raw_percentages[gas.name] = gas.percentage
+      end
+      
+      # Add release percentages to the seeded hash
       released_volatiles.each do |compound, amount|
-        # Convert mass to percentage based on total atmosphere
-        current_mass = calculate_atmospheric_mass
-        
-        # Skip if no mass (no atmosphere)
-        next if current_mass <= 0
-        
-        # Calculate what percentage this release represents
         percentage = (amount / current_mass) * 100
+        gas_raw_percentages[compound] = gas_raw_percentages.fetch(compound, 0) + percentage
+      end
+      
+      # Step 2: Scale all percentages to total 100%
+      total_raw = gas_raw_percentages.values.sum
+      
+      return if total_raw <= 0
+      
+      # Step 3: Save normalized percentages
+      gas_raw_percentages.each do |compound, raw_percentage|
+        normalized = (raw_percentage / total_raw) * 100
         
-        # Add or update gas in atmosphere
         gas = @atmosphere.gases.find_or_initialize_by(name: compound)
         
         if gas.persisted?
           # Update existing gas using update_columns to avoid frozen errors
           gas.update_columns(
-            percentage: gas.percentage + percentage,
+            percentage: normalized,
             updated_at: Time.current
           )
         else
-          # Create new gas
-          gas.percentage = percentage
+          # Create new gas with validated percentage (always <= 100 after normalization)
+          gas.percentage = normalized
           gas.save!
         end
       end
