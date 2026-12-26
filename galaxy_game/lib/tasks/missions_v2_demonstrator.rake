@@ -238,6 +238,81 @@ namespace :missions_v2 do
       puts "  ✓ Loaded: #{count}x #{item_config['id']}"
     end
     
+    # 10. Build, deploy satellite from lunar orbit after cargo is loaded
+    puts "\n10. Building and deploying cargo satellite in lunar orbit..."
+    
+    craft_lookup = Lookup::CraftLookupService.new
+    blueprint_lookup = Lookup::BlueprintLookupService.new
+    
+    begin
+      craft_data = craft_lookup.find_craft('gcc_mining_comms_satellite_mk1')
+      unless craft_data
+        puts "  ✗ Craft lookup failed: gcc_mining_comms_satellite_mk1 not found"
+        abort "FAIL craft data unavailable"
+      end
+      puts "  ✓ Found craft: gcc_mining_comms_satellite_mk1"
+    rescue => e
+      puts "  ✗ Craft lookup error: #{e.message}"
+      abort "FAIL craft lookup failed"
+    end
+    
+    begin
+      blueprint = blueprint_lookup.find_blueprint('generic_satellite_mk1')
+      unless blueprint
+        puts "  ✗ Blueprint lookup failed: generic_satellite_mk1 not found"
+        abort "FAIL blueprint data unavailable"
+      end
+      puts "  ✓ Found blueprint: generic_satellite_mk1"
+    rescue => e
+      puts "  ✗ Blueprint lookup error: #{e.message}"
+      abort "FAIL blueprint lookup failed"
+    end
+    
+    # Find or create lunar orbit location
+    luna_orbit_location = Location::CelestialLocation.find_or_create_by!(
+      name: 'Lunar Orbit',
+      coordinates: '0.00°N 0.00°E'
+    ) do |loc|
+      loc.celestial_body = luna
+    end
+    luna_orbit_location.update!(celestial_body: luna) unless luna_orbit_location.celestial_body == luna
+    
+    satellite = Manufacturing::CraftFactory.build_from_blueprint(
+      blueprint_id: 'generic_satellite_mk1',
+      variant_data: { 'id' => 'gcc_mining_comms_satellite_mk1' },
+      owner: ldc,
+      location: luna_orbit_location
+    )
+    
+    satellite.update!(
+      craft_name: craft_data['name'] || 'GCC Mining Comm Satellite MK1',
+      deployed: false
+    )
+    
+    # Deploy in orbital configuration around Luna
+    satellite.deploy('orbital', celestial_body: luna)
+    
+    puts "  ✓ Satellite built: #{satellite.name}"
+    puts "  ✓ Craft name: #{satellite.craft_name}"
+    puts "  ✓ Owner: #{satellite.owner&.name || 'LDC'}"
+    puts "  ✓ Orbited body: #{luna.name}"
+    puts "  ✓ Deployed: #{satellite.deployed}"
+    
+    # Remove the gcc_mining_comms_satellite_mk1 from HLT inventory since it's now deployed as satellite
+    satellite_item = heavy_lift.inventory.items.find_by(name: 'gcc_mining_comms_satellite_mk1')
+    if satellite_item
+      if satellite_item.amount > 1
+        satellite_item.amount -= 1
+        satellite_item.save!
+        puts "  ✓ Removed one gcc_mining_comms_satellite_mk1 from HLT inventory (remaining: #{satellite_item.amount})"
+      else
+        satellite_item.destroy!
+        puts "  ✓ Destroyed gcc_mining_comms_satellite_mk1 from HLT inventory"
+      end
+    else
+      puts "  ℹ gcc_mining_comms_satellite_mk1 not found in HLT inventory (already removed or different ID)"
+    end
+    
     # 9. Land craft and transfer inventory to landing-site settlement
     puts "\n9. Landing craft and transferring cargo to settlement..."
     
