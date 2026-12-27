@@ -209,13 +209,15 @@ RSpec.describe LunaOperationsSimulationService, type: :service do
 
     context 'when stockpile is sufficient for transit window' do
       it 'logs LOCAL_ONLY when days_until_exhaustion >= transit time' do
+        allow_any_instance_of(AIManager::PrecursorCapabilityService).to receive(:can_produce_locally?).and_return(false)
         service = described_class.new(settlement, day_count: 1)
         service.run
 
         water_decisions = service.decisions.select { |d| d.resource == 'water' }
         expect(water_decisions).not_to be_empty
-        # With 500 kg stockpile and 250 kg/day consumption, days_until_exhaustion = 2 < 3 transit.
-        expect(water_decisions.first.decision).to eq('IMPORT')
+        # 500 kg lasts far beyond the transit window at about 0.35 kg/day.
+        expect(water_decisions.first.decision).to eq('LOCAL_ONLY')
+        expect(water_decisions.first.reason).to include('Stockpile sufficient')
       end
     end
 
