@@ -141,6 +141,7 @@ Agent and implementer reference for **continuing work** — status, conventions,
 | Page | Notes |
 |------|--------|
 | [Status and gaps](status_and_gaps.md) | In-repo documentation posture, known gaps, where to dig (no external status repo) |
+| [Release and branching workflow](technical/release_and_branching_workflow.md) | Proposed development, integration, stable-release, and release-maintenance branch lifecycle; open for refinement |
 | **Work review** | Work tracking and unresolved-item triage are maintained separately from this project wiki. |
 | [Migration log](migration_log.md) | Which legacy documents have been absorbed into the wiki |
 | [AI Manager logic](logistics/ai_manager_logic.md) | Canonical front door for AI priority loops, ACM boundaries, and system behavior |
