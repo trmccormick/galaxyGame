@@ -116,6 +116,14 @@ RSpec.describe LunaOperationsSimulationService, type: :service do
     end
 
     before do
+      create(:base_unit,
+        unit_type: 'storage_unit',
+        attachable: settlement,
+        operational_data: {
+          'subcategory' => 'general',
+          'storage' => { 'capacity' => 10_000, 'type' => 'general' }
+        }
+      )
       initial_inventory  # force eager evaluation BEFORE the tick runs
       @service = described_class.new(settlement, day_count: 1)
       @service.run
