@@ -18,9 +18,10 @@ Related:
 ## 1. Core dependency chain (preferred order)
 
 1. **Luna** — Footholds, industry, Earth-linked activity (LDC, science/facility customers).
-2. **LEO / L1 depots** — Built primarily from **Luna bulk materials**; **custom electronics and specialty gear imported from Earth** (shipping cost is real; Earth trade often **USD**).
-3. **L1 Station / Shipyard** — Critical bottleneck.
-4. **Hard gate:** **No shipyard → no Mars / Venus expansion.** Large **cyclers** and **tugs** are built at shipyards.
+2. **Earth–Moon L1 Depot** — First depot, built primarily from **Luna bulk materials** with custom electronics and specialty gear imported from Earth.
+3. **Near-LEO Depot** — Second depot, built to the L1 Depot's design and serving the Earth-side launch/refueling/staging role.
+4. **L1 shipyards** — Built after both depots; the critical shipbuilding bottleneck.
+5. **Hard gate:** **No shipyards → no Mars / Venus expansion.** Large **cyclers** and **tugs** are built at the shipyards.
 5. **Tugs + cyclers** enter service.
 6. **Phobos & Deimos** — Tug hollows and uses **slag propellant** to reposition; **cyclers** deliver equipment to finish **station / depot** conversion.
 7. **Tug next mission:** asteroid belt — find **Phobos/Deimos-class** bodies and move them to **Venus** (same hollow → slag-move → cycler outfitting pattern).
@@ -32,6 +33,20 @@ Related:
 10. **Further flexible legs** (examples): Mars→Saturn/Titan, Mars→Ceres (belt outpost), Psyche-style core-remnant mining — traffic **flows toward Mars**.
 
 **Terraforming** (atmospheric programs, Seeds, brute-force packages) is **later still**: after cycler capacity and preferred feedstock paths exist, and under real Development Corp **GCC** budgets. See `docs/gameplay/terraforming.md`.
+
+
+
+## Luna build baseline and parallel execution — owner clarification, 2026-12-27
+
+The Luna construction program is **mostly fixed at the architectural level** and should be treated as the baseline for planning. This is not a mandate to run every mission in one serial queue. Precursor 1 establishes the tank-farm/industrial foundation, including ISRU-supported protective shells around the tank farm. Precursor 2 establishes the lava-tube settlement setup and carries the third fission unit. The first human mission brings the PSR ice-mining capability; mining begins with the crew, while robotic construction continues.
+
+The main 3D printer produces I-beams for the solar-panel support array and regolith-derived panels primarily for lava-tube construction. Whether that printer and the additional solar farm belong in Precursor 1 or are deferred together to Precursor 2 remains under the active power audit. Do not treat either allocation as settled until that audit resolves whether Precursor 1 needs the additional solar generation online.
+
+The expected crew-transport pattern uses two human-rated craft together at Luna for recurring crew rotations and resupply. The precursor craft and methane tanker are reusable Earth–Moon logistics vehicles: they return to Earth, are serviced, and fly additional cargo missions. Lunar ISRU supplies LOX; methane is initially imported by tanker and is expected to transition toward local production later.
+
+Lunar PSR water supports hydrogen production and hydrolox for lunar-built material transports. Hydrolox transports and mass drivers provide the lunar export path for materials used to construct the **L1 Depot first, the identical near-LEO Depot second, and L1 shipyards after both depots**. Local methane production is not a prerequisite for depot construction. Methane production development, PSR mining, Venus atmospheric harvesting, lunar exports, and depot construction may overlap where their actual dependencies permit.
+
+The governing rule is **fixed strategic objectives with concurrent mission plans**: missions express prerequisites and resource needs, not a universal start-to-finish order. The AI Manager coordinates parallel plans and shared assets without waiting for unrelated broad missions to finish.
 
 ---
 
