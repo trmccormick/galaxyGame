@@ -20,9 +20,17 @@ module ScenarioHelper
       puts "[scenario] KEEP=#{keep_value.inspect} — wrapping in transaction"
 
       @results = []
-      ActiveRecord::Base.transaction(requires_new: true) do
-        instance_exec(&block)
-        raise ActiveRecord::Rollback  # always roll back after the block
+      if keep_value == '1'
+        ActiveRecord::Base.transaction(requires_new: true) do
+          instance_exec(&block)
+        end
+        puts "[scenario] data committed (KEEP=1)"
+      else
+        ActiveRecord::Base.transaction(requires_new: true) do
+          instance_exec(&block)
+          raise ActiveRecord::Rollback  # always roll back after the block
+        end
+        puts "[scenario] data rolled back"
       end
 
       print_summary(@results)
