@@ -35,6 +35,7 @@ RSpec.describe 'Component Production Integration', type: :integration do
         storage_unit = create(:base_unit,
           attachable: settlement,
           operational_data: {
+            'subcategory' => 'general',
             'storage' => {
               'capacity' => 1000,
               'type' => 'general'
@@ -55,10 +56,11 @@ RSpec.describe 'Component Production Integration', type: :integration do
         )
         
         # Add depleted_regolith to inventory (the mk1 only needs this!)
-        settlement.inventory.add_item('depleted_regolith', 200, player, {
+        add_result = settlement.inventory.add_item('depleted_regolith', 200, player, {
           'composition' => { 'SiO2' => 43.0, 'Al2O3' => 24.0 }
         })
-        
+        expect(add_result).to be(true), "add_item should have succeeded for depleted_regolith"
+
         # Stub item lookup for depleted_regolith
         allow_any_instance_of(Lookup::ItemLookupService)
           .to receive(:find_item)
