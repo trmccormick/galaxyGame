@@ -12,6 +12,24 @@
 
 ---
 
+## Luna build baseline and parallel mission execution — owner clarification, 2026-12-27
+
+The Luna construction program is **mostly fixed at the architectural level**. Treat the established Luna build as the baseline for mission planning and documentation, not as an open-ended design that must be reconsidered whenever later logistics or industrial programs are discussed. Remaining questions concern detailed equipment compatibility, capacity, mission allocation, and execution timing—not whether the core Luna build should be redesigned.
+
+The current mission-role boundaries are:
+
+- **Precursor 1:** Establishes the initial tank-farm and industrial foundation. Its ISRU/construction work includes producing the protective shells around the tank farm. The planned power and construction package remains subject to the active power audit.
+- **Precursor 2:** Establishes the lava-tube settlement setup, including inflatable habitat/storage infrastructure, and carries the third fission unit.
+- **Main 3D printer:** Its relevant outputs include I-beams for the structural array that mounts solar panels, plus regolith-derived panels primarily needed for lava-tube construction. The printer's placement in Precursor 1 or Precursor 2, and whether the additional solar farm must be online during Precursor 1, remain questions for the active power audit. Do not silently settle that allocation in other documents.
+- **Human-rated mission:** Carries the first PSR ice-mining equipment; PSR mining begins with the first crew, not during either robotic precursor mission. The expected operating model uses two human-rated craft together at the lunar surface for recurring crew rotations and resupply, analogous to the ISS logistics model.
+- **Reusable robotic logistics:** Precursor 1, Precursor 2, and the methane tanker return to Earth, are serviced, and are reused for subsequent cargo missions. The tanker initially supplies methane; lunar ISRU supplies LOX. This is an ongoing resupply loop, not a one-time return arrangement.
+
+The local propellant and export path is also part of the established architecture. PSR water supports local H₂ production; local oxygen production supplies LOX. Hydrolox provides a lunar-produced propellant option for lunar-built material transports, working with mass drivers to export bulk lunar materials. Methane remains Earth-supplied initially and transitions toward local production as PSR-derived H₂ and Venus-harvested CO₂ become available. **Local methane production is not a prerequisite for beginning LEO/L1 depot construction.**
+
+The strategic orbital milestones remain **Earth–Moon L1 Depot first, an identical near-LEO Depot second, then L1 shipyards**. The lunar material-export system—mass drivers and hydrolox transports—supports construction of those depots and later shipyard infrastructure. Once the shipyards are available, they enable construction of tugs and cyclers.
+
+These milestones and mission roles do not impose a single global mission queue. Multiple mission plans and development programs may run concurrently whenever their own prerequisites, resources, equipment, and transport capacity are available. The AI Manager coordinates dependencies and shared resources; it should not block an otherwise-ready program merely because another broad mission plan remains active.
+
 ## Owner-confirmed Luna mission, fuel, and logistics progression — 2026-12-04
 
 This section records the current owner-confirmed direction and supersedes earlier statements on this page that place PSR mining in a pre-crew period, make Venus/Titan harvesting an early Luna prerequisite, or leave the lunar transport propellant choice wholly open.
