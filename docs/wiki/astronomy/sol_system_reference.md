@@ -305,3 +305,11 @@ PSR water provides the basis for local hydrogen and hydrolox production. Hydrolo
 
 The strategic milestone order is **L1 Depot → near-LEO Depot → L1 shipyards → tug and cycler construction**. This order describes required capabilities, not a global serial mission schedule. Mission plans can run together; the AI Manager coordinates their dependencies, resources, and shared logistics.
 
+
+### Equipment allocation notes (2026-12-27)
+
+- **Early general printer:** one `3d_printed_fabricator_mk1` produces I-beams, panels, and mixed structural pieces. Its P1-versus-P2 placement remains **OPEN** pending the power audit; the additional solar farm's placement/timing follows that audit as well.
+- **Later industrial printer:** `planetary_i_beam_printing_unit` is dedicated to mass production of I-beams when demand is continuous. It is later capability, **not part of Demo, P1, or P2**.
+- **Large-format construction printer:** `regolith_shell_printer_mk*` is a separate boom-mounted construction printer. Its first job is protective tank-farm shells, but its intended role is broader than tanks. The current working name/ID rename is **PENDING**; do not invent a final name in this edit.
+- **Craft and early surface power are distinct from the settlement grid:** RTG is craft backup. Hull solar is for craft that do not enter an atmosphere; use a deployable solar wing where hull solar is inappropriate. HLT hop/return uses battery power. At the surface, fitted hull solar plus **4× compact solar panels on the craft frame** provide the initial boost until fission is deployed.
+- **Owner-confirmed settlement fission allocation:** P1 receives the second fission unit and P2 the third. The Prototype retains RTG standby and the compact-frame solar bridge. Mission manifests/profiles remain drafts and may lag this intent; do not change the allocation to match older `solar_primary` profile text.
