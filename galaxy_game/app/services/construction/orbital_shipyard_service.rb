@@ -42,7 +42,7 @@ module Construction
       else
         raise ArgumentError, "Expected structure or settlement with orbital_construction_projects"
       end
-      active_projects = settlement.orbital_construction_projects.where(status: ['materials_pending', 'in_progress'])
+      active_projects = settlement.orbital_construction_projects.where(status: ['materials_pending', 'in_progress']).order(:created_at, :id)
 
       unconsumed = quantity
       active_projects.each do |project|

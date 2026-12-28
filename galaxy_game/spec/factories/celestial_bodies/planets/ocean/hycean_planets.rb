@@ -15,10 +15,6 @@ FactoryBot.define do
     known_pressure { 15.0 }
     properties { {} }
     
-    before(:build) do |planet|
-      planet.properties ||= {}
-    end
-    
     after(:build) do |planet|
       # Calculate surface area from radius
       planet.surface_area ||= 4 * Math::PI * (planet.radius ** 2) if planet.radius

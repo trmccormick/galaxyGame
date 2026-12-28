@@ -198,14 +198,14 @@ module AIManager
       method.include?('external') ? '7 days' : '1 day'
     end
 
+    public
+
     def prioritize_oxygen_refill
       # Prioritize oxygen refill tasks
       # This could involve prioritizing oxygen production or procurement
       Rails.logger.info "[ResourcePlanner] Prioritizing oxygen refill tasks"
       # Implementation: modify procurement plans to prioritize oxygen
     end
-
-    public
 
     def prioritize_energy_for_o2_generation
       # Allocate energy for O2 generation from CO2 on Mars

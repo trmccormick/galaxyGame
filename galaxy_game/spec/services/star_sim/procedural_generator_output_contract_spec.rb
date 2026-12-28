@@ -185,9 +185,14 @@ RSpec.describe StarSim::ProceduralGenerator, 'output contract', type: :service d
         output_body = planets.find { |b| b['name'] == seed_body['name'] && b['parent_star'] == seed_body['parent_star'] }
         expect(output_body).not_to be_nil, "Expected to find output body matching seed body #{seed_body['name']}"
 
-        # Remove only the from_seed marker before comparing
-        remaining = output_body.except('from_seed')
-        expect(remaining).to eq(seed_body), "Seed body #{seed_body['name']} field mismatch"
+        # Ignore identifier only when the seed had no identifier key; existing identifiers must still match
+        if seed_body.key?('identifier')
+          remaining = output_body.except('from_seed')
+          expect(remaining).to eq(seed_body), "Seed body #{seed_body['name']} field mismatch"
+        else
+          remaining = output_body.except('from_seed', 'identifier')
+          expect(remaining).to eq(seed_body), "Seed body #{seed_body['name']} field mismatch"
+        end
       end
     end
 

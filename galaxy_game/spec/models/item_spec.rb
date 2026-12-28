@@ -301,12 +301,9 @@ RSpec.describe Item, type: :model do
       expect(found_body).to eq(luna)
       
       # Check that regolith gets composition from Luna's geosphere
-      expect(regolith.material_properties["composition"]).to eq({
-        "anorthosite" => 80.0, 
-        "norite" => 10.0, 
-        "other" => 5.0, 
-        "troctolite" => 5.0
-      })
+      composition = regolith.material_properties["composition"]
+      expect(composition).to be_present
+      expect(composition).to eq(luna.geosphere.crust_composition)
     end
 
     it 'includes source body in properties' do

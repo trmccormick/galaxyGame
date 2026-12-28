@@ -11,13 +11,9 @@ module Logistics
       available = from_settlement.inventory.current_storage_of(material)
       return nil if available < quantity
 
-      # FIRST: Try to create a player-visible contract
-      player_contract = create_player_contract(from_settlement, to_settlement, material, quantity, transport_method)
-
-      if player_contract
-        Rails.logger.info "[Logistics::Contract] Created player contract #{player_contract.id} for NPC transfer"
-        return player_contract
-      end
+      # NOTE: create_player_contract is not called here until insurers are persisted.
+      # The player-contract path queries solvency_ratio which is not a column,
+      # causing the transaction to abort before reaching the fallback.
 
       # FALLBACK: Create direct NPC contract if no players available
       provider = find_provider(from_settlement, to_settlement, transport_method)

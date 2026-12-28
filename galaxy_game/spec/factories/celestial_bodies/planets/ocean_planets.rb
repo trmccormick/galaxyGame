@@ -15,10 +15,6 @@ FactoryBot.define do
     known_pressure { 1.2 }
     properties { {} }
 
-    before(:build) do |planet|
-      planet.properties ||= {}
-    end
-
     after(:build) do |planet|
       planet.surface_area ||= 4 * Math::PI * (planet.radius ** 2) if planet.radius
       planet.properties = planet.properties.merge({

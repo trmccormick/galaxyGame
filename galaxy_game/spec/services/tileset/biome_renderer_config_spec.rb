@@ -12,7 +12,7 @@ require 'rails_helper'
 
 RSpec.describe 'BiomeRenderer configuration', type: :service do
   BIOMES_JSON_PATH = Rails.root.join('public', 'tilesets', 'galaxy_game', 'biomes.json').freeze
-  BIOME_ASSETS_DIR = Rails.root.join('public', 'assets', 'biomes').freeze
+  BIOME_ASSETS_DIR = GalaxyGame::Paths::BIOME_ASSETS_PATH
 
   EXPECTED_BIOME_KEYS = %w[
     hot_desert

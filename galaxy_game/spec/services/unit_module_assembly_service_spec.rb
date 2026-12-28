@@ -34,8 +34,8 @@ RSpec.describe UnitModuleAssemblyService, type: :service do
   end
   
   before do
-    # Make sure the settlement has adequate storage capacity
-    allow(settlement).to receive(:surface_storage?).and_return(true)
+    # Ensure general storage capacity is available so can_store? returns true
+    allow(inventory).to receive(:available_general_storage).and_return(9999)
     
     # Mock lookup services to return valid data for test items
     allow_any_instance_of(Lookup::ItemLookupService).to receive(:find_item).and_call_original
@@ -45,12 +45,12 @@ RSpec.describe UnitModuleAssemblyService, type: :service do
     allow_any_instance_of(Lookup::ItemLookupService).to receive(:find_item).with('cargo_expander').and_return({'name' => 'Cargo Expander', 'type' => 'rig'})
     allow_any_instance_of(Lookup::ItemLookupService).to receive(:find_item).with('landing_gear').and_return({'name' => 'Landing Gear', 'type' => 'unit'})
     
-    # Add items to inventory - explicitly set the player as owner for each item
-    inventory.add_item('basic_engine', 2, player)
-    inventory.add_item('life_support', 1, player)
-    inventory.add_item('efficiency_module', 1, player)
-    inventory.add_item('cargo_expander', 1, player)
-    inventory.add_item('landing_gear', 1, player)
+    # Add items to inventory and assert each succeeds (can_store? must pass)
+    expect(inventory.add_item('basic_engine', 2, player)).to eq(true)
+    expect(inventory.add_item('life_support', 1, player)).to eq(true)
+    expect(inventory.add_item('efficiency_module', 1, player)).to eq(true)
+    expect(inventory.add_item('cargo_expander', 1, player)).to eq(true)
+    expect(inventory.add_item('landing_gear', 1, player)).to eq(true)
   end
   
   describe '.build_units_and_modules' do

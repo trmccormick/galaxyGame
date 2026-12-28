@@ -18,6 +18,12 @@ module CelestialBodies
         validates :surface_temperature, numericality: true, allow_nil: true
         validates :name, presence: true
 
+        validate :name_must_be_present
+
+        def name_must_be_present
+          errors.add(:name, "can't be blank") if read_attribute(:name).blank?
+        end
+
         def temperature
           surface_temperature
         end

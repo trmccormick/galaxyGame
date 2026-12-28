@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "description": "Biome tile configuration for BiomeRenderer — 11 individual 142×142 PNGs (8 core + 3 desert variants)",
   "tile_size": 142,
-  "asset_path": "/assets/biomes/",
+  "asset_path": "/api/assets/biomes/",
   "biomes": {
     "hot_desert": {
       "file": "hot_desert.png",

@@ -235,12 +235,36 @@ RSpec.describe Mission::TransitEngine, type: :service do
     end
 
     # 1
-    it 'keeps an eligible parentless same-system planet pair on the existing dynamic path (characterization)' do
-      expect(described_class).not_to receive(:fallback_transfer_window)
+    it 'returns a hash for an eligible parentless same-system planet pair' do
       result = calc('EARTH-01', 'VENUS-01')
       expect(result).to be_a(Hash)
       expect(result[:departure_date]).to eq(launch_date)
       # No numeric transit_days assertion: it depends on seeded orbital data.
+    end
+
+    def orbit(semi_major_axis, period_days = nil)
+      { 'semi_major_axis' => semi_major_axis, 'mean_anomaly' => 0.0,
+        'orbital_period_days' => period_days }.compact
+    end
+
+    it 'uses the dynamic path when both planets have radii and periods' do
+      system = create(:solar_system)
+      planet('TEST-DYN-A', solar_system: system, orbital_elements: orbit(1.496e11, 365.25))
+      planet('TEST-DYN-B', solar_system: system, orbital_elements: orbit(1.082e11, 224.7))
+      expect(described_class).not_to receive(:fallback_transfer_window)
+
+      result = calc('TEST-DYN-A', 'TEST-DYN-B')
+      expect(result[:transit_days]).to be > 0
+      expect(result[:arrival_date]).to eq(launch_date + result[:transit_days])
+    end
+
+    it 'uses the fallback when the orbital periods are missing' do
+      system = create(:solar_system)
+      planet('TEST-NOPERIOD-A', solar_system: system, orbital_elements: orbit(1.496e11))
+      planet('TEST-NOPERIOD-B', solar_system: system, orbital_elements: orbit(1.082e11))
+      expect(described_class).to receive(:fallback_transfer_window).and_call_original
+
+      expect(calc('TEST-NOPERIOD-A', 'TEST-NOPERIOD-B')).to be_a(Hash)
     end
 
     # 2, 3

@@ -25,7 +25,7 @@ module AIManager
     
     def initialize(pattern_name, parameters = {})
       @pattern = pattern_name
-      @parameters = default_parameters.merge(parameters)
+      @parameters = default_parameters.merge(parameters.deep_symbolize_keys)
       @results = {}
       @target_location = AIManager::PatternTargetMapper.target_location(pattern_name)
       @earth = CelestialBodies::CelestialBody.where('LOWER(name) = ?', 'earth').first
