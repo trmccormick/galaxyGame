@@ -60,8 +60,9 @@ Variable thickness by section, composition-dependent protection ratings, and the
 
 Do not collapse distinct manufacturing capabilities into one assumed universal printer:
 
-- **3D-printed fabricators** produce supported components such as regolith panels and I-beams.
-- **Regolith shell printers** are a related construction capability intended for shells and protective structures.
+- **General fabricator — `3d_printed_fabricator_mk1`:** the early single general-purpose printer for mixed structural work, including panels, I-beams, and supports.
+- **Large-format construction printer — currently `regolith_shell_printer_mk*`:** a separate boom-style printer for large structures. Its first implemented use is protective tank-farm shells, but its intended construction role expands beyond tanks. “Shell Printer” is a working name; the rename is **PENDING**. Keep the current identifier until a rename task defines the final name/ID.
+- **`planetary_i_beam_printing_unit`:** a later dedicated industrial I-beam production line for sustained/high-volume demand. It is not bootstrap equipment and is not the early general fabricator.
 - **Construction and covering services** handle other physical enclosure work, such as panels, segments, and sealing, where their geometry and workflows apply.
 
 These systems may share feedstock qualification, material calculations, construction-job tracking, and common physical-property conventions. Their supported outputs and limits must still be verified individually.
