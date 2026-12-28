@@ -104,8 +104,19 @@ module EnergyManagement
   # Assumes models can have a `power_consumption_kw` in operational_data
   # and units can have a `power_usage` method (e.g., from EnergyManagement if they also include it,
   # or a direct attribute/method from their own operational_data mapping).
+  def current_mode_power_draw
+    modes = operational_data['operational_modes']
+    return nil unless modes.is_a?(Hash)
+
+    mode = Array(modes['available_modes']).find do |m|
+      m.is_a?(Hash) && m['name'] == modes['current_mode']
+    end
+    mode && mode['power_draw']
+  end
+
   def calculate_power_usage
-    total_usage = operational_data.dig('operational_properties', 'power_consumption_kw') || 0.0
+    total_usage = current_mode_power_draw ||
+                  operational_data.dig('operational_properties', 'power_consumption_kw') || 0.0
 
     if respond_to?(:base_units) # Check if the model has associated units
       base_units.each do |unit|
