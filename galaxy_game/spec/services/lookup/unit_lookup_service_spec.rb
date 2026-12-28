@@ -219,6 +219,10 @@ RSpec.describe Lookup::UnitLookupService do
       expect(result).to be_present
       expect(result['id']).to eq(unit_data['id'])
     end
+    it 'prefers an exact ID over an earlier partial match' do
+      result = service.find_unit('solar_panel_mk1')
+      expect(result['id']).to eq('solar_panel_mk1')
+    end
   end
 
   describe '#find_units_by_trait' do

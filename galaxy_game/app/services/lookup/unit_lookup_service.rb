@@ -210,7 +210,8 @@ module Lookup
       return nil unless unit_type.present?
       
       query = unit_type.to_s.downcase
-      found = @units.find { |unit| match_unit?(unit, query) }
+      found = @units.find { |unit| match_unit?(unit, query, partial: false) } ||
+              @units.find { |unit| match_unit?(unit, query, partial: true) }
       found
     rescue => e
       Rails.logger.error "Error finding unit: #{e.message}"
@@ -294,7 +295,7 @@ module Lookup
       end.compact
     end
 
-    def match_unit?(unit_data, query)
+    def match_unit?(unit_data, query, partial: true)
       return false unless unit_data.is_a?(Hash)
 
       query_normalized = query.to_s.downcase.strip
@@ -325,6 +326,8 @@ module Lookup
           return true
         end
       end
+
+      return false unless partial
 
       # PRIORITY 5: Partial ID match (SAFE - only for long queries)
       if query_normalized.length >= 3 && unit_data['id']&.downcase&.include?(query_normalized)
