@@ -58,6 +58,10 @@ The governing rule is **fixed strategic objectives with concurrent mission plans
 - **Craft and early surface power are distinct from the settlement grid:** RTG is craft backup. Hull solar is for craft that do not enter an atmosphere; use a deployable solar wing where hull solar is inappropriate. HLT hop/return uses battery power. At the surface, fitted hull solar plus **4× compact solar panels on the craft frame** provide the initial boost until fission is deployed.
 - **Owner-confirmed settlement fission allocation:** P1 receives the second fission unit and P2 the third. The Prototype retains RTG standby and the compact-frame solar bridge. Mission manifests/profiles remain drafts and may lag this intent; do not change the allocation to match older `solar_primary` profile text.
 
+- **P1 minimum:** PVE + TEU (gas conversion as needed), surface tank farm, partially filled/inflated tanks, protective shells printed around them, and enough power to run that chain. P1's source is the second fission unit; hull solar + 4× compact frame panels are the early surface bridge. A settlement solar farm and the general fabricator are not P1 minimum requirements; they may move together to P2 after the power audit.
+- **Tank-shell order:** deploy inflatable tanks → partially fill/inflate them through the PVE/TEU process chain → print protective shells around the filled tanks. Raw regolith is the bootstrap fallback; finer, consistent feed with large particles/volatiles removed is preferred, and depleted/processed feed improves print quality but is not mandatory.
+- **P2 tube tank farm:** print the mounts on P2; carry Mk1 multi-purpose cryo tanks (including N₂) as cargo and move them into the farm after mounts are printed. Full tube sealing is later work, not a P2 success criterion.
+
 ## 2. Why Mars does not stay "broke"
 
 Branch and core volume move through **Mars** (orbit, then surface markets as they mature). Mars becomes a **large trade hub**: handling, storage, trade, services generate **revenue**. That revenue funds solvent demand so Venus and other suppliers keep exporting.
