@@ -315,14 +315,14 @@ module Craft
           end
         end
 
-        # Deposit mined GCC
-        if mined_amount && mined_amount > 0
-          owner_gcc_account = Account.find_or_create_for_entity_and_currency(accountable_entity: owner, currency: Currency.find_by(symbol: 'GCC'))
-          owner_gcc_account.deposit(mined_amount, "Satellite mining tick")
-        end
       end
 
       private
+
+      def mining_payout_account
+        gcc = Financial::Currency.find_by(symbol: 'GCC')
+        Financial::Account.find_or_create_for_entity_and_currency(accountable_entity: owner, currency: gcc)
+      end
 
       # Override the concern's default methods for satellites
       def default_blueprint_id

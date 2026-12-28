@@ -6,6 +6,10 @@ module CryptocurrencyMining
     has_many :base_units, as: :attachable
   end
 
+  def mining_payout_account
+    account if respond_to?(:account)
+  end
+
   # Method to mine cryptocurrency using computer units
   def mine_gcc
     return 0 unless can_mine_gcc?
@@ -49,8 +53,9 @@ module CryptocurrencyMining
     end
     
     # Add the mined amount to the account
-    if total_mined > 0 && respond_to?(:account) && account.present?
-      account.deposit(total_mined, "GCC Mining Operation")
+    payout_account = mining_payout_account
+    if total_mined > 0 && payout_account.present?
+      payout_account.deposit(total_mined, "GCC Mining Operation")
       if respond_to?(:funds)
         self.funds += total_mined
         save! if respond_to?(:save!)
