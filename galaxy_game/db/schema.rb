@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_222355) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -1502,7 +1502,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_000001) do
     t.bigint "account_id", null: false
     t.string "recipient_type", null: false
     t.bigint "recipient_id", null: false
-    t.decimal "amount", precision: 15, scale: 8, null: false
+    t.decimal "amount", precision: 20, scale: 8, null: false
     t.string "transaction_type", null: false
     t.text "description"
     t.datetime "created_at", null: false
