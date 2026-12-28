@@ -253,7 +253,9 @@ RSpec.describe Mission::TransitEngine, type: :service do
       planet('TEST-DYN-B', solar_system: system, orbital_elements: orbit(1.082e11, 224.7))
       expect(described_class).not_to receive(:fallback_transfer_window)
 
-      expect(calc('TEST-DYN-A', 'TEST-DYN-B')).to be_a(Hash)
+      result = calc('TEST-DYN-A', 'TEST-DYN-B')
+      expect(result[:transit_days]).to be > 0
+      expect(result[:arrival_date]).to eq(launch_date + result[:transit_days])
     end
 
     it 'uses the fallback when the orbital periods are missing' do
