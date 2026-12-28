@@ -102,7 +102,8 @@ module Lookup
 
     def find_blueprint(query, category = nil)
       query = query.to_s.downcase
-      found = @blueprints.find { |blueprint| match_blueprint?(blueprint, query, category) }
+      found = @blueprints.find { |blueprint| match_blueprint?(blueprint, query, category, partial: false) } ||
+              @blueprints.find { |blueprint| match_blueprint?(blueprint, query, category, partial: true) }
       Rails.logger.debug "Blueprint lookup for '#{query}' (category: #{category}): #{found ? 'found' : 'not found'}"
       found
     rescue => e
@@ -228,7 +229,7 @@ module Lookup
       end.compact
     end
 
-    def match_blueprint?(blueprint, query, category = nil)
+    def match_blueprint?(blueprint, query, category = nil, partial: true)
       return false unless blueprint.is_a?(Hash)
 
       query_normalized = query.to_s.downcase.strip
@@ -260,6 +261,7 @@ module Lookup
         end
       end
 
+      return false unless partial
       # PRIORITY 4: Partial ID match (SAFE - only for long queries)
       if query_normalized.length >= 3 && blueprint['id']&.downcase&.include?(query_normalized)
         Rails.logger.debug "Matched by partial ID: #{blueprint['id']} contains #{query}"

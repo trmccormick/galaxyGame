@@ -153,13 +153,13 @@ Scenario.run do
     puts "  ✓ Actual launch cost (amount LDC went down): #{@ldc_decrease}"
   end
 
-  check "launch charge: LDC went down by exactly what AstroLift went up, amount is above zero and equals 10,156,179.22" do
+  check "launch charge: LDC went down by exactly what AstroLift went up, amount is above zero and equals 10,154,546.56" do
     puts "    LDC decrease: #{@ldc_decrease}"
     puts "    AstroLift increase: #{@astrolift_increase}"
-    puts "    Expected: 10,156,179.22"
+    puts "    Expected: 10,154,546.56"
 
     @ldc_decrease > 0 &&
       (@ldc_decrease - @astrolift_increase).abs < 0.01 &&
-      (@ldc_decrease - 10_156_179.22).abs < 0.01
+      (@ldc_decrease - 10_154_546.56).abs < 0.01
   end
 end

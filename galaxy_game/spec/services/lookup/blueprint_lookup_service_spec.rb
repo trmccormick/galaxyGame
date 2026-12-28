@@ -20,6 +20,11 @@ RSpec.describe Lookup::BlueprintLookupService, type: :service do
         skip "No blueprint files found" if service.all_blueprints.empty?
       end
 
+      it 'prefers an exact ID over an earlier partial match' do
+        found = service.find_blueprint('solar_panel_mk1')
+        expect(found['id']).to eq('solar_panel_mk1')
+      end
+
       it 'finds blueprints by exact name match' do
         blueprint = service.all_blueprints.first
         next unless blueprint && blueprint['name']
