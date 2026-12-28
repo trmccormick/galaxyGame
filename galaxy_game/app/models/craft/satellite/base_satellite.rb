@@ -288,36 +288,65 @@ module Craft
         end
       end
 
+      def battery_units
+        base_units.select { |unit| unit.operational_data&.dig('battery', 'capacity') }
+      end
+
+      def has_sufficient_power?
+        power_generation + available_battery_power >= power_usage
+      end
+
       def process_tick(time_skipped = 1)
         super
 
-        # Power and battery logic
         power_balance = power_generation - power_usage
-        battery_unit = base_units.find { |unit| unit.unit_type == 'satellite_battery' }
-        mined_amount = 0
 
-        if power_balance < 0 && battery_unit
-          charge = battery_unit.operational_data.dig('battery', 'current_charge') || 0
-          if charge >= power_usage.abs
-            battery_unit.operational_data['battery']['current_charge'] = charge - power_usage.abs
-            battery_unit.save!
-            mined_amount = mine_gcc if respond_to?(:mine_gcc)
-          end
-        elsif power_balance >= 0
-          mined_amount = mine_gcc if respond_to?(:mine_gcc)
-          if battery_unit
-            charge = battery_unit.operational_data.dig('battery', 'current_charge') || 0
-            capacity = battery_unit.operational_data.dig('battery', 'capacity') || 0
-            max_charge_rate = battery_unit.operational_data.dig('battery', 'max_charge_rate_kw') || 10.0
-            excess_power = [power_balance, max_charge_rate].min
-            battery_unit.operational_data['battery']['current_charge'] = [charge + excess_power, capacity].min
-            battery_unit.save!
-          end
+        mine_gcc if has_sufficient_power? && respond_to?(:mine_gcc)
+
+        if power_balance < 0
+          discharge_fitted_batteries(-power_balance) if has_sufficient_power?
+        else
+          charge_fitted_batteries(power_balance)
         end
-
       end
 
       private
+
+      def available_battery_power
+        battery_units.sum { |unit| dischargeable(unit.operational_data['battery']) }
+      end
+
+      def dischargeable(battery)
+        charge = battery['current_charge'].to_f
+        [charge, (battery['max_discharge_rate_kw'] || charge).to_f].min
+      end
+
+      def discharge_fitted_batteries(amount)
+        battery_units.each do |unit|
+          break if amount <= 0
+
+          battery = unit.operational_data['battery']
+          drawn = [amount, dischargeable(battery)].min
+          battery['current_charge'] = battery['current_charge'].to_f - drawn
+          unit.save!
+          amount -= drawn
+        end
+      end
+
+      def charge_fitted_batteries(amount)
+        battery_units.each do |unit|
+          break if amount <= 0
+
+          battery = unit.operational_data['battery']
+          room = battery['capacity'].to_f - battery['current_charge'].to_f
+          added = [amount, room, (battery['max_charge_rate_kw'] || amount).to_f].min
+          next if added <= 0
+
+          battery['current_charge'] = battery['current_charge'].to_f + added
+          unit.save!
+          amount -= added
+        end
+      end
 
       def mining_payout_account
         gcc = Financial::Currency.find_by(symbol: 'GCC')
