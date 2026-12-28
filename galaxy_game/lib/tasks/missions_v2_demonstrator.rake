@@ -137,7 +137,7 @@ namespace :missions_v2 do
       l.density = 0.3344e1
       l.surface_temperature = 250.0
       l.geological_activity = true
-      l.parent_celestial_body = earth
+      l.parent_celestial_body_id = earth.id
     end
     
     puts "  ✓ Earth: #{earth.identifier}"
