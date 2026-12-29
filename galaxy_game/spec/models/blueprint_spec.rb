@@ -12,7 +12,7 @@ RSpec.describe Blueprint, type: :model do
 
   describe '#materials' do
     it 'returns a hash of required materials from JSON' do
-      blueprint = create(:blueprint, name: 'Small Fuel Tank', player: player)
+      blueprint = create(:blueprint, name: 'Small Fuel Tank Mk2', player: player)
       materials = blueprint.materials
       expect(materials).to be_a(Hash)
       expect(materials.keys).to include('titanium_alloy', 'composite_insulation', 'pressure_valves', 'electronics')

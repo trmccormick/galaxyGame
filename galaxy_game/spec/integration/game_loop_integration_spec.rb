@@ -74,7 +74,7 @@ describe 'Game Loop Integration Test', type: :integration do
     # Create minimal satellite via factory
     @satellite = Manufacturing::CraftFactory.build_from_blueprint(
       blueprint_id: "generic_satellite",
-      variant_data: {},
+      variant_data: { 'id' => 'gcc_mining_comms_satellite_mk1' },
       owner: owner,
       location: orbit_location
     )
