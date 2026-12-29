@@ -142,7 +142,7 @@ namespace :ai do
       settlement = create_generic_settlement(settlement_name, adapted_mission['target_system'])
 
       # Initialize AI Construction Manager
-      construction_manager = AutonomousConstructionManager.new(settlement, nil)
+      construction_manager = AIManager::AutonomousConstructionManager.new(settlement, nil)
 
       # Execute with AI oversight
       execution_result = construction_manager.execute_adapted_mission(adapted_mission)
