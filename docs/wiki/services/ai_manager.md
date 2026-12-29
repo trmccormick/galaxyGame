@@ -93,6 +93,8 @@ The AI Manager's strategic role and the execution of assigned work are separate 
 
 `TaskExecutionEngineV2` is the intended task-execution foundation for this path. Reusable mission/task definitions describe the work; EngineV2 loads and executes those definitions; domain services and deployed units perform the operations; authoritative persisted state records what changed; and genuine operational events/status records make progress, completion, failure, and blockers observable to the Manager. The feedback path is essential: the Manager must base its next decisions on actual inventory, infrastructure, production, transfer, asset, and mission state—not on a task handler's success return or a log message alone.
 
+This dependency explains why the AI Manager is currently connected to relatively few executable capabilities. Its strategic/runtime layer cannot reliably direct work that the generic execution engine cannot yet load, dispatch, or complete through the required domain systems. The correct response is not to build a parallel Manager executor or prematurely wire every Manager subsystem. First establish the required EngineV2 contracts and prove the selected Luna/HLT prototype path through real, persisted, observable outcomes. Then connect the Manager incrementally to those verified capabilities.
+
 **Mission task failure and retry — owner decision, 2026-12-28**
 
 The AI Manager executes mission tasks in the order the mission plan allows, including phases it runs side by side. When a task fails, the current mission pauses at that task. The Manager records and reports the reason for failure and does not proceed to later tasks. When the failure can be addressed, the Manager retries the same task rather than skipping it or advancing the mission. Task execution must expose enough failure information for the Manager to identify the failed task and explain why it did not complete.
@@ -112,7 +114,7 @@ Task progress is measured in **game days**, not job runs or real time. Changing 
 
 This describes intended behavior, not verified current code behavior.
 
-This dependency explains why the AI Manager is currently connected to relatively few executable capabilities. Its strategic/runtime layer cannot reliably direct work that the generic execution engine cannot yet load, dispatch, or complete through the required domain systems. The correct response is not to build a parallel Manager executor or prematurely wire every Manager subsystem. First establish the required EngineV2 contracts and prove the selected Luna/HLT prototype path through real, persisted, observable outcomes. Then connect the Manager incrementally to those verified capabilities.
+
 
 The Luna Rake is a development harness for establishing and validating that execution baseline. It is not the Manager's permanent operating script and must not become a substitute for Manager planning. Once the baseline is trustworthy, the Manager should independently select and direct work through the shared execution capability, respond to changing conditions, and verify outcomes from authoritative state without invoking the Rake.
 

@@ -24,11 +24,11 @@ GalaxyGame has two distinct time-progression regimes associated with the **Snap*
 
 The Snap is an event, not a scheduled development milestone or a planned switch that operators trigger when the universe is ready. The time-progression distinction is associated with what follows that event, but the event itself must not be described as a planned transition. Player access is a separate later event: after the Snap, Sol corporations and the AI Manager pursue wormhole research more aggressively; the Wormhole Consortium develops artificial wormhole technology to reconnect Sol with Eden's already-established settlements, then miniaturizes that technology into intra-system portals. Players enter only after the artificial Sol–Eden connection and the required wormhole/portal infrastructure are established. Neither the research nor the later opening is the Snap itself, and player entry does not define the time-progression boundary.
 
-Both regimes must preserve a coherent authoritative game-time timeline and coordinated subsystem processing. Pre-Snap acceleration controls must not be confused with player-facing speed controls.
+Both regimes must preserve a coherent authoritative game-time timeline and coordinated subsystem processing. Pre-Snap acceleration controls must not be confused with player-facing speed controls. This distinction does not by itself settle whether offline wall-clock time counts. Whether offline progression should be applied remains OPEN. Real elapsed time is an input to active simulation, while the game clock remains the shared timeline. Game-time rate and processing cadence must be tunable independently.
 
 ### Admin-configurable simulation pace — owner direction (2026-12-28)
 
-The simulation pace must be configurable by an administrator. A faster pace is expected to be available for testing and pre-player universe buildout. This is an Admin/operator capability, not a Player control. Players do not control the shared simulation speed, pause the universe, or manually advance its calendar. This distinction does not by itself settle whether offline wall-clock time counts. Whether offline progression should be applied remains OPEN. Real elapsed time is an input to active simulation, while the game clock remains the shared timeline. Game-time rate and processing cadence must be tunable independently.
+The simulation pace must be configurable by an administrator. A faster pace is expected to be available for testing and pre-player universe buildout. This is an Admin/operator capability, not a Player control. Players do not control the shared simulation speed, pause the universe, or manually advance its calendar.
 
 ---
 
