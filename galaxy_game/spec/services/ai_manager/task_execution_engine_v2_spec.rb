@@ -250,5 +250,27 @@ RSpec.describe AIManager::TaskExecutionEngineV2, type: :service do
       
       expect(result).to be true
     end
+
+    describe '#execute_effect' do
+      it 'returns false for an unrecognized action' do
+        expect(engine.send(:execute_effect, { 'action' => 'not_a_real_action' })).to be false
+      end
+
+      it 'returns false for an action used in data but not yet supported' do
+        expect(engine.send(:execute_effect, { 'action' => 'add_to_inventory' })).to be false
+      end
+
+      it 'returns false when the action is missing' do
+        expect(engine.send(:execute_effect, {})).to be false
+      end
+
+      it 'still dispatches a supported action and keeps its result' do
+        effect = { 'action' => 'deploy_unit' }
+        allow(engine).to receive(:deploy_unit_from_effect).with(effect).and_return(true)
+
+        expect(engine.send(:execute_effect, effect)).to be true
+        expect(engine).to have_received(:deploy_unit_from_effect).with(effect)
+      end
+    end
   end
 end

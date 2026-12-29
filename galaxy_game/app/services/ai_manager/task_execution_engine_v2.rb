@@ -360,8 +360,8 @@ module AIManager
       when 'register_to_bus'
         register_to_bus_from_effect(effect)
       else
-        puts "  → Unknown effect action: #{effect['action']} (skipping)"
-        true
+        puts "  → Unknown effect action: #{effect['action']} (failed: unsupported)"
+        false
       end
     end
 
