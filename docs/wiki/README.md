@@ -70,6 +70,7 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [AI Manager economic loops](logistics/ai_manager_economic_loops.md) | AI Manager market interaction, debt/austerity, Virtual Ledger, stockpile buffers |
 | [AI Manager & autonomous coordinators](services/ai_manager.md) | AI Manager responsibilities, decision-making, mission execution, and settlement development intent; external world-map examples as learning references (not playable imports); does not generate terrain (StarSim / Map Studio) |
 | [Logistics and hauling](logistics/logistics_and_hauling.md) | Transport and hauling intent |
+| [Player inventory and settlement storage](logistics/player_inventory_and_settlement_storage.md) | Player-owned inventory, docked-craft capacity, base storage, market orders, and automated craft operations — working intent |
 | [Resource and market logistics](logistics/resource_and_market_logistics.md) | Resources ↔ markets (strongest market page) |
 | [Market and AI bootstrapping](logistics/market_and_ai_bootstrapping.md) | Market models + AI construction bootstrap |
 | [Financial engine](logistics/financial_engine.md) | GCC/USD, peg, market friction |
