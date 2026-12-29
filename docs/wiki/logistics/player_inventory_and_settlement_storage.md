@@ -25,6 +25,14 @@ This is deliberately forgiving capacity math for gameplay and planning. It does 
 
 Capacity contribution is not an ownership transfer and does not, by itself, assert that goods have been physically transferred between the craft and the base.
 
+### Idle craft fuel and pad loss
+
+As working ledger-accounting intent, fuel held in a long-docked NPC craft (or another idle craft that is not expected to depart for a long time) may be transferred as a ledger move to another craft that is preparing to depart. This allows otherwise stranded propellant to support departure loads without treating docking as a silent merge into a player's personal inventory.
+
+Craft sitting on the pad incur propellant loss over time, described at the gameplay level as boil-off or accounting loss. This creates an incentive to move idle fuel into a departing craft or into base (settlement) storage rather than leave it sitting on the pad indefinitely.
+
+These are game-friendly inventory and ledger rules, not a fluid simulation. They do not specify a transfer interface, exact loss rates, timing thresholds, or implementation APIs.
+
 ## Base storage and market orders
 
 - Players may leave goods in base (settlement) storage.
