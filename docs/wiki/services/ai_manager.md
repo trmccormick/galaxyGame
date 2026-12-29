@@ -99,6 +99,19 @@ The AI Manager executes mission tasks in the order the mission plan allows, incl
 
 Retry timing, maximum attempts, and automatic recovery policy remain unspecified.
 
+**Manager and task engine agreement — owner direction, 2026-12-28**
+
+The AI Manager asks the task engine to run the next task. The task engine reports one of four outcomes:
+
+- **Done:** The task is complete.
+- **Failed:** The task failed, and the engine provides the reason.
+- **Still working:** The task is neither complete nor failed. The engine reports its progress, and the task may continue over many game days. Examples include preparing an area or sintering a landing pad.
+- **Nothing left:** There are no remaining tasks to run.
+
+Task progress is measured in **game days**, not job runs or real time. Changing the game speed therefore does not change how much game work a task requires. A task that needs a given amount of simulated work must receive that work regardless of how quickly game time advances relative to real time.
+
+This describes intended behavior, not verified current code behavior.
+
 This dependency explains why the AI Manager is currently connected to relatively few executable capabilities. Its strategic/runtime layer cannot reliably direct work that the generic execution engine cannot yet load, dispatch, or complete through the required domain systems. The correct response is not to build a parallel Manager executor or prematurely wire every Manager subsystem. First establish the required EngineV2 contracts and prove the selected Luna/HLT prototype path through real, persisted, observable outcomes. Then connect the Manager incrementally to those verified capabilities.
 
 The Luna Rake is a development harness for establishing and validating that execution baseline. It is not the Manager's permanent operating script and must not become a substitute for Manager planning. Once the baseline is trustworthy, the Manager should independently select and direct work through the shared execution capability, respond to changing conditions, and verify outcomes from authoritative state without invoking the Rake.
