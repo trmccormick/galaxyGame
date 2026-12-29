@@ -43,7 +43,7 @@ namespace :ai do
         puts ""
 
         # Initialize AI Construction Manager
-        construction_manager = AutonomousConstructionManager.new(settlement, mission)
+        construction_manager = AIManager::AutonomousConstructionManager.new(settlement, mission)
 
         # Phase 1: Pattern Analysis
         puts "🔍 PHASE 1: PATTERN ANALYSIS"
@@ -313,7 +313,7 @@ namespace :ai do
         puts ""
 
         # Initialize AI Construction Manager
-        construction_manager = AutonomousConstructionManager.new(station, mission)
+        construction_manager = AIManager::AutonomousConstructionManager.new(station, mission)
 
         # Phase 1: Pattern Analysis
         puts "🔍 PHASE 1: PATTERN ANALYSIS"
@@ -443,35 +443,6 @@ namespace :ai do
         puts "AI Manager now understands planetary terraforming operations"
       end
     end
-  end
-end
-
-# Helper classes and methods
-class AutonomousConstructionManager
-  def initialize(settlement, mission)
-    @settlement = settlement
-    @mission = mission
-    @resource_acquisition = nil # AIManager::ResourceAcquisition.new
-  end
-
-  def analyze_pattern_requirements
-    # Analyze mission profile for requirements
-    { resources_needed: {}, units_needed: [], estimated_duration_hours: 168 }
-  end
-
-  def plan_resource_procurement
-    # Use AI decision tree to plan procurement
-    { strategy: 'hybrid_isru_market', local_production_ratio: 0.8, import_ratio: 0.1 }
-  end
-
-  def simulate_execution
-    # Simulate task execution with resource decisions
-    { tasks_completed: 25, resources_procured: 1500, structures_built: 3, isru_efficiency: 0.85 }
-  end
-
-  def extract_learning_patterns
-    # Extract patterns from execution results
-    { success_rate: 0.92, improvements: ['optimize_isru_timing'], refinements: ['add_backup_power'] }
   end
 end
 
