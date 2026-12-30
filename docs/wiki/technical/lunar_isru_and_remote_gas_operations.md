@@ -4,7 +4,7 @@
 > *Last Audited:* 2026-11-26
 > *Audit Summary:* Design intent confirmed for lunar ISRU workflows; not all described operational connections verified in code.
 
-> **Status:** Consolidated design intent with historical-source reconciliation. This page harvests operational details from older Luna ISRU and base-establishment references. It does not claim that every described workflow is implemented.
+> **Status:** Consolidated current Luna ISRU, fuel, and logistics design intent with explicit implementation boundaries. This page is self-contained for the current direction; it does not claim that every described workflow is implemented.
 >
 > **Scope:** Surface volatile extraction, gas buffering and separation, infrastructure routing, remote atmospheric-gas deliveries, and the operational decisions needed to sustain the Luna base.
 >
@@ -248,7 +248,7 @@ This is a useful architectural pattern to retain as design intent:
 - The network should support adding or replacing units without redesigning every direct connection.
 - Existing gas-transfer mechanisms should be reused where suitable rather than creating a parallel transfer system.
 
-**Implementation status is not established by the frozen reference.** Its 2026-07-01 implementation note says a legacy port adapter and `connect_units` action existed, while `register_to_bus` and hub routing logic did not. That is a dated historical snapshot, not a current code audit. Verify current port, transfer, and task-execution code before describing bus registration as implemented or assigning a new task.
+**Implementation status is not established here.** Earlier implementation notes described a legacy port adapter and `connect_units` action, while `register_to_bus` and hub routing logic were not established. Those notes are not a current code audit. Verify current port, transfer, and task-execution code before describing bus registration as implemented or assigning a new task.
 
 Open details include hub topology, port compatibility, routing arbitration, transfer-rate constraints, failure isolation, and how power/data routing relates to gas-transfer connections.
 
@@ -310,7 +310,7 @@ The planned Luna-built transport uses hydrolox and mass-driver infrastructure to
 
 ## 7. Historical Claims Not Adopted as Current Requirements
 
-The following items appear in the frozen references but are not carried forward as settled design:
+The following historical proposals are not carried forward as settled design:
 
 | Historical claim | Current treatment |
 |---|---|
@@ -322,7 +322,11 @@ The following items appear in the frozen references but are not carried forward 
 | Luna's Sabatier loop and imported CO₂/H₂ necessarily eliminate CH₄ imports on a fixed progression | Not established by this harvest. Requires current chemistry, equipment, feedstock, and economic validation. |
 | L1 shipyard immediately follows the L1 depot, with LEO depot as a later optional note | Does not represent the current locked bootstrap ordering. |
 | GCC market transactions and standing contracts are the required initial Luna funding model | Not a substitute for the current Rake benchmark's explicit USD income, cash, expense, and purchasing constraints. GCC market design is documented separately and must not be conflated with this benchmark. |
-| `register_to_bus` was implemented | The frozen source's dated note says it was not implemented at that time. Current implementation must be inspected before making any claim. |
+| `register_to_bus` was implemented | Current implementation has not been established by this page; inspect the present source before making any claim. |
+
+### Potential helium-3 resource and fuel-cycle concept (unconfirmed research lead)
+
+Older Luna concepts mention helium-3 (He-3) as a possible regolith-associated resource and potential fusion input. This is **not** part of the owner-confirmed initial Luna industrialization baseline. A resource name or historical proposal does not establish an operational extraction, concentration, isotope-handling, storage, export, or fusion-fuel preparation chain. Do not count He-3 as an available production output, use it to justify equipment or revenue assumptions, or make it a dependency for Luna industrialization. If a future fusion or resource-economics plan needs this capability, audit the current deposit/resource data, TEU process behavior, material handling, qualification requirements and downstream fuel-cycle design as a separate research effort.
 
 ## 8. Open Questions
 
@@ -336,7 +340,7 @@ The following items appear in the frozen references but are not carried forward 
 
 ---
 
-**Source reconciliation:** Harvested from the frozen references `docs/architecture/systems/LUNA_ISRU_GAS_PROCESSING_AND_SKIMMER_OPERATIONS.md`, `docs/architecture/patterns/planetary_patterns/lunar_isru_flow.md`, `docs/mission_profiles/LUNA_BASE_ESTABLISHMENT.md`, and `docs/architecture/operations/precursor_industrial_loop.md`. These historical files were not modified. Contradictions and unverified proposals are identified above rather than silently promoted into current requirements.
+**Source reconciliation:** Relevant Luna ISRU, gas-processing, precursor-industrialization and base-establishment material has been reconciled into this page and the linked active wiki pages. Current direction, implementation evidence and unresolved proposals are distinguished above. Frozen legacy files remain unchanged and are not active documentation dependencies.
 
 
 ## Owner-confirmed later harvesting timing and industrial economics (2026-12-04)
