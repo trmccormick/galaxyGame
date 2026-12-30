@@ -3,7 +3,7 @@
 > **Code Alignment Status:** `DESIGN INTENT`
 > **Status:** ESTABLISHED STRATEGIC INTENT with OPEN engineering and implementation details
 > **Owner confirmation:** 2026-12-29
-> **Scope:** Lunar He-3 recovery and export, fusion-fuel allocation, and fusion as a high-density energy technology for advanced spacecraft. This page does not define a reactor or propulsion-unit specification.
+> **Scope:** Lunar He-3 recovery and export, fusion-fuel allocation, and the strategic role of fusion across advanced spacecraft, settlements, stations, and probes. This page records design intent and future engineering questions; it does not define a reactor or propulsion-unit specification.
 
 ## Strategic role
 
@@ -100,6 +100,43 @@ The advanced-spacecraft fusion strategy must not be confused with the current se
 
 See [Power Options](power_options.md) for the settlement and homestead power progression, [Propulsion Classes and Heavy-Tug Economy](propulsion_and_heavy_tug_economy.md) for spacecraft propulsion roles, and [Lunar ISRU and Remote Gas Operations](../technical/lunar_isru_and_remote_gas_operations.md) for the Luna resource and export context.
 
+## Future fusion reactor families and application sizing
+
+Fusion is a strategic technology direction, but it should not be represented by one universal reactor unit copied unchanged into every asset. Future design work must consider different reactor classes and supporting systems for the power, mass, volume, thermal, shielding, reliability, and service constraints of each application:
+
+- **Settlements:** stationary plants with substantial balance-of-plant equipment, fuel handling, conversion, heat rejection, maintenance access, and potentially grid-scale redundancy.
+- **Spacecraft:** mass- and volume-constrained systems with strict limits on shielding, heat rejection, maintenance, lifetime, startup, and refueling; requirements will differ by craft mission and duration.
+- **Wormhole stations and other orbital infrastructure:** high-demand fixed or semi-fixed installations whose reactor capacity, redundancy, and serviceability must be assessed against station loads and the separate Exotic Matter / field-control systems.
+- **Probes and small autonomous assets:** compact, highly autonomous power systems with different lifetime, reliability, thermal rejection, and maintenance constraints. A small fusion power unit is a proposal to investigate, not an assumed scaled-down version of a settlement reactor.
+
+These are application categories for a future comparison, not approved reactor sizes, power levels, or a commitment that every category will use fusion. A shared technology family may be possible, but do not assume that one reactor design can simply be scaled up or down without changes to confinement, fuel handling, shielding, conversion, thermal management, and maintenance architecture.
+
+### Draft equipment evidence — proposals, not validated specifications
+
+Current draft data already expresses fusion as a planned power technology in several contexts:
+
+- The `nuclear_reactor_fusion` unit blueprint proposes a magnetic-confinement D-T reactor. Its fuel cycle, materials, dimensions, manufacturing requirements, cost, and other specifications remain draft and may change.
+- Natural Wormhole Anchor and Artificial Wormhole Station operational profiles include proposed fusion reactor fits. Their reactor counts and station configurations are not validated requirements.
+- The EM Detection Probe operational profile proposes a `fusion_power_unit`. This does not establish a validated compact reactor design or prove that its fuel cycle is compatible with lunar He-3.
+
+These records are evidence of planned fusion applications, not evidence that the listed units are implemented, operational, or engineering-validated. In particular, the D-T fuel designation in the current reactor blueprint is a draft proposal, not a settled exclusion of He-3.
+
+### Fuel-cycle options for later scientific and engineering review
+
+The future study should compare fuel cycles on their actual scientific and engineering merits rather than selecting one solely from an early blueprint:
+
+- **Deuterium–tritium (D-T):** the most developed near-term fusion fuel cycle and generally the most accessible reaction of the principal candidates. Its high-energy neutron output creates substantial materials, shielding, activation, and tritium-breeding / supply challenges. The current reactor blueprint proposes D-T, but does not establish a complete breeding blanket or tritium fuel cycle.
+- **Deuterium–helium-3 (D-He3):** directly relevant to the lunar He-3 strategy. It produces most primary reaction energy in charged particles and has lower primary neutron production than D-T, but requires more demanding plasma conditions. Deuterium–deuterium side reactions still produce neutrons and tritium; it should not be described as completely aneutronic.
+- **Other candidates:** deuterium–deuterium and proton–boron-11 may be included in a broader technology survey where useful, while clearly recording their respective reaction-rate, temperature, fuel-supply, radiation, and energy-conversion challenges.
+
+No fuel cycle is selected for every application by this page. A settlement plant, spacecraft power reactor, direct-fusion propulsion system, station reactor, and probe power unit may have different requirements and may not share one fuel choice.
+
+### Keep power generation, propulsion, and Exotic Matter separate
+
+A fusion reactor supplies energy. A direct-fusion drive is a propulsion system that uses fusion reactions or their products to generate thrust. A reactor that powers an electric thruster is a third architecture. These must be evaluated separately.
+
+Exotic Matter (EM) is a distinct game resource produced by natural wormholes and consumed by artificial wormhole and portal technologies. It is not electromagnetic energy and is not a fusion fuel. Fusion power and magnetic containment may support keeping an opened rift stable, while Exotic Matter is used in the opening process as established in the portal design. Do not conflate those resource and power roles.
+
 ## Open engineering and implementation work
 
 The following are deliberately unresolved:
@@ -111,6 +148,9 @@ The following are deliberately unresolved:
 - Fuel storage, containment, transport packaging, and cargo safety.
 - Early Earth export volumes, market demand, pricing, logistics costs, and the transition to strategic reserves.
 - Fusion reactor architecture, fuel cycle, power output, conversion efficiency, waste heat, shielding/containment, maintenance, and service life.
+- Application-specific fusion reactor family and sizing study across settlements, spacecraft, wormhole/orbital stations, and probes; compare whether a shared reactor family or distinct designs are justified by real science and each application's constraints.
+- Comparative assessment of D-T, D-He3, and other relevant candidate fuel cycles, including fuel availability, plasma conditions, neutron production, tritium breeding, materials damage, shielding, energy conversion, thermal rejection, and compatibility with lunar He-3 supply.
+- Determine how draft reactor and power-unit proposals map to future validated designs; do not treat current unit identifiers, counts, or configurations as approved specifications.
 - Direct-fusion drive and Fusion Torch / Continuous Fusion Drive architecture, thrust, efficiency, reaction products, and propellant/reaction-mass requirements.
 - Reactor-powered electric propulsion versus direct-fusion propulsion for each craft family.
 - Tug and Cycler power redundancy, solar auxiliary role, fuel endurance, refueling interfaces, and maintenance support.
