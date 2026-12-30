@@ -440,8 +440,15 @@ namespace :missions_v2 do
         task_count += 1
       end
     rescue => e
-      puts "  ⚠ Task execution note: #{e.message}"
-      puts "  (Continuing with settlement status report...)"
+      $stderr.puts "#{e.class}: #{e.message}"
+      $stderr.puts e.backtrace.take(10)
+      exit 1
+    end
+    
+    # Check for zero executed tasks
+    if task_count.zero?
+      $stderr.puts "No tasks executed."
+      exit 1
     end
     
     puts "  ✓ Executed #{task_count} tasks"

@@ -2,7 +2,7 @@
 title: Game Time and Simulation Loop
 category: Engineering
 status: DIRECTION — coordinated processing details and implementation remain under review; pre-player/Admin boundary owner-confirmed
-last_updated: 2026-11-09
+last_updated: '2026-12-28'
 ---
 
 # Game Time and Simulation Loop
@@ -25,6 +25,10 @@ GalaxyGame has two distinct time-progression regimes associated with the **Snap*
 The Snap is an event, not a scheduled development milestone or a planned switch that operators trigger when the universe is ready. The time-progression distinction is associated with what follows that event, but the event itself must not be described as a planned transition. Player access is a separate later event: after the Snap, Sol corporations and the AI Manager pursue wormhole research more aggressively; the Wormhole Consortium develops artificial wormhole technology to reconnect Sol with Eden's already-established settlements, then miniaturizes that technology into intra-system portals. Players enter only after the artificial Sol–Eden connection and the required wormhole/portal infrastructure are established. Neither the research nor the later opening is the Snap itself, and player entry does not define the time-progression boundary.
 
 Both regimes must preserve a coherent authoritative game-time timeline and coordinated subsystem processing. Pre-Snap acceleration controls must not be confused with player-facing speed controls. This distinction does not by itself settle whether offline wall-clock time counts. Whether offline progression should be applied remains OPEN. Real elapsed time is an input to active simulation, while the game clock remains the shared timeline. Game-time rate and processing cadence must be tunable independently.
+
+### Admin-configurable simulation pace — owner direction (2026-12-28)
+
+The simulation pace must be configurable by an administrator. A faster pace is expected to be available for testing and pre-player universe buildout. This is an Admin/operator capability, not a Player control. Players do not control the shared simulation speed, pause the universe, or manually advance its calendar.
 
 ---
 
@@ -96,6 +100,14 @@ The same principle applies to construction completion, craft transit, resource p
 - Are there multiple independent game sessions in scope, or is the current single global GameState a temporary prototype assumption?
 
 No numeric speed curve or processing interval is established by this page.
+
+### Proposed simulation-rate configuration and player-era option — not decided (2026-12-28)
+
+- **PROPOSED — configurable rate value:** Instead of choosing from five fixed speed settings, an administrator could set the number of real-world seconds per game day as a numeric value. This is a proposal for testing and review, not an approved configuration contract.
+- **PROPOSED — player-era rate:** One real-world day could correspond to one game week. That would make one game day approximately 12,343 real-world seconds (about 3.4 hours). This is a possible post-Snap/player-era pacing option, not a decided rate or commitment.
+- **Current code limitation:** The currently documented slowest code setting is 300 real-world seconds per game day. The code therefore cannot currently represent the proposed 12,343-second game day using its existing five fixed settings.
+
+The post-Snap shared-universe rate remains OPEN. Offline progression also remains OPEN. Neither proposal changes the rule that players do not control simulation speed.
 
 ---
 
