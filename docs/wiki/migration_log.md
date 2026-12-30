@@ -1,3 +1,13 @@
+### 2026-12-30 — Optional game-data generation intent and experiment review
+
+Owner intent for future data generation was consolidated in [Unit & Manufacturing Blueprints](engineering/unit_and_manufacturing_blueprints.md#124-data-generation-and-technology-progression) and expanded in [Optional game-data generation](technical/optional_game_data_generation.md). The design distinguishes hand-authored foundational data from optional later generation, and makes clear that game operation and testing must not depend on a locally available LLM. Generated technology is expected to build on established game designs and capabilities; the generator's possible scope is not limited to blueprints and operational data.
+
+The earlier component-generation planning material was reviewed as historical input, not adopted as a current implementation contract. Its automatic missing-component creation, fixed base-material list, crafting-depth limit, and proposed phase sequence are not established owner requirements. The current GameDataGenerator is recorded as an experiment with mixed results. Current source inspection identifies direct Ollama initialization, JSON return/persistence contract concerns, and callers with differing levels of completeness; those findings are described as current code observations rather than proof of a working generation pipeline.
+
+No generator code, game data, templates, or runtime behavior changed. No generated data was created.
+
+---
+
 ### 2026-12-23 — Worldhouse and settlement gameplay-intent harvest provenance preserved
 
 Recovered the historical provenance record for the 2026-11-22 Worldhouse and settlement gameplay-intent harvest from the `docs/worldhouse-settlement-gameplay-intent` branch (tip commit `acca7bd9222c4a21b70ff07653ab317066cdf493`). This entry preserves the original documentation-history event; it does not reinstate the branch's obsolete page name or imply that the described capabilities were implemented.
