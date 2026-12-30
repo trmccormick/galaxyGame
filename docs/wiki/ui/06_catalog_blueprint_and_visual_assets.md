@@ -62,6 +62,21 @@ The responsibilities are distinct:
 
 The goal is a repeatable, prompt-driven process—not an independent improvisation for every image. Representations of the same object should preserve its defining geometry, proportions, materials, colors, markings, and recognizable features across views and scales, subject to the needs of each representation.
 
+## Data-driven catalog and blueprint values
+
+**OWNER-CONFIRMED DATA OWNERSHIP RULE — 2026-12-29**
+
+Generated images provide the visual representation; authoritative JSON provides the displayed facts. Do not bake changeable dimensions, measurements, capacities, rates, costs, units, labels, or specification text into catalog or engineering-blueprint image pixels.
+
+- The object blueprint JSON supplies physical and engineering values where defined.
+- Operational-data JSON supplies operating configuration and operational values where defined; it does not replace the blueprint's physical definition.
+- Each displayed value must be bound to its authoritative JSON field/path. Do not copy values from the RH-400 reference image or infer missing values from the artwork.
+- Catalog images remain clean visual assets. Values shown in the Catalog UI are composed from JSON in the separate presentation layer.
+- Engineering blueprint images provide clean technical linework and orthographic views. Dimension lines, arrows, extension lines, leaders, labels, units, and specification/title-block values are composed separately from the current JSON data, using presentation/layout rules for placement.
+- A change to a JSON value must update the corresponding displayed value without requiring regeneration of the source image. Missing or conflicting source data must be surfaced or omitted according to the UI convention, never fabricated.
+
+The RH-400 blueprint is the target for visual quality and drawing composition, not an authority for embedded numerical values. Its reference-sheet values must not be transcribed into generated images or treated as current specifications.
+
 The RH-400 reference demonstrates a broad target package. It does not establish that every object must receive every asset type, that all assets can be generated in one pass, or that generated images are fabrication-ready CAD, meshes, or engineering documents. Asset scope and validation requirements may vary by object and intended use.
 
 ## One object identity, multiple coordinated representations
