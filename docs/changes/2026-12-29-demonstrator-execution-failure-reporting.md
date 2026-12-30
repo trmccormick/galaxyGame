@@ -10,7 +10,7 @@ The `missions_v2:demonstrator` Rake task did not report execution failures corre
 
 ## Problem
 
-The original implementation in [lib/tasks/missions_v2_demonstrator.rake](../../../lib/tasks/missions_v2_demonstrator.rake) (lines 160-175, prior version) had three issues:
+The original implementation in [lib/tasks/missions_v2_demonstrator.rake](../../galaxy_game/lib/tasks/missions_v2_demonstrator.rake) (lines 160-175, prior version) had three issues:
 
 1. **Silent Exception Swallowing**: Exceptions during `engine.send(:execute_next_task)` were caught with a rescue block that printed an informational message to stdout and continued execution, eventually printing a success banner and exiting with status 0.
 
@@ -20,7 +20,7 @@ The original implementation in [lib/tasks/missions_v2_demonstrator.rake](../../.
 
 ## Solution
 
-Three behaviors were implemented in [lib/tasks/missions_v2_demonstrator.rake](../../../lib/tasks/missions_v2_demonstrator.rake) (lines 212-234, modified version):
+Three behaviors were implemented in [lib/tasks/missions_v2_demonstrator.rake](../../galaxy_game/lib/tasks/missions_v2_demonstrator.rake) (lines 212-234, modified version):
 
 ### 1. Exception Handling (Lines 217-220)
 
@@ -62,11 +62,12 @@ The success message and final status report (lines 236-253) now only execute whe
 
 ## Verification
 
-The fix was tested via RSpec with three focused test cases defined in [spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb](../../../spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb):
+The fix was tested via RSpec with four focused test cases defined in [spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb](../../galaxy_game/spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb):
 
-1. **Exception Handling**: Engine raises StandardError on first call → Task exits 1, stderr contains exception class/message/backtrace, no success banner on stderr
-2. **Zero-Task Detection**: Engine returns false on first call → Task exits 1, stderr contains "No tasks executed.", no task-count summary
-3. **Success Path**: Engine executes two tasks (true, true, false sequence) → Task exits 0 (no SystemExit), stdout contains "Demonstrator Mission Complete" banner and task count
+1. **Exception Handling**: Engine raises StandardError on first call → Task exits 1, stderr contains exception class/message/backtrace, no success banner
+2. **Exception After One Task**: Engine succeeds once then raises → Task exits 1, stderr contains exception class and message, no success banner
+3. **Zero-Task Detection**: Engine returns false on first call → Task exits 1, stderr contains "No tasks executed.", no task-count summary
+4. **Success Path**: Engine executes two tasks (true, true, false sequence) → Task exits 0 (no SystemExit), stdout contains "Demonstrator Mission Complete" banner and task count
 
 Each test:
 - Doubles TaskExecutionEngineV2 to simulate the specific scenario
@@ -84,22 +85,21 @@ Each test:
 
 ## Files Modified
 
-- [lib/tasks/missions_v2_demonstrator.rake](../../../lib/tasks/missions_v2_demonstrator.rake) (Lines 212-234: task execution loop with exception/zero-task handling)
+- [lib/tasks/missions_v2_demonstrator.rake](../../galaxy_game/lib/tasks/missions_v2_demonstrator.rake) (Lines 212-234: task execution loop with exception/zero-task handling)
 
 ## Files Created
 
-- [spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb](../../../spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb) (Focused RSpec with three test cases)
+- [spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb](../../galaxy_game/spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb) (Focused RSpec with four test cases)
 - [docs/changes/2026-12-29-demonstrator-execution-failure-reporting.md](./2026-12-29-demonstrator-execution-failure-reporting.md) (This file)
 
 ## Testing Command
 
 ```bash
-cd ~/Documents/git/galaxyGame
-RAILS_ENV=test docker-compose -f docker-compose.dev.yml exec -T web bundle exec rspec spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb --format documentation
+docker exec web bash -c 'unset DATABASE_URL && RAILS_ENV=test bundle exec rspec spec/lib/tasks/missions_v2_demonstrator_rake_spec.rb'
 ```
 
-Expected result: **3 examples, 0 failures**
+Expected result: **4 examples, 0 failures**
 
 ---
 
-**Next Steps**: Once TaskExecutionEngineV2.send(:execute_next_task) is implemented and mission data is integrated, the demonstrator task will produce actionable error messages when failures occur.
+**Next Steps**: An EngineV2 execution path is separate, later work. This fix does not add `execute_next_task`.
