@@ -161,6 +161,18 @@ The same Mk1 blueprint can therefore be manufactured at different locations and 
 
 For visual production, do not assign an “Earth style,” “Luna style,” or “Mars style” based only on manufacturing location. The object's appearance should reflect the actual blueprint, manufacturing process/capability, and selected materials. Exact technology-level tiers, process unlocks, quality modifiers, allowed material substitutions, and their quantitative effects remain OPEN; do not adopt historical chat examples as fixed levels or values.
 
+### 1.2.4 Data generation and technology progression — OWNER INTENT (2026-12-30)
+
+Hand-crafting every piece of game data is too time-consuming as the game grows. Early technology and foundational equipment should be created by hand to establish the initial designs and technology base.
+
+Data generation should eventually allow later game data to be created dynamically, particularly future technology that has no direct real-world equivalent.
+
+Generated technology must build on existing handcrafted assets. Technology advancement and improvements should develop from designs, equipment, and capabilities already established in the game, rather than introducing unrelated inventions without a connection to that foundation.
+
+`GameDataGenerator` was an initial test of this approach, not a completed generator. Its current implementation uses an LLM to generate JSON from a supplied template and parameters, but that alone does not establish the intended relationship to existing technology or designs. The generator is not yet complete.
+
+There is no requirement to generate additional game data now. Further development can be addressed when it is needed.
+
 ### 1.3 Inventory items, capacity, and aggregate assemblies
 
 For the lifecycle of finished equipment items—especially conversion of a robot or battery pack from an inventory item into a separately persisted active unit—see [Inventory Items and Active-Unit Lifecycle](inventory_items_and_active_unit_lifecycle.md). That page records the owner-confirmed item-to-active-unit intent and distinguishes it from the several current code paths that create, fit, attach, or deploy units.
