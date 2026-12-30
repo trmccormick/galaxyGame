@@ -5,7 +5,7 @@
 > *Audit Summary:* Design intent specification. Code implementation pending or unverified as of audit baseline.
 > *Owner clarification updated:* 2026-12-04. Conventional tugs move suitable smaller asteroids within a still-undefined size limit and cannot move Phobos or Deimos. Atlas is the much larger Moon Mover, intended to move bodies beyond tug capability, with Phobos and Deimos as intended applications. Atlas remains under design; target-installed propulsion is an exploratory concept, not a finalized architecture. Code implementation remains pending or unverified as of the audit baseline.
 
-This page consolidates all still-valid material about propulsion classes (HLT tiers, tug technology progression) and the heavy-tug economy that operates across the pre-player pipeline, station construction pipeline, Sol system reference, and related pages. It covers what is stated in live wiki sources; gaps are marked **OPEN**.
+This page consolidates all still-valid material about propulsion classes (HLT tiers, tug technology progression) and the heavy-tug economy that operates across the pre-player pipeline, station construction pipeline, Sol system reference, and related pages. It covers what is stated in live wiki sources; gaps are marked **OPEN**. The cross-craft energy and fuel architecture is documented in [Fusion Power and Fuel Strategy](fusion_power_and_fuel_strategy.md).
 
 ## Current Ship-Class Set (DIRECTION)
 

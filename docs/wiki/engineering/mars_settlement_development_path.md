@@ -128,11 +128,11 @@ The same site or industrial proposal may score differently in each state. A loca
 
 This is an open long-term dependency to research. It does not establish that Mars must develop fusion locally, that fusion is required for every Mars settlement, or that a particular imported reactor design is selected.
 
-### Recovered helium-3 supply concept
+### Lunar helium-3 and the wider fusion supply chain
 
-An unconfirmed lunar He-3 research lead is recorded in the active [Lunar ISRU and Remote Gas Operations](../technical/lunar_isru_and_remote_gas_operations.md#potential-helium-3-resource-and-fuel-cycle-concept-unconfirmed-research-lead) page. It is not an established lunar output or qualified fusion-fuel supply. Do not assume Luna can supply He-3 to a future Mars reactor, that a dedicated isotope-processing chain exists, or that all fusion designs use He-3.
+Luna's He-3 recovery and early export to Earth are **ESTABLISHED STRATEGIC INTENT**, with a longer-term role in supplying compatible fusion-powered craft such as advanced tugs and cyclers. The current source and intent are documented in [Lunar ISRU and Remote Gas Operations](../technical/lunar_isru_and_remote_gas_operations.md#helium-3-recovery-early-export-and-strategic-fusion-fuel-supply--established-intent-owner-2026-12-29) and the system-wide [Fusion Power and Fuel Strategy](../infrastructure/fusion_power_and_fuel_strategy.md).
 
-The frozen tug and propulsion references also mention helium-3 or deuterium/helium-3 in **fusion propulsion** configurations. Those references concern vehicle propulsion and must not be treated as specifications for stationary settlement reactors. A separate [Atmospheric Harvesting](../infrastructure/atmospheric_harvesting.md) page sketches a gas-giant hydrogen/He-3 separation stream, but its feed concentrations, separation stages, and estimated yield are explicitly proposed placeholders, not a validated source or processing chain. Keep it as a distinct research option rather than combining it with lunar-regolith TEU recovery. Reactor fuel choice, isotope processing, source selection, and any Luna/outer-system-to-Mars delivery route remain OPEN.
+This does not establish that Mars already has a He-3 supply, that Luna-to-Mars fuel delivery is available, or that every fusion reactor or drive uses He-3. The Mars development path must distinguish imported fusion equipment and fuel support from a locally supported fusion industry. Mars reactor selection, fuel-cycle compatibility, isotope processing, source selection, and any Luna/outer-system-to-Mars delivery route remain OPEN. A separate gas-giant hydrogen/He-3 separation stream described in the [Atmospheric Harvesting](../infrastructure/atmospheric_harvesting.md) page remains a distinct research option; its feed concentrations, separation stages, and estimated yield are not validated and must not be merged with the lunar-regolith recovery path.
 
 ### Historical volatile-fed chemical power option
 

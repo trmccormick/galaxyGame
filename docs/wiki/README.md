@@ -112,6 +112,7 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [Atmospheric escape, retention & recovery](infrastructure/atmospheric_escape_and_recovery.md) | Natural atmospheric loss as resource depletion; technology options for retention and orbital recovery |
 | [Contamination & biosafety](infrastructure/contamination_and_biosafety.md) | Biological contamination risk, containment engineering, biosafety practices, and the relationship to planetary protection |
 | [Power options](infrastructure/power_options.md) | Power generation and distribution across phases (surface, orbital, and deep-space) |
+| [Fusion power and fuel strategy](infrastructure/fusion_power_and_fuel_strategy.md) | Lunar He-3 recovery and export, strategic fusion fuel, advanced-craft power, and the distinction between fusion reactors and fusion drives |
 | [Settlement infrastructure](infrastructure/settlement_infrastructure.md) | Settlement and structure design intent, with a code-verified note and open items |
 | [Surface habitat options](infrastructure/surface_habitat_options.md) | Surface habitat thought exercise: dome pressurization, oxygen setup, power gate |
 | [Life-support systems & waste recycling](infrastructure/life_support_systems_and_waste_recycling.md) | Unit-based habitat life support, waste and water recovery, existing processing units, integrated HVAC assumptions, and facility scaling |

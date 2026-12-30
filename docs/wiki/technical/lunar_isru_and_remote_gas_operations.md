@@ -324,9 +324,20 @@ The following historical proposals are not carried forward as settled design:
 | GCC market transactions and standing contracts are the required initial Luna funding model | Not a substitute for the current Rake benchmark's explicit USD income, cash, expense, and purchasing constraints. GCC market design is documented separately and must not be conflated with this benchmark. |
 | `register_to_bus` was implemented | Current implementation has not been established by this page; inspect the present source before making any claim. |
 
-### Potential helium-3 resource and fuel-cycle concept (unconfirmed research lead)
+### Helium-3 recovery, early export, and strategic fusion-fuel supply — ESTABLISHED INTENT (owner, 2026-12-29)
 
-Older Luna concepts mention helium-3 (He-3) as a possible regolith-associated resource and potential fusion input. This is **not** part of the owner-confirmed initial Luna industrialization baseline. A resource name or historical proposal does not establish an operational extraction, concentration, isotope-handling, storage, export, or fusion-fuel preparation chain. Do not count He-3 as an available production output, use it to justify equipment or revenue assumptions, or make it a dependency for Luna industrialization. If a future fusion or resource-economics plan needs this capability, audit the current deposit/resource data, TEU process behavior, material handling, qualification requirements and downstream fuel-cycle design as a separate research effort.
+Lunar helium-3 (He-3) recovery is part of the intended Luna industrial economy, not merely a speculative research lead. It has two connected roles:
+
+1. **Early export to Earth:** Luna is intended to recover He-3 from lunar regolith and export it to Earth as a high-value early resource. This export is an intentional source of revenue to help support the Luna economy as its industrial base develops.
+2. **Strategic fusion-fuel supply:** He-3 is also intended to contribute to the longer-term fusion-fuel supply supporting advanced spacecraft, including the tug and cycler, and future fusion infrastructure where the selected fuel cycle is compatible.
+
+The early export market and the later strategic fuel role are complementary stages of one resource strategy. Exporting He-3 early does not mean that all recovered material must always be sold to Earth. As fusion-powered craft and infrastructure become operational, Luna's production and logistics planning must account for qualified local reserves and contracted demand as well as export revenue.
+
+The historical Luna resource concept identifies TEU processing of regolith as the recovery path. That establishes the intended source and broad process direction, but it does **not** verify present deposit data, TEU extraction behavior, concentration or recovery rates, isotope separation, fuel qualification, storage, packaging, or transport capability. Those are engineering and simulation gaps to resolve; do not invent yields, equipment specifications, purity grades, prices, or production schedules.
+
+The intended supply chain to develop is: regolith resource availability and collection → He-3 recovery through the lunar ISRU process → concentration and isotope/fuel preparation as required by the selected fusion system → qualified storage and handling → allocation between Earth export and strategic spacecraft/facility demand. The detailed process and interfaces remain OPEN.
+
+See [Fusion Power and Fuel Strategy](../infrastructure/fusion_power_and_fuel_strategy.md) for the system-wide distinction between fusion power generation, direct-fusion propulsion, craft energy requirements, and the unresolved fuel-cycle engineering.
 
 ## 8. Open Questions
 
