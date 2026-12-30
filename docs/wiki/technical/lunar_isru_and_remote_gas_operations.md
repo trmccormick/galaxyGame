@@ -328,6 +328,8 @@ The following historical proposals are not carried forward as settled design:
 
 Lunar helium-3 (He-3) recovery is part of the intended Luna industrial economy, not merely a speculative research lead. It has two connected roles:
 
+**Technology-progression intent:** Early He-3 exports to Earth are expected to support Earth-based fusion research. That research should contribute to unlocking fusion technology in the game's research/technology progression. This makes the early export chain part of the progression bridge from Luna's initial industrial economy to later fusion capability. The precise research mechanics, delivery requirements, thresholds, and unlock stages remain OPEN; do not assign numerical gates or treat fusion as an early Luna construction prerequisite.
+
 1. **Early export to Earth:** Luna is intended to recover He-3 from lunar regolith and export it to Earth as a high-value early resource. This export is an intentional source of revenue to help support the Luna economy as its industrial base develops.
 2. **Strategic fusion-fuel supply:** He-3 is also intended to contribute to the longer-term fusion-fuel supply supporting advanced spacecraft, including the tug and cycler, and future fusion infrastructure where the selected fuel cycle is compatible.
 
