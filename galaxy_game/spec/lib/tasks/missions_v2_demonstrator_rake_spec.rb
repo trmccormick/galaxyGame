@@ -1,172 +1,188 @@
 require 'rails_helper'
-require 'tempfile'
 require 'tmpdir'
 require 'rake'
 
 # Focused spec for missions_v2:demonstrator rake failure reporting.
-# Covers three outcomes: exception during execution, zero tasks, success count.
+# Covers: exception on first call, exception after one task, zero tasks, success count.
+# The engine is a test double: this does not verify a real EngineV2 execution API.
 RSpec.describe 'missions_v2:demonstrator rake failure reporting' do
-  # ---- fixture helpers (minimal valid JSON so File.exist? + JSON.parse succeed) ----
+  # ---- temporary fixtures (never local data/) ----
 
-  def minimal_manifest
+  let(:manifest) do
     {
       'manifest_id' => 'test_manifest',
-      'required_hardware' => [{ 'name' => 'Test Panel', 'id' => 'test_panel', 'count' => 1 }],
+      'cargo' => { 'inventory' => [{ 'id' => 'test_panel', 'count' => 1 }] },
       'installed_units' => [],
       'craft' => { 'id' => 'heavy_lander_mk1', 'name' => 'Test HLT' }
     }
   end
 
-  def minimal_profile
+  let(:profile) do
     {
-      'mission_id' => 'test_mission',
       'profile_id' => 'test_profile',
-      'organization' => 'TestOrg',
       'start_location' => { 'site' => 'Test Site', 'coordinates' => { 'lat' => 0.0, 'lon' => 0.0 } }
     }
   end
 
-  # ---- example-scoped temp paths and fixtures ----
-
-  let(:tmp_manifests_path) do
-    dir = Dir.mktmpdir('manifests')
-    path = Pathname(dir)
-    File.write(path.join('hlt_prototype_manifest_v2.json'), minimal_manifest.to_json)
-    path
-  end
-
-  let(:tmp_profiles_path) do
-    dir = Dir.mktmpdir('profiles')
-    path = Pathname(dir)
-    File.write(path.join('hlt_prototype_demonstration_profile_v2.json'), minimal_profile.to_json)
-    path
-  end
-
-  # ---- engine double (plain double, never partial stub of V2) ----
+  let(:manifests_path) { Pathname(Dir.mktmpdir('manifests')) }
+  let(:profiles_path) { Pathname(Dir.mktmpdir('profiles')) }
 
   let(:engine_double) { double('TaskExecutionEngineV2') }
 
-  # ---- transaction boundary for rollback protection ----
-  # Note: pre_counts must be evaluated fresh before each example, not as a lazy let
-  # (lazy eval would read counts after the rake runs)
-
-  # ---- load rake task once (only this file, not all tasks) ----
+  # Models the Rake setup could write to if a double were missed
+  let(:written_models) do
+    [
+      ::CelestialBodies::CelestialBody, ::Location::CelestialLocation,
+      ::Organizations::BaseOrganization, ::Settlement::BaseSettlement,
+      ::Craft::BaseCraft, ::Units::BaseUnit, ::Modules::BaseModule,
+      ::Inventory, ::Item,
+      ::Financial::Account, ::Financial::Transaction, ::Financial::LedgerEntry
+    ]
+  end
 
   before do
     Rake::Task.clear
-
-    # Load ONLY the one file we care about
-    load Rails.root.join("lib/tasks/missions_v2_demonstrator.rake")
-
-    # The task depends on :environment; define a no-op so Rake does not
-    # try to re-boot the whole environment (which would load every rake file again)
+    load Rails.root.join('lib/tasks/missions_v2_demonstrator.rake')
+    # No-op :environment so Rake does not re-boot and load every rake file
     Rake::Task.define_task(:environment)
 
+    File.write(manifests_path.join('hlt_prototype_manifest_v2.json'), manifest.to_json)
+    File.write(profiles_path.join('hlt_prototype_demonstration_profile_v2.json'), profile.to_json)
+    stub_const('GalaxyGame::Paths::MISSIONS_V2_MANIFESTS_PATH', manifests_path)
+    stub_const('GalaxyGame::Paths::MISSIONS_V2_PROFILES_PATH', profiles_path)
+
     allow(::AIManager::TaskExecutionEngineV2).to receive(:new).and_return(engine_double)
+    stub_setup_collaborators
   end
 
   after do
-    # Re-enable the Rake task for the next example and other specs
     Rake::Task['missions_v2:demonstrator'].reenable
-    
-    FileUtils.rm_rf(tmp_manifests_path) if defined?(tmp_manifests_path) && tmp_manifests_path.is_a?(Pathname)
-    FileUtils.rm_rf(tmp_profiles_path) if defined?(tmp_profiles_path) && tmp_profiles_path.is_a?(Pathname)
+    FileUtils.rm_rf(manifests_path)
+    FileUtils.rm_rf(profiles_path)
   end
 
-  # ---- Example 1: Exception on first call ----
+  # Every persistence-capable collaborator in the Rake setup is a double
+  def stub_setup_collaborators
+    stub_seeded_records
+    stub_locations
+    stub_craft_and_cargo
+    stub_satellite
+  end
 
-  it 'exits 1 with class/message/backtrace when engine raises on first call' do
-    allow(engine_double).to receive(:send).with(:execute_next_task) { raise StandardError, 'V2 lacks execute_next_task' }
+  def stub_seeded_records
+    cape = double('cape location', name: 'Cape Canaveral', celestial_body: nil)
+    allow(::Location::CelestialLocation).to receive(:find_by).and_return(cape)
+    allow(::Settlement::BaseSettlement).to receive(:find_by)
+      .and_return(double('cape settlement', name: 'Cape Canaveral Spaceport'))
 
-    # Stub path constants to temp fixtures
-    stub_const('GalaxyGame::Paths::MISSIONS_V2_MANIFESTS_PATH', tmp_manifests_path)
-    stub_const('GalaxyGame::Paths::MISSIONS_V2_PROFILES_PATH', tmp_profiles_path)
+    organization = double('organization', name: 'Test Org', is_npc?: true)
+    allow(::Organizations::BaseOrganization).to receive(:find_by).and_return(organization)
+    allow(::Financial::Currency).to receive(:find_by).and_return(double('currency'))
 
-    # Mock celestial bodies with required attributes
-    earth_double = double('earth', identifier: 'EARTH-01', name: 'Earth')
-    luna_double = double('luna', identifier: 'LUNA-01', name: 'Luna')
-    location_double = double('location', name: 'Marius Hills', coordinates: "14.1°N 56.8°W")
-    org_double = double('organization', name: 'AstroLift', identifier: 'ASTROLIFT')
-    inventory_double = double('inventory')
-    items_collection_double = double('items_collection')
-    allow(items_collection_double).to receive(:create!).and_return(double('item'))
-    allow(inventory_double).to receive(:items).and_return(items_collection_double)
-    allow(items_collection_double).to receive(:each)
-    allow(items_collection_double).to receive(:count).and_return(0)
-    allow(items_collection_double).to receive_message_chain(:order, :limit).and_return([])
-    settlement_double = double('settlement', name: 'Base Alpha')
-    allow(settlement_double).to receive(:inventory).and_return(inventory_double)
-    allow(settlement_double).to receive(:create_inventory!)
-    allow(settlement_double).to receive(:owner).and_return(org_double)
-    allow(settlement_double).to receive(:location).and_return(location_double)
-    
-    lander_double = double('lander', identifier: 'LANDER-01', name: 'Transport Alpha')
-    allow(lander_double).to receive(:inventory).and_return(inventory_double)
-    allow(lander_double).to receive(:create_inventory!)
-    allow(lander_double).to receive(:update!)
-    allow(lander_double).to receive(:deployed).and_return(true)
-    unit_double = double('unit', identifier: 'UNIT-001')
+    account = double('account', balance: 0, currency: double('currency'),
+                                transactions: double('transactions', none?: false))
+    allow(account).to receive(:reload).and_return(account)
+    allow(account).to receive(:transfer_funds)
+    allow(::Financial::Account).to receive(:find_or_create_for_entity_and_currency).and_return(account)
+    allow(::Financial::VirtualLedgerService).to receive(:record_transfer)
+  end
 
-    allow(::CelestialBodies::CelestialBody).to receive(:find_or_create_by!).and_return(earth_double, luna_double)
-    allow(::Location::CelestialLocation).to receive(:find_or_create_by!).and_return(location_double)
-    allow(::Organizations::BaseOrganization).to receive(:find_or_create_by!).and_return(org_double)
-    allow(::Settlement::BaseSettlement).to receive(:find_or_create_by!).and_return(settlement_double)
-    allow(::Craft::Transport::HeavyLander).to receive(:create!).and_return(lander_double)
-    allow(::Units::BaseUnit).to receive(:create!).and_return(unit_double)
-    allow(::Lookup::CraftLookupService).to receive(:new).and_return(double(find_craft: {}))
-    allow(::Lookup::UnitLookupService).to receive(:new).and_return(double(find_unit: {}))
+  def stub_locations
+    earth = double('earth', id: 1, identifier: 'EARTH-01', name: 'Earth')
+    luna = double('luna', id: 2, identifier: 'LUNA-01', name: 'Luna')
+    allow(::CelestialBodies::CelestialBody).to receive(:find_or_create_by!).and_return(earth, luna)
 
-    # Capture stdout/stderr with StringIO
-    captured_stdout = StringIO.new
-    captured_stderr = StringIO.new
+    site = double('site', name: 'Test Site', coordinates: '0.0 0.0', celestial_body: luna)
+    allow(site).to receive(:update!)
+    allow(::Location::CelestialLocation).to receive(:find_or_create_by!).and_return(site)
+
+    settlement_items = double('settlement items', count: 0)
+    allow(settlement_items).to receive_message_chain(:order, :limit).and_return([])
+    settlement = double('landing settlement',
+                        name: 'LDC Demonstrator Base',
+                        inventory: double('settlement inventory', items: settlement_items),
+                        owner: double('owner', name: 'Test Org'),
+                        location: site)
+    allow(::Settlement::BaseSettlement).to receive(:find_or_create_by!).and_return(settlement)
+  end
+
+  def stub_craft_and_cargo
+    craft_items = double('craft items', create!: nil, find_by: nil, each: nil)
+    lander = double('lander', name: 'Test Lander', deployed: true,
+                              inventory: double('craft inventory', items: craft_items))
+    allow(lander).to receive(:update!)
+    allow(::Craft::Transport::HeavyLander).to receive(:create!).and_return(lander)
+
+    craft_data = { 'name' => 'Test Craft', 'recommended_fit' => {} }
+    allow(::Lookup::CraftLookupService).to receive(:new)
+      .and_return(double('craft lookup', find_craft: craft_data))
+    allow(::Lookup::UnitLookupService).to receive(:new)
+      .and_return(double('unit lookup', find_unit: nil))
+
+    blueprints = double('blueprint lookup')
+    allow(blueprints).to receive(:find_blueprint) do |id|
+      { 'id' => id, 'physical_properties' => { 'empty_mass_kg' => 10 } }
+    end
+    allow(::Lookup::BlueprintLookupService).to receive(:new).and_return(blueprints)
+  end
+
+  def stub_satellite
+    satellite = double('satellite', name: 'Test Satellite', craft_name: 'Test Craft',
+                                    owner: nil, deployed: true,
+                                    base_units: [], base_modules: [])
+    allow(satellite).to receive(:update!)
+    allow(satellite).to receive(:reload)
+    allow(satellite).to receive(:deploy)
+    allow(::Manufacturing::CraftFactory).to receive(:build_from_blueprint).and_return(satellite)
+    allow(::FittingService).to receive(:fit!).and_return(double('fit result', errors: []))
+  end
+
+  # Runs the task inside a rollback boundary and checks nothing was persisted
+  def run_task
+    counts_before = written_models.map(&:count)
+    stdout = StringIO.new
+    stderr = StringIO.new
     old_stdout = $stdout
     old_stderr = $stderr
-    
-    # Pre-evaluate counts BEFORE invocation
-    pre_counts = {
-      celestial_body: ::CelestialBodies::CelestialBody.count,
-      celestial_location: ::Location::CelestialLocation.count,
-      base_organization: ::Organizations::BaseOrganization.count,
-      base_settlement: ::Settlement::BaseSettlement.count,
-      heavy_lander: ::Craft::Transport::HeavyLander.count,
-      base_unit: ::Units::BaseUnit.count
-    }
+    exit_error = nil
 
-    retained = nil
     begin
       ActiveRecord::Base.transaction(requires_new: true) do
         begin
-          $stdout = captured_stdout
-          $stderr = captured_stderr
+          $stdout = stdout
+          $stderr = stderr
           Rake::Task['missions_v2:demonstrator'].invoke
         rescue SystemExit => e
-          retained = e
-          raise ActiveRecord::Rollback
+          exit_error = e
         end
+        raise ActiveRecord::Rollback
       end
     ensure
       $stdout = old_stdout
       $stderr = old_stderr
     end
 
-    expect(retained).to be_a(SystemExit)
-    expect(retained.status).to eq(1)
-    expect(captured_stderr.string).to include('StandardError')
-    expect(captured_stderr.string).to include('V2 lacks execute_next_task')
-    expect(captured_stderr.string).to match(/missions_v2_demonstrator_rake_spec\.rb/)
-    expect(captured_stdout.string).not_to include('Demonstrator Mission Complete')
-    expect(captured_stdout.string).not_to match(/Executed \d+ tasks/)
-
-    # Verify no persisted writes survived rollback
-    expect(::CelestialBodies::CelestialBody.count).to eq(pre_counts[:celestial_body])
-    expect(::Location::CelestialLocation.count).to eq(pre_counts[:celestial_location])
-    expect(::Organizations::BaseOrganization.count).to eq(pre_counts[:base_organization])
-    expect(::Settlement::BaseSettlement.count).to eq(pre_counts[:base_settlement])
-    expect(::Craft::Transport::HeavyLander.count).to eq(pre_counts[:heavy_lander])
-    expect(::Units::BaseUnit.count).to eq(pre_counts[:base_unit])
+    expect(written_models.map(&:count)).to eq(counts_before)
+    [exit_error, stdout.string, stderr.string]
   end
 
-  # ---- Exception after one successful task ----
+  def expect_engine_failure(exit_error, stdout, stderr)
+    expect(exit_error).to be_a(SystemExit)
+    expect(exit_error.status).to eq(1)
+    expect(stderr).to include('StandardError')
+    expect(stderr).to include('V2 lacks execute_next_task')
+    expect(stderr).to match(/missions_v2_demonstrator_rake_spec\.rb/)
+    expect(stdout).not_to include('Demonstrator Mission Complete')
+    expect(stdout).not_to match(/Executed \d+ tasks/)
+  end
+
+  it 'exits 1 with class/message/backtrace when engine raises on first call' do
+    allow(engine_double).to receive(:send).with(:execute_next_task) do
+      raise StandardError, 'V2 lacks execute_next_task'
+    end
+
+    expect_engine_failure(*run_task)
+  end
 
   it 'exits 1 with class/message/backtrace when engine raises after one successful task' do
     calls = 0
@@ -177,263 +193,29 @@ RSpec.describe 'missions_v2:demonstrator rake failure reporting' do
       true
     end
 
-    # Stub path constants to temp fixtures
-    stub_const('GalaxyGame::Paths::MISSIONS_V2_MANIFESTS_PATH', tmp_manifests_path)
-    stub_const('GalaxyGame::Paths::MISSIONS_V2_PROFILES_PATH', tmp_profiles_path)
-
-    # Mock celestial bodies with required attributes
-    earth_double = double('earth', identifier: 'EARTH-01', name: 'Earth')
-    luna_double = double('luna', identifier: 'LUNA-01', name: 'Luna')
-    location_double = double('location', name: 'Marius Hills', coordinates: "14.1°N 56.8°W")
-    org_double = double('organization', name: 'AstroLift', identifier: 'ASTROLIFT')
-    inventory_double = double('inventory')
-    items_collection_double = double('items_collection')
-    allow(items_collection_double).to receive(:create!).and_return(double('item'))
-    allow(inventory_double).to receive(:items).and_return(items_collection_double)
-    allow(items_collection_double).to receive(:each)
-    allow(items_collection_double).to receive(:count).and_return(0)
-    allow(items_collection_double).to receive_message_chain(:order, :limit).and_return([])
-    settlement_double = double('settlement', name: 'Base Alpha')
-    allow(settlement_double).to receive(:inventory).and_return(inventory_double)
-    allow(settlement_double).to receive(:create_inventory!)
-    allow(settlement_double).to receive(:owner).and_return(org_double)
-    allow(settlement_double).to receive(:location).and_return(location_double)
-    
-    lander_double = double('lander', identifier: 'LANDER-01', name: 'Transport Alpha')
-    allow(lander_double).to receive(:inventory).and_return(inventory_double)
-    allow(lander_double).to receive(:create_inventory!)
-    allow(lander_double).to receive(:update!)
-    allow(lander_double).to receive(:deployed).and_return(true)
-    unit_double = double('unit', identifier: 'UNIT-001')
-
-    allow(::CelestialBodies::CelestialBody).to receive(:find_or_create_by!).and_return(earth_double, luna_double)
-    allow(::Location::CelestialLocation).to receive(:find_or_create_by!).and_return(location_double)
-    allow(::Organizations::BaseOrganization).to receive(:find_or_create_by!).and_return(org_double)
-    allow(::Settlement::BaseSettlement).to receive(:find_or_create_by!).and_return(settlement_double)
-    allow(::Craft::Transport::HeavyLander).to receive(:create!).and_return(lander_double)
-    allow(::Units::BaseUnit).to receive(:create!).and_return(unit_double)
-    allow(::Lookup::CraftLookupService).to receive(:new).and_return(double(find_craft: {}))
-    allow(::Lookup::UnitLookupService).to receive(:new).and_return(double(find_unit: {}))
-
-    # Capture stdout/stderr with StringIO
-    captured_stdout = StringIO.new
-    captured_stderr = StringIO.new
-    old_stdout = $stdout
-    old_stderr = $stderr
-    
-    # Pre-evaluate counts BEFORE invocation
-    pre_counts = {
-      celestial_body: ::CelestialBodies::CelestialBody.count,
-      celestial_location: ::Location::CelestialLocation.count,
-      base_organization: ::Organizations::BaseOrganization.count,
-      base_settlement: ::Settlement::BaseSettlement.count,
-      heavy_lander: ::Craft::Transport::HeavyLander.count,
-      base_unit: ::Units::BaseUnit.count
-    }
-
-    retained = nil
-    begin
-      ActiveRecord::Base.transaction(requires_new: true) do
-        begin
-          $stdout = captured_stdout
-          $stderr = captured_stderr
-          Rake::Task['missions_v2:demonstrator'].invoke
-        rescue SystemExit => e
-          retained = e
-          raise ActiveRecord::Rollback
-        end
-      end
-    ensure
-      $stdout = old_stdout
-      $stderr = old_stderr
-    end
-
-    expect(retained).to be_a(SystemExit)
-    expect(retained.status).to eq(1)
-    expect(captured_stderr.string).to include('StandardError')
-    expect(captured_stderr.string).to include('V2 lacks execute_next_task')
-    expect(captured_stderr.string).to match(/missions_v2_demonstrator_rake_spec\.rb/)
-    expect(captured_stdout.string).not_to include('Demonstrator Mission Complete')
-    expect(captured_stdout.string).not_to match(/Executed \d+ tasks/)
-
-    # Verify no persisted writes survived rollback
-    expect(::CelestialBodies::CelestialBody.count).to eq(pre_counts[:celestial_body])
-    expect(::Location::CelestialLocation.count).to eq(pre_counts[:celestial_location])
-    expect(::Organizations::BaseOrganization.count).to eq(pre_counts[:base_organization])
-    expect(::Settlement::BaseSettlement.count).to eq(pre_counts[:base_settlement])
-    expect(::Craft::Transport::HeavyLander.count).to eq(pre_counts[:heavy_lander])
-    expect(::Units::BaseUnit.count).to eq(pre_counts[:base_unit])
+    expect_engine_failure(*run_task)
+    expect(calls).to eq(2)
   end
-
-  # ---- Example 2: Zero tasks (first call returns false) ----
 
   it 'exits 1 with "No tasks executed." when engine returns false on first call' do
     allow(engine_double).to receive(:send).with(:execute_next_task).and_return(false)
 
-    stub_const('GalaxyGame::Paths::MISSIONS_V2_MANIFESTS_PATH', tmp_manifests_path)
-    stub_const('GalaxyGame::Paths::MISSIONS_V2_PROFILES_PATH', tmp_profiles_path)
+    exit_error, stdout, stderr = run_task
 
-    # Mock celestial bodies with required attributes
-    earth_double = double('earth', identifier: 'EARTH-01', name: 'Earth')
-    luna_double = double('luna', identifier: 'LUNA-01', name: 'Luna')
-    location_double = double('location', name: 'Marius Hills', coordinates: "14.1°N 56.8°W")
-    org_double = double('organization', name: 'AstroLift', identifier: 'ASTROLIFT')
-    inventory_double = double('inventory')
-    items_collection_double = double('items_collection')
-    allow(items_collection_double).to receive(:create!).and_return(double('item'))
-    allow(inventory_double).to receive(:items).and_return(items_collection_double)
-    allow(items_collection_double).to receive(:each)
-    allow(items_collection_double).to receive(:count).and_return(0)
-    allow(items_collection_double).to receive_message_chain(:order, :limit).and_return([])
-    settlement_double = double('settlement', name: 'Base Alpha')
-    allow(settlement_double).to receive(:inventory).and_return(inventory_double)
-    allow(settlement_double).to receive(:create_inventory!)
-    allow(settlement_double).to receive(:owner).and_return(org_double)
-    allow(settlement_double).to receive(:location).and_return(location_double)
-    
-    lander_double = double('lander', identifier: 'LANDER-01', name: 'Transport Alpha')
-    allow(lander_double).to receive(:inventory).and_return(inventory_double)
-    allow(lander_double).to receive(:create_inventory!)
-    allow(lander_double).to receive(:update!)
-    allow(lander_double).to receive(:deployed).and_return(true)
-    unit_double = double('unit', identifier: 'UNIT-001')
-
-    allow(::CelestialBodies::CelestialBody).to receive(:find_or_create_by!).and_return(earth_double, luna_double)
-    allow(::Location::CelestialLocation).to receive(:find_or_create_by!).and_return(location_double)
-    allow(::Organizations::BaseOrganization).to receive(:find_or_create_by!).and_return(org_double)
-    allow(::Settlement::BaseSettlement).to receive(:find_or_create_by!).and_return(settlement_double)
-    allow(::Craft::Transport::HeavyLander).to receive(:create!).and_return(lander_double)
-    allow(::Units::BaseUnit).to receive(:create!).and_return(unit_double)
-    allow(::Lookup::CraftLookupService).to receive(:new).and_return(double(find_craft: {}))
-    allow(::Lookup::UnitLookupService).to receive(:new).and_return(double(find_unit: {}))
-
-    captured_stdout = StringIO.new
-    captured_stderr = StringIO.new
-    old_stdout = $stdout
-    old_stderr = $stderr
-    
-    # Pre-evaluate counts BEFORE invocation
-    pre_counts = {
-      celestial_body: ::CelestialBodies::CelestialBody.count,
-      celestial_location: ::Location::CelestialLocation.count,
-      base_organization: ::Organizations::BaseOrganization.count,
-      base_settlement: ::Settlement::BaseSettlement.count,
-      heavy_lander: ::Craft::Transport::HeavyLander.count,
-      base_unit: ::Units::BaseUnit.count
-    }
-
-    retained = nil
-    begin
-      ActiveRecord::Base.transaction(requires_new: true) do
-        begin
-          $stdout = captured_stdout
-          $stderr = captured_stderr
-          Rake::Task['missions_v2:demonstrator'].invoke
-        rescue SystemExit => e
-          retained = e
-          raise ActiveRecord::Rollback
-        end
-      end
-    ensure
-      $stdout = old_stdout
-      $stderr = old_stderr
-    end
-
-    expect(retained).to be_a(SystemExit)
-    expect(retained.status).to eq(1)
-    expect(captured_stderr.string).to include('No tasks executed.')
-    expect(captured_stdout.string).not_to include('Demonstrator Mission Complete')
-    expect(captured_stdout.string).not_to match(/Executed \d+ tasks/)
-
-    expect(::CelestialBodies::CelestialBody.count).to eq(pre_counts[:celestial_body])
-    expect(::Location::CelestialLocation.count).to eq(pre_counts[:celestial_location])
-    expect(::Organizations::BaseOrganization.count).to eq(pre_counts[:base_organization])
-    expect(::Settlement::BaseSettlement.count).to eq(pre_counts[:base_settlement])
-    expect(::Craft::Transport::HeavyLander.count).to eq(pre_counts[:heavy_lander])
-    expect(::Units::BaseUnit.count).to eq(pre_counts[:base_unit])
+    expect(exit_error).to be_a(SystemExit)
+    expect(exit_error.status).to eq(1)
+    expect(stderr).to include('No tasks executed.')
+    expect(stdout).not_to include('Demonstrator Mission Complete')
+    expect(stdout).not_to match(/Executed \d+ tasks/)
   end
-
-  # ---- Example 3: Success path (two tasks) ----
 
   it 'exits 0 with success banner and task count when tasks execute' do
     allow(engine_double).to receive(:send).with(:execute_next_task).and_return(true, true, false)
 
-    stub_const('GalaxyGame::Paths::MISSIONS_V2_MANIFESTS_PATH', tmp_manifests_path)
-    stub_const('GalaxyGame::Paths::MISSIONS_V2_PROFILES_PATH', tmp_profiles_path)
+    exit_error, stdout, = run_task
 
-    # Mock celestial bodies with required attributes
-    earth_double = double('earth', identifier: 'EARTH-01', name: 'Earth')
-    luna_double = double('luna', identifier: 'LUNA-01', name: 'Luna')
-    location_double = double('location', name: 'Marius Hills', coordinates: "14.1°N 56.8°W")
-    org_double = double('organization', name: 'AstroLift', identifier: 'ASTROLIFT')
-    inventory_double = double('inventory')
-    items_collection_double = double('items_collection')
-    allow(items_collection_double).to receive(:create!).and_return(double('item'))
-    allow(inventory_double).to receive(:items).and_return(items_collection_double)
-    allow(items_collection_double).to receive(:each)
-    allow(items_collection_double).to receive(:count).and_return(0)
-    allow(items_collection_double).to receive_message_chain(:order, :limit).and_return([])
-    settlement_double = double('settlement', name: 'Base Alpha')
-    allow(settlement_double).to receive(:inventory).and_return(inventory_double)
-    allow(settlement_double).to receive(:create_inventory!)
-    allow(settlement_double).to receive(:owner).and_return(org_double)
-    allow(settlement_double).to receive(:location).and_return(location_double)
-    
-    lander_double = double('lander', identifier: 'LANDER-01', name: 'Transport Alpha')
-    allow(lander_double).to receive(:inventory).and_return(inventory_double)
-    allow(lander_double).to receive(:create_inventory!)
-    allow(lander_double).to receive(:update!)
-    allow(lander_double).to receive(:deployed).and_return(true)
-    unit_double = double('unit', identifier: 'UNIT-001')
-
-    allow(::CelestialBodies::CelestialBody).to receive(:find_or_create_by!).and_return(earth_double, luna_double)
-    allow(::Location::CelestialLocation).to receive(:find_or_create_by!).and_return(location_double)
-    allow(::Organizations::BaseOrganization).to receive(:find_or_create_by!).and_return(org_double)
-    allow(::Settlement::BaseSettlement).to receive(:find_or_create_by!).and_return(settlement_double)
-    allow(::Craft::Transport::HeavyLander).to receive(:create!).and_return(lander_double)
-    allow(::Units::BaseUnit).to receive(:create!).and_return(unit_double)
-    allow(::Lookup::CraftLookupService).to receive(:new).and_return(double(find_craft: {}))
-    allow(::Lookup::UnitLookupService).to receive(:new).and_return(double(find_unit: {}))
-
-    captured_stdout = StringIO.new
-    captured_stderr = StringIO.new
-    old_stdout = $stdout
-    old_stderr = $stderr
-    
-    # Pre-evaluate counts BEFORE invocation
-    pre_counts = {
-      celestial_body: ::CelestialBodies::CelestialBody.count,
-      celestial_location: ::Location::CelestialLocation.count,
-      base_organization: ::Organizations::BaseOrganization.count,
-      base_settlement: ::Settlement::BaseSettlement.count,
-      heavy_lander: ::Craft::Transport::HeavyLander.count,
-      base_unit: ::Units::BaseUnit.count
-    }
-
-    no_exit = true
-    begin
-      $stdout = captured_stdout
-      $stderr = captured_stderr
-      Rake::Task['missions_v2:demonstrator'].invoke
-    rescue SystemExit
-      no_exit = false
-    ensure
-      $stdout = old_stdout
-      $stderr = old_stderr
-    end
-
-    expect(no_exit).to be true
-    expect(captured_stdout.string).to include('Demonstrator Mission Complete')
-    expect(captured_stdout.string).to include('Executed 2 tasks')
-
-    # This is a test-double simulation only; it does not verify an EngineV2 execution API.
-    # The double returns true/false without any real mission work.
-
-    expect(::CelestialBodies::CelestialBody.count).to eq(pre_counts[:celestial_body])
-    expect(::Location::CelestialLocation.count).to eq(pre_counts[:celestial_location])
-    expect(::Organizations::BaseOrganization.count).to eq(pre_counts[:base_organization])
-    expect(::Settlement::BaseSettlement.count).to eq(pre_counts[:base_settlement])
-    expect(::Craft::Transport::HeavyLander.count).to eq(pre_counts[:heavy_lander])
-    expect(::Units::BaseUnit.count).to eq(pre_counts[:base_unit])
+    expect(exit_error).to be_nil
+    expect(stdout).to include('Demonstrator Mission Complete')
+    expect(stdout).to include('Executed 2 tasks')
   end
 end
