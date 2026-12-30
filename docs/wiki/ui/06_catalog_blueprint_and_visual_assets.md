@@ -18,6 +18,10 @@ Players should be able to investigate an object without first understanding the 
 
 Catalog and Blueprint are not subordinate to Planetary, Surface, or Settlement. They are cross-cutting Player tools that can be opened while planning, researching, managing industry, or inspecting an object in the world. A contextual link from a deployed unit should preserve the connection to that particular instance while allowing the player to inspect its general Catalog entry and Blueprint.
 
+## Repository responsibility boundary
+
+The main GalaxyGame application owns authoritative object identity and data, backend/API behavior, asset-generation workflows, generated visual assets, and source-side asset storage/delivery contracts. The separate `galaxy-game-ui` application owns frontend Catalog and Blueprint views, renderer integration, presentation, navigation, and interactions as existing UI work is progressively ported. The UI consumes approved data and generated assets; it does not become a second source of game truth or a second asset-generation pipeline. This transition is in progress, so current code and existing ported components must be inspected before assigning work. The main/UI API boundary is not yet fully separated; development lookup services and JSON mounts must not be described as a completed production API.
+
 ## Primary visual reference: complete RH-400 asset concept sheet
 
 **ESTABLISHED VISUAL TARGET — 2026-11-21**
