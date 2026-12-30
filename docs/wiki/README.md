@@ -150,6 +150,7 @@ Agent and implementer reference for **continuing work** — status, conventions,
 | [System commands](technical/system_commands.md) | Console / simulation command reference (re-verify names before relying on them) |
 | [GalaxyGame Visual Bible & Image Production](technical/visual_asset_generation_and_image_bible.md) | Blueprint-driven, individually generated visual assets; catalog, blueprint, exploded-view, icon, sprite, and consistency standards |
 | [Generating star systems](technical/generating_star_systems.md) | Verified Rake commands for generating, listing, and clearing StarSim JSON seed files |
+| [Optional game-data generation](technical/optional_game_data_generation.md) | Experimental, optional generation of structured game data; intended scope, current implementation limits, and separation from core game runtime |
 | [Ballistic corridor](technical/venus_mars_ballistic_corridor.md) | Ballistic transit corridors between Venus and Mars |
 | [Precursor mission deployment](technical/precursor_mission_deployment.md) | Initial precursor missions and deployment |
 | [Missions V2 — Current Plan and Intent](technical/missions_v2_current_plan_and_intent.md) | Current Luna/L1/LEO mission progression, HLT harvesting roles, V2 data reconciliation, and Claude handoff guidance |
