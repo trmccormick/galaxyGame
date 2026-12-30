@@ -24,6 +24,10 @@ Fusion is a later strategic capability, not a prerequisite for the current Luna 
 
 Luna is intended to recover He-3 from lunar regolith and export it to Earth early in the settlement's industrial development. This is a high-value export intended to generate revenue and help support the Luna economy. He-3 is not merely a possible research commodity or a speculative future resource in the game design.
 
+**Technology-progression intent:** The early Earth export is also intended to support and supply fusion research on Earth. That research should contribute to unlocking fusion technology through the game's research/technology progression. In other words, lunar He-3 exports are part of the economic and research bridge from early Luna industrialization to later fusion capability; they are not only a commodity sale and not merely a fuel stockpile for already-unlocked reactors.
+
+The intended progression is that early lunar He-3 becomes available to Earth research organizations, supports fusion research, and helps advance the research path that unlocks fusion technology. The exact game mechanic remains OPEN: whether unlock progress depends on delivered He-3 quantities, export contracts/revenue, research projects funded by those exports, scientific milestones, or a combination must be designed later. Do not invent thresholds, amounts, dates, or a fixed number of research stages. This technology unlock is a later progression outcome, not a prerequisite for current Luna precursor or settlement construction.
+
 The same resource has a longer-term strategic role as fusion-fuel supply for compatible advanced spacecraft, including the Tug and Cycler, and for future fusion infrastructure where appropriate. Early export and later strategic retention are complementary uses. The economy and logistics model must eventually balance Earth sales, local reserves, and demand from fusion-powered assets rather than assuming all recovered He-3 is permanently exported.
 
 The historical Luna resource concept identifies regolith processing through the TEU as the intended recovery path. The source and strategic purpose are established; the detailed process is not yet validated. In particular, the wiki does not currently establish:
@@ -155,5 +159,6 @@ The following are deliberately unresolved:
 - Reactor-powered electric propulsion versus direct-fusion propulsion for each craft family.
 - Tug and Cycler power redundancy, solar auxiliary role, fuel endurance, refueling interfaces, and maintenance support.
 - Technology-tree research, manufacturing prerequisites, specialist supply chains, and commissioning gates.
+- He-3 export-to-Earth research progression: define how lunar deliveries support Earth fusion research and how completed research unlocks fusion technology in the technology tree; exact mechanics and thresholds remain OPEN.
 
 No values or equipment specifications should be added until supported by the relevant resource data, blueprints, operational data, engineering analysis, and owner decisions.
