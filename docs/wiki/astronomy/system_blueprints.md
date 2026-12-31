@@ -3,7 +3,7 @@
 # System Blueprints & Procedural Generation Spec
 > **Code Alignment Status:** `DESIGN INTENT`  
 > *Last Audited:* 2026-12-06  
-> *Audit Summary:* Targeted source audit updated for generic hybrid completion, JSON output integrity, and identifier handling. Provider integration, persistence lifecycle, and other sections retain their stated open/partial status.
+> *Audit Summary:* Targeted source audit updated for generic hybrid completion, JSON output integrity, and identifier handling. Owner-shared historical hybrid experiments were added on 2026-12-30 as evidence only; they do not change the source-audit date or establish a current schema. Provider integration, persistence lifecycle, and other sections retain their stated open/partial status.
 
 > **Scope:** Master design-by-contract specification for Galaxy Game's procedural star system generation engine. Grounded in `star_sim/system_generator_service.rb` and `star_sim/procedural_generator.rb` as reviewed during Phase 3. All field names, structures, and constants reflect actual source code — no invented fields.
 
@@ -347,6 +347,36 @@ This is a targeted audit of the generator and its output-contract spec. It recor
 **Spec references:** `galaxy_game/spec/services/star_sim/procedural_generator_output_contract_spec.rb:5-16,51-78,117-143`.
 
 ---
+### Hybrid-completion experiments are converging — historical evidence (2026-12-30)
+
+**OWNER-SHARED EXPERIMENT HISTORY — NOT A CURRENT SCHEMA OR SOURCE AUDIT**
+
+The owner supplied two earlier Alpha Centauri experiment outputs for comparison. The starting seed described the Milky Way / Alpha Centauri identity, Alpha Centauri A and B, Proxima Centauri, and known Proxima Centauri b/c information. StarSim was then given that partial information and completed the system into a playable game-world result. The owner confirms that this basic seeded-completion workflow has been exercised successfully; generation still needs substantial tuning and is not the current main work priority.
+
+The examples show the intended convergence:
+
+- Retain the supplied system and stellar identities and preserve known seed bodies and their supplied values.
+- Add missing planetary content around the relevant stars through procedural and template-based generation.
+- Add game-useful world attributes such as geosphere, hydrosphere, atmosphere, volatile-reservoir, material-yield, terraforming-difficulty, and market fields where the generation path supplies them.
+- Keep catalog/seed facts distinct from generated planetary architecture and game-specific simulation attributes.
+- Produce a system that can be loaded and played; do not require the output to be an exhaustive or fully observed astronomical catalog.
+
+The later test marked retained Proxima planets with `from_seed: true` and template-derived additions with `from_template: true`. These flags are useful experimental evidence of coarse body-level origin. They are not a finalized provenance schema, do not establish per-property provenance, and must not be assumed to describe the latest implementation. The two examples also use differing atmosphere and body-field shapes; they are historical test artifacts, not authoritative JSON contracts.
+
+**Questions and follow-ups exposed by the examples — recheck against current source before creating fixes**
+
+- **Stable identity:** the later example gives both generated planets the identifier `AC-01-b`; the retained Proxima planets have no identifiers in that example. Verify current identifier assignment and uniqueness across all stars, body categories, and nested bodies.
+- **Host-star and orbit relationships:** generated bodies identify different parent stars and use `orbits[].around`. Verify that each orbit is tied to the intended star and that calculations use the correct host-star mass and luminosity. Multi-star orbital stability is a separate, broader concern; the examples do not validate it.
+- **Orbital consistency:** the later example's top-level `orbital_period` values differ from the nested `orbits[].orbital_period_days` values. Establish the canonical meaning, units, and consistency rules for both fields before normalizing or removing either.
+- **Physical plausibility and units:** validate period, insolation, temperature, albedo, mass, radius, density, and gravity together. Some temperatures in the earlier completed example are extreme; treat that as a quality signal to investigate, not proof that the current generator still emits those values.
+- **Environmental data shape:** the examples vary between flat and nested atmosphere representations and between `atmosphere` and `atmosphere_attributes`. The earlier completed example also had differing top-level and nested `geological_activity` values. Compare producers, loader normalization, and consumers before selecting a canonical shape.
+- **Hydrosphere coverage:** one completed example included `total_water_mass` and `surface_coverage`; the later test omitted a hydrosphere block. Neither example establishes that every generated body must have those fields or resolves the separate `state_distribution` semantics.
+- **Origin and game state:** distinguish observed/seeded stellar and planetary facts, generated bodies, template-derived starting profiles, and game-specific values such as volatile reservoirs, material-yield bias, terraforming difficulty, and market status. Do not present game-generated values as astronomical observations.
+
+These are experiment-derived review questions, not claims that every issue remains in current code. The source-verified 2026-12-06 output-contract findings above remain separately labeled and should be rechecked against the current branch before implementation. The detailed intent and playability boundary are in [StarSim World Generation, JSON Loading, and Small-Body Population](starsim_world_generation_and_population.md).
+
+This evidence does not promote StarSim work, expand the current stabilization scope, or make the old example JSON a required output fixture. Keep the experiments available as historical comparison material while current priorities remain elsewhere.
+
 ### Scouting integration is not yet the proposed on-demand completion flow
 
 Current `AIManager::WormholeScoutingService#execute_scouting_mission` creates a scouting wormhole, calls `load_system_data`, then deploys probes and analyzes the loaded data. `load_system_data` reads the named JSON file directly from the curated `data/json-data/star_systems` directory. The method does not currently call `StarSim::ProceduralGenerator` to complete the seed before probe deployment.

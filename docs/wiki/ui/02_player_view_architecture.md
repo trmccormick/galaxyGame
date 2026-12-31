@@ -7,7 +7,7 @@ This page defines the Player Dashboard's three primary views, the separate Space
 
 ## Design authority
 
-The main `galaxyGame` repository is authoritative for product design intent and game-domain rules. The separate `galaxy-game-ui` repository is the presentation prototype and implementation workspace. Prototype appearance does not independently establish approved product design.
+The main `galaxyGame` repository is authoritative for product design intent, game-domain rules, simulation, authoritative data, backend/API behavior, and visual-asset generation. The separate `galaxy-game-ui` repository owns the frontend implementation as existing views are progressively ported: routes, views, JavaScript renderers, presentation, navigation, and UI interactions. The UI consumes main-app data and generated assets; it does not duplicate authoritative simulation or asset-generation responsibilities. This ownership transition is in progress, so current code and already-ported components must be checked before assigning work. Prototype appearance does not independently establish approved product design.
 
 ## Three primary Player views and the separate Space context
 

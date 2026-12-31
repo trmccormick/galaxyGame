@@ -1,7 +1,7 @@
 # StarSim World Generation, JSON Loading, and Small-Body Population
 
 > **Status:** Established design intent with substantial existing implementation; targeted tuning, verification, and code organization remain in progress.
-> **Last updated:** 2026-12-08
+> **Last updated:** 2026-12-30
 
 ## Purpose and boundary
 
@@ -27,6 +27,14 @@ The following describes what StarSim is intended to do. These are design respons
 - **Real-star anchoring and catalog enrichment:** when useful data exists, real catalog identity, astrometry, and known planetary information may anchor or constrain generation. Observed values and generated values must remain distinguishable, with provenance retained. A real-star match is optional; unavailable catalog data must not block world creation.
 - **JSON as the world-data handoff:** generated or curated system JSON is a durable representation used by the world-building pipeline. `StarSim::SystemBuilderService` is the JSON-to-database construction path for named/predefined system data; the Sol and Gaia calls in `galaxy_game/db/seeds.rb` demonstrate this use. Do not assume every orchestration path currently uses the same loader: the random procedural path has a separate `fallback_build` implementation whose coverage needs verification.
 - **Initial world state versus ongoing simulation:** StarSim establishes the initial system and body data. It does not own mission execution, and it should not silently become the owner of later environmental evolution, terrain/map authoring, or player survey state. Generated values are an initial model, not immutable truth; other systems may refine them as better information becomes available.
+
+### Converging hybrid-completion experiments (2026-12-30)
+
+Owner-shared Alpha Centauri experiments demonstrate the intended seeded-completion workflow in practice: start with partial known system data, retain the supplied stars and known planets, let StarSim add missing planetary/world content, and produce a completed system usable by the game. The examples show template-derived additions and game-facing planetary attributes alongside the retained astronomical seed. The owner reports that this workflow has been exercised successfully, while emphasizing that StarSim still needs substantial tuning and is not the current main priority.
+
+This evidence reinforces the existing design intent; it does not establish a finalized JSON contract or prove that every value is scientifically validated. Historical examples expose follow-up questions around stable identifiers, per-star orbital relationships and calculations, physical consistency/units, atmosphere representation, duplicated environmental attributes, and the distinction between observed data, generated/template-derived content, and game-specific state. The examples and their limits are documented in [System Blueprints & Procedural Generation](system_blueprints.md#hybrid-completion-experiments-are-converging--historical-evidence-2026-12-30).
+
+Treat the old outputs as experimental comparison material. Recheck each issue against current source and tests before creating or updating an implementation task. Do not revive the examples as a canonical schema, expand current priorities, or redesign StarSim around them.
 
 ## Progressive astronomical accuracy and playability
 

@@ -161,6 +161,20 @@ The same Mk1 blueprint can therefore be manufactured at different locations and 
 
 For visual production, do not assign an “Earth style,” “Luna style,” or “Mars style” based only on manufacturing location. The object's appearance should reflect the actual blueprint, manufacturing process/capability, and selected materials. Exact technology-level tiers, process unlocks, quality modifiers, allowed material substitutions, and their quantitative effects remain OPEN; do not adopt historical chat examples as fixed levels or values.
 
+### 1.2.4 Data generation and technology progression — OWNER INTENT (2026-12-30)
+
+Hand-crafting every piece of game data is too time-consuming as the game grows. Early technology and foundational equipment should be created by hand to establish the initial designs and technology base. Later data may be generated when useful, including technology that has no direct real-world equivalent.
+
+Generation is a development and data-preparation capability, not a requirement for playing or testing the game. The game must remain operable on systems that do not have an LLM or the resources to run one. Existing, validated game data must remain usable without invoking a generator. Generated records can be prepared in advance and then consumed as ordinary game data.
+
+Generated technology must build on existing handcrafted assets. Technology advancement and improvements should develop from designs, equipment, materials, and capabilities already established in the game, rather than introducing unrelated inventions without a connection to that foundation.
+
+The intended capability is broader than blueprint and operational-data generation. It may support other structured game data where there is a useful template, an authoritative source of context, and a way to check the result. The specific data domains and relationships should be established from actual requirements; generation should not be assumed to be appropriate for every kind of data.
+
+`GameDataGenerator` was an experimental test with mixed results, not a completed or dependable general-purpose generator. Its current implementation is tied directly to a local Ollama client and template-driven JSON output. Current callers and related experiments cover several different ideas, but their presence in source does not establish that those workflows are complete, supported, or suitable for runtime use. The implementation and its limitations are documented in [Optional game-data generation](../technical/optional_game_data_generation.md).
+
+There is no requirement to generate additional game data now. Further development is optional and should be undertaken only when a concrete need justifies it.
+
 ### 1.3 Inventory items, capacity, and aggregate assemblies
 
 For the lifecycle of finished equipment items—especially conversion of a robot or battery pack from an inventory item into a separately persisted active unit—see [Inventory Items and Active-Unit Lifecycle](inventory_items_and_active_unit_lifecycle.md). That page records the owner-confirmed item-to-active-unit intent and distinguishes it from the several current code paths that create, fit, attach, or deploy units.

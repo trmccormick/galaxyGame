@@ -217,6 +217,9 @@ LaunchPaymentService.pay_for_launch!(
 
 ## Part B: Fiscal Policy & Fees
 
+> **Design status updated 2026-12-22 — historical rates are not adopted policy.** The fee/tax examples and percentages in this legacy section (including the SCC surcharge, broker fee, 3.37% sales tax, 0.5% transaction tax, and 10% corporate income tax) have not been validated as GalaxyGame's current design. In particular, the EVE Online PLEX percentages are illustrative source examples only and must not be treated as fixed GalaxyGame rates. Do not use the tables or audience-guide bullets below as a universal or mandatory fee schedule. The current provisional owner direction is recorded in [Financial Engine — optional settlement and colony charges](../wiki/logistics/financial_engine.md): candidate charges are optional by location and may include sales tax, market listing fee, port lease, reprocessing/refining fee, docking charges, and repair charges. Authority, triggers, valuation, payer, recipient, rates, and policy precedence remain open. Personal income tax is not a current candidate mechanic. The launch-payment material in Part A is separate from this unresolved fiscal-policy review.
+
+
 ### Fee Structure
 
 | Fee Type                | Variable/Rate         | Notes                                                      |

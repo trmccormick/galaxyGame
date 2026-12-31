@@ -39,6 +39,31 @@ Currency, ledgers, and market friction for off-world play.
 
 ---
 
+### Provisional direction — optional settlement and colony charges (2026-12-22)
+
+The following is an initial design direction, **not a finalized tax system, mandatory fee schedule, or implementation specification**. These are options that a colony, settlement, or owning corporation may choose to use where they make economic and gameplay sense. There is no requirement that every location impose every charge, or impose any charge at all.
+
+Candidate transactional and operational charges include:
+
+- **Sales tax:** a percentage of the value of a qualifying sale/market transaction.
+- **Market listing fee:** a percentage of the value of the listing. Whether it is charged on creation, renewal, or another event remains OPEN.
+- **Port lease:** a charge for player-owned assets that remain connected to or occupy port facilities. The basis (for example, asset, capacity, or reserved space) and billing interval remain OPEN.
+- **Reprocessing/refining fee:** a percentage of the value of the materials being processed. The valuation basis and collection point remain OPEN.
+- **Docking charges:** optional charges for use of docking facilities.
+- **Repair charges:** payment for repair services; whether any additional fee or markup applies remains OPEN.
+
+These are distinct from one another: taxes may raise general revenue, while docking, repair, port, and processing charges may pay for specific services or infrastructure. The exact payer, recipient, revenue treatment, exemptions, rates, and triggers have not been selected.
+
+**Policy and authority are also open.** A colony government may choose colony-level taxes or policies. A settlement may configure local fees through its AI Manager. A corporation that owns multiple settlements may choose to establish common fee/tax policies for those settlements, subject to whatever colony-level rules eventually exist. The scope and precedence of these authorities still need design work; this note does not grant any authority as a finalized rule.
+
+Personal income tax is **not** a core candidate mechanic at this stage. It was raised as an example of how local jurisdictions can differ, not as a proposal to add income taxation. If reconsidered later, the fact that players travel between locations means a home-location-only approach would be one possible constraint to examine, not an adopted rule.
+
+Do not copy EVE Online's PLEX surcharge, broker-fee, or sales-tax percentages as GalaxyGame policy. Those figures were examples only. Real-world tax and service-charge systems may inform future research, but no particular jurisdiction's system is being replicated.
+
+**Open design questions:** which optional charges are useful; what event triggers each; how the percentage base is valued; who pays and receives each charge; how colony, settlement, and corporate policies interact; and what player-facing effects justify the charge. Rates and formulas are intentionally deferred until those questions are explored.
+
+---
+
 ### Blueprint Earth estimate and settlement import policy
 
 The estimated Earth spot price is stored with the relevant material/catalog record or blueprint data and supplies the common Earth-side input for EAP calculations at different destinations. The estimate must retain its currency, unit, shipped-item grade, and provenance or estimation basis where available. EAP adds destination transport for the selected route and cargo. Do not apply a refining/processing multiplier to an Earth estimate for the shipped item, add raw-material value on top of a finished-product estimate, or include settlement import fees in EAP. The mass-based valuation is a fallback only when no Earth spot estimate is available. Currency conversion is denomination-only under the initial 1:1 peg; a future unpeg would require an exchange-rate rule.
@@ -71,7 +96,7 @@ The transactions table/model has no `from_organization` attribute. Do not set `r
 | Topic | Notes |
 |-------|--------|
 | When GCC unpegs | Volume threshold vs scripted scenario event — not locked |
-| Fee schedule | Older notes mentioned broker / sales / surcharge style tiers; treat as **option** until matched to `Market*` / finance services |
+| Optional taxes and service charges | See provisional direction above. Candidate charges, authority, triggers, valuation bases, and rates remain open; no universal schedule is adopted. |
 | AI debt pressure | High AI priority on debt repayment must not always fire-sale local markets (see AI Manager page) |
 
 ---

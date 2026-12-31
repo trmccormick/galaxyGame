@@ -58,11 +58,13 @@ Variable thickness by section, composition-dependent protection ratings, and the
 
 ## Relationship to other construction systems
 
-Do not collapse distinct manufacturing capabilities into one assumed universal printer:
+Keep these three printer roles distinct; do not collapse them into one assumed universal printer:
 
-- **3D-printed fabricators** produce supported components such as regolith panels and I-beams.
-- **Regolith shell printers** are a related construction capability intended for shells and protective structures.
-- **Construction and covering services** handle other physical enclosure work, such as panels, segments, and sealing, where their geometry and workflows apply.
+- **General fabricator — `3d_printed_fabricator_mk1`:** the early single general-purpose printer for mixed structural work, including panels, I-beams, and supports. Its P1-versus-P2 placement remains open with the solar-farm power audit.
+- **Large-format construction printer — currently `regolith_shell_printer_mk*`:** a separate boom-style printer for large structures. Its first P1 job is protective shells around the tank-farm tanks, after the tanks have been deployed and partially filled/inflated by the PVE/TEU process chain. Tank shells are the first use, not the printer's only intended use. “Shell Printer” is a working name; the rename is **PENDING**. Keep the current identifier until a rename task defines the final name/ID.
+- **`planetary_i_beam_printing_unit`:** a later dedicated industrial I-beam production line for sustained/high-volume demand. It is not bootstrap equipment and is not part of Demo, P1, or P2.
+
+Most processes can use raw regolith as a bootstrap fallback. For printed construction, prefer feedstock after large particles and volatiles have been removed, producing a finer, more consistent, less-sharp material. Heating during processing helps condition/reshape it. Depleted or processed feed is preferred for print quality, but shells do not hard-require depleted feed.
 
 These systems may share feedstock qualification, material calculations, construction-job tracking, and common physical-property conventions. Their supported outputs and limits must still be verified individually.
 

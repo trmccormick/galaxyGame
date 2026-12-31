@@ -1,3 +1,25 @@
+### 2026-12-30 — Optional game-data generation intent and experiment review
+
+Owner intent for future data generation was consolidated in [Unit & Manufacturing Blueprints](engineering/unit_and_manufacturing_blueprints.md#124-data-generation-and-technology-progression) and expanded in [Optional game-data generation](technical/optional_game_data_generation.md). The design distinguishes hand-authored foundational data from optional later generation, and makes clear that game operation and testing must not depend on a locally available LLM. Generated technology is expected to build on established game designs and capabilities; the generator's possible scope is not limited to blueprints and operational data.
+
+The earlier component-generation planning material was reviewed as historical input, not adopted as a current implementation contract. Its automatic missing-component creation, fixed base-material list, crafting-depth limit, and proposed phase sequence are not established owner requirements. The current GameDataGenerator is recorded as an experiment with mixed results. Current source inspection identifies direct Ollama initialization, JSON return/persistence contract concerns, and callers with differing levels of completeness; those findings are described as current code observations rather than proof of a working generation pipeline.
+
+No generator code, game data, templates, or runtime behavior changed. No generated data was created.
+
+---
+
+### 2026-12-23 — Worldhouse and settlement gameplay-intent harvest provenance preserved
+
+Recovered the historical provenance record for the 2026-11-22 Worldhouse and settlement gameplay-intent harvest from the `docs/worldhouse-settlement-gameplay-intent` branch (tip commit `acca7bd9222c4a21b70ff07653ab317066cdf493`). This entry preserves the original documentation-history event; it does not reinstate the branch's obsolete page name or imply that the described capabilities were implemented.
+
+The original harvest drew on the frozen Worldhouse structural, environmental-volume, and Terraforming Seed reference documents and reconciled their design intent with the current wiki and owner discussion. It established flexible Worldhouses as configurable environmental volumes rather than fixed human-rated habitat types, and recorded their relationship to Terraforming Seeds, paraterraforming, and planetary terraforming; nested atmospheric containment and recovery; incremental local construction and industrial development; persistent settlement operation; and player/AI Manager use of robots and delayed remote communications.
+
+The harvest created the gameplay-intent reference now maintained as [Worldhouse and Settlement Gameplay Intent](infrastructure/worldhouse_settlement_gameplay_intent.md). The original branch entry linked to the former page name, `infrastructure/worldhouses.md`; this has been corrected to the current canonical page. Related alignment links were added to [Settlement Infrastructure](infrastructure/settlement_infrastructure.md), [Terraforming Seeds](technical/biology/terraforming_seeds.md), and [Player View Architecture](ui/02_player_view_architecture.md).
+
+The original structural and architecture references remain frozen harvest sources. This record documents the 2026-11-22 design harvest and subsequent canonical-page naming; it is not evidence that environmental simulation, gas recovery, persistent automation, or remote robot operations are fully implemented. Those capabilities remain subject to implementation verification. No application code, simulation data, mission definitions, implementation tasks, tests, or runtime behavior changed as part of this provenance restoration.
+
+---
+
 ### 2026-12-19 — Mars station-import and Tug asteroid options identified as reuse of Venus options
 
 Owner clarification: **importing stations and relocating suitable asteroids with the Asteroid Relocation Tug are not new Mars-specific options**. Both already appear in the Venus deployment option set. The Mars references now explicitly describe them as existing cross-world approaches adapted to Mars, rather than as concepts newly introduced for the Mars plan.
@@ -2902,3 +2924,7 @@ Reviewed all twenty-eight short task candidates in `docs/agent/tasks/validated/`
 - **2026-02-11-MEDIUM-MONITOR-FIX-BIOME-VALIDATION-BUTTON.md** — Proposal to wire a Biome Validation button to TerraSim sandbox results. Current Map Studio/Monitor and Digital Twin wiki describe current boundaries; this candidate does not prove a working validation UI or integrated sandbox.
 
 All twenty-eight validated candidate files remain untouched. No task was promoted to active, no implementation was inferred from the folder name, and no UI/code/test changes were made.
+
+### 2026-12-29 — Lunar He-3 export and fusion spacecraft strategy harvested into active wiki
+
+Harvested the still-relevant Luna He-3 resource and export intent from the retired Luna base-establishment reference and reconciled it with current owner clarification. The active wiki now records He-3 as an intended early lunar regolith export supporting the Luna economy and as a longer-term strategic fuel input for compatible fusion-powered advanced craft, including Tug and Cycler. The new [Fusion Power and Fuel Strategy](infrastructure/fusion_power_and_fuel_strategy.md) page distinguishes onboard fusion power generation from direct-fusion propulsion, connects the fuel strategy to the active Tug/Cycler and settlement-power pages, and marks process, fuel-cycle, reactor, propulsion, and logistics specifications OPEN. The Lunar ISRU and Mars pages now link to the active design intent rather than describing lunar He-3 as an unconfirmed research lead. No frozen source file was changed or retained as an active wiki dependency.

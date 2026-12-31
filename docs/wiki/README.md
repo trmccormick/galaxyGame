@@ -70,6 +70,7 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [AI Manager economic loops](logistics/ai_manager_economic_loops.md) | AI Manager market interaction, debt/austerity, Virtual Ledger, stockpile buffers |
 | [AI Manager & autonomous coordinators](services/ai_manager.md) | AI Manager responsibilities, decision-making, mission execution, and settlement development intent; external world-map examples as learning references (not playable imports); does not generate terrain (StarSim / Map Studio) |
 | [Logistics and hauling](logistics/logistics_and_hauling.md) | Transport and hauling intent |
+| [Player inventory and settlement storage](logistics/player_inventory_and_settlement_storage.md) | Player-owned inventory, docked-craft capacity, base storage, market orders, and automated craft operations — working intent |
 | [Resource and market logistics](logistics/resource_and_market_logistics.md) | Resources ↔ markets (strongest market page) |
 | [Market and AI bootstrapping](logistics/market_and_ai_bootstrapping.md) | Market models + AI construction bootstrap |
 | [Financial engine](logistics/financial_engine.md) | GCC/USD, peg, market friction |
@@ -111,6 +112,7 @@ Orientation and game-facing systems (what the game is trying to be, and how it p
 | [Atmospheric escape, retention & recovery](infrastructure/atmospheric_escape_and_recovery.md) | Natural atmospheric loss as resource depletion; technology options for retention and orbital recovery |
 | [Contamination & biosafety](infrastructure/contamination_and_biosafety.md) | Biological contamination risk, containment engineering, biosafety practices, and the relationship to planetary protection |
 | [Power options](infrastructure/power_options.md) | Power generation and distribution across phases (surface, orbital, and deep-space) |
+| [Fusion power and fuel strategy](infrastructure/fusion_power_and_fuel_strategy.md) | Lunar He-3 recovery and export, strategic fusion fuel, advanced-craft power, and the distinction between fusion reactors and fusion drives |
 | [Settlement infrastructure](infrastructure/settlement_infrastructure.md) | Settlement and structure design intent, with a code-verified note and open items |
 | [Surface habitat options](infrastructure/surface_habitat_options.md) | Surface habitat thought exercise: dome pressurization, oxygen setup, power gate |
 | [Life-support systems & waste recycling](infrastructure/life_support_systems_and_waste_recycling.md) | Unit-based habitat life support, waste and water recovery, existing processing units, integrated HVAC assumptions, and facility scaling |
@@ -141,12 +143,14 @@ Agent and implementer reference for **continuing work** — status, conventions,
 | Page | Notes |
 |------|--------|
 | [Status and gaps](status_and_gaps.md) | In-repo documentation posture, known gaps, where to dig (no external status repo) |
+| [Release and branching workflow](technical/release_and_branching_workflow.md) | Proposed development, integration, stable-release, and release-maintenance branch lifecycle; open for refinement |
 | **Work review** | Work tracking and unresolved-item triage are maintained separately from this project wiki. |
 | [Migration log](migration_log.md) | Which legacy documents have been absorbed into the wiki |
 | [AI Manager logic](logistics/ai_manager_logic.md) | Canonical front door for AI priority loops, ACM boundaries, and system behavior |
 | [System commands](technical/system_commands.md) | Console / simulation command reference (re-verify names before relying on them) |
 | [GalaxyGame Visual Bible & Image Production](technical/visual_asset_generation_and_image_bible.md) | Blueprint-driven, individually generated visual assets; catalog, blueprint, exploded-view, icon, sprite, and consistency standards |
 | [Generating star systems](technical/generating_star_systems.md) | Verified Rake commands for generating, listing, and clearing StarSim JSON seed files |
+| [Optional game-data generation](technical/optional_game_data_generation.md) | Experimental, optional generation of structured game data; intended scope, current implementation limits, and separation from core game runtime |
 | [Ballistic corridor](technical/venus_mars_ballistic_corridor.md) | Ballistic transit corridors between Venus and Mars |
 | [Precursor mission deployment](technical/precursor_mission_deployment.md) | Initial precursor missions and deployment |
 | [Missions V2 — Current Plan and Intent](technical/missions_v2_current_plan_and_intent.md) | Current Luna/L1/LEO mission progression, HLT harvesting roles, V2 data reconciliation, and Claude handoff guidance |

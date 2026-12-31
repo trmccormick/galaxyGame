@@ -4,13 +4,44 @@
 > *Last Audited:* 2026-11-26
 > *Audit Summary:* Design intent confirmed for lunar ISRU workflows; not all described operational connections verified in code.
 
-> **Status:** Consolidated design intent with historical-source reconciliation. This page harvests operational details from older Luna ISRU and base-establishment references. It does not claim that every described workflow is implemented.
+> **Status:** Consolidated current Luna ISRU, fuel, and logistics design intent with explicit implementation boundaries. This page is self-contained for the current direction; it does not claim that every described workflow is implemented.
 >
 > **Scope:** Surface volatile extraction, gas buffering and separation, infrastructure routing, remote atmospheric-gas deliveries, and the operational decisions needed to sustain the Luna base.
 >
 > **Related:** [ISRU Fabrication Chain](isru_fabrication_chain.md), [Atmospheric Harvesting](../infrastructure/atmospheric_harvesting.md), [Precursor Mission Deployment](precursor_mission_deployment.md), [AI Manager](../services/ai_manager.md), [AI Manager Economic Loops](../logistics/ai_manager_economic_loops.md), [EAP and AI Manager Escalation](../logistics/eap_and_ai_manager_escalation.md).
 
 ---
+
+## Luna build baseline and parallel mission execution — owner clarification, 2026-12-27
+
+The Luna construction program is **mostly fixed at the architectural level**. Treat the established Luna build as the baseline for mission planning and documentation, not as an open-ended design that must be reconsidered whenever later logistics or industrial programs are discussed. Remaining questions concern detailed equipment compatibility, capacity, mission allocation, and execution timing—not whether the core Luna build should be redesigned.
+
+The current mission-role boundaries are:
+
+- **Precursor 1:** Establishes the initial tank-farm and industrial foundation. Its ISRU/construction work includes producing the protective shells around the tank farm. The planned power and construction package remains subject to the active power audit.
+- **Precursor 2:** Establishes the lava-tube settlement setup, including inflatable habitat/storage infrastructure, and carries the third fission unit.
+- **Main 3D printer:** Its relevant outputs include I-beams for the structural array that mounts solar panels, plus regolith-derived panels primarily needed for lava-tube construction. The printer's placement in Precursor 1 or Precursor 2, and whether the additional solar farm must be online during Precursor 1, remain questions for the active power audit. Do not silently settle that allocation in other documents.
+- **Human-rated mission:** Carries the first PSR ice-mining equipment; PSR mining begins with the first crew, not during either robotic precursor mission. The expected operating model uses two human-rated craft together at the lunar surface for recurring crew rotations and resupply, analogous to the ISS logistics model.
+- **Reusable robotic logistics:** Precursor 1, Precursor 2, and the methane tanker return to Earth, are serviced, and are reused for subsequent cargo missions. The tanker initially supplies methane; lunar ISRU supplies LOX. This is an ongoing resupply loop, not a one-time return arrangement.
+
+The local propellant and export path is also part of the established architecture. PSR water supports local H₂ production; local oxygen production supplies LOX. Hydrolox provides a lunar-produced propellant option for lunar-built material transports, working with mass drivers to export bulk lunar materials. Methane remains Earth-supplied initially and transitions toward local production as PSR-derived H₂ and Venus-harvested CO₂ become available. **Local methane production is not a prerequisite for beginning LEO/L1 depot construction.**
+
+The strategic orbital milestones remain **Earth–Moon L1 Depot first, an identical near-LEO Depot second, then L1 shipyards**. The lunar material-export system—mass drivers and hydrolox transports—supports construction of those depots and later shipyard infrastructure. Once the shipyards are available, they enable construction of tugs and cyclers.
+
+These milestones and mission roles do not impose a single global mission queue. Multiple mission plans and development programs may run concurrently whenever their own prerequisites, resources, equipment, and transport capacity are available. The AI Manager coordinates dependencies and shared resources; it should not block an otherwise-ready program merely because another broad mission plan remains active.
+
+### Equipment allocation notes (2026-12-27)
+
+- **Early general printer:** one `3d_printed_fabricator_mk1` produces I-beams, panels, and mixed structural pieces. Its P1-versus-P2 placement remains **OPEN** pending the power audit; the additional solar farm's placement/timing follows that audit as well.
+- **Later industrial printer:** `planetary_i_beam_printing_unit` is dedicated to mass production of I-beams when demand is continuous. It is later capability, **not part of Demo, P1, or P2**.
+- **Large-format construction printer:** `regolith_shell_printer_mk*` is a separate boom-mounted construction printer. Its first job is protective tank-farm shells, but its intended role is broader than tanks. The current working name/ID rename is **PENDING**; do not invent a final name in this edit.
+- **Craft and early surface power are distinct from the settlement grid:** RTG is craft backup. Hull solar is for craft that do not enter an atmosphere; use a deployable solar wing where hull solar is inappropriate. HLT hop/return uses battery power. At the surface, fitted hull solar plus **4× compact solar panels on the craft frame** provide the initial boost until fission is deployed.
+- **Owner-confirmed settlement fission allocation:** P1 receives the second fission unit and P2 the third. The Prototype retains RTG standby and the compact-frame solar bridge. Mission manifests/profiles remain drafts and may lag this intent; do not change the allocation to match older `solar_primary` profile text.
+
+- **Precursor 1 minimum delivery:** P1 must deliver the PVE + TEU ISRU chain (including gas conversion as needed), the surface tank farm, protective printed shells around those tanks, and enough power to run that minimum package. The owner-assigned source is the **second fission unit**. Craft hull solar plus 4× compact panels on the frame are the initial surface bridge until fission is online. A settlement solar farm and the early general fabricator are **not P1 minimum requirements**; they may remain on P1 or move together to P2 after the power audit.
+- **Tank/shell order:** deploy the inflatable tanks; operate the PVE/TEU chain to partially fill/inflate them with process product; then have the large-format boom printer build their protective shells. Do not schedule shell printing around empty, unused tanks.
+- **Regolith feedstock:** raw regolith is a bootstrap fallback and can be used by most processes. Prefer feedstock with large particles and volatiles removed, yielding a finer, more consistent, less-sharp material; process heating also helps condition/reshape it. Depleted/processed feed is preferred for print quality, but depleted feed is not a hard prerequisite for shells.
+- **Precursor 2 tube tank farm:** print the tank-farm mounts on P2 as a construction job; they are not separate pre-built mount cargo. Mk1 multi-purpose cryogenic tanks (including N₂ tanks) still fly as cargo. After mounts are printed, move the tanks into the tube farm to support habitat inflation. Full lava-tube sealing remains later intent, not a P2 success criterion.
 
 ## Owner-confirmed Luna mission, fuel, and logistics progression — 2026-12-04
 
@@ -217,7 +248,7 @@ This is a useful architectural pattern to retain as design intent:
 - The network should support adding or replacing units without redesigning every direct connection.
 - Existing gas-transfer mechanisms should be reused where suitable rather than creating a parallel transfer system.
 
-**Implementation status is not established by the frozen reference.** Its 2026-07-01 implementation note says a legacy port adapter and `connect_units` action existed, while `register_to_bus` and hub routing logic did not. That is a dated historical snapshot, not a current code audit. Verify current port, transfer, and task-execution code before describing bus registration as implemented or assigning a new task.
+**Implementation status is not established here.** Earlier implementation notes described a legacy port adapter and `connect_units` action, while `register_to_bus` and hub routing logic were not established. Those notes are not a current code audit. Verify current port, transfer, and task-execution code before describing bus registration as implemented or assigning a new task.
 
 Open details include hub topology, port compatibility, routing arbitration, transfer-rate constraints, failure isolation, and how power/data routing relates to gas-transfer connections.
 
@@ -279,7 +310,7 @@ The planned Luna-built transport uses hydrolox and mass-driver infrastructure to
 
 ## 7. Historical Claims Not Adopted as Current Requirements
 
-The following items appear in the frozen references but are not carried forward as settled design:
+The following historical proposals are not carried forward as settled design:
 
 | Historical claim | Current treatment |
 |---|---|
@@ -291,7 +322,24 @@ The following items appear in the frozen references but are not carried forward 
 | Luna's Sabatier loop and imported CO₂/H₂ necessarily eliminate CH₄ imports on a fixed progression | Not established by this harvest. Requires current chemistry, equipment, feedstock, and economic validation. |
 | L1 shipyard immediately follows the L1 depot, with LEO depot as a later optional note | Does not represent the current locked bootstrap ordering. |
 | GCC market transactions and standing contracts are the required initial Luna funding model | Not a substitute for the current Rake benchmark's explicit USD income, cash, expense, and purchasing constraints. GCC market design is documented separately and must not be conflated with this benchmark. |
-| `register_to_bus` was implemented | The frozen source's dated note says it was not implemented at that time. Current implementation must be inspected before making any claim. |
+| `register_to_bus` was implemented | Current implementation has not been established by this page; inspect the present source before making any claim. |
+
+### Helium-3 recovery, early export, and strategic fusion-fuel supply — ESTABLISHED INTENT (owner, 2026-12-29)
+
+Lunar helium-3 (He-3) recovery is part of the intended Luna industrial economy, not merely a speculative research lead. It has two connected roles:
+
+**Technology-progression intent:** Early He-3 exports to Earth are expected to support Earth-based fusion research. That research should contribute to unlocking fusion technology in the game's research/technology progression. This makes the early export chain part of the progression bridge from Luna's initial industrial economy to later fusion capability. The precise research mechanics, delivery requirements, thresholds, and unlock stages remain OPEN; do not assign numerical gates or treat fusion as an early Luna construction prerequisite.
+
+1. **Early export to Earth:** Luna is intended to recover He-3 from lunar regolith and export it to Earth as a high-value early resource. This export is an intentional source of revenue to help support the Luna economy as its industrial base develops.
+2. **Strategic fusion-fuel supply:** He-3 is also intended to contribute to the longer-term fusion-fuel supply supporting advanced spacecraft, including the tug and cycler, and future fusion infrastructure where the selected fuel cycle is compatible.
+
+The early export market and the later strategic fuel role are complementary stages of one resource strategy. Exporting He-3 early does not mean that all recovered material must always be sold to Earth. As fusion-powered craft and infrastructure become operational, Luna's production and logistics planning must account for qualified local reserves and contracted demand as well as export revenue.
+
+The historical Luna resource concept identifies TEU processing of regolith as the recovery path. That establishes the intended source and broad process direction, but it does **not** verify present deposit data, TEU extraction behavior, concentration or recovery rates, isotope separation, fuel qualification, storage, packaging, or transport capability. Those are engineering and simulation gaps to resolve; do not invent yields, equipment specifications, purity grades, prices, or production schedules.
+
+The intended supply chain to develop is: regolith resource availability and collection → He-3 recovery through the lunar ISRU process → concentration and isotope/fuel preparation as required by the selected fusion system → qualified storage and handling → allocation between Earth export and strategic spacecraft/facility demand. The detailed process and interfaces remain OPEN.
+
+See [Fusion Power and Fuel Strategy](../infrastructure/fusion_power_and_fuel_strategy.md) for the system-wide distinction between fusion power generation, direct-fusion propulsion, craft energy requirements, and the unresolved fuel-cycle engineering.
 
 ## 8. Open Questions
 
@@ -305,7 +353,7 @@ The following items appear in the frozen references but are not carried forward 
 
 ---
 
-**Source reconciliation:** Harvested from the frozen references `docs/architecture/systems/LUNA_ISRU_GAS_PROCESSING_AND_SKIMMER_OPERATIONS.md`, `docs/architecture/patterns/planetary_patterns/lunar_isru_flow.md`, `docs/mission_profiles/LUNA_BASE_ESTABLISHMENT.md`, and `docs/architecture/operations/precursor_industrial_loop.md`. These historical files were not modified. Contradictions and unverified proposals are identified above rather than silently promoted into current requirements.
+**Source reconciliation:** Relevant Luna ISRU, gas-processing, precursor-industrialization and base-establishment material has been reconciled into this page and the linked active wiki pages. Current direction, implementation evidence and unresolved proposals are distinguished above. Frozen legacy files remain unchanged and are not active documentation dependencies.
 
 
 ## Owner-confirmed later harvesting timing and industrial economics (2026-12-04)
