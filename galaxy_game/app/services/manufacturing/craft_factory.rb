@@ -5,7 +5,7 @@ class Manufacturing::CraftFactory
 
     # Load craft data using craft lookup service (like the working script)
     craft_lookup_service = Lookup::CraftLookupService.new
-    craft_id = variant_data&.dig('craft', 'id') || variant_data&.dig('id') || "crypto_mining_satellite"
+    craft_id = variant_data&.dig('craft', 'id') || variant_data&.dig('id') || "gcc_mining_satellite_mk2"
     satellite_data = craft_lookup_service.find_craft(craft_id)
     
     # Merge variant data if present
