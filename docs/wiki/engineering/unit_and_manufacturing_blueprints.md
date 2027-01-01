@@ -471,6 +471,14 @@ Pipeline (transactional):
 6. Consume intermediate materials, produce final component
 7. Return production report with byproducts
 
+> **Owner-intent correction — 2026-12-27:** The PVE → TEU sequence and `PVE_DATA` water-yield description above are a legacy implementation snapshot, not the current intended resource-role model. The owner-confirmed design separates three pathways:
+>
+> - **TEU:** heats regolith feedstock, drives off volatile compounds as a mixed gas, and routes the volatiles to tank-farm/downstream processing.
+> - **PVE:** a separate regolith-oxide processing system that provides the regolith-processing/O₂ pathway; it is **not** the downstream water-vapor recovery stage for PSR ice.
+> - **PSR ice mining:** begins with the First Human Mission and requires dedicated mining, handling, processing, storage, power, and safety support. It is distinct from early regolith-based TEU/PVE operations.
+>
+> The implementation and retrieved unit data have not yet been reconciled to this intent. The current `Manufacturing::ProductionService` still uses hard-coded `PVE_DATA`, executes PVE cycles for both `:pve` and `:teu`, and reports water/gas/inert-waste outputs. The retrieved PVE Mk1 operational record likewise describes volatile extraction/sublimation and an H2O output. Treat these as implementation/data discrepancies, not as authority to redefine the intended roles. The current TEU Mk1 record describes raw-regolith heating and world-driven mixed-volatiles output, but does not specify hopper/feed dimensions or a PSR ice input contract. Do not infer PSR compatibility or modify JSON/code from this documentation note.
+
 ### 5.4 Unit Module Assembly Service - `UnitModuleAssemblyService`
 
 **Path:** `galaxy_game/app/services/unit_module_assembly_service.rb`
