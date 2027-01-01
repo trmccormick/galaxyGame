@@ -27,7 +27,7 @@ For Luna, robotic precursor missions progressively deliver the equipment and inf
 
 After crew arrival, robotic lava-tube sealing and development continue alongside mining, production, local manufacturing, and transport-system development. Workstreams may proceed concurrently whenever their actual equipment, power, material, safety, and operational dependencies are satisfied.
 
-The broader orbital logistics milestones remain L1 Depot first, an identical near-LEO Depot second, and L1 shipyards third. Those are strategic capability dependencies, not a requirement to serialize every task that contributes to them. See [Lunar ISRU and Remote Gas Operations](lunar_isru_and_remote_gas_operations.md) for the fuel and resource progression.
+Earth, Luna, and L1 are foundational priorities. The previously documented L1 Depot → identical near-LEO Depot → L1 shipyards path is a candidate orbital-logistics buildout, not a universal mandatory sequence for all later development. The AI Manager should evaluate whether and when each investment is justified; prerequisites remain binding within a selected plan. See [Lunar ISRU and Remote Gas Operations](lunar_isru_and_remote_gas_operations.md) for the fuel and resource progression.
 
 ## 1. Precursor Deployment Pattern
 
