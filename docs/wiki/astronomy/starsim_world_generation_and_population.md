@@ -89,6 +89,28 @@ For a system known to `StarSystemLookupService`, `SystemGeneratorService` normal
 
 The seed setup in `galaxy_game/db/seeds.rb` demonstrates this JSON-to-database role directly: it invokes `SystemBuilderService` for `sol-complete` and `AOL-732356`. The saved JSON is the input to world construction; this loading step is not mission execution.
 
+### Sol JSON file roles and source selection — source audit 2026-12-31
+
+The owner has clarified that the two Sol files have different current roles and that neither is final or frozen:
+
+- `sol.json` is an intentionally slim testing subset (16 bodies, with `celestial_bodies` grouped into category arrays).
+- `sol-complete.json` is the fuller current Sol dataset (49 bodies, with `celestial_bodies` as a flat array). It is the more complete current reference, not an immutable or finalized data/schema contract.
+- Future work is expected to adjust and extend Sol JSON. Do not interpret “complete” as exhaustive or permanently complete; Sol itself remains an evolving, incomplete baseline that StarSim may extend.
+
+The current source has a concrete selection discrepancy:
+
+- `Lookup::StarSystemLookupService#fetch('Sol')` and `#fetch('SOL-01')` explicitly prefer `sol.json`, falling back to `sol-complete.json`. The code comment identifies the smaller file as the scaled-down testing version.
+- `galaxy_game/db/seeds.rb` directly invokes `SystemBuilderService.new(name: 'sol-complete')`, which resolves the fuller file by its filename.
+- `SystemGeneratorService#generate_from_predefined_data` passes the existing system identifier to `SystemBuilderService`. For a Sol identifier of `SOL-01`, that builder calls the special-case lookup and therefore selects `sol.json`.
+- `SystemBuilderService#normalize_celestial_bodies_structure` supports both the grouped-hash and flat-array body shapes. The builder's ability to normalize both shapes does not establish which file each application path should select.
+- The existing `StarSystemLookupService` spec verifies that Sol can be found by name and identifier, but does not assert the selected source filename or compare the resulting body inventory.
+
+Consequently, the seed entry point and the identifier-based predefined-system path can construct different Sol body inventories from the same current data directory. This is a source-level finding; no runtime comparison or gameplay impact was established in this documentation review. The UI prototype currently mirrors the same lookup preference, and its read-only development mount does not settle the main-app source policy.
+
+**Open decision:** establish whether these entry points are intentionally meant to use different Sol records, or whether they should share an explicit source-selection rule. If the slim file is intended only for testing, determine how that test role is selected without silently making it the default for identifier-based system construction. Preserve the ability for Sol's fuller record and schema to evolve. Do not change lookup code, seed behavior, JSON files, or production/API behavior until the owner confirms the policy. Add focused source-selection assertions only after that policy is agreed.
+
+The two supplied Earth records match for the Planetary fields previously compared, but that narrow equality does not resolve the broader Sol inventory difference or the source-selection decision.
+
 ### Hybrid completion
 
 Hybrid generation starts from an existing seed, preserves supplied bodies and their source information, and fills missing system content. The generic hybrid path is distinct from generating a system from scratch and from the Alpha Centauri-specific path. Preserve this distinction in tests, tasks, and documentation.
