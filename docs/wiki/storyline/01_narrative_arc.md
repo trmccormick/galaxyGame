@@ -8,9 +8,9 @@ GalaxyGame's universe is already active before the player takes part. The AI Man
 
 ## 1. Sol becomes an operating civilization
 
-The pre-Snap period is the long buildout of Sol. The AI Manager develops and manages settlements, industry, logistics, and resource networks using patterns that can be evaluated and reused across different worlds. Luna is an important early industrial foothold; later Sol development can include orbital infrastructure, shipyards, Mars and Venus operations, cyclers, and optional resource branches.
+The pre-Snap period is the long buildout of Sol. The AI Manager develops and manages settlements, industry, logistics, and resource networks using capabilities that can be evaluated and reused across different worlds. Earth, Mars, and Venus are core worlds for which some form of presence is intended; Earth, Luna, and L1 are foundational priorities. The form, scale, technologies, infrastructure, timing, and operating model can vary.
 
-This is a living-world backstory, not a promise that every possible settlement or branch must be built in one fixed order. The current development plan is separately maintained in the separate work-tracking system and the relevant technical wiki pages. Frozen storyline phase numbers are historical and must not be used as today's task map.
+This is a living-world backstory, not a promise that every possible settlement or branch must be built in one fixed order. After the Earth/Luna/L1 foundations, Mars and Venus development options, Psyche, Ceres, and other settlement, industrial, logistics, and exploration opportunities can be evaluated rather than treated as mandatory expansion steps. The current development plan is separately maintained in the separate work-tracking system and the relevant technical wiki pages. Frozen storyline phase numbers are historical and must not be used as today's task map.
 
 ## 2. Eden and the natural connection
 
@@ -55,9 +55,9 @@ Destination-side AWS infrastructure is separate from this Sol-side count. A four
 
 Portal technology follows later as a lower-powered, miniaturized offshoot of mature artificial-wormhole technology. It is not required for the early experiments, Alpha Centauri survey, or Eden reconnection.
 
-## Player experience and open timing
+## Player experience and entry sequence
 
-The sequence above defines the world's history and capability progression, not an exact player-entry date. Player entry, the pace of research, the duration of Eden's isolation, and the state of each Eden settlement remain distinct questions. See [First hour and player entry](../player/first_hour_and_entry_state.md) for the player-facing entry design and [Eden disconnect and emergent history](../player/eden_disconnect_and_emergent_history.md) for isolation outcomes.
+Players enter after Eden has been reconnected. This establishes the sequence, not an exact delay, a guaranteed Eden condition, or a fixed set of active settlements and markets. The state of each Eden region remains emergent and depends on the starting conditions and history of the isolation period. See [First hour and player entry](../player/first_hour_and_entry_state.md) for the player-facing entry design and [Eden disconnect and emergent history](../player/eden_disconnect_and_emergent_history.md) for isolation outcomes and the open relationship between the independent Sol and Eden AI Managers.
 
 ## Related technical authorities
 
