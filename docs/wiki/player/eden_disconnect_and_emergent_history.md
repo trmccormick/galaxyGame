@@ -12,7 +12,19 @@ This page is the wiki home for the state of the Eden system after the Snap / dis
 - Portal technology is derived from later AWS research. At the time of the Snap, portals do not exist.
 - EM harvesting / redirection technology is also a product of AWS research. Eden does **not** possess it during the isolation period.
 
-Eden's state is **not pre-scripted**, and the time at which Sol reconnects to it is also **OPEN**. The earlier design exploration considered multiple possible regional and settlement outcomes rather than one canonical post-Snap condition. During the disconnection, the AI Manager's survival, economic, infrastructure, and settlement decisions shape what remains and how different locations fare under isolation. The reconnection date determines how long those processes have had to operate, but it is not a fixed narrative timer.
+Eden's state is **not pre-scripted**. Its condition at reconnection is unknown and must emerge from its starting state at the Snap, the length and conditions of isolation, and the decisions and consequences that follow. The exact reconnection timing remains an outcome of the wider research and capability progression, not a fixed narrative timer. The earlier design exploration's regional archetypes are possible outcome patterns, not promised survivors or a predetermined system-wide allocation.
+
+### Eden's shard-local AI Manager and uncertain survival
+
+Eden has an AI Manager instance independent of Sol's AI Manager: it is shard-independent from Sol and is intended to continue supporting Eden during the disconnection. It begins with only the system state and capabilities available when the Snap occurs. Its ability to keep operating, and the extent to which it can support Eden, depend on what Eden has actually built and can sustain.
+
+The starting conditions matter: settlements and population; organizations and their capabilities; stations and infrastructure; available equipment and spare parts; technology that has been developed, deployed, and can actually be maintained; local resources and the ability to extract/process them; production capacity; power, life support, logistics, and internal transport; and the system's dependence on imports or services from Sol. Having infrastructure does not mean Eden can maintain or replace it. Having a technology in a plan or research record does not mean it is deployed and supportable.
+
+During isolation, the Eden AI Manager must make decisions within Eden's available resources and capabilities. It cannot assume Sol imports, external bailouts, or technologies and infrastructure that did not exist or were not available at the Snap. Whether local production and organizations can sustain essential systems is a question for the simulation, not an assumption.
+
+**Nothing is guaranteed to survive.** Settlements, populations, organizations, infrastructure, supply chains, and the AI Manager's own ability to continue operating may persist, degrade, fragment, or fail. Outcomes depend on the actual starting conditions, technology maturity, self-sufficiency, resource access, maintenance burden, isolation duration, and decisions made during isolation. Do not preassign a thriving settlement, survivor population, functioning AI Manager, or any other specific outcome.
+
+The form of support or coordination between Eden's and Sol's independent AI Managers after reconnection is **OPEN and unbuilt**. Reconnection does not imply a predetermined takeover, merger, shared control model, automatic rescue, or guaranteed restoration. The simulation and later design work must determine what Eden's condition allows and what cross-shard support, if any, becomes possible.
 
 The system does not become static when the artificial connection opens. The portal/AWS connection can be established and expansion can proceed; the AI Manager may continue making decisions that develop, support, reorganize, or otherwise change Eden after reconnection as well. The state encountered at any particular point is therefore the result of the system's history and the AI Manager's actions up to that point, not a preselected archetype or a permanently frozen snapshot. The archetypes below are outcome patterns from the prior exploration, not mutually exclusive system-wide states or a closed list.
 
@@ -194,10 +206,10 @@ These levers let the same code produce autarkic, ghost, feral, or tomb results d
 
 ## Player Entry and First Contact
 
-**OPEN — TIMING AND SEQUENCE NOT LOCKED**
+**OWNER-CLARIFIED SEQUENCE — 2026-12-31; exact entry state remains OPEN**
 
-- An earlier concept placed first-wave players in **active, solvent systems** (Sol core and established LDC hubs), with Eden as a later expedition destination. That remains a viable option, not a fixed player-start rule.
-- The original story concept also associated the Sol–Eden reopening with player arrival. The exact reconnection time and its relationship to player entry remain open; the two events may be coordinated or separated. Do not assume players must enter directly into Eden, or that Eden must be in a particular condition before player entry.
+- Player entry occurs after Eden has been reconnected. This establishes the sequence, not a guaranteed condition for Eden or a fixed delay between reconnection and player entry.
+- Players need not enter directly into Eden. The locations and operating conditions available to them depend on the universe that the AI Managers and NPC organizations have actually developed by then.
 - Eden's condition is not a single fixed “unknown” state. It emerges from the AI Manager's actions during isolation and may continue changing as the AI Manager operates and expands the system after reconnection. The regional archetypes above are possible outcomes, including mixed outcomes within the same system.
 - Once the AWS connection is operational, logistics, capital, and expansion can support expeditions and further development in Eden. The AI Manager's priorities and actions help determine how that expansion proceeds and what state the system reaches.
 - **No other traffic is allowed** until the Eden-side WS is converted and operational. Only the tug, EM harvesters, stabilization sats and the cycler carrying the upgrade package may transit during the strain and conversion phase (DIRECTION).
@@ -208,10 +220,10 @@ These levers let the same code produce autarkic, ghost, feral, or tomb results d
 
 ## Relationship to Broader Systems
 
-- The AI Manager loops described in the economic loops page continue to run during isolation. There is no special “Eden mode” code path required beyond removing external import options and letting the existing state machine operate.
+- Eden's shard-local AI Manager is intended to continue managing the system during isolation, subject to the actual starting capabilities and available resources. Do not assume that simply removing external imports from an otherwise identical Sol process is sufficient to model Eden; the shard-local state, technology, infrastructure, and self-sufficiency determine what can continue operating.
 - Portal technology and EM harvesting both appear only after artificial-wormhole/AWS research matures; neither is available during the isolation period itself. Portal technology is a miniaturized offshoot of the artificial wormhole technology.
 - The Wormhole Transit Consortium (WTC) develops the technology and manages the inter-system artificial-wormhole network.
-- Player entry occurs only after the artificial Sol–Eden connection and the required wormhole/portal infrastructure are established.
+- Player entry occurs after the artificial Sol–Eden reconnection and the required infrastructure is established; the condition of Eden at that point is emergent and not guaranteed.
 - Any residual Virtual Ledger balances from the pre-Snap era become relevant again the moment the link is restored.
 
 Existing orphaned-system economics and survey/handshake protocol material can be referenced for discovery and re-contact procedures; this page focuses on the internal state that those procedures discover.
