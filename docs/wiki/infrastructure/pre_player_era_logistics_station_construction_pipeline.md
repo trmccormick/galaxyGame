@@ -1,8 +1,8 @@
 ---
 title: Pre-Player Era Logistics & Station Construction Pipeline
 category: Infrastructure & Engineering
-status: Approved Ground Truth
-last_updated: 2026-12-04
+status: Approved Ground Truth — candidate paths subject to current owner direction
+last_updated: 2026-12-31
 related_docs:
   - docs/architecture/stations
   - docs/architecture/asteroid_conversion_logic.md
@@ -39,10 +39,12 @@ Ships departing Earth's gravity well face extreme mass penalties. The owner-conf
 
 ---
 
-## 2. Major Infrastructure Milestones and Concurrent Workstreams
+## 2. Foundational Priorities and Candidate Infrastructure Workstreams
+
+Earth, Luna, and L1 are foundational priorities. Earth, Mars, and Venus are core worlds for which some form of presence is intended, but their roles, scale, technologies, infrastructure, timing, and implementation paths can vary. The diagram below records one previously described logistics investment path, not a mandatory universe-wide progression:
 
 ```
-[Luna Foothold] ───> [L1 Depot] ───> [Identical Near-LEO Depot] ───> [L1 Shipyards] ───> [Heavy Tugs / Cyclers] ───> [Mars / Belt Options]
+[Earth / Luna / L1 foundations] ──► [Evaluate depot / shipyard / fleet options] ──► [Evaluate Mars / Venus / Belt / other opportunities]
 ```
 
 ### Luna settlement and industrial workstream (ongoing)
@@ -50,10 +52,10 @@ Ships departing Earth's gravity well face extreme mass penalties. The owner-conf
 * **Luna Surface Extraction:** Robotic precursors prepare surface infrastructure and local construction. PSR ice mining begins with the first human mission; water processing/electrolysis then supports H₂/O₂ production.
 * **Later HLT Mk2 Venus harvesting:** Delivers CO₂ and some supplemental N₂ after Luna is established and operating; not an early precursor requirement.
 * **Later HLT Mk3 Titan harvesting:** Delivers hydrocarbons and N₂ after Luna is established and operating.
-* **Depot sequence:** Establish the L1 Depot first using Luna-sourced bulk output and Earth-sourced specialized/high-tech imports as needed; then build an identical depot near LEO for Earth-side launch, refueling, and staging; then build the L1 shipyards.
+* **Candidate depot sequence:** One previously documented approach establishes the L1 Depot using Luna-sourced bulk output and Earth-sourced specialized/high-tech imports as needed, then an identical depot near LEO for Earth-side launch, refueling, and staging, then L1 shipyards. The AI Manager should evaluate whether and when each investment is justified rather than treating the sequence as mandatory in every scenario.
 
-### Orbital infrastructure milestone: L1 shipyards
-* **L1 Shipyards:** Constructed after both depots are established, using Luna-sourced bulk materials and Earth-sourced specialized/high-tech imports as needed.
+### Candidate orbital infrastructure investment: L1 shipyards
+* **L1 Shipyards:** In this candidate path, constructed after both depots are established, using Luna-sourced bulk materials and Earth-sourced specialized/high-tech imports as needed. Other viable investment sequences remain open for AI Manager evaluation.
 * **Capital Craft Fabrication:** L1 shipyards manufacture the first generation of **Heavy Tugs** (such as the Asteroid Relocation Tug variants) and deep-space **Cyclers**.
 
 ### Mars System Access & Industrial Options
@@ -103,4 +105,4 @@ After shipyards are complete, production focus shifts toward cyclers and tugs. C
 
 Earth develops HLT Mk3 and multiple Titan remote harvesters in parallel with Luna's L1 shipyard focus. Titan supply is intended to provide cheaper additional N₂ and another hydrocarbon source for expanding Luna, the shipyards, and new ships. Harvester count and throughput must be derived from demand. Earth exports continue to cover deficits at a cost.
 
-The early exodus foundation is deliberately constrained. After that foothold and the large-craft/shipbuilding capability exist, Mars, Venus, and other system buildouts become more strategy-dependent. Sol is the environment for testing alternatives; the AI Manager should eventually score reusable strategies for each location rather than rely on a bespoke plan for every hybrid or procedurally generated system.
+The early Earth/Luna/L1 foundation is a strategic priority, and Earth, Mars, and Venus are core worlds for which some presence is intended. The form and scale of that presence are not prescribed by this pipeline. Later infrastructure and system buildouts—including near-LEO depots, shipyards, heavy tugs, cyclers, Mars/Venus programs, and Belt opportunities—are investments for the AI Manager to compare against needs, costs, available resources, and alternatives. Sol is an environment for testing options; the AI Manager should eventually score reusable strategies for each location rather than rely on a bespoke plan for every hybrid or procedurally generated system.
