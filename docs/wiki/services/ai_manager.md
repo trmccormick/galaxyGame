@@ -155,6 +155,37 @@ The legacy Sol buildout plan describes database snapshots as a way to preserve k
 Snapshots may also provide candidate seeds for optional playable starting states. Their names, storage format, tooling, retention rules, and production use are not fixed by this design direction. A snapshot is a saved simulation state, not a scripted gameplay phase or a guarantee that every player starts at the same point.
 
 
+### Mission experiments, decision scoring, and learning from outcomes (OWNER-CLARIFIED — 2026-12-31)
+
+The mission library is being developed as a set of **testable opportunities and operating scenarios**, not as a fixed expansion script. The human authors candidate missions, profiles, and tasks; selected scenarios are run through the simulation; their decisions and outcomes are recorded; and that evidence is intended to improve the AI Manager's ability to evaluate and pursue opportunities independently. Psyche Mining Hub is an example of an optional mining/industrial investment to test, not a commitment that the AI Manager must establish it.
+
+Where practical, a mission experiment should begin from a **saved, identified simulation state** (for example, a database backup/snapshot). Restore or branch from the same starting point to compare alternative investments under comparable conditions. Record the snapshot identity/version and the mission/profile/task versions so results remain attributable and repeatable. Snapshot/restore tooling is a developer testing workflow; this direction does not claim that a user-facing snapshot manager or a complete experiment runner already exists.
+
+The AI Manager's decision is the subject of evaluation, not just the mission's execution success. Before committing resources, it should assess questions such as:
+
+- Is the activity needed to meet a strategic objective or an operational requirement?
+- Is this the best current use of the available GCC, equipment, personnel, transport capacity, and industrial capacity?
+- What is the opportunity cost of committing those resources here rather than to another investment, maintenance need, reserve, or later opportunity?
+- Are the target resources scarce, valuable, saleable, or strategically useful enough to justify extraction and logistics?
+- Do expected production, avoided imports, supply security, market demand, and downstream capabilities justify establishment and recurring costs?
+- Can the organization sustain the facility, supply chain, maintenance, and replacement needs?
+- Should the AI Manager invest now, defer, choose a smaller or different approach, combine it with other work, or decline?
+
+A mission may be technically successful and still be a poor investment. A project may have weak direct profitability yet be justified by strategic value, resilience, or avoided costs. Conversely, resource production alone does not establish value. The assessment should include establishment and operating costs, GCC and equipment committed, transport and setup, time to useful output, maintenance and replacement, market demand/prices, resource value, risk, and alternative uses of the same resources. Numerical scoring formulas and policy weights remain OPEN; do not invent a universal score or assume direct profit is the only objective.
+
+Preserve three distinct evidence layers:
+
+1. **Decision-time assessment:** the state and information available to the AI Manager; objectives and constraints; alternatives considered; forecasts and assumptions; proposed resource allocation; expected benefits, risks, and opportunity costs; and its score/rationale before execution.
+2. **Execution record:** the actions actually taken, task and mission progress, resource/GCC/equipment flows, timing, production, failures, delays, state changes, and final/intermediate checkpoints.
+3. **Outcome evaluation:** what actually resulted compared with the forecast and alternatives, including profitability, strategic usefulness, sustainability, and unintended consequences.
+
+Score decision quality against the information available at decision time, then use later outcomes to evaluate forecast accuracy and improve future decisions. Do not judge a decision solely by hindsight or by whether a stochastic outcome happened to succeed. Preserve unsuccessful, partially successful, successful, deferred, and rejected options as evidence. A rejected option can be valuable training evidence if the reasons and alternatives are recorded.
+
+Where possible, compare alternative scenarios from the same saved starting state—for example, Psyche mining versus another investment or retaining resources—while keeping the scenario assumptions and changes explicit. The goal is not to teach the AI Manager to replay the best-scoring authored mission. It is to teach it to evaluate needs, opportunities, constraints, trade-offs, and consequences, and eventually to formulate and assess missions that were never authored by a human.
+
+This evidence is intended to support future AI Manager training and evaluation. It does not establish that V2 mission definitions are already connected to a complete training pipeline, that machine-learning weight updates are implemented, or that a particular scoring model has been selected.
+
+
 
 ### Development priorities
 
@@ -310,7 +341,7 @@ The goal is not to train the AI to select whichever historical profile has the h
 
 Mission profiles are **in-game experimental strategies for pursuing shared strategic objectives**. They are not alternative definitions of what the game is trying to accomplish, and they are not a closed menu of strategies from which the AI Manager must choose forever.
 
-The current Sol infrastructure objectives remain established: develop the Luna industrial and habitation foundation, build the Earth–Moon L1 Depot first, build the separate near-LEO Depot second, and proceed to the main station and shipyards afterward. The objectives and their required order do not become optional because the development team is testing different ways to achieve them. The profiles vary the implementation, supply chain, transport architecture, investment timing, and operational plan.
+The foundational Sol objectives are to establish and sustain the required presence and capabilities on Earth, Luna, and L1. Earth, Mars, and Venus are core worlds for which some form of presence is intended, but the form, scale, timing, technologies, infrastructure, and operating model can vary. The AI Manager should not be bound to a fixed sequence or a prescribed implementation merely because a mission profile has been authored. After the Earth/Luna/L1 foundations, Mars, Venus, Psyche, Ceres, and other developments are opportunities to evaluate and compare; a candidate mission is not a commitment to execute it. Dependencies that are genuinely required by a chosen approach still apply, but they must not be generalized into a universal expansion script.
 
 Luna is the first shared benchmark for comparing approaches to the same settlement and logistics objectives. Candidate profiles can compare early Earth imports, local production, investment timing, and later remote harvesting without changing the owner-confirmed milestones:
 
@@ -318,7 +349,7 @@ Luna is the first shared benchmark for comparing approaches to the same settleme
 - **Luna with later Venus resources:** after Luna is established and operating, use HLT Mk2 to deliver Venus CO₂ for lunar methane production and some supplemental N₂. Venus is not the initial nitrogen source or a first-crew gate.
 - **Luna with later Titan resources:** after Luna is established and operating, use HLT Mk3 to deliver hydrocarbons and N₂. Actual mixture, processing, and destination use depend on verified capability.
 - **Hybrid supply:** import immediate requirements while developing local production and later harvesting as equipment and infrastructure become available.
-- **Orbital infrastructure alternatives:** compare investment timing and concurrent development of depots, transports, and shipyards, preserving the required L1 → identical near-LEO → L1 shipyard milestone order.
+- **Orbital infrastructure alternatives:** compare investment timing and concurrent development of depots, transports, and shipyards, while evaluating the actual dependencies and benefits of each proposed orbital investment; no universal near-LEO/shipyard sequence is established here.
 
 These are comparison profiles, not a requirement to run every activity sequentially. A profile may combine workstreams where dependencies allow. HLT Mk1 retains original Venus and Titan recommended fits for local harvesting loops to a Venus depot or Saturn-system depot. Those shorter loops do not make the original Mk1 arrangement practical for the much longer hull trips delivering resources directly to Luna, where cumulative cryogenic propellant boiloff drove development of separate Mk2 and Mk3 chassis. Mk2 targets the expanded Venus-to-Luna mission; Mk3 targets the expanded Titan-to-Luna mission. The AI Manager may still consider Mk1 local fits in other use cases when their economics make sense; testing or supporting a variant does not commit the Luna campaign to deploying it.
 
