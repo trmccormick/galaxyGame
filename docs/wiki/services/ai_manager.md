@@ -259,7 +259,7 @@ This note qualifies the implementation status only. It does not change the owner
 
 #### Hub bus registration: implementation/history cross-check — 2027-01-01
 
-**Current source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; `TaskExecutionEngineV2` blob `c1669737b0b8e7f5b7a6d7c1a5e2e5f4b6c9a` (source inspected in this review).
+**Current source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; `TaskExecutionEngineV2` blob `c16697370b10e3be62dfc061d0424e1673ce7bb4` (source inspected in this review).
 
 - Current tracked-code search finds no production reader of `bus_routing_table`; the field is written by the registration effect and appears in specs/docs, but no live consumer was found. `register_bus_routing_rules` has no current production caller. The registration effect does not invoke it.
 - `register_to_bus_from_effect` hardcodes `direction: 'in'`, checks unit-side available capacity only, skips a port when that capacity is unavailable and still returns success, and returns success when no settlement is present. The hub-side port/capacity and actual resource flow are not verified.
