@@ -703,6 +703,19 @@ This is an owner-confirmed design principle, not a claim that every proposed com
 
 ---
 
+## Component quantity/unit contract — focused source recheck 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. Static source/schema/spec review only; no local liner JSON or tests were accessed/executed.
+
+- `Manufacturing::CostCalculator` reads `required_materials[*].amount`, multiplies by the supplied material price, and labels the breakdown as kg and GCC/kg. It ignores a per-entry `unit`. Its `components` fallback accepts `quantity_kg` or generic `quantity`, but still reduces both to an amount treated as kg.
+- `Manufacturing::AssemblyService#check_material_availability` compares required amount directly with summed `Item.amount` for matching name/owner. It does not use a unit, filter by `material_type`, convert mass/count, or accept the CostCalculator's `components` fallback. Its FMV purchase path multiplies the raw amount by `Market::NpcPriceCalculator.calculate_ask`, documented as GCC/kg.
+- `Blueprint#materials` returns only each required-material amount, dropping unit. `BlueprintLookupService` returns raw blueprint JSON without a common amount/unit normalization layer.
+- `Item.amount` is a decimal with no dedicated unit column. `metadata` can contain arbitrary JSON but no standard unit is enforced. `Inventory` sums amounts by item name; `Item#total_weight` multiplies item-property weight amount by inventory amount without reconciling a declared amount unit.
+- Current specs show the gap: CostCalculator fixtures include `unit: "kilogram"` but do not test unit behavior; AssemblyService and Blueprint specs exercise amounts without units; Item specs include per-item weight units but do not test inventory amount conversion. No tests were run.
+- The actual data root defaults to `Rails.root/app/data`; checked-in Compose files mount repository-root `./data/json-data` there. The host data directory is Git-ignored, so current RS-100/liner BOM values and provenance were not available in this review.
+
+This is a cross-service contract gap, not a decision that all BOM amounts should be kilograms. Keep the liner's material recipe, 5%/7% waste interpretation, efficiency, production time, and research gate unresolved. The [Material Data and Reference Pricing](material_data_and_pricing.md) page owns reference-price and BOM-mass methodology; do not duplicate its broader EAP/transport policy here. Keep the RS-100 modular chassis and optional microwave-sintering attachment as separate workstreams from this liner quantity/unit review.
+
 ## 10. Cross-References
 
 | Page | Relationship |
