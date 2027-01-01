@@ -1,7 +1,7 @@
 # Inventory Items and Active-Unit Lifecycle
 
 > **Status:** Owner-confirmed lifecycle intent; current implementation paths are inconsistent and not yet unified.
-> **Last reviewed:** 2026-12-11
+> **Last reviewed:** 2026-12-31
 > **Scope:** Finished equipment represented as inventory items and converted into active unit records, including robots and installable battery packs.
 
 ## 1. Established game intent
@@ -107,3 +107,33 @@ Whether one existing service should be repaired and standardized, or two distinc
 - `lib/tasks/missions_v2_demonstrator.rake`, `lib/tasks/lunar_base_pipeline.rake`
 
 Related wiki: [Unit & Manufacturing Blueprints](unit_and_manufacturing_blueprints.md), [Robot Catalogue](robots.md), [HLT Prototype Demonstration](hlt_prototype_demonstration.md).
+
+## Current implementation recheck — 2026-12-31
+
+This dated section updates the 2026-12-11 source audit. Earlier observations remain historical where they differ from the current code below.
+
+### AI Manager and TaskExecutionEngineV2 integration
+
+- `AIManager::Manager` does not call `TaskExecutionEngineV2` directly. It advances through `StrategySelector`; `StrategySelector#execute_via_task_engine` calls `TaskExecutionEngineV2.execute_resource_task` for resource acquisition/imports. This is an existing Manager-to-engine integration, but it is **not** mission-plan execution or active-unit deployment.
+- `TaskExecutionEngineV2#run_next_task` exists as a one-task outcome API, but no call site was found. `settle` still uses `execute_tasks`, which iterates the task plan and reports per-task results without a truthful aggregate outcome or stop-on-first-failure behavior. The separate aggregate-results task remains current and undispatched.
+- The effect dispatcher returns `false` for an unsupported effect; it does not treat unknown actions as successful skips.
+- `deploy_unit_from_effect` still returns `true` when no settlement is loaded, which can make a missing deployment context look successful. It searches settlement inventory metadata by `unit_type`, while the current demonstrator cargo seed writes `hardware_type`. It uses blueprint physical properties rather than `UnitLookupService` operational data and can create a minimal `BaseUnit` when blueprint lookup fails. There is no focused deployment/inventory spec for this effect.
+
+### HLT bootstrap and demonstrator Rakes
+
+- `hlt_prototype_bootstrap.rake` remains a scaffold with `BUILD` placeholders for later phases; it is not an implemented HLT flight/deployment sequence.
+- `missions_v2:demonstrator` is a separate test harness, not the HLT bootstrap. The honest-exit fix is now integrated: exceptions are reported to stderr and exit nonzero, and a zero-task run is rejected. This corrects the earlier observation that the Rake continued to a success banner after task failure.
+- The demonstrator still cannot execute against the current engine contract: it constructs `TaskExecutionEngineV2` with the mission ID as its target-body argument and calls `execute_next_task`, which is not defined (the current method is `run_next_task`). It therefore fails honestly rather than completing a valid mission task sequence. Its installed-unit loop still creates active units directly from manifest entries; its separate cargo loop writes inventory metadata under `hardware_type`.
+
+### Active-unit runtime and creation paths
+
+- `Units::BaseUnit` disables STI through `inheritance_column = :_type_disabled`. The main deployment paths create `Units::BaseUnit`; setting `unit_type = 'robot'` does not make those records instantiate as `Units::Robot`.
+- `Units::Robot#execute_current_task` remains isolated; no call site was found. `Game#process_units` calls `unit.operate(time_skipped)`, but the Manager/simulation path does not currently run a robot task queue.
+- `UnitModuleAssemblyService` consumes an inventory item and creates/attaches a `BaseUnit`, but the created operational data is only a minimal port record rather than the unit's full operational-data record. Its existing spec covers basic creation/consumption, not the full lifecycle contract.
+- `FittingService.fit!` checks that inventory exists and creates/attaches an active unit, but does not decrement/remove the inventory item.
+- `Manufacturing::UnitDeployment.deploy_from_inventory` removes inventory before confirming operational-data lookup succeeds; a failed lookup can lose the item. No current repository caller or focused service spec was found in the reviewed search.
+- `EscalationService.create_automated_harvester` directly creates a `Units::Robot` from HRV-400 operational data and attaches it to a settlement, bypassing inventory. The historical `/docs` evidence is not a clear owner-approved exception: `RESUPPLY_AND_ESCALATION_ARCHITECTURE.md` establishes Earth as supplier of last resort and describes the initial mission as a seed pattern; `TASK_OVERVIEW.md` records the water-escalation task as pending precursor-mission architecture review; `CURRENT_STATUS.md` reports automated harvester deployment as implemented. The current code comment “Earth-delivered for MVP” is implementation rationale, not sufficient authority to bypass the now-confirmed inventory-item lifecycle. Keep this exception open for owner reconciliation.
+
+### Current conclusion
+
+The canonical inventory-to-active-unit path is still not established end to end. The code contains several partial or competing paths, but no single verified path consistently consumes the inventory item, loads full operational data, creates the correct active-unit type, attaches it to the intended host/location, and hands it to ongoing AI Manager/robot behavior. The Manager currently uses the task engine for resource acquisition, not robot deployment/task execution. Keep this review open; do not change code, operational JSON, mission manifests, or the HLT sequence as part of this documentation update.
