@@ -153,6 +153,20 @@ Map Studio's initial-data role and TerraSim's ongoing-evolution role are complem
 - The Admin Surface action consumes the stored map through `TerrainDataBuilder`.
 - `EarthMapProcessor` is used by `MapLayerService#generate_earth_layers`, a distinct layer-import path.
 
+### Focused source recheck — 2027-01-01
+
+**Source inspected:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. This is a focused static source review; no local datasets, runtime generation, database, or tests were executed.
+
+- `SystemBuilderService#create_celestial_body` calls automatic terrain generation after sphere initialization when the body qualifies and has no existing `terrain_map`. The generator's `store_generated_terrain` writes its output to `Geosphere.terrain_map`.
+- The generic `AutomaticTerrainGenerator#generate_base_terrain` path assigns `raw_terrain[:biome_counts]` (a summary Hash) to the returned `biomes` key. The NASA `load_nasa_terrain` path instead assigns `generate_hybrid_biomes`, which returns a two-dimensional grid when a Biosphere exists and `nil` otherwise. `store_generated_terrain` persists either value under the same `terrain_map['biomes']` key. The stored field therefore has path-dependent shapes.
+- `AutomaticTerrainGenerator#has_populated_terrain_data?` treats any present `biomes` value as evidence that terrain is populated; it does not distinguish a count summary from a per-cell grid.
+- `TerrainDataBuilder#extract_biomes` returns the value only when it is a non-empty Array. A generic-path biome-count Hash is therefore not returned as the Surface payload's `biomes` value. The existing builder spec checks preservation of a two-dimensional Array, but does not cover a Hash summary or the producer-specific stored shapes.
+- The Admin `validate_biomes` endpoint reads `terrain_map['biomes']` and passes it to `BiomeValidator#validate_biome_grid`, whose implementation iterates rows. The current spec inventory does not establish coverage for a Hash-valued `biomes` field at this boundary.
+- Map Studio's `apply_map_to_celestial_body` writes `grid`, `width`, `height`, and `biome_counts`; it does not write a per-cell `biomes` grid. This is a separate persisted shape from the NASA generator path.
+- `Import::TerrainSeeder#store_decomposed_terrain` is currently a logging placeholder; its example Geosphere persistence is commented out. `TerrainDecompositionService` returns `elevation`, `layers`, `water_volume`, and `biome_counts`, which is not the same payload as the automatic generator's `terrain_map`. `Import::MapLayerService` builds separate lithosphere/hydrosphere/biosphere layer results; this inspection did not establish that it persists them to `Geosphere.terrain_map`.
+
+**Disposition:** The shared `terrain_map` container exists, but a stable biome-field contract is not established across the active generator and Map Studio paths. Keep count summaries distinct from per-cell biome grids in all future documentation and review. Do not choose a normalization or migration policy here; that requires the complete source/data/consumer review and, if behavior is to change, a separate owner-reviewed implementation task.
+
 ### Questions to retain for future code review
 
 1. Confirm the intended semantics when Map Studio applies a generated map over an existing, potentially richer `terrain_map`; the current controller replaces the hash with a smaller grid/dimensions/biome-count payload.
