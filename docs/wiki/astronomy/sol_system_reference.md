@@ -185,14 +185,9 @@ The corridor is gated behind cycler operations: real terraforming programs do no
 
 ### Pre-Player Era Logistics Pipeline
 
-The Sol bootstrap has a required dependency order, while expansion beyond that foundation is option-driven:
+Earth, Luna, and L1 are foundational priorities. Earth, Mars, and Venus are core worlds for which some form of presence is intended, but the role, scale, timing, and means of establishing that presence can vary. The previously documented Luna → L1 Depot → near-LEO Depot → main station / shipyard path is a candidate logistics buildout, not a universal mandatory progression beyond the foundational objectives.
 
-1. **Required bootstrap:** establish the Luna foothold and industrial capability; use Luna bulk output and Earth-sourced specialized imports to establish the L1 Depot.
-2. **Required bootstrap:** establish the second depot near LEO, then the main station / shipyard infrastructure and supporting fleet capacity.
-3. **Mars access and development:** evaluate Mars-orbit, Phobos/Deimos, and surface options according to survey results, technology, craft capability, fuel, and logistics. No fixed moon-conversion or Mars settlement sequence is required.
-4. **Belt expansion:** evaluate belt extraction, capture, relocation, and cycler-network options as technology and industrial capacity permit. These are strategic expansion choices, not an automatic next phase.
-
-Only the Luna → L1 Depot → near-LEO Depot → main station / shipyard order is the established Sol bootstrap dependency. Later Mars and Belt development paths remain selectable and may overlap, be deferred, or be pursued in a different order.
+After the Earth/Luna/L1 foundations, the AI Manager evaluates later infrastructure and expansion options—including near-LEO depots, shipyards, fleet capacity, Mars and Venus programs, Belt development, and other opportunities—against needs, costs, available technology, resources, and alternatives. Real prerequisites still apply within a selected approach; no single authored mission sequence is the required expansion script.
 
 > **Cross-link:** For the option set and autonomous trade-corridor design intent, see [Pre-Player Era Logistics Pipeline](../infrastructure/pre_player_era_logistics_pipeline.md) and [Station Construction Options](../engineering/station_construction_options.md).
 
@@ -288,7 +283,7 @@ This is initialization intent, not a claim that the current StarSim importer com
 
 ## Owner-confirmed Sol industrial and vehicle progression (2026-12-04)
 
-The early human-exodus foundation is constrained: Luna habitation and industrial buildup, the L1 Depot, an identical near-LEO Depot, and then L1 shipyards. PSR mining begins with the first human mission. After habitation and the start of PSR mining, HLT Mk2 Venus harvesting arrives while Luna buildup continues; Mk2 launch timing remains OPEN and is not tied to L1 Depot construction. Full-scale lunar methane production requires both Mk2 (Venus atmospheric mixture including CO₂) and PSR-derived H₂ for the Sabatier reaction. The depot network supports later refuelling and logistics; its complete construction is not a prerequisite for beginning Venus harvesting. A hydrolox-assisted construction path reduces early methane demand during depot build-out (with mass drivers). Methane refuel service at depots depends on the methane production chain being online; a hydrolox-assisted construction path does not require Mk2. The depots and lunar methane production reduce Earth-export and cislunar logistics costs, while Earth exports continue to fill deficits at a cost.
+The Luna habitation and industrial buildup remains a foundational program, with the first human mission beginning PSR mining. Earth/Luna/L1 are foundational priorities, while the previously described near-LEO depot and L1 shipyard sequence is a candidate investment path rather than a universal mandatory progression. HLT Mk2 Venus harvesting may arrive after habitation and the start of PSR mining while Luna buildup continues; Mk2 launch timing remains OPEN and is not tied to L1 Depot construction. Full-scale lunar methane production requires both Mk2 (Venus atmospheric mixture including CO₂) and PSR-derived H₂ for the Sabatier reaction. Depot infrastructure can support later refuelling and logistics, but its full completion is not a prerequisite for beginning Venus harvesting. A hydrolox-assisted construction path can reduce early methane demand during depot build-out (with mass drivers). Methane refuel service at depots depends on the methane production chain being online; a hydrolox-assisted construction path does not require Mk2. These investments may reduce Earth-export and cislunar logistics costs, while Earth exports continue to fill deficits at a cost.
 
 After both depots are operational and methane production is ramping up, Luna's primary infrastructure focus shifts to L1 shipyards while Earth develops HLT Mk3 and multiple Titan remote harvesters in parallel. After the shipyards are complete, production focus shifts to cyclers and tugs. Cyclers are reusable transport, not permanent stations, but may temporarily stage early operations. Tugs move smaller asteroids within an open size limit; Atlas is the much larger Moon Mover intended for bodies beyond tug capability, including possible Phobos and Deimos repositioning. Atlas remains under design.
 
@@ -303,7 +298,7 @@ Two human-rated craft are expected to operate together at Luna for recurring cre
 
 PSR water provides the basis for local hydrogen and hydrolox production. Hydrolox transports and mass drivers support lunar material exports for the L1 Depot, the identical near-LEO Depot, and subsequent L1 shipyards. Depot construction can begin before local methane production is available. PSR mining, Venus atmospheric harvesting, methane-production development, lunar transport construction, and depot construction are concurrent programs wherever their actual prerequisites allow.
 
-The strategic milestone order is **L1 Depot → near-LEO Depot → L1 shipyards → tug and cycler construction**. This order describes required capabilities, not a global serial mission schedule. Mission plans can run together; the AI Manager coordinates their dependencies, resources, and shared logistics.
+The sequence **L1 Depot → near-LEO Depot → L1 shipyards → tug and cycler construction** is one previously documented strategic investment path, not a universal mandatory order after the Earth/Luna/L1 foundations. Mission plans can run concurrently where their actual prerequisites allow; the AI Manager evaluates dependencies, resources, opportunity costs, and shared logistics before selecting investments.
 
 
 ### Equipment allocation notes (2026-12-27)
