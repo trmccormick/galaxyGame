@@ -84,6 +84,23 @@ The active `spatial_locations` table stores X/Y/Z values and polymorphic `spatia
 
 The existing `Mission::TransitEngine` provides orbital calculations for transit planning, with current approximations. Review whether it or the existing orbital elements are sufficient for the local System View and gameplay needs before proposing a separate position service. Galaxy-scale placement, AWS targeting precision, and more advanced multi-star dynamics should be addressed only to the extent that an actual feature requires them.
 
+### Focused implementation check — 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. Static source/schema review only; no local seed files, runtime initialization, ephemeris retrieval, database, or tests were accessed or executed.
+
+- `CelestialBodies::CelestialBody` has a `spatial_location` association and an `after_create :ensure_spatial_location` callback that creates a zero-valued (0,0,0) record when none exists. The callback does not attach validity or provenance.
+- `CelestialBodies::Star` is a separate ActiveRecord model, not a `CelestialBody` subclass; its model and `stars` table have no spatial-location association or Cartesian coordinate columns. `SolarSystem` likewise has no spatial coordinate columns in the inspected schema.
+- In the inspected `StarSim::SystemBuilderService` path, `create_star_record` persists star attributes but does not create a spatial location. `create_celestial_body_record` creates body records and parent-body associations; it does not assign Cartesian positions or create an `OrbitalRelationship`. Its attribute exclusion list drops the `orbits` key. The separate `create_star_distances` helper stores supplied star-distance records or derives a distance from the legacy `semi_major_axis` column; this is not an initial position or a complete orbit.
+- `OrbitalMechanics` is included by `CelestialBody`, adds spatial/orbital relationship associations, and calculates some distances from existing locations or relationships. It does not initialize a first Cartesian position. The `orbital_relationships` table has fields including `mean_anomaly_at_epoch` and `epoch_time`, but the inspected SystemBuilder path does not populate that table.
+- The data model has multiple orbital-value representations requiring source-data reconciliation: `celestial_bodies.semi_major_axis` is used by `create_star_distances` as an AU value converted to meters, while the UI's `orbital_elements.semi_major_axis` adapter treats the JSONB value as meters and converts it to AU. Do not collapse these fields or choose a unit convention without inspecting the actual seed values and all consumers.
+- The `spatial_locations` schema stores name, X/Y/Z, polymorphic `spatial_context` and `locationable` links, and timestamps. It has no explicit validity, coordinate-frame, units, source, epoch, or precision fields. The `stars` and `solar_systems` tables do not add an alternate Cartesian position store.
+- The current `galaxy-game-ui` Player Space controller loads UI universe/galaxy fixtures and enriches systems from its star-system lookup. Its Space renderer treats zero coordinates as unavailable unless explicitly marked valid; when coordinates are unavailable but orbital distances are supplied, it can render stable pseudo-random, display-only starting phases and explicitly labels them as schematic. The Planetary view controller still supplies mock Earth data. These are presentation/prototype paths, not authoritative backend position initialization.
+- The tracked `galaxy_game/data/json-data` directory in this `develop` snapshot contains `missions_v2` only; the curated `star_systems` and generated-system files referenced by the lookup code are not present in the tracked directory listing. Local ignored/untracked seed files and their exact contents remain unavailable in this remote review.
+
+**Review boundary:** The inspected builder path establishes zero placeholders for newly created celestial bodies, but does not establish valid initial positions for stars or bodies. It also does not prove that no other local/legacy import path writes positions. Complete the all-path writer/reader and local-data review before deciding whether any schema or initialization behavior needs to change.
+
+
+
 See [System Blueprints](../astronomy/system_blueprints.md), [Astronomy Shared Services](../astronomy/shared_services_integration_boundaries.md), [Player View Architecture](../ui/02_player_view_architecture.md), and the project-wide review register at the separate project review process.
 
 ### Initial-state construction from known reality — ESTABLISHED INTENT (owner, 2026-11-24)
