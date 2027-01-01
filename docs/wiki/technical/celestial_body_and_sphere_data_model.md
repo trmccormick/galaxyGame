@@ -52,6 +52,18 @@ The provided total atmospheric mass is therefore an intentional input to initial
 
 Runtime gas additions/removals update the Gas-record masses, aggregate atmospheric mass, and record percentages. The retained composition hash is not visibly synchronized by those ordinary operations. Pressure is derived from mass, gravity, and body surface area, but helper methods currently use differing pressure conversion assumptions. The simplified TerraSim greenhouse and solar-wind-loss behavior, including its bypass of normal percentage recalculation, is documented in [Atmosphere Gas Inventories & Evolution](atmosphere_gas_inventories_and_evolution.md).
 
+#### Dust JSON compatibility — source recheck 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. Static source/spec inspection only; no production database row or RSpec run was accessed.
+
+- The public `CelestialBodies::Spheres::Atmosphere#dust` reader normalizes a non-Hash stored value in memory and returns a Hash. The setter and `before_validation` callback normalize values into a Hash with string keys.
+- String normalization attempts `Psych.safe_load` with the current permitted-class list and aliases disabled, then falls back to JSON parsing on Psych exceptions. Blank, malformed, scalar, and non-Hash values become `{}`.
+- `AtmosphereConcern#increase_dust` and `#decrease_dust` continue to use Hash operations; the model-level accessor now provides the compatibility boundary for this Atmosphere model. The concern itself does not define the normalizer.
+- The new specs cover Hash create/reload, synthetic YAML strings, malformed strings, arrays, in-place update, and a simulated stored legacy YAML row. The legacy-row spec deliberately confirms that the raw database attribute is still a String before the public reader normalizes it in memory. The suite does not yet assert that a subsequent save leaves `read_attribute(:dust)` as a Hash on a freshly loaded record.
+- The implementation silently maps malformed/non-Hash values to `{}`. That is current code behavior, not a separately confirmed owner policy. No actual legacy production row was available to validate the permitted-class list against.
+
+The earlier queue note that the fix was absent from `develop` was stale: the dust reader/setter change commit `a5e511e900c39f03af2c8c4c3e7ca3c9b444097d` is an ancestor of current `develop`, and the current model file contains the implementation. Keep raw legacy-row evidence, raw persistence assertion, and malformed-dust policy as distinct follow-ups.
+
 ### Hydrosphere
 
 The hydrosphere record stores liquid-system state, including composition, state distribution, temperature, pressure, total liquid/water mass, and the `water_bodies` structure. The model exposes generic liquid-body accessors for oceans, lakes, rivers, ice caps, and subsurface reservoirs, with a groundwater compatibility alias.
