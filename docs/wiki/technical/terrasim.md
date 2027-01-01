@@ -176,4 +176,17 @@ The current production game loop, TerraSim job paths, Admin/operator controls, a
 
 The next review should establish the authoritative production entry point, resolve the duplicate `Game` definitions, and reconcile elapsed-time propagation and sphere-service orchestration. Do not select a replacement architecture, add a scheduler, change the `calc_current` signature, or tune process rates as part of this review.
 
+### Focused source recheck — 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. Static source/configuration review only; no Rails boot, Sidekiq worker, database, Rake, or RSpec execution was performed.
+
+- The current `TerraSim::Simulator#calc_current` definition still accepts no arguments. `GameSimulation#simulate_body` passes `days_elapsed`, and the optional idle-body path inside `GameSimulationJob` passes `1`; both calls are incompatible with the current method signature if reached. `TerraSimJob` and `IdleTerraSimJob` call the method without an argument.
+- `GameSimulationJob` declares `:simulation`, while the checked-in Sidekiq config subscribes to `critical`, `default`, and `low`. `TerraSimJob` and `IdleTerraSimJob` declare `:low_priority`, also absent from that list. The checked-in Compose worker commands use the config without additional queue arguments; deployed worker arguments remain unverified.
+- The background initializer enqueues one `GameSimulationJob` after initialization outside test/console. The job exits without rescheduling when paused or when less than one whole game day has accumulated; the next run is scheduled only after successful processing.
+- `GameSimulationJob` calls `Game.new(game_state: ...)`. Both `app/models/game.rb` and `app/services/game_service.rb` define top-level `Game`; the service file is in the explicit service autoload/eager-load paths even though its filename convention implies `GameService`. Static inspection does not establish successful application boot or which definition is resolved.
+- The separate `GameSimulation` class calls `TerraSim::Simulator#calc_current(days_elapsed)`; `PlanetUpdateService` independently invokes sphere services with elapsed-time arguments and an Atmosphere–Hydrosphere interface. These are distinct orchestration paths; neither their production reachability nor a canonical owner is established here.
+- `config/schedule.rb` contains daily housekeeping and commented wormhole entries; `config/sidekiq_scheduler.yml` contains only the `MineGccJob` cron. The current `spec/jobs` directory has no `GameSimulationJob`, `TerraSimJob`, or `IdleTerraSimJob` spec. Existing model/service specs do not establish production queue consumption or recurring scheduling.
+
+These findings sharpen the existing review leads but do not establish deployed runtime behavior. The duplicate `Game` constant and exact active caller path remain unresolved. The [TerraSim runtime draft](../../agent-tasks/projects/galaxyGame/tasks/backlog/drafts/terrasim/01-runtime-entrypoints-and-time-contract.md) owns the focused resolution; the broader game-time workstream should reuse its result rather than duplicate it.
+
 The source snapshot was inspected statically on 2026-12-09. No application code or tests were changed or run. The focused planning tasks are in `the separate work-tracking system/projects/galaxyGame/tasks/drafts/terrasim/`.
