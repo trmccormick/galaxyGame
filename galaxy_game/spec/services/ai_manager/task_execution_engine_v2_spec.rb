@@ -284,4 +284,156 @@ RSpec.describe AIManager::TaskExecutionEngineV2, type: :service do
       expect(engine).to have_received(:deploy_unit_from_effect).with(effect)
     end
   end
+
+  describe '#run_next_task' do
+    let(:good_entry) { { 'effects' => [{ 'action' => 'deploy_unit' }] } }
+    let(:phase_entry) { { phase_name: 'Survey', location: 'Site A', objectives: ['map'] } }
+
+    before do
+      allow(engine).to receive(:execute_task).and_call_original
+      allow(engine).to receive(:execute_effect).and_return(true)
+    end
+
+    def plan(entries)
+      engine.instance_variable_set(:@task_plan, entries)
+    end
+
+    def cursor
+      engine.instance_variable_get(:@current_task_index)
+    end
+
+    def failed(key, reason)
+      { status: :failed, task_key: key, reason: reason }
+    end
+
+    let(:nothing_left) { { status: :nothing_left, task_key: nil, reason: nil } }
+
+    def expect_rejected(entry, reason)
+      plan('cap1' => entry)
+      expect(engine.run_next_task).to eq(failed('cap1', reason))
+      expect(engine).not_to have_received(:execute_task)
+      expect(cursor).to eq(0)
+    end
+
+    it 'fails when the plan has not been prepared' do
+      expect(engine.run_next_task).to eq(failed(nil, 'task plan has not been prepared'))
+      expect(engine).not_to have_received(:execute_task)
+    end
+
+    it 'reports nothing left for an empty plan' do
+      plan({})
+      expect(engine.run_next_task).to eq(nothing_left)
+      expect(engine).not_to have_received(:execute_task)
+    end
+
+    it 'keeps reporting nothing left after the last entry' do
+      plan('cap1' => good_entry)
+      engine.run_next_task
+
+      expect(engine.run_next_task).to eq(nothing_left)
+      expect(engine.run_next_task).to eq(nothing_left)
+      expect(cursor).to eq(1)
+      expect(engine).to have_received(:execute_task).once
+    end
+
+    it 'runs one entry per call, in plan order' do
+      plan('zeta' => good_entry, 'alpha' => good_entry)
+
+      expect(engine.run_next_task).to eq({ status: :done, task_key: 'zeta', reason: nil })
+      expect(engine).to have_received(:execute_task).once
+      expect(engine.run_next_task).to eq({ status: :done, task_key: 'alpha', reason: nil })
+      expect(engine).to have_received(:execute_task).twice
+    end
+
+    it 'runs effects nested in a tasks array' do
+      plan('cap1' => { 'tasks' => [good_entry, good_entry] })
+
+      expect(engine.run_next_task).to eq({ status: :done, task_key: 'cap1', reason: nil })
+      expect(engine).to have_received(:execute_effect).twice
+    end
+
+    it 'rejects a non-Hash entry' do
+      expect_rejected('text', 'task entry is not a Hash')
+    end
+
+    it 'rejects phase-only metadata' do
+      expect_rejected(phase_entry, 'phase metadata is not an executable task')
+    end
+
+    it 'rejects phase metadata that also has effects' do
+      expect_rejected(phase_entry.merge(effects: []), 'ambiguous phase metadata and executable task markers')
+    end
+
+    it 'rejects phase metadata that also has a tasks array' do
+      expect_rejected(phase_entry.merge('tasks' => []), 'ambiguous phase metadata and executable task markers')
+    end
+
+    it 'rejects an empty effects array' do
+      expect_rejected({ 'effects' => [] }, 'task has no effects')
+    end
+
+    it 'rejects a tasks array with no effects' do
+      expect_rejected({ 'tasks' => [{ 'actions' => [] }] }, 'task has no effects')
+    end
+
+    it 'rejects symbol-keyed effects, which execute_task cannot run' do
+      expect_rejected({ effects: [{ 'action' => 'deploy_unit' }] }, 'task has no effects')
+    end
+
+    it 'rejects a symbol-keyed tasks array, which execute_task cannot run' do
+      expect_rejected({ tasks: [good_entry] }, 'task has no effects')
+    end
+
+    it 'names the action that returned false and retries the same entry' do
+      allow(engine).to receive(:execute_effect).and_return(true, false, true, false)
+      plan('cap1' => { 'effects' => [{ 'action' => 'first' }, { 'action' => 'second' }] }, 'cap2' => good_entry)
+
+      2.times { expect(engine.run_next_task).to eq(failed('cap1', 'action second returned false')) }
+      expect(cursor).to eq(0)
+      expect(engine).to have_received(:execute_task).twice
+      expect(engine).not_to have_received(:execute_task).with(good_entry)
+    end
+
+    it 'invokes execute_task once for a call whose effect returns false' do
+      allow(engine).to receive(:execute_effect).and_return(false)
+      plan('cap1' => good_entry, 'cap2' => good_entry)
+
+      expect(engine.run_next_task).to eq(failed('cap1', 'action deploy_unit returned false'))
+      expect(engine).to have_received(:execute_task).once
+    end
+
+    it 'does not carry a failure reason into a later success' do
+      allow(engine).to receive(:execute_effect).and_return(false, true)
+      plan('cap1' => good_entry)
+
+      expect(engine.run_next_task).to eq(failed('cap1', 'action deploy_unit returned false'))
+      expect(engine.run_next_task).to eq({ status: :done, task_key: 'cap1', reason: nil })
+      expect(cursor).to eq(1)
+    end
+
+    it 'keeps execute_task returning true or false' do
+      allow(engine).to receive(:execute_effect).and_return(true, false)
+
+      expect(engine.send(:execute_task, good_entry)).to be(true)
+      expect(engine.send(:execute_task, good_entry)).to be(false)
+    end
+
+    it 'reports an exception and stays on the entry' do
+      allow(engine).to receive(:execute_effect).and_raise(AIManager::InfrastructureSequenceError, 'foundation required')
+      plan('cap1' => good_entry, 'cap2' => good_entry)
+
+      expect(engine.run_next_task).to eq(failed('cap1', 'AIManager::InfrastructureSequenceError: foundation required'))
+      expect(cursor).to eq(0)
+      expect(engine).to have_received(:execute_task).once
+    end
+
+    it 'reports an error raised while reading the entry' do
+      allow(engine).to receive(:extract_effects).and_raise(TypeError, 'unreadable entry')
+      plan('cap1' => good_entry)
+
+      expect(engine.run_next_task).to eq(failed('cap1', 'TypeError: unreadable entry'))
+      expect(cursor).to eq(0)
+      expect(engine).not_to have_received(:execute_task)
+    end
+  end
 end

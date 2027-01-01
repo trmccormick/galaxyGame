@@ -120,6 +120,30 @@ The Luna Rake is a development harness for establishing and validating that exec
 
 **Sequencing rule:** EngineV2 and the required domain/Rake path are immediate prototype work and foundational AI Manager dependencies. AI Manager strategic/runtime wiring remains gated until the working Luna Rake baseline demonstrates the required execution and outcome contracts. The EngineV2 audit may map these dependencies, but it must not expand into implementing Manager decisions, runtime orchestration, or a synthetic event feed. Missing event producers or domain capabilities must be reported as explicit dependencies, not replaced with invented Manager events.
 
+### EngineV2 one-task entry point — implemented 2026-12-31
+
+`run_next_task` on `TaskExecutionEngineV2` runs at most one entry of the prepared task plan and returns a Hash with exactly three symbol keys: `:status`, `:task_key` and `:reason`. This describes what the engine does now. The agreement above remains the design intent. Nothing in the game calls this method yet.
+
+| Situation | `:status` | `:task_key` | `:reason` | Position |
+|---|---|---|---|---|
+| All effects succeed | `:done` | plan key | `nil` | moves on one entry |
+| An effect returns false | `:failed` | plan key | `action <name> returned false` | stays |
+| An error is raised | `:failed` | plan key if known | `<Class>: <message>` | stays |
+| No runnable effects | `:failed` | plan key | `task has no effects` | stays |
+| Phase metadata only | `:failed` | plan key | `phase metadata is not an executable task` | stays |
+| Phase metadata plus effects or tasks | `:failed` | plan key | `ambiguous phase metadata and executable task markers` | stays |
+| Entry is not a Hash | `:failed` | plan key | `task entry is not a Hash` | stays |
+| Plan not prepared | `:failed` | `nil` | `task plan has not been prepared` | unchanged |
+| Empty plan, or past the last entry | `:nothing_left` | `nil` | `nil` | unchanged |
+
+Current limits:
+
+- "Still working" is not supported. The engine does not track progress across game days.
+- Effects run only from string keys (`"effects"`, or `"tasks"` containing `"effects"`).
+- Retrying a failed entry runs all of its effects again, including any that succeeded before the failure.
+- A plan made from mission phases holds only phase descriptions, so the first one reports `:failed` and blocks the rest until phase tasks are loaded.
+- The position is held in memory and is not saved. `execute_tasks` ignores it, so do not mix the two on one engine.
+
 ### Strategic selection versus mission/task execution
 
 An operator-defined mission supplies the desired outcome, target context, starting conditions, available resources, and constraints. It does not prescribe the sequence of work. The AI Manager is responsible for evaluating the world and deciding **whether** an activity is needed, **where** it should occur, **when** it should occur, and **why** it should take priority over alternatives.
