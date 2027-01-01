@@ -163,6 +163,10 @@ The AI Manager should weigh:
 
 The objective is to maximize sustainable long-term expansion capability, not simply the number of systems occupied or connected. Candidate decisions and outcomes should be recorded for operator oversight and training/evaluation. Numerical scoring and policy weights remain OPEN until formalized.
 
+The AI Manager should evaluate each proposed investment against current needs, available GCC, equipment, personnel, logistics, resource value, expected production, market demand, maintenance and replacement costs, risk, timing, and the opportunity cost of committing those resources instead of using or reserving them elsewhere. It should be able to conclude that an opportunity is needed, worthwhile, premature, inferior to an alternative, or not worth pursuing. Technical mission success is not by itself proof of a sound investment; direct profitability is not the only possible source of strategic value.
+
+For development experiments, preserve a known saved starting state and the versions of the mission/profile/tasks used. Record the AI Manager's assessment and alternatives before execution, then the actual actions and resource flows, and finally the observed outcomes. Evaluate the decision against what was knowable at the time and compare alternative runs from the same starting state where practical. Keep decision-time reasoning, execution history, and outcome evaluation distinct. This is future training/evaluation intent, not a claim that a complete scoring or training pipeline is implemented.
+
 The natural-wormhole mechanics and current scenario rules are authoritative in [Natural Wormholes & EM](../technical/natural_wormholes_and_em.md); AWS behavior and pairing are documented in [Portals & AWS](../technical/portals_and_aws.md).
 
 ---
@@ -185,7 +189,7 @@ The following safety checks execute as **hard pre-conditions BEFORE any Tier 1/2
 
 1. **Class-0 sanctuary hard blocks** — No construction, ISRU extraction, or infrastructure within protected zones. Absolute prohibition; no priority tier can override.
 2. **Class-1/2 environmental caps** — Automated harvesting cannot exceed regulated atmospheric density thresholds or body-specific extraction limits (e.g., Titan's 5% volatile cap). These caps are enforced by planetary protection governance rules as design intent; runtime enforcement is tracked separately.
-3. **Structural dependency chains** — Infrastructure dependencies must be respected: establish the Luna industrial foundation, then the L1 Depot, then the separate near-LEO Depot, then orbital shipyard infrastructure before the Mars expansion objective. These are strategic dependencies, not a requirement to serialize independent construction, harvesting, fabrication, logistics, and maintenance work. A task is blocked only when its own required prerequisite is unmet.
+3. **Actual structural dependencies** — Respect prerequisites required by the selected objective and approach (for example, a facility cannot operate before its necessary power, access, supply, or support infrastructure exists). Do not impose a single global build sequence for every world or expansion. These are dependencies within a chosen plan, not a requirement to serialize independent construction, harvesting, fabrication, logistics, and maintenance work. A task is blocked only when its own required prerequisite is unmet.
 
 These safety gates **short-circuit** the Tier 1 (Survival), Tier 2 (Liquidity), and Tier 3 (Expansion) evaluation loops entirely. A task that fails any pre-condition never reaches priority scoring.
 
@@ -215,7 +219,7 @@ The AI Manager evaluates all pending tasks through a three-tier priority loop:
 7. **Infrastructure-sensitive logistics** — As depots, refueling, local propellant, shipyards, transports, and cycler/freight routes become operational, recalculate the affected route costs. Lower logistics cost can lower EAP and local landed prices even without player trades; do not apply reductions for infrastructure that is unavailable or lacks capacity.
 
 ### Tier 3 — Expansion & Construction (lowest)
-1. **Early Sol buildout** — current owner-confirmed required progression: Luna industrial base → Earth–Moon L1 Depot → separate near-LEO Depot → orbital shipyards → Mars expansion. The two depots have distinct logistics roles; both precede shipyards and the Mars expansion objective. This supersedes older LEO-first or combined-depot sequencing in frozen references. See [Station Construction Options](../engineering/station_construction_options.md).
+1. **Foundational presence and adaptive development** — establish and sustain the required Earth, Luna, and L1 presence/capabilities. Earth, Mars, and Venus are core worlds for which some form of presence is intended, but the AI Manager may evaluate different roles, scales, technologies, infrastructure, timing, and implementation paths. After the Earth/Luna/L1 foundations, candidate developments such as Mars/Venus programs, Psyche, Ceres, other settlements, stations, and industrial hubs are options to assess rather than a mandatory sequence. Preserve real prerequisites within a selected plan; do not turn one tested profile into a universal expansion script. See [Station Construction Options](../engineering/station_construction_options.md).
 2. **Terraforming demand fulfillment** — planetary program supply (gases, materials, hardware, fuel) under Development Corp GCC budgets.
 3. **Deep-space expansion** — wormhole stabilization, cycler route optimization, exoplanet corridor scouting.
 
