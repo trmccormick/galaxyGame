@@ -17,6 +17,40 @@ GalaxyGame is its own game, with its own goals, mechanics, simulation model, and
 
 References are useful for particular ideas—such as a visualization, map interaction, planning workflow, or information layout. They do not define GalaxyGame's gameplay rules, terminology, progression, data model, or architecture. Adapt a useful idea to GalaxyGame rather than importing the reference product's assumptions.
 
+## The vision is evolving; the wiki is not a closed specification
+
+**ESTABLISHED INTENT — owner clarification, 2026-12-31**
+
+GalaxyGame's broader vision is larger than what is currently captured in the wiki, and the vision itself continues to evolve as design work and exploration produce new ideas. The wiki is the durable record of intent and decisions captured so far; it is not a boundary around what the game may become, a complete specification, or evidence that undocumented possibilities are out of scope.
+
+Design work includes both recovering and documenting ideas that were already part of the owner's intent and developing genuinely new ideas over time. New possibilities may be explored, refined, revised, or rejected. Do not silently promote an exploratory suggestion into established intent, but do not mistake the absence of an idea from the wiki for evidence that it was never intended.
+
+Keep these states distinct when discussing or documenting the game:
+
+1. **Broader owner intent** — capabilities, experiences, and directions the owner wants the game to support, including intent not yet fully documented.
+2. **Exploration and proposals** — new ideas or possible approaches still being considered.
+3. **Confirmed design intent** — ideas the owner has accepted as part of the evolving vision.
+4. **Documented design** — what has actually been captured in the wiki, with its status and unresolved details.
+5. **Implementation** — what the game can demonstrably do today.
+
+These categories can overlap over time, but they are not interchangeable. A documented design is not necessarily implemented; an implementation is not automatically proof that its behavior matches the intended design; and an open design space should not be prematurely closed by treating today's documentation as final.
+
+## Options and emergent outcomes, not scripted outcomes
+
+**ESTABLISHED INTENT — owner clarification, 2026-12-31**
+
+The game should define systems, rules, capabilities, constraints, and decision-making processes that allow outcomes to emerge. It should not prescribe a single scripted result wherever the simulation can produce meaningful alternatives.
+
+AI Managers and NPC organizations should act on the circumstances and information actually available to them: their resources, technology, infrastructure, knowledge, priorities, risks, and opportunities. The simulation should then produce the consequences of those decisions. Outcomes may include success or failure, growth or collapse, preservation or loss, cooperation or conflict, and different economic, political, cultural, or technological developments.
+
+Missions, expansion plans, settlement approaches, and other authored scenarios are generally **options to evaluate and run**, not a mandatory sequence that every playthrough must execute. Their existence does not mean an AI Manager must choose them, nor does a successful mission automatically make its investment the best strategic decision. Where appropriate, the AI Manager should be able to compare alternatives and decide whether, when, and how to pursue an opportunity.
+
+This principle applies beyond a particular storyline or location. For example, a disconnected group that begins with technology may preserve and advance some capabilities, lose capabilities it cannot maintain, or develop different technologies from local resources and independent research. It may become a distinct technological, cultural, economic, or political offshoot of its origin civilization. Reconnection may lead to cooperation, trade, competition, distrust, resistance, or conflict. These are possibilities the game should allow its systems to produce, not outcomes to assign in advance to a named group or storyline.
+
+Emergence does not mean arbitrary randomness or the absence of design. Outcomes should be grounded in the simulation's actual starting state, available capabilities, physical and economic constraints, decisions, and accumulated history. Designers establish the possibility space and its rules; the simulation determines what happens within it.
+
+This principle is broader than the current Eden examples. Eden is one place where it can be explored, not the limit of where independent divergence or emergent history should be possible.
+
 ## Science-grounded, but designed for play
 
 **DIRECTION — retained from legacy design reference**
