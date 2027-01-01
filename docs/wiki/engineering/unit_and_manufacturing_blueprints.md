@@ -523,6 +523,20 @@ The focused call-path review establishes the following current behavior. These a
 
 These findings do not establish that a new extractor class, a new production service, or a physical material-movement simulation is required. First identify the intended operation and check whether an existing capability/job/inventory path can represent it.
 
+### 5.5.2 Focused chassis/variant lookup recheck — 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. Static source review only; no local HLT manifest/blueprint/variant files, Rake task, or test was executed.
+
+- `CraftFactory.build_from_blueprint` validates the supplied `blueprint_id`, but the inspected method does not use the returned blueprint afterward or persist the argument as a chassis identifier. It chooses craft data from the supplied variant's craft ID, then variant ID, then the current fallback `gcc_mining_satellite_mk2`, and deep-merges the variant data into that craft data.
+- `BaseSatellite#default_blueprint_id` remains `generic_satellite`. Mass and ports are not simple default-only lookups: their concerns first read `operational_data.physical_properties.empty_mass_kg` and `operational_data.ports`, respectively, then fall back to the default blueprint. `HasConstructionCosts#get_blueprint_purchase_cost` uses the default blueprint directly.
+- `BaseCraft#blueprint_ports` is a separate docking-port path: it reads `operational_data.blueprint_ports` and otherwise supplies `default_port`; `has_available_docking_port?` uses this path rather than `HasBlueprintPorts#get_ports_data`.
+- `Craft::VariantManager` is called by `BaseCraft#load_variant_configuration`, `#change_variant`, and `#available_variants`. The inspected factory does not call it; it merges the caller-supplied `variant_data` directly. Variant configuration and factory construction are distinct paths until their callers are reconciled.
+- `LaunchPaymentService` uses the craft's `calculate_mass` when available; its manual fallback checks `operational_data.blueprint_id` before `default_blueprint_id`. Trace the branch actually reached for each craft class.
+- The current `hlt_prototype_bootstrap.rake` remains a scaffold: its satellite ID defaults to the placeholder `gcc_comms_satellite`, and the task prints BUILD messages/comments instead of creating the HLT or satellite. It does not call `CraftFactory`. The legacy `gcc_mining_sat.rake` calls the factory with an older manifest, then overwrites the created craft's operational data with `crypto_mining_satellite_data.json`; it is not the current HLT Prototype build path.
+- The effective data root defaults to `Rails.root/app/data`; checked-in Compose files mount repository-root `./data/json-data` there. That host data directory is ignored by Git and its HLT manifest, blueprint, and variant contents were not available in this remote review.
+
+This source note corrects the earlier shorthand that mass, ports, and construction costs all use the default blueprint in the same way. The exact current Mk1/Mk2 identifiers and fit remain owner/data questions. Do not rename IDs, add aliases, or change chassis selection from this review.
+
 ### 5.6 Orbital Shipyard Service - `Construction::OrbitalShipyardService`
 
 **Path:** `galaxy_game/app/services/construction/orbital_shipyard_service.rb`
