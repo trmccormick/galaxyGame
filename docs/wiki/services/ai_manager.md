@@ -185,6 +185,8 @@ Where possible, compare alternative scenarios from the same saved starting state
 
 This evidence is intended to support future AI Manager training and evaluation. It does not establish that V2 mission definitions are already connected to a complete training pipeline, that machine-learning weight updates are implemented, or that a particular scoring model has been selected.
 
+The long-term objective is broader than managing Sol and Eden or selecting from authored mission examples. The AI Manager must develop general planning and management capability that can operate across independently managed shards and expand into systems and situations that were never explicitly scripted. Sol and Eden provide different operating conditions and valuable test environments; they are not the boundary of the eventual universe. An AI Manager instance should be able to discover or receive an objective in a new system, assess local conditions and capabilities, formulate its own opportunities and missions, compare investments, coordinate NPC organizations, and adapt from observed outcomes. Cross-shard coordination between independent managers is a separate future capability and must not be assumed to exist merely because the systems reconnect.
+
 
 
 ### Development priorities
