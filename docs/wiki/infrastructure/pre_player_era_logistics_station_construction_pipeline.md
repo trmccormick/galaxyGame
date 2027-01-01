@@ -17,14 +17,14 @@ related_docs:
 
 This article documents the physical construction dependencies for pre-player space infrastructure. The Sol bootstrap has an owner-confirmed depot/station order; beyond that foundation, the AI Manager evaluates local construction options rather than following one universal deterministic tree.
 
-In this era, humanity lacks pre-existing deep-space cyclers or heavy tugs. Station construction is treated as a **distinct physical engineering process** that precedes operational use—it is never an instant "spawn" or simple upgrade toggle. All orbital structures must be physically assembled from available materials, equipment, and logistics support. The Sol bootstrap order is specified below; later systems adapt to their local conditions.
+In this era, humanity lacks pre-existing deep-space cyclers or heavy tugs. Station construction is a **distinct physical engineering process** that precedes operational use—it is never an instant "spawn" or simple upgrade toggle. All orbital structures must be physically assembled from available materials, equipment, and logistics support. Earth, Mars, and Venus are core worlds for which some form of presence is intended; Earth, Luna, and L1 are foundational priorities. The detailed infrastructure sequence below is a candidate buildout path, not a universal mandatory order. The AI Manager evaluates which later facilities and fleets are worth the investment.
 
 ---
 
 ## 1. Core Engineering & Chemical Constraints
 
 ### The Earth Launch Bottleneck
-Ships departing Earth's gravity well face extreme mass penalties. The owner-confirmed Sol order establishes the L1 Depot first, then a second depot near LEO, before main station / shipyard infrastructure. This reduces the need for outbound craft to carry all Earth-ascent fuel overhead.
+Ships departing Earth's gravity well face extreme mass penalties. An L1 Depot, a second depot near LEO, and main station / shipyard infrastructure are candidate investments for reducing outbound craft fuel overhead. Their timing, necessity, scale, and sequence should be evaluated against the actual operating objectives and available alternatives.
 
 ### Luna resource and fuel progression
 
