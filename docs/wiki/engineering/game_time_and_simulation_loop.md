@@ -2,7 +2,7 @@
 title: Game Time and Simulation Loop
 category: Engineering
 status: DIRECTION — coordinated processing details and implementation remain under review; pre-player/Admin boundary owner-confirmed
-last_updated: '2026-12-28'
+last_updated: '2027-01-01'
 ---
 
 # Game Time and Simulation Loop
@@ -101,10 +101,10 @@ The same principle applies to construction completion, craft transit, resource p
 
 No numeric speed curve or processing interval is established by this page.
 
-### Proposed simulation-rate configuration and player-era option — not decided (2026-12-28)
+### Draft simulation-rate configuration and normal-play pace — owner direction (2027-01-01)
 
 - **PROPOSED — configurable rate value:** Instead of choosing from five fixed speed settings, an administrator could set the number of real-world seconds per game day as a numeric value. This is a proposal for testing and review, not an approved configuration contract.
-- **PROPOSED — player-era rate:** One real-world day could correspond to one game week. That would make one game day approximately 12,343 real-world seconds (about 3.4 hours). This is a possible post-Snap/player-era pacing option, not a decided rate or commitment.
+- **DRAFT INTENT — normal-play rate (owner, 2027-01-01):** One real-world day corresponds to one game week during normal play. This is the intended player-era pace, approximately 3.43 real-world hours per game day, but remains draft and subject to tuning. Testing and pre-Snap universe buildout may run faster; those accelerated regimes do not change the intended normal-play ratio.
 - **Current code limitation:** The currently documented slowest code setting is 300 real-world seconds per game day. The code therefore cannot currently represent the proposed 12,343-second game day using its existing five fixed settings.
 
 The post-Snap shared-universe rate remains OPEN. Offline progression also remains OPEN. Neither proposal changes the rule that players do not control simulation speed.
