@@ -226,6 +226,7 @@ module AIManager
       task_defs.each do |task_def|
         effects = task_def["effects"] || []
         effects.each do |effect|
+          @last_failed_action = effect['action']
           result = execute_effect(effect)
           unless result
             puts "  ✗ Effect failed: #{effect['action']}"
@@ -234,6 +235,72 @@ module AIManager
         end
       end
       true
+    end
+
+    # --------------------------------------------------------------------------
+    # One-task outcome API — called by the AI Manager to run a single entry.
+    # --------------------------------------------------------------------------
+
+    public
+    def run_next_task
+      task_key = nil
+
+      # Unplanned engine — initial value is an Array
+      return { status: :failed, task_key: nil, reason: "task plan has not been prepared" } if @task_plan.is_a?(Array)
+
+      keys = @task_plan.keys
+      return { status: :nothing_left, task_key: nil, reason: nil } if keys.empty? || @current_task_index >= keys.size
+
+      task_key = keys[@current_task_index]
+      entry    = @task_plan[task_key]
+
+      # --- pre-execution validation (zero calls to execute_task) -----------------
+
+      return { status: :failed, task_key:, reason: "task entry is not a Hash" } unless entry.is_a?(Hash)
+
+      phase_fields = [:phase_name, :location, :objectives]
+      has_phase_metadata = phase_fields.all? { |f| entry.key?(f) }
+
+      # executable-task markers: "effects" key OR "tasks" key whose value is an Array
+      # Symbol keys count as markers here, but only string-keyed effects can run
+      has_effects_marker = entry.key?("effects") || entry.key?(:effects)
+      has_tasks_marker   = entry.key?("tasks") && entry["tasks"].is_a?(Array) ||
+                           entry.key?(:tasks) && entry[:tasks].is_a?(Array)
+      is_executable      = has_effects_marker || has_tasks_marker
+
+      ambiguous = has_phase_metadata && is_executable
+      return { status: :failed, task_key:, reason: "ambiguous phase metadata and executable task markers" } if ambiguous
+
+      return { status: :failed, task_key:, reason: "phase metadata is not an executable task" } if has_phase_metadata
+
+      # No effects → fail without calling execute_task
+      actual_effects = extract_effects(entry)
+      return { status: :failed, task_key:, reason: "task has no effects" } if actual_effects.empty?
+
+      # --- execution -------------------------------------------------------------
+
+      @last_failed_action = nil
+      success = execute_task(entry)
+
+      success ? (advance_cursor; { status: :done, task_key:, reason: nil })
+              : ({ status: :failed, task_key:, reason: "action #{@last_failed_action} returned false" })
+    rescue StandardError => e
+      { status: :failed, task_key:, reason: "#{e.class}: #{e.message}" }
+    end
+
+    private
+
+    # Reads only the string keys that execute_task reads
+    def extract_effects(entry)
+      if entry["tasks"].is_a?(Array)
+        entry["tasks"].flat_map { |task_def| task_def["effects"] || [] }
+      else
+        entry["effects"] || []
+      end
+    end
+
+    def advance_cursor
+      @current_task_index += 1
     end
 
     # ============================================================================

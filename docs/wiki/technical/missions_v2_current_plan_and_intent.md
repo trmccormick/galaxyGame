@@ -19,6 +19,17 @@ Use this page together with the [Missions V2 guide index](../../../galaxy_game/d
 
 Do not treat every phase or task as a separate mission. Do not assume that a JSON reference, phase filename, or README statement is correct merely because it exists. Where a draft conflicts with owner-confirmed wiki intent, record the conflict and reconcile the draft; do not bend the intended workflow to match stale data.
 
+
+## Mission directory roles and scope (owner-confirmed 2026-12-25)
+
+Keep these three data areas distinct; they have different origins, purposes, and scopes:
+
+- **`missions/`** contains the original mission files across GalaxyGame. It is the broader original mission collection, not a Luna-only directory.
+- **`missions/tasks_v2/`** is the first extraction of repeatable operations from mission work into a reusable JSON task library. Its intended scope is game-wide and world-agnostic, not Luna-only. The same generic task definitions are intended to support both Player and AI Manager use through their distinct decision, authorization, and assignment paths and a shared task-execution capability.
+- **`missions_v2/`** contains the prepared, updated mission set currently being tested. The prepared set is Luna-focused; that does not make the reusable `missions/tasks_v2/` library Luna-specific.
+
+The extraction in `missions/tasks_v2/` is an initial attempt, not proof that every original operation has been extracted, that every definition is complete, or that the execution engine fully supports it. Likewise, prepared mission files in `missions_v2/` do not establish that all their task references are discoverable or executable. Keep design intent, file presence, loader wiring, and tested persisted outcomes as separate evidence.
+
 ## Mission v1 carryover and generic task recovery
 
 **Established direction (2026-12-08):** Existing missions v1 are a source of operational examples and reusable design knowledge for building out `missions/tasks_v2`. They are not a set of scripts that must be copied wholesale or converted one-for-one into new missions.

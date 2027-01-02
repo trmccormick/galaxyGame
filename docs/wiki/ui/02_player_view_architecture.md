@@ -7,7 +7,7 @@ This page defines the Player Dashboard's three primary views, the separate Space
 
 ## Design authority
 
-The main `galaxyGame` repository is authoritative for product design intent and game-domain rules. The separate `galaxy-game-ui` repository is the presentation prototype and implementation workspace. Prototype appearance does not independently establish approved product design.
+The main `galaxyGame` repository is authoritative for product design intent, game-domain rules, simulation, authoritative data, backend/API behavior, and visual-asset generation. The separate `galaxy-game-ui` repository owns the frontend implementation as existing views are progressively ported: routes, views, JavaScript renderers, presentation, navigation, and UI interactions. The UI consumes main-app data and generated assets; it does not duplicate authoritative simulation or asset-generation responsibilities. This ownership transition is in progress, so current code and already-ported components must be checked before assigning work. Prototype appearance does not independently establish approved product design.
 
 ## Three primary Player views and the separate Space context
 
@@ -218,6 +218,18 @@ Keep the responsibilities distinct:
 Wormholes are bidirectional. Do not expose or design player routing around one-way wormholes. The current model's `one_way` enum/handling is a code/design discrepancy to reconcile, not approved gameplay intent. Physical map proximity, galaxy membership, and astronomical coordinates do not determine network adjacency or route availability.
 
 The navigator should ultimately account for the game's actual connection and traversal rules. The exact distinction between showing a known network connection and treating it as currently viable for a particular trip, as well as route ranking and the amount of alternative routes to return, remains open for review. This is design intent, not a claim that the current navigator or API already implements it.
+
+**Focused implementation recheck — 2027-01-01:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b` does not yet implement this player route contract:
+
+- `WormholeNavigator#neighbors` queries `origin_system_id`, `destination_system_id`, and `status`. The current `wormholes` schema/model instead use `solar_system_a_id`, `solar_system_b_id`, `stability`, and `wormhole_type`; the queried columns do not exist. The service has no current direct caller or dedicated spec in the inspected code.
+- The service returns a single BFS shortest path. It does not enumerate alternatives or apply the current model's `safe_for_travel?`, mass-limit, stabilizer, or one-way traversal behavior.
+- `Wormhole#safe_for_travel?` and `#can_traverse?` belong to physical traversal eligibility/state. The model's `one_way` enum/handling conflicts with the owner-confirmed player-routing intent that wormholes are bidirectional; do not treat the current enum as approved player routing policy.
+- `AIManager::WormholeCoordinator` is a separate expansion-planning prototype. It builds A/B endpoint connectivity and computes route options, but its graph always adds both directions, its route search uses a global visited set that can suppress alternatives, and its route-to-wormhole extraction returns mock IDs. It uses fixed cost/time estimates and is not the player navigation service or a persistent transit executor. Its call sites are inside AI Manager ExpansionService methods; the complete production invocation chain remains unverified.
+- The frozen `docs/architecture/logistics/navigation/WORMHOLE_NETWORK.md` describes live pathfinding across current status and mass constraints, but that historical claim is not supported by the current `WormholeNavigator` implementation. Treat it as historical documentation, not proof of current behavior.
+
+The BFS design direction remains owner-confirmed; the implementation and schema need reconciliation before the UI/API can consume route choices. Keep graph route planning separate from physical craft transit and its mass/stabilizer execution rules.
+
+
 
 ### Celestial current positions and uninitialized spatial records — ESTABLISHED UI INTENT (owner, 2026-11-24)
 

@@ -22,7 +22,7 @@ RSpec.describe Blueprint, type: :model do
 
   describe '#calculate_efficiencies' do
     it 'calculates material and time efficiencies based on research level' do
-      blueprint = create(:blueprint, name: 'Small Fuel Tank', player: player, current_research_level: 2)
+      blueprint = create(:blueprint, name: 'Small Fuel Tank Mk2', player: player, current_research_level: 2)
       allow_any_instance_of(Lookup::BlueprintLookupService).to receive(:find_blueprint).and_return({
         'research_effects' => {
           'material_efficiency' => { 'start_value' => 0.9, 'improvement_percentage_per_research_level' => 0.02 },

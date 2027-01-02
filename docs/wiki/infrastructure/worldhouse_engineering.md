@@ -13,6 +13,10 @@ last_updated: 2026-12-07
 
 > **Status: DESIGN INTENT.** This page consolidates Worldhouse structure, enclosure, incremental construction, and atmospheric-development intent. It is not a code-verification report. Historical engineering details are retained only where they remain compatible with current owner-confirmed direction; unresolved specifications are identified below.
 
+## Relationship to gameplay intent
+
+The owner-confirmed gameplay requirements are maintained separately in [Worldhouse and Settlement Gameplay Intent](worldhouse_settlement_gameplay_intent.md). That page is the authority for the intended settlement loop, flexible Worldhouse purposes and environmental conditions, nested environmental volumes, local industry, autonomy, remote operation, and the Settlement management experience. This engineering page remains focused on structural models, geological-feature integration, construction, pressurization, and dated code-alignment findings. Do not infer that a gameplay capability is implemented merely because a related model or service exists.
+
 ## Existing Code Alignment (Repository Inspection)
 
 > **Code inspection, 2026-11-26 — PARTIAL IMPLEMENTATION.** The repository already contains Worldhouse and geological-feature models and related construction/pressurization services. This section records the inspected code shape; it does not imply that every intended Worldhouse workflow is complete or validated end to end.

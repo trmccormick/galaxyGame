@@ -6,7 +6,7 @@
 
 **Status**: DIRECTION / OPEN  
 **Last Updated**: 2026-11-04  
-**Related**: [surface_habitat_options.md](surface_habitat_options.md), [settlement_progression_and_footholds.md](../player/settlement_progression_and_footholds.md)
+**Related**: [Fusion Power and Fuel Strategy](fusion_power_and_fuel_strategy.md), [Surface Habitat Options](surface_habitat_options.md), [Settlement Progression and Footholds](../player/settlement_progression_and_footholds.md)
 
 This page is the wiki home for near-term and longer-term power options that unlock different scales of settlement and surface habitat. High continuous power density is the primary gate for comfortable, large-volume habitats (see the thought exercise in [Surface Habitat Options](surface_habitat_options.md)).
 
@@ -55,7 +55,7 @@ Exotic Matter (EM) is currently used by portal and Artificial Wormhole Station (
 
 - Compact fission reactors (surface or buried).
 - Radioisotope thermoelectric generators (RTGs) — useful for low continuous power (rovers, remote stations) but inadequate for habitat-scale loads.
-- Fusion — longer-term aspirational option; not required for the near-term design direction.
+- Fusion — a strategic high-density energy technology for advanced spacecraft and a possible later stationary-power option. It is not a prerequisite for the current Luna precursor fission baseline or the near-term Mars power direction. Craft applications and fuel strategy are documented separately in [Fusion Power and Fuel Strategy](fusion_power_and_fuel_strategy.md).
 
 Nuclear sources remain valuable for baseload or for locations where orbital beaming is impractical, but they are not the preferred first solution for unlocking large surface habitats.
 
@@ -74,7 +74,7 @@ These examples are retained so they can be revisited if the technology and simul
 
 A targeted repository search found no dedicated settlement fusion-reactor blueprint or operational-data specification. The code's `EnergyManagement::POWER_UNIT_TYPES` includes `fusion_reactor`, but the list is explicitly described in its comment as examples to adjust, not a verified reactor registry. A mega-station assembly validation task recommends a `nuclear_reactor_fusion` unit, and a natural-wormhole-anchor operational-data file includes that unit ID; neither establishes a deployable settlement reactor design.
 
-The tug and propulsion references to deuterium/He-3 or fusion drives concern vehicle propulsion and cannot be used as stationary power-plant specifications. Reactor output, fuel cycle, efficiency, thermal rejection, maintenance, specialist components, manufacturing, and operating support remain OPEN. Imported fusion and locally supported fusion must remain distinct capability states in Mars planning.
+The tug and propulsion references establish a spacecraft technology direction, not a stationary settlement-reactor specification. See [Fusion Power and Fuel Strategy](fusion_power_and_fuel_strategy.md) for the owner-confirmed advanced-craft role and the distinction between onboard fusion power and direct-fusion propulsion. A deployable stationary fusion plant still requires its own design. Reactor output, fuel cycle, efficiency, thermal rejection, maintenance, specialist components, manufacturing, and operating support remain OPEN. Imported fusion and locally supported fusion must remain distinct capability states in Mars planning.
 
 
 ---

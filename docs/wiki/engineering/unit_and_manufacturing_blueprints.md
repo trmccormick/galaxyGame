@@ -161,6 +161,20 @@ The same Mk1 blueprint can therefore be manufactured at different locations and 
 
 For visual production, do not assign an “Earth style,” “Luna style,” or “Mars style” based only on manufacturing location. The object's appearance should reflect the actual blueprint, manufacturing process/capability, and selected materials. Exact technology-level tiers, process unlocks, quality modifiers, allowed material substitutions, and their quantitative effects remain OPEN; do not adopt historical chat examples as fixed levels or values.
 
+### 1.2.4 Data generation and technology progression — OWNER INTENT (2026-12-30)
+
+Hand-crafting every piece of game data is too time-consuming as the game grows. Early technology and foundational equipment should be created by hand to establish the initial designs and technology base. Later data may be generated when useful, including technology that has no direct real-world equivalent.
+
+Generation is a development and data-preparation capability, not a requirement for playing or testing the game. The game must remain operable on systems that do not have an LLM or the resources to run one. Existing, validated game data must remain usable without invoking a generator. Generated records can be prepared in advance and then consumed as ordinary game data.
+
+Generated technology must build on existing handcrafted assets. Technology advancement and improvements should develop from designs, equipment, materials, and capabilities already established in the game, rather than introducing unrelated inventions without a connection to that foundation.
+
+The intended capability is broader than blueprint and operational-data generation. It may support other structured game data where there is a useful template, an authoritative source of context, and a way to check the result. The specific data domains and relationships should be established from actual requirements; generation should not be assumed to be appropriate for every kind of data.
+
+`GameDataGenerator` was an experimental test with mixed results, not a completed or dependable general-purpose generator. Its current implementation is tied directly to a local Ollama client and template-driven JSON output. Current callers and related experiments cover several different ideas, but their presence in source does not establish that those workflows are complete, supported, or suitable for runtime use. The implementation and its limitations are documented in [Optional game-data generation](../technical/optional_game_data_generation.md).
+
+There is no requirement to generate additional game data now. Further development is optional and should be undertaken only when a concrete need justifies it.
+
 ### 1.3 Inventory items, capacity, and aggregate assemblies
 
 For the lifecycle of finished equipment items—especially conversion of a robot or battery pack from an inventory item into a separately persisted active unit—see [Inventory Items and Active-Unit Lifecycle](inventory_items_and_active_unit_lifecycle.md). That page records the owner-confirmed item-to-active-unit intent and distinguishes it from the several current code paths that create, fit, attach, or deploy units.
@@ -457,6 +471,14 @@ Pipeline (transactional):
 6. Consume intermediate materials, produce final component
 7. Return production report with byproducts
 
+> **Owner-intent correction — 2026-12-27:** The PVE → TEU sequence and `PVE_DATA` water-yield description above are a legacy implementation snapshot, not the current intended resource-role model. The owner-confirmed design separates three pathways:
+>
+> - **TEU:** heats regolith feedstock, drives off volatile compounds as a mixed gas, and routes the volatiles to tank-farm/downstream processing.
+> - **PVE:** a separate regolith-oxide processing system that provides the regolith-processing/O₂ pathway; it is **not** the downstream water-vapor recovery stage for PSR ice.
+> - **PSR ice mining:** begins with the First Human Mission and requires dedicated mining, handling, processing, storage, power, and safety support. It is distinct from early regolith-based TEU/PVE operations.
+>
+> The implementation and retrieved unit data have not yet been reconciled to this intent. The current `Manufacturing::ProductionService` still uses hard-coded `PVE_DATA`, executes PVE cycles for both `:pve` and `:teu`, and reports water/gas/inert-waste outputs. The retrieved PVE Mk1 operational record likewise describes volatile extraction/sublimation and an H2O output. Treat these as implementation/data discrepancies, not as authority to redefine the intended roles. The current TEU Mk1 record describes raw-regolith heating and world-driven mixed-volatiles output, but does not specify hopper/feed dimensions or a PSR ice input contract. Do not infer PSR compatibility or modify JSON/code from this documentation note.
+
 ### 5.4 Unit Module Assembly Service - `UnitModuleAssemblyService`
 
 **Path:** `galaxy_game/app/services/unit_module_assembly_service.rb`
@@ -500,6 +522,20 @@ The focused call-path review establishes the following current behavior. These a
 - The review found no EngineV2 mission task or continuous simulation loop consuming craft-level `BaseCraft#output_resources` to generate production. The inspected `Craft::Harvester#extract_resources` path updates inventory directly, but the manufacturing factory does not create that class for RH.
 
 These findings do not establish that a new extractor class, a new production service, or a physical material-movement simulation is required. First identify the intended operation and check whether an existing capability/job/inventory path can represent it.
+
+### 5.5.2 Focused chassis/variant lookup recheck — 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. Static source review only; no local HLT manifest/blueprint/variant files, Rake task, or test was executed.
+
+- `CraftFactory.build_from_blueprint` validates the supplied `blueprint_id`, but the inspected method does not use the returned blueprint afterward or persist the argument as a chassis identifier. It chooses craft data from the supplied variant's craft ID, then variant ID, then the current fallback `gcc_mining_satellite_mk2`, and deep-merges the variant data into that craft data.
+- `BaseSatellite#default_blueprint_id` remains `generic_satellite`. Mass and ports are not simple default-only lookups: their concerns first read `operational_data.physical_properties.empty_mass_kg` and `operational_data.ports`, respectively, then fall back to the default blueprint. `HasConstructionCosts#get_blueprint_purchase_cost` uses the default blueprint directly.
+- `BaseCraft#blueprint_ports` is a separate docking-port path: it reads `operational_data.blueprint_ports` and otherwise supplies `default_port`; `has_available_docking_port?` uses this path rather than `HasBlueprintPorts#get_ports_data`.
+- `Craft::VariantManager` is called by `BaseCraft#load_variant_configuration`, `#change_variant`, and `#available_variants`. The inspected factory does not call it; it merges the caller-supplied `variant_data` directly. Variant configuration and factory construction are distinct paths until their callers are reconciled.
+- `LaunchPaymentService` uses the craft's `calculate_mass` when available; its manual fallback checks `operational_data.blueprint_id` before `default_blueprint_id`. Trace the branch actually reached for each craft class.
+- The current `hlt_prototype_bootstrap.rake` remains a scaffold: its satellite ID defaults to the placeholder `gcc_comms_satellite`, and the task prints BUILD messages/comments instead of creating the HLT or satellite. It does not call `CraftFactory`. The legacy `gcc_mining_sat.rake` calls the factory with an older manifest, then overwrites the created craft's operational data with `crypto_mining_satellite_data.json`; it is not the current HLT Prototype build path.
+- The effective data root defaults to `Rails.root/app/data`; checked-in Compose files mount repository-root `./data/json-data` there. That host data directory is ignored by Git and its HLT manifest, blueprint, and variant contents were not available in this remote review.
+
+This source note corrects the earlier shorthand that mass, ports, and construction costs all use the default blueprint in the same way. The exact current Mk1/Mk2 identifiers and fit remain owner/data questions. Do not rename IDs, add aliases, or change chassis selection from this review.
 
 ### 5.6 Orbital Shipyard Service - `Construction::OrbitalShipyardService`
 
@@ -666,6 +702,19 @@ This is an owner-confirmed design principle, not a claim that every proposed com
 | Degradation / wear metrics | No active code | Open question: blueprint property vs instance property (no implementation exists either way) |
 
 ---
+
+## Component quantity/unit contract — focused source recheck 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. Static source/schema/spec review only; no local liner JSON or tests were accessed/executed.
+
+- `Manufacturing::CostCalculator` reads `required_materials[*].amount`, multiplies by the supplied material price, and labels the breakdown as kg and GCC/kg. It ignores a per-entry `unit`. Its `components` fallback accepts `quantity_kg` or generic `quantity`, but still reduces both to an amount treated as kg.
+- `Manufacturing::AssemblyService#check_material_availability` compares required amount directly with summed `Item.amount` for matching name/owner. It does not use a unit, filter by `material_type`, convert mass/count, or accept the CostCalculator's `components` fallback. Its FMV purchase path multiplies the raw amount by `Market::NpcPriceCalculator.calculate_ask`, documented as GCC/kg.
+- `Blueprint#materials` returns only each required-material amount, dropping unit. `BlueprintLookupService` returns raw blueprint JSON without a common amount/unit normalization layer.
+- `Item.amount` is a decimal with no dedicated unit column. `metadata` can contain arbitrary JSON but no standard unit is enforced. `Inventory` sums amounts by item name; `Item#total_weight` multiplies item-property weight amount by inventory amount without reconciling a declared amount unit.
+- Current specs show the gap: CostCalculator fixtures include `unit: "kilogram"` but do not test unit behavior; AssemblyService and Blueprint specs exercise amounts without units; Item specs include per-item weight units but do not test inventory amount conversion. No tests were run.
+- The actual data root defaults to `Rails.root/app/data`; checked-in Compose files mount repository-root `./data/json-data` there. The host data directory is Git-ignored, so current RS-100/liner BOM values and provenance were not available in this review.
+
+This is a cross-service contract gap, not a decision that all BOM amounts should be kilograms. Keep the liner's material recipe, 5%/7% waste interpretation, efficiency, production time, and research gate unresolved. The [Material Data and Reference Pricing](material_data_and_pricing.md) page owns reference-price and BOM-mass methodology; do not duplicate its broader EAP/transport policy here. Keep the RS-100 modular chassis and optional microwave-sintering attachment as separate workstreams from this liner quantity/unit review.
 
 ## 10. Cross-References
 

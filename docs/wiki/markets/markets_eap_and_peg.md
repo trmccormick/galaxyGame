@@ -781,7 +781,7 @@ This is an owner-confirmed direction for further design and review. It is not a 
 ## a) EAP formula and refining factors
 
 **VERIFIED:** `Tier1PriceModeler.calculate_eap` in
-[galaxy_game/app/services/tier1_price_modeler.rb](galaxy_game/app/services/tier1_price_modeler.rb) computes:
+`galaxy_game/app/services/tier1_price_modeler.rb` computes:
 
 ```
 EAP = (earth_spot_price_usd * refining_factor) * usd_to_gcc_peg + transport_cost_GCC
@@ -790,7 +790,7 @@ EAP = (earth_spot_price_usd * refining_factor) * usd_to_gcc_peg + transport_cost
 Where:
 
 * `earth_spot_price_usd` is looked up from `material_data.pricing.earth_usd.base_price_per_kg`, or the legacy path, or `EconomicConfig.earth_spot_price`, or inferred from rarity.
-* An explicit `refining_cost_factor` in the material data takes priority (VERIFIED in `determine_refining_factor` of tier1_price_modeler.rb); otherwise the key is inferred from material type (`ore` / category `ore` → `ore_to_metal`; `alloy` → `ore_to_alloy`; presence of `processing.refining_method` → `raw_to_processed`; else `default`). The possible keys and their values are **VERIFIED** in [galaxy_game/config/economic_parameters.yml](galaxy_game/config/economic_parameters.yml):
+* An explicit `refining_cost_factor` in the material data takes priority (VERIFIED in `determine_refining_factor` of tier1_price_modeler.rb); otherwise the key is inferred from material type (`ore` / category `ore` → `ore_to_metal`; `alloy` → `ore_to_alloy`; presence of `processing.refining_method` → `raw_to_processed`; else `default`). The possible keys and their values are **VERIFIED** in `galaxy_game/config/economic_parameters.yml`:
 
 | Factor name | Value (×) | Meaning |
 |---|---|---|
@@ -830,7 +830,7 @@ Route-specific modifiers from economic_parameters.yml (VERIFIED):
 
 ## b) Price order from the cost schema guide
 
-**VERIFIED** in [docs/developer/COST_SCHEMA_CONSUMPTION_GUIDE.md](docs/developer/COST_SCHEMA_CONSUMPTION_GUIDE.md):
+**VERIFIED** in `docs/developer/COST_SCHEMA_CONSUMPTION_GUIDE.md`:
 
 1. **Blueprint `cost_schema` (preferred):** Use `unit_cost_gcc`, `installation_cost_gcc`, `maintenance_cost_gcc_per_year`, `research_cost_gcc_per_level` when present in the blueprint.
 2. **Derived Costs (fallback):** Earth Anchor Price `(earth_spot_price × refining_factor) + transport_cost`, or local ISRU.
@@ -841,13 +841,13 @@ The guide states: *"Standardize how services consume blueprint costs: prefer num
 ## c) Per-unit fields in unit data
 
 **VERIFIED:** Unit operational data files carry the field `base_cost_eap`. The script
-[galaxy_game/scripts/inject_economic_data.rb](galaxy_game/scripts/inject_economic_data.rb) class `EconomicInjector.calculate_base_cost_eap` writes a default value when the field is missing. **VERIFIED** formula in the injector:
+`galaxy_game/scripts/inject_economic_data.rb` class `EconomicInjector.calculate_base_cost_eap` writes a default value when the field is missing. **VERIFIED** formula in the injector:
 
 ```ruby
 base_cost = mass * complexity_factor * 0.001
 ```
 
-Where `mass` comes from `unit_data['mass']` or `operational_data.mass`, falling back to 1000.0 when the unit has neither (VERIFIED in [galaxy_game/scripts/inject_economic_data.rb](galaxy_game/scripts/inject_economic_data.rb) line 69). `complexity_factor` depends on `unit_type` (computer → ×2.0, propulsion → ×3.0, life_support → ×2.5, production → ×1.8) with additional modifiers for `processing_capabilities` (+×1.5) and `resource_management` (+×1.2). These are script-generated defaults — not designed or reviewed prices.
+Where `mass` comes from `unit_data['mass']` or `operational_data.mass`, falling back to 1000.0 when the unit has neither (VERIFIED in `galaxy_game/scripts/inject_economic_data.rb` line 69). `complexity_factor` depends on `unit_type` (computer → ×2.0, propulsion → ×3.0, life_support → ×2.5, production → ×1.8) with additional modifiers for `processing_capabilities` (+×1.5) and `resource_management` (+×1.2). These are script-generated defaults — not designed or reviewed prices.
 
 The same injector also writes a **VERIFIED** default of `usd_import_fee = 1000.0` when the field is absent from a unit file.
 
@@ -876,7 +876,7 @@ VERIFIED locations where hardcoded route values appear:
 Which of these are actually used in production paths is OPEN.
 2. **Is the order "blueprint EAP, else derived, else transport alone" implemented the way the owner remembers?** Need to confirm that tier1_price_modeler and downstream consumers follow this precedence in production code.
 3. **Should `usd_import_fee` leave the unit_operational_data template and unit files?** Owner says yes — it should be set per settlement, not stored in unit data.
-4. **Should the injector and verify scripts be retired or changed?** The verify script [verify_economic_data.rb](galaxy_game/scripts/verify_economic_data.rb) errors when `usd_import_fee` is missing from a unit, which is the very field the owner says should not live there.
+4. **Should the injector and verify scripts be retired or changed?** The verify script `verify_economic_data.rb` (`galaxy_game/scripts/verify_economic_data.rb`) errors when `usd_import_fee` is missing from a unit, which is the very field the owner says should not live there.
 
 ## f) No code or data changes
 

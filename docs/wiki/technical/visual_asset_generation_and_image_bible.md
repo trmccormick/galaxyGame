@@ -1,6 +1,6 @@
 ---
 status: active
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 authority: owner-directed visual production workflow
 ---
 
@@ -95,8 +95,31 @@ Generate each applicable representation as its own image. Do not create a comple
 
 These are separate deliverables:
 
-- The **engineering blueprint** is a line drawing. Use clear technical outlines and orthographic projections (such as side, top, front, and rear as appropriate). It is not a shaded 3D product render. Do not add presentation titles, dimensions, specifications, callouts, or explanatory text unless requested as a separately data-driven blueprint annotation. If an approved physical identifier or corporate logo is part of the depicted object's design, preserve its location and appearance using the approved design data/logo asset.
-- The **exploded view** is a 3D-style assembly illustration. Separate the actual major components/subassemblies enough to show how the object fits together. Do not invent parts, duplicate components, or add labels and specifications that belong in JSON.
+- The **engineering blueprint** is a technical line drawing. Use clear, crisp monochrome linework and the useful orthographic projections (such as side, top, front, and rear) shown by the RH-400 reference. It is not a shaded 3D product render. The generated drawing layer must not contain changeable dimensions, numerical values, units, dimension arrows/extension lines, callout text, labels, part-number lists, specification tables, or other variable annotations. Leave the appropriate visual space for the separate annotation layer described below. If an approved physical identifier or corporate logo is genuinely part of the depicted object's physical design, preserve it using approved design data/logo assets; do not confuse such physical markings with drawing annotations.
+- The **exploded view** is a 3D-style assembly illustration. Separate the actual major components/subassemblies enough to show how the object fits together. Do not invent parts, duplicate components, or bake changeable labels, quantities, or specifications into the image.
+
+## Data-driven values and blueprint annotations
+
+**OWNER-CONFIRMED DATA OWNERSHIP RULE — 2026-12-29**
+
+The generated image and the displayed technical/catalog information are separate layers. **Blueprint and operational JSON files are the source of truth for displayed values; generated pixels are not.** This applies to catalog presentations and engineering blueprint views.
+
+- **Generated visual layer:** supplies the object's appearance, geometry as visually represented, materials, assemblies, orthographic linework, camera/view composition, and other non-text visual content. It must not bake in dimensions, measurements, capacities, rates, costs, technical values, labels, or specification text that may change.
+- **Data-driven presentation layer:** supplies the visible dimensions, dimension arrows and extension lines, callouts, labels, units, title-block fields, specification panels/tables, and other changeable annotations. It reads the current authoritative JSON values and composes them at presentation time, separately from the generated source image. The overlay may be rendered over the drawing or alongside it in the Catalog/Blueprint UI; it must remain independently data-bound rather than becoming a permanently baked image.
+- **Blueprint JSON:** supplies physical and engineering facts only where those fields are defined, including object identity, dimensions, mass, volume, materials, components, interfaces, and other physical properties.
+- **Operational-data JSON:** supplies operating configuration, capacities, rates, power/fuel values, and other operational facts only where those fields are defined. It does not replace the blueprint's engineering definition.
+- **Field ownership:** for every displayed value, identify the authoritative JSON file and field/path. Use the units and meaning defined by that source. Do not copy a value from a reference image, infer a missing value from proportions, or silently substitute a similarly named field from another data source.
+- **Missing or conflicting data:** omit an unsupported annotation or mark it unavailable according to the UI's established convention; report conflicting source fields for review. Never invent a number to make a drawing look complete.
+
+For engineering blueprint views, the generated image provides the clean drawing and view layout. Dimension lines, arrows, extension lines, leaders, numerical dimensions, units, and specification/title-block values are composed by the separate data-driven layer. Their placement and visual treatment may follow an approved drawing/render template, but the displayed value itself must always be bound to its authoritative JSON field. Updating a JSON value must update the displayed annotation without requiring regeneration of the underlying image.
+
+For catalog views, keep the five-view catalog image free of specification text and changeable numerical values. Catalog facts shown in adjacent panels, tables, or other UI presentation must be bound to their authoritative JSON fields. Do not render a catalog sheet containing a hard-coded specification panel as a substitute for the data-driven UI.
+
+### RH-400 blueprint quality and first-pass target
+
+The RH-400 engineering blueprint in the comprehensive reference package is the visual-quality and coordinated-layout benchmark for future blueprint outputs. Reproduce the qualities that make that panel useful: a balanced multi-view drafting sheet; side and top views arranged on the left with front and rear views on the right; crisp, fine monochrome technical linework; consistent orthographic proportions; a restrained drafting grid; clear spacing between projections; and dedicated space for dimension annotations and a compact specification block. The reference's dimensions and specification panel demonstrate the intended annotation categories and layout, but their embedded numbers and text are examples only: they are not data sources and must not be copied into generated images. The view captions and annotation graphics belong to the separate presentation/template layer, while every changeable displayed value is bound to its authoritative JSON field.
+
+The production goal is a faithful first-pass result: supply the image model with the correct blueprint-derived object facts, applicable Visual Profile/Definition, approved RH-400 quality reference, and representation-specific instructions before generation. Review the generated geometry and views against the source blueprint. First-pass fidelity is a quality target, not a guarantee of deterministic image generation; record any drift or correction rather than accepting a plausible but inaccurate result.
 
 ## Background, text, and presentation rules
 
@@ -218,7 +241,7 @@ The owner should be able to invoke this process with a short instruction and a b
 
 Use this short prompt with a supplied blueprint JSON:
 
-> **Use the GalaxyGame Visual Bible and the attached blueprint JSON. Read the Visual Bible and its referenced production standards, then generate the four core assets for this object: the five-view white-background catalog sheet (two large views above three smaller views), a standalone engineering blueprint, a catalog/inventory icon on a plain white background, and a game sprite on a plain white background suited to the object's intended Surface, Settlement, or Space view. Generate each as its own individually saveable image, with the five catalog views together only in the catalog sheet. Generate the catalog first and use its approved design as the visual reference for the other core assets. Do not generate animation frames or damage states; those are future work. Generate optional extras such as exploded views or close-ups only if I ask for them. Follow the blueprint and documented standards; do not invent engineering details or combine separate assets into a contact sheet.**
+> **Use the GalaxyGame Visual Bible and the attached blueprint JSON. Read the Visual Bible and its referenced production standards, then generate the four core visual assets for this object: the five-view white-background catalog sheet (two large views above three smaller views), a standalone engineering blueprint, a catalog/inventory icon on a plain white background, and a game sprite on a plain white background suited to the object's intended Surface, Settlement, or Space view. Generate each as its own individually saveable image, with the five catalog views together only in the catalog sheet. Generate the catalog first and use its approved design as the visual reference for the other core assets. For every generated image, keep changeable dimensions, numerical values, units, labels, dimension arrows, leaders, callouts, and specification text out of the image pixels. For the engineering blueprint, generate clean technical linework and orthographic views; separately prepare the annotation content by binding each displayed value to its authoritative field in the supplied blueprint or operational JSON, with the correct units. Catalog facts likewise belong in separate JSON-driven UI content, not in the catalog image. Never copy values from a reference image or invent missing values. If a separate data-driven presentation layer cannot be produced in the current workflow, provide the field-to-value mapping and identify the integration gap rather than baking values into the artwork. Do not generate animation frames or damage states; those are future work. Generate optional extras such as exploded views or close-ups only if I ask for them. Follow the blueprint and documented standards; do not invent engineering details or combine separate assets into a contact sheet.**
 
 If the owner asks for a particular image only (for example, “exploded view”), generate only that image using the same source hierarchy and identity rules.
 

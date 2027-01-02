@@ -7,6 +7,8 @@
 > **Cross-link:** For terraforming demand financing through GCC budgets, Seed vs. Brute-Force contracts, and player economic participation, see **[Terraforming Economic Integration](../logistics/terraforming_economic_integration.md)**.
 > 
 > **Cross-link:** For the planet-class map, bootstrap peg, NPC price calculator, and order-matching models the AI Manager consumes, see **[Market & AI Bootstrapping](../logistics/market_and_ai_bootstrapping.md)**.
+> 
+> **Cross-link:** For network-wide resource supply planning, protected settlement reserves, delivered-cost comparison, and the planning/execution boundary, see **[Multi-Settlement Resource Coordination](./multi_settlement_resource_coordination.md)**.
 
 ---
 
@@ -120,15 +122,41 @@ The Luna Rake is a development harness for establishing and validating that exec
 
 **Sequencing rule:** EngineV2 and the required domain/Rake path are immediate prototype work and foundational AI Manager dependencies. AI Manager strategic/runtime wiring remains gated until the working Luna Rake baseline demonstrates the required execution and outcome contracts. The EngineV2 audit may map these dependencies, but it must not expand into implementing Manager decisions, runtime orchestration, or a synthetic event feed. Missing event producers or domain capabilities must be reported as explicit dependencies, not replaced with invented Manager events.
 
+### EngineV2 one-task entry point — implemented 2026-12-31
+
+`run_next_task` on `TaskExecutionEngineV2` runs at most one entry of the prepared task plan and returns a Hash with exactly three symbol keys: `:status`, `:task_key` and `:reason`. This describes what the engine does now. The agreement above remains the design intent. Nothing in the game calls this method yet.
+
+| Situation | `:status` | `:task_key` | `:reason` | Position |
+|---|---|---|---|---|
+| All effects succeed | `:done` | plan key | `nil` | moves on one entry |
+| An effect returns false | `:failed` | plan key | `action <name> returned false` | stays |
+| An error is raised | `:failed` | plan key if known | `<Class>: <message>` | stays |
+| No runnable effects | `:failed` | plan key | `task has no effects` | stays |
+| Phase metadata only | `:failed` | plan key | `phase metadata is not an executable task` | stays |
+| Phase metadata plus effects or tasks | `:failed` | plan key | `ambiguous phase metadata and executable task markers` | stays |
+| Entry is not a Hash | `:failed` | plan key | `task entry is not a Hash` | stays |
+| Plan not prepared | `:failed` | `nil` | `task plan has not been prepared` | unchanged |
+| Empty plan, or past the last entry | `:nothing_left` | `nil` | `nil` | unchanged |
+
+Current limits:
+
+- "Still working" is not supported. The engine does not track progress across game days.
+- Effects run only from string keys (`"effects"`, or `"tasks"` containing `"effects"`).
+- Retrying a failed entry runs all of its effects again, including any that succeeded before the failure.
+- A plan made from mission phases holds only phase descriptions, so the first one reports `:failed` and blocks the rest until phase tasks are loaded.
+- The position is held in memory and is not saved. `execute_tasks` ignores it, so do not mix the two on one engine.
+
 ### Strategic selection versus mission/task execution
 
 An operator-defined mission supplies the desired outcome, target context, starting conditions, available resources, and constraints. It does not prescribe the sequence of work. The AI Manager is responsible for evaluating the world and deciding **whether** an activity is needed, **where** it should occur, **when** it should occur, and **why** it should take priority over alternatives.
 
 During development, we use Rake tasks as **mission profiles** to exercise and validate candidate settlement approaches. These profiles represent options considered and tested at the time; they are not an exhaustive catalog of valid settlements or scripts the AI Manager must reproduce. The AI Manager should assess the target location's properties and circumstances, then compose an appropriate deployment plan. This includes drafting a cargo manifest that selects the equipment, supplies, materials, spares, and quantities that make sense for that location and objective. A tested profile can inform that decision, but the AI Manager may combine, adapt, or choose a different approach when the location warrants it. The manifest and deployment plan are outputs of strategic planning, not fixed inputs copied from a Rake task.
 
-The checked-in V2 data currently has a limited set of Luna testing examples under `data/json-data/missions_v2/`: one precursor profile and two arrival-task JSON files. The inspected `TaskExecutionEngineV2#load_task_library` resolves `GalaxyGame::Paths::TASKS_V2_PATH`, which points to `missions/tasks_v2/`; that directory is absent from the current tracked repository tree. The separate `MISSIONS_V2_TASKS_PATH` points to the checked-in `data/json-data/missions_v2/tasks/` examples, but the generic task-library loader does not use it. Therefore, the current generic loader does not discover those two checked-in arrival-task examples. Do not describe `missions/tasks_v2/` as a currently present tracked draft library without locating its files in a later revision. The checked-in Luna examples and any separately maintained draft library must remain distinct by purpose and maturity.
+**Owner-confirmed directory roles and scope (2026-12-25):** `missions/` contains the original mission files across GalaxyGame; it is not Luna-only. `missions/tasks_v2/` is the first extraction attempt for repeatable, reusable, world-agnostic JSON task definitions, intended for use across the game by both Players and the AI Manager. `missions_v2/` contains the prepared updated mission set currently being tested, and that prepared set is Luna-focused. These are different responsibilities: the generic task library is not a Luna-only collection, and the prepared Luna mission set is not the generic task library.
 
-The `missions_v2` / `tasks` layer describes **how an activity is carried out once the AI Manager has selected it**. It provides executable deployment or activity procedures, requirements, and steps. It is not the strategic authority that decides whether a task is appropriate, which location needs it, when to invoke it, or whether another objective is more important. For example, a task may define how to harvest and process regolith or manufacture 3D-printed I-beams and panels; the AI Manager must independently determine whether those outputs are needed, where and when to produce them, in what quantity, and how that work fits the settlement's priorities.
+The following source inventory is a dated repository snapshot, not a definition of the intended architecture or a guarantee about a later working tree: the inspected snapshot contained a limited set of Luna test examples under `data/json-data/missions_v2/` and the generic loader resolved `GalaxyGame::Paths::TASKS_V2_PATH` to `missions/tasks_v2/`. At that snapshot, the latter directory was absent from the tracked tree and the generic loader did not discover the separate examples under `MISSIONS_V2_TASKS_PATH`. Preserve that as a historical wiring finding; do not use it to redefine the intended directory roles or infer that the reusable library is Luna-only. Recheck current file presence and loader behavior before making present-tense implementation claims.
+
+The `missions/tasks_v2/` library describes **how a repeatable activity is carried out once a Player or the AI Manager has selected and authorized it**. It provides reusable operation definitions, requirements, inputs, parameters, and expected effects. It is not the strategic authority that decides whether a task is appropriate, which location needs it, when to invoke it, or whether another objective is more important. The prepared Luna missions in `missions_v2/` compose and test mission workflows using the newer mission approach. The AI Manager must independently determine whether the underlying operations are needed, where and when to perform them, in what quantity, and how that work fits the settlement's priorities.
 
 Existing missions, tasks, settlement patterns, and tested buildouts may provide reusable capabilities, examples, and knowledge. Reusing an execution procedure is not the same as replaying a predetermined settlement script. Strategic selection must remain responsive to the actual location, available resources, equipment condition, dependencies, changing conditions, and mission objectives.
 
@@ -228,6 +256,19 @@ A further source review identified a discrepancy between the historical Hub Bus 
 - The current reconciliation is tracked through the separate work-review process. The audit is read-only and must stop with evidence and a proposed small task split. Do not reimplement `LegacyPortAdapter`, assume a regression, or modify the owner's in-progress local blueprints/operational data as part of this review.
 
 This note qualifies the implementation status only. It does not change the owner-confirmed mission/task design or define a new port or bus schema.
+
+#### Hub bus registration: implementation/history cross-check — 2027-01-01
+
+**Current source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`; `TaskExecutionEngineV2` blob `c16697370b10e3be62dfc061d0424e1673ce7bb4` (source inspected in this review).
+
+- Current tracked-code search finds no production reader of `bus_routing_table`; the field is written by the registration effect and appears in specs/docs, but no live consumer was found. `register_bus_routing_rules` has no current production caller. The registration effect does not invoke it.
+- `register_to_bus_from_effect` hardcodes `direction: 'in'`, checks unit-side available capacity only, skips a port when that capacity is unavailable and still returns success, and returns success when no settlement is present. The hub-side port/capacity and actual resource flow are not verified.
+- The current spec has a contradictory example name: `it 'returns false when no settlement is set'` expects `true`. Registration and routing-rule examples primarily assert a boolean return; they do not assert the persisted `bus_routing_table`/`routing_rules` contents or a real power/gas/data flow.
+- The July 2 implementation commit `bd549c1511819211490ed623895c79d7498f205d` added the registration effect and tests, but its actual patch already contains the missing `register_bus_routing_rules` call, hard-coded inbound direction, and success-on-skip behavior. The completed-task report's statement that downstream routing was wired is therefore over-claimed in the original implementation record, not evidence of a later regression.
+- The same completion report says the gas-separator task JSON was migrated, but that JSON is not among the commit's changed files; the claimed historical path is not present in the current tracked tree. The owner-local mission data remains unverified, so do not claim the migration never existed—only that the commit/report do not prove it.
+- `LegacyPortAdapter` remains a compatibility projection for legacy port schemas. It is not a bus-routing engine or a consumer of `bus_routing_table`.
+
+No RSpec, Rake, database, or physical-flow test was run. This is a static source/history reconciliation only. The focused review draft in `agent-tasks` now records these findings; no schema or implementation change is proposed by this note.
 
 **Other documentation found**
 

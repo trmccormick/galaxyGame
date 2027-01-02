@@ -201,6 +201,17 @@ Both references leave the following explicitly open:
 
 These gaps remain OPEN in the current wiki page and its source references. No implementation change is authorized by harvested notes until owner intent is recorded on this page.
 
+## Focused Unit-Source Recheck — 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. This is a limited static review of selected unit/craft/power files, not completion of the full thermal-field audit. No local operational-data mount, runtime, database, or tests were accessed.
+
+- `Units::Computer#overclock` raises selected mining-rate values and starts a wall-clock `Thread`/ `sleep(duration)` to revert them. The inspected method does not adjust `energy_required_value`, power usage, or a heat field. The reversion is transient and not restart-safe.
+- `Craft::Satellite::BaseSatellite#process_tick` calculates power balance, charges/discharges a battery, mines, and deposits GCC. No explicit heat balance, radiator, temperature, or thermal-protection step appears in this method.
+- `EnergyManagement` calculates electrical power usage/generation from operational data and attached units; the inspected concern does not calculate or transfer heat. `Units::BaseUnit` includes the power concern but no thermal concern in the inspected class. `BatteryManagement` tracks battery charge/capacity/rates only.
+- The effective data root is environment-sensitive: `GalaxyGame::Paths::JSON_DATA` defaults to `Rails.root/app/data`, while the checked-in Compose files mount repository-root `./data/json-data` there. That host data directory is ignored by Git and its owner-local unit/blueprint contents were not available in this review.
+
+These findings do not establish that no other model, service, serializer, callback, or local-data path consumes thermal fields. The full field inventory, radiator path, and unit → structure → settlement aggregation remain open; do not treat this focused note as a completed thermal audit.
+
 ## Existing Tracking and Thermal Field Inventory
 
 Some existing sources and data contain thermal concepts, including waste_heat, waste_heat_kw, heat_generation_kw, thermal_load_max, and radiator-capacity examples. The table below conservatively catalogs where each field currently appears. A conservative inventory of known occurrences across the repository is provided below. Their presence in isolated configuration or historical design files does not establish a coherent, active thermal simulation or settlement-wide heat network.

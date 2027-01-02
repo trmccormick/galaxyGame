@@ -18,6 +18,10 @@ Players should be able to investigate an object without first understanding the 
 
 Catalog and Blueprint are not subordinate to Planetary, Surface, or Settlement. They are cross-cutting Player tools that can be opened while planning, researching, managing industry, or inspecting an object in the world. A contextual link from a deployed unit should preserve the connection to that particular instance while allowing the player to inspect its general Catalog entry and Blueprint.
 
+## Repository responsibility boundary
+
+The main GalaxyGame application owns authoritative object identity and data, backend/API behavior, asset-generation workflows, generated visual assets, and source-side asset storage/delivery contracts. The separate `galaxy-game-ui` application owns frontend Catalog and Blueprint views, renderer integration, presentation, navigation, and interactions as existing UI work is progressively ported. The UI consumes approved data and generated assets; it does not become a second source of game truth or a second asset-generation pipeline. This transition is in progress, so current code and existing ported components must be inspected before assigning work. The main/UI API boundary is not yet fully separated; development lookup services and JSON mounts must not be described as a completed production API.
+
 ## Primary visual reference: complete RH-400 asset concept sheet
 
 **ESTABLISHED VISUAL TARGET — 2026-11-21**
@@ -61,6 +65,21 @@ The responsibilities are distinct:
 - **Generated visual assets:** provide the resulting images and visual representations for use throughout the game. They do not replace the authoritative blueprint, and generated technical illustrations must be checked against it.
 
 The goal is a repeatable, prompt-driven process—not an independent improvisation for every image. Representations of the same object should preserve its defining geometry, proportions, materials, colors, markings, and recognizable features across views and scales, subject to the needs of each representation.
+
+## Data-driven catalog and blueprint values
+
+**OWNER-CONFIRMED DATA OWNERSHIP RULE — 2026-12-29**
+
+Generated images provide the visual representation; authoritative JSON provides the displayed facts. Do not bake changeable dimensions, measurements, capacities, rates, costs, units, labels, or specification text into catalog or engineering-blueprint image pixels.
+
+- The object blueprint JSON supplies physical and engineering values where defined.
+- Operational-data JSON supplies operating configuration and operational values where defined; it does not replace the blueprint's physical definition.
+- Each displayed value must be bound to its authoritative JSON field/path. Do not copy values from the RH-400 reference image or infer missing values from the artwork.
+- Catalog images remain clean visual assets. Values shown in the Catalog UI are composed from JSON in the separate presentation layer.
+- Engineering blueprint images provide clean technical linework and orthographic views. Dimension lines, arrows, extension lines, leaders, labels, units, and specification/title-block values are composed separately from the current JSON data, using presentation/layout rules for placement.
+- A change to a JSON value must update the corresponding displayed value without requiring regeneration of the source image. Missing or conflicting source data must be surfaced or omitted according to the UI convention, never fabricated.
+
+The RH-400 blueprint is the target for visual quality and drawing composition, not an authority for embedded numerical values. Its reference-sheet values must not be transcribed into generated images or treated as current specifications.
 
 The RH-400 reference demonstrates a broad target package. It does not establish that every object must receive every asset type, that all assets can be generated in one pass, or that generated images are fabrication-ready CAD, meshes, or engineering documents. Asset scope and validation requirements may vary by object and intended use.
 
@@ -164,7 +183,7 @@ A static source check found the following gap:
 
 ## Surface asset integration status — 2026-12-11
 
-The B3 surface-asset representation contract is a completed design artifact, but the corresponding C5 RH-400 surface-asset integration task remains in `tasks/review/asset-ui/` with backlog status; no C5 completion evidence was found in the reviewed task group. D3 explicitly depends on C5, so its requested verification cannot be performed yet. The current visual-asset intent remains that transparent surface sprites are separate from catalog renders and that the surface renderer owns terrain/background composition. Do not treat the existence of the RH-400 concept sheet or sprite test as proof of surface-renderer integration.
+The B3 surface-asset representation contract is a completed design artifact, but the corresponding C5 RH-400 surface-asset integration has not been implemented and no C5 completion evidence was found. D3 depends on C5, so its requested verification cannot be performed until an actual integration exists. The original C5 and D3 task records are retained under `tasks/review/deferred-cleanup/`; their work is consolidated, in the same order, in the deferred draft `projects/galaxyGame/tasks/backlog/drafts/visual-asset-generation-and-presentation/2026-12-30-MEDIUM-FEATURE-SURFACE-MANIFEST-ASSET-INTEGRATION-AND-VERIFICATION.md`. Creating that draft is a tracking reconciliation, not implementation or dispatch authorization. The current visual-asset intent remains that transparent surface sprites are separate from catalog renders and that the surface renderer owns terrain/background composition. Do not treat the existence of the RH-400 concept sheet or sprite test as proof of surface-renderer integration.
 
 
 ## Surface renderer implementation snapshot — 2026-12-11

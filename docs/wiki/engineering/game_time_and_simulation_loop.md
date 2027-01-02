@@ -164,6 +164,22 @@ These observations indicate a mismatch between clock updates and simulation proc
 
 ---
 
+---
+
+## FOCUSED SOURCE RECHECK — 2027-01-01
+
+**Source:** GalaxyGame `develop` at `aa8ae697d9e33ee68f82ce3c918797ae6bf4687b`. Static source/configuration review only; no application boot, Sidekiq process, database, test, or simulation job was run.
+
+- `GameSimulationJob` declares queue `:simulation`. The checked-in `galaxy_game/config/sidekiq.yml` subscribes to `critical`, `default`, and `low`, not `simulation`. Both checked-in development and production Compose worker commands invoke Sidekiq with that config and add no explicit `simulation` queue argument. Actual deployed worker arguments remain unverified.
+- `galaxy_game/config/initializers/game_background.rb` enqueues one `GameSimulationJob` after initialization outside test/console. The job returns without rescheduling when the game is paused or when fewer than one whole game day has accumulated; it schedules the next run only after successful processing. This conflicts with the intended always-available lightweight check while active and with preserving fractional elapsed time.
+- `GameState#update_time!` retains fractional elapsed days and resets `last_updated_at`. `GameController#index`, `#get_time`, and `#state` call it when running, so request reads can advance/persist the clock without invoking the coordinated subsystem processing path. `set_speed` changes the speed directly without settling elapsed time at the prior rate; `toggle_running!` resets the baseline on resume but not when pausing. `jump_time` directly edits the stored calendar and does not call the coordinated simulation runner.
+- Two files define the same top-level `Game` constant: `app/models/game.rb` and `app/services/game_service.rb`. The latter file is included in the application's explicit service autoload/eager-load paths, but its filename convention implies `GameService` while it defines `Game`. `GameSimulationJob` calls `Game.new(game_state: ...)`. Static source alone does not establish the loaded class or successful production boot/eager-load behavior; resolve this in the bounded TerraSim runtime-entrypoint review without assuming either definition is authoritative.
+- The model-path `Game#advance_by_days` calls `GameState#update_time!` and processes settlements, units, and planets. The service-path definition processes settlements, manufacturing jobs, and free crafts, persists its own elapsed-time calculation, and defines but does not call `process_planets`. The separate `GameSimulation` class advances time and invokes celestial-body simulation. These are distinct code paths; actual runtime reachability and ownership remain unverified.
+- `config/schedule.rb` contains daily housekeeping while its wormhole job entries are commented out. `config/sidekiq_scheduler.yml` contains only the `MineGccJob` cron entry. The job directory also contains `TerraSimJob` and `IdleTerraSimJob`; their normal production callers and TerraSim elapsed-time semantics belong to the separate TerraSim runtime-entrypoint review.
+- Focused specs exist for `GameState`, both `Game` paths, `GameSimulation`, and `GameController`; the current `spec/jobs` listing contains no `GameSimulationJob` spec. These isolated specs do not establish worker startup, queue consumption, class resolution, recurring scheduling, or end-to-end coordinated advancement.
+
+**Review boundary:** These findings identify source/configuration mismatches, not deployed runtime behavior or a selected fix. Keep clock authority, scheduling/cadence, worker queues, class resolution, and subsystem ownership as separate questions. Do not select numeric rates, offline progression, a new scheduler, or a replacement simulation architecture from this inspection.
+
 ## Related Pages
 
 | Page | Relationship |

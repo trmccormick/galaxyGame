@@ -19,6 +19,14 @@ Keep three related but distinct layers:
 
 A mission is a repeatable operational flow toward an outcome—often establishing, supplying, or expanding a settlement—not merely one task or a rigid checklist. The AI Manager uses the profile as guidance, then selects, sequences, combines, and adapts available tasks to current conditions, dependencies, resources, capabilities, and delegated authority. The profile does not force a fixed sequence when conditions require a different valid plan.
 
+### Mission data directories and scope (owner-confirmed 2026-12-25)
+
+- `missions/` is the original mission collection across GalaxyGame; it is not limited to Luna.
+- `missions/tasks_v2/` is the first extraction attempt for repeatable, reusable, world-agnostic JSON operations. Its intended scope is broader than Luna and the definitions are intended for both Player and AI Manager use.
+- `missions_v2/` contains the prepared updated mission files currently under test; this prepared set is Luna-focused.
+
+Do not confuse the prepared Luna mission set with the shared task library. A mission may reference reusable task definitions, but it does not turn the shared library into a Luna-only collection. This is the intended directory responsibility; actual file presence, reference resolution, and execution support must still be verified independently.
+
 **Example:** A Venus atmospheric-harvesting mission is a repeatable flow: dispatch a suitably configured harvester, collect the atmosphere's current composition, return to the receiving location, offload into available storage, assess turnaround requirements, and repeat when operational conditions permit. Individual tasks implement reusable actions; the mission profile expresses the larger repeatable objective and operating guidance.
 
 ### Parameterized, reusable task execution
@@ -191,7 +199,7 @@ These scripts are useful historical smoke-test prototypes, but they do not prove
 
 ## 9. Open implementation details
 
-- Exact canonical template directories and the relationship between legacy mission templates, mission profiles, the Luna test fixtures under `data/json-data/missions_v2/`, and the broader draft task library under `missions/tasks_v2`.
+- Exact canonical template directories and schemas, and the concrete references from the prepared Luna mission set under `missions_v2/` to the broader reusable task library under `missions/tasks_v2/`; the original `missions/` collection remains a separate, broader source of mission examples and operational knowledge.
 - The actual schemas and version/compatibility rules for templates, profiles, phases, tasks, and mission runs.
 - Whether and how multiple templates can contribute to one profile under the existing formats.
 - The location/site identity and survey-result contracts used by the mission/task data.

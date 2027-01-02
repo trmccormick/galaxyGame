@@ -7,6 +7,7 @@ This directory contains dated documentation for significant engineering changes,
 | Date | File | Summary |
 |------|------|---------|
 | 2026-12-29 | [2026-12-29-demonstrator-execution-failure-reporting.md](./2026-12-29-demonstrator-execution-failure-reporting.md) | Fix: missions_v2:demonstrator Rake task now properly reports execution failures (exception handling, zero-task detection, success banner gating) |
+| 2026-12-31 | [2026-12-31-engine-v2-run-next-task-outcomes.md](./2026-12-31-engine-v2-run-next-task-outcomes.md) | Feature: EngineV2 `run_next_task` runs one task plan entry and reports done, failed with a reason, or nothing left |
 
 ## Purpose
 
