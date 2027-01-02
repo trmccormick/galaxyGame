@@ -41,7 +41,7 @@ A mining cycle must also use one authoritative execution trigger, account for it
 - Trace each required capability from the JSON definition through the code that consumes it. Separate data that exists from behavior that is actually implemented.
 - Do not invent a new satellite schema or duplicate a component merely because a second platform uses it. Compatibility and mounting requirements still matter.
 
-No specific Mk1 mass, dimensions, power rating, orbit, communications range, mining throughput, or final component list is established by this page. Those values must be verified or researched during the focused data review; do not promote an earlier reported estimate into a specification without confirmation.
+No finalized Mk1 mass, dimensions, power rating, orbit, communications range, mining throughput, or final component list is established by this page. The 0.44 GCC/game-hour base-computer figure above is draft intent for tuning, not a finalized specification. Those values must be verified or researched during the focused data review; do not promote an earlier reported estimate into a specification without confirmation.
 
 ## Relationship to HLT Prototype
 
