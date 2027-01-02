@@ -1,7 +1,7 @@
 # Small Satellite Platforms
 
 > **Code Alignment Status:** `DESIGN INTENT`
-> *Last Updated:* 2026-12-05
+> *Last Updated:* 2027-01-01
 > *Page Role:* Owner-confirmed direction for the new small Mk1 GCC-mining and communications satellite. Platform data and runtime capabilities remain subject to review.
 
 ## Mk1 platform role — ESTABLISHED INTENT (2026-12-04)
@@ -25,7 +25,9 @@ These are configuration options for a common platform where compatible, not an a
 
 GCC mining output is determined by the satellite's **installed, compatible computing capacity**, not by a fixed production rate granted by the platform chassis. Installed computer units provide the mining capability through their actual mining performance (such as hash rate and efficiency). Installed modules and rigs may modify output through their supported processing, thermal, or direct-mining effects.
 
-The satellite is the host platform: it provides the mounting/interfaces, power, thermal environment, and operational context. It does not receive a free mining capability merely because its craft type or name says "mining satellite." A base mining-rate field may serve as reference or configuration data, but it must not replace the installed-fit calculation as the sole source of production. Exact Mk1 throughput, component values, and the final calculation are not established here and must be grounded in the selected equipment data.
+The satellite is the host platform: it provides the mounting/interfaces, power, thermal environment, and operational context. It does not receive a free mining capability merely because its craft type or name says "mining satellite." A base mining-rate field may serve as reference or configuration data, but it must not replace the installed-fit calculation as the sole source of production.
+
+**DRAFT INTENT — Mk1 base-computer output (owner, 2027-01-01):** The Mk1 satellite mines **0.44 GCC per game hour** on its base computer, until further tuning. Adding compatible computers or other supporting hardware can raise output. This is a provisional design target for the Mk1 fit, not a finalized balance value or a claim about current runtime behavior.
 
 A mining cycle must also use one authoritative execution trigger, account for its energy use once, and credit the intended owner/account once. Tick processing, scheduled jobs, and mission/Rake calls must not independently perform the same cycle. The backend-readiness workstream owns verification and correction of that execution path; this page establishes the fit-driven design rule, not a claim that the runtime is already correct.
 
