@@ -2,7 +2,7 @@
 title: Settlement Infrastructure
 category: Infrastructure
 status: LIVE (design intent + code-verified note + draft direction + open items)
-last_updated: 2026-12-11
+last_updated: 2027-01-01
 ---
 
 # Settlement Infrastructure
@@ -94,6 +94,25 @@ The same facility catalog and equipment model is intended to apply on planetary 
 A Stanford Torus or other worldhouse is an **enclosing structure**. It provides the large-scale environment in which separate buildings and facilities can be placed. The facilities inside it remain ordinary structures from the shared catalog, hosting units and operational configurations; they are not Torus-specific modules. The same facility concepts can also be used in lunar surface settlements and lava tubes when their requirements are compatible.
 
 **Status:** This records the current owner-confirmed design direction. The six size classes are a working catalog for planning, not finalized numeric dimension or capacity thresholds. The example blueprint drafts are provisional and remain open to independent review and tuning. Schema compatibility, unit-fit validity, and runtime behavior must be checked separately before treating the draft data as deployable.
+
+#### DRAFT INTENT — Computing facilities and server farms (owner, 2027-01-01)
+
+A server farm is a **use of the shared generic facility shells**, not a special building type. Its role is determined by the computing units installed in a suitable facility. The facility provides the physical space and supporting environment; the installed units provide the computing capacity. Different compatible computing-unit types may be used, including computing clusters, mainframes, and quantum arrays. The mining system must not depend on one particular unit type or blueprint name.
+
+A Settlement needs computing power to operate. Computing capacity beyond the Settlement's own requirements may be allocated to GCC mining. The server-farm role therefore comes from the installed computing fit and available capacity, not from a dedicated server-farm structure.
+
+This is draft design intent for tuning and testing, not a claim that these facilities or their computing and mining behavior are implemented.
+
+**OPEN — computing facility definition and tuning**
+- How the existing `server_farm` blueprint, currently defined as a computer unit blueprint, fits this design in which a server farm is a use of a generic facility shell.
+- Each computing unit's capacity, running power, heat output, and mining rate.
+- Facility unit slots, power limits, and cooling limits.
+- The computing capacity required for a Settlement to operate.
+- Whether quantum units can mine GCC or are limited to research and simulation.
+- Prices and economic payback.
+- Whether `production_data.power_consumption_kw` in existing computer blueprint proposals describes manufacturing power or running power. Its meaning is unclear and must remain open until verified.
+
+Existing computer blueprints are proposals, not confirmed specifications; their numerical values remain provisional.
 
 
 ### Equipment reuse, salvage, and field rigging — established design intent (2026-12-11)
