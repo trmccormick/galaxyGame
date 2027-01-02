@@ -22,6 +22,19 @@ Do not start the Rake early by mocking missing hardware or inventing temporary i
 
 The owner selects when Phase 03 becomes the next work item. Agent availability alone does not advance the prototype or authorize parallel work. The project-wide work-selection policy and current gates are recorded in [Status and Gaps](../status_and_gaps.md#development-work-selection-and-deployment-gates).
 
+## Owner-established demonstration mission sequence (2027-01-02)
+
+The HLT Prototype is the lunar landing craft for this demonstration. The mission does not begin with the HLT already in lunar orbit and does not use a separate vehicle to deliver it there. Represent the sequence through the currently supported simulation path, simplifying flight mechanics where necessary without inventing unsupported orbital or propulsion behavior:
+
+1. **Launch from Cape Canaveral.** Create/track the HLT Prototype at Cape Canaveral with its approved demonstration payload, including the small GCC-mining/communications satellite intended for release.
+2. **Travel to Luna and enter lunar orbit.** Track the HLT's outbound journey and lunar-orbit insertion with honest craft, location, and mission-state evidence.
+3. **Release the satellite in lunar orbit.** The satellite becomes a separate orbital craft; its operating and communications state should be independently observable.
+4. **Descend and land the HLT.** After satellite release, the HLT descends to and lands at the designated lunar location.
+5. **Initialize the named settlement and hand over cargo.** Establish the settlement at the landed location and make the HLT's landed cargo available through the correct settlement inventory path.
+6. **Hand operational control to the AI Manager.** The finite bootstrap ends after landing, settlement initialization, and cargo handoff. The AI Manager owns subsequent equipment deployment and robot operations; the bootstrap must not pre-deploy the surface payload or build out the settlement.
+
+This sequence is established owner direction, not an open A/B/C flight-profile choice.
+
 ## Work order
 
 1. Establish the intended equipment manifest and deployment sequence.
