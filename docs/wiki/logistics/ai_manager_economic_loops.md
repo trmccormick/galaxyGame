@@ -360,6 +360,8 @@ Pre-player NPC transactions establish the initial market history. Once players a
 
 - The Lunar Development Corporation is the founding non-profit Development Corporation. Its mandate is to establish and sustain the initial foothold and help establish or expand other DCs.
 - LDC is the central banking organization for GCC in the NPC economy and oversees the shared Virtual Ledger used by all NPC corporations, including for-profit NPC corporations. This does not make those corporations LDC subsidiaries.
+
+**DRAFT INTENT — GCC origin and early settlement support (owner, 2027-01-01):** GCC is mined; it is not issued against or backed by a hard-currency deposit. Earth supports early settlements while their local infrastructure and economies develop. This is the current testing direction, not a claim that the final GCC issuance, backing, or settlement-support mechanics have been implemented.
 - LDC may also conduct Earth-facing business and hold USD. Its USD commercial activity is distinct from its GCC central-bank mandate; it does not make USD part of the GCC Virtual Ledger or place general USD banking under LDC.
 - LDC can support other DCs through funding, resources, equipment, services, or other development assistance. This support is bounded by its available resources, income, commitments, and the wider development plan; it is not an unlimited funding pool.
 - LDC's diversified Earth-facing revenue and its space-side GCC activity can both support its operations and development mandate. See **Virtual Ledger → LDC diversified Earth-facing revenue and development funding** above.
